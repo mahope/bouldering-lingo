@@ -62,7 +62,8 @@
         ]
     }
     </script>
-    <script defer data-domain="boulder.holstjensen.nu" src="https://analytics.holstjensen.eu/js/script.outbound-links.tagged-events.js"></script>
+    <script defer src="page-extras.js?v=1"></script>
+    <script defer src="https://stats.mahoje.dk/s.js" data-website-id="b8fa3d63-c118-4879-a6fe-437dc6c82614" data-domains="boulder.holstjensen.nu" data-before-send="umamiBeforeSend"></script>
 </head>
 <body>
     <div class="app page-content">
@@ -139,11 +140,6 @@
             
             if (!termsGrid || !filterButtons) return; // Not on terms page
             
-            // Analytics helper
-            function trackEvent(name, props = {}) {
-                if (typeof plausible !== 'undefined') plausible(name, { props });
-            }
-            
             let activeCategory = 'all';
             let expandedTerm = null;
             let searchTimeout = null;
@@ -207,7 +203,7 @@
                             document.querySelectorAll('.term-card.expanded').forEach(c => c.classList.remove('expanded'));
                             expandedTerm = term;
                             card.classList.add('expanded');
-                            trackEvent('Term View', { term: term });
+                            window.trackEvent?.('Term View', { term: term });
                         }
                     });
                 });
@@ -219,7 +215,7 @@
                 clearTimeout(searchTimeout);
                 if (searchInput.value.trim().length >= 2) {
                     searchTimeout = setTimeout(() => {
-                        trackEvent('Search', { query: searchInput.value.trim(), page: 'termer' });
+                        window.trackEvent?.('Search', { query: searchInput.value.trim(), page: 'termer' });
                     }, 1000);
                 }
             });
@@ -229,8 +225,8 @@
                     document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
                     e.target.classList.add('active');
                     activeCategory = e.target.dataset.category;
-                    trackEvent('Filter', { category: activeCategory, page: 'termer' });
                     renderTerms();
+                    window.trackEvent?.('Filter', { category: activeCategory, page: 'termer' });
                 }
             });
 

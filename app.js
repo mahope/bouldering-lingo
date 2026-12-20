@@ -1,10 +1,3 @@
-// ===== Plausible Analytics Helper =====
-function trackEvent(name, props = {}) {
-    if (typeof plausible !== 'undefined') {
-        plausible(name, { props });
-    }
-}
-
 // ===== State =====
 let cards = [...flashcardsData.cards];
 let currentIndex = 0;

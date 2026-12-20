@@ -1,0 +1,180 @@
+// Generated site: one source for absolute URLs, hreflang, internal links, sitemap and service worker.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+const root = path.join(__dirname, '..');
+const SKIP_DIRS = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor']);
+
+function htmlFiles(dir = root, base = '') {
+    return fs.readdirSync(path.join(dir, base), { withFileTypes: true }).flatMap((entry) => {
+        const rel = path.posix.join(base, entry.name);
+        if (entry.isDirectory()) return SKIP_DIRS.has(entry.name) && base === '' ? [] : htmlFiles(dir, rel);
+        return entry.name.endsWith('.html') ? [rel] : [];
+    });
+}
+
+const read = (file, dir = root) => fs.readFileSync(path.join(dir, file), 'utf8');
+const urlToFile = (url) => {
+    const p = url.replace(/^\//, '').split(/[?#]/)[0];
+    return p === '' || p.endsWith('/') ? p + 'index.html' : p;
+};
+
+let config;
+test.before(async () => {
+    config = await import('../scripts/config.mjs');
+});
+
+test('generated files are up to date with data.js, src/pages and SITE_URL', () => {
+    const output = execFileSync(process.execPath, ['scripts/build.mjs', '--check'], { cwd: root, encoding: 'utf8' });
+    assert.match(output, /^OK:/);
+});
+
+test('every canonical, og:url, og:image and hreflang uses SITE_URL', () => {
+    const files = htmlFiles();
+    assert.ok(files.length > 300, `kun ${files.length} HTML-filer`);
+    for (const file of files) {
+        const html = read(file);
+        const tags = [...html.matchAll(/<(?:link|meta)\b[^>]*>/g)].map((m) => m[0]);
+        for (const tag of tags) {
+            const value = (tag.match(/\b(?:href|content)="(https?:\/\/[^"]+)"/) || [])[1];
+            if (!value) continue;
+            assert.ok(value.startsWith(config.SITE_URL + '/'), `${file}: ${tag} bruger en anden vært end ${config.SITE_URL}`);
+        }
+        if (!file.endsWith('404.html')) {
+            assert.match(html, new RegExp(`<link rel="canonical" href="${config.SITE_URL}/`), `${file}: canonical mangler`);
+        }
+    }
+});
+
+test('JSON-LD only uses SITE_URL for its own URLs', () => {
+    for (const file of htmlFiles()) {
+        const html = read(file);
+        for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+            const walk = (node, key, parentType) => {
+                if (Array.isArray(node)) return node.forEach((n) => walk(n, key, parentType));
+                if (node && typeof node === 'object') {
+                    return Object.entries(node).forEach(([k, v]) => walk(v, k, node['@type'] || parentType));
+                }
+                if (typeof node !== 'string' || !/^https?:\/\//.test(node) || key === '@context') return;
+                const external = (parentType === 'Person' && key === 'url') || (parentType === 'SportsActivityLocation' && key === 'url');
+                if (!external) assert.ok(node.startsWith(config.SITE_URL + '/'), `${file}: JSON-LD ${key}=${node}`);
+            };
+            walk(JSON.parse(m[1]));
+        }
+    }
+});
+
+test('the old host only appears in the Umami domain list, nowhere else in the generated files', () => {
+    const legacy = config.LEGACY_HOSTS[0];
+    const files = [...htmlFiles(), 'sitemap.xml', 'robots.txt', 'CNAME', 'manifest.webmanifest', 'da/manifest.webmanifest', 'sw.js'];
+    for (const file of files) {
+        const text = read(file).replace(/data-domains="[^"]*"/g, '');
+        assert.ok(!text.includes(legacy), `${file} nævner stadig ${legacy}`);
+    }
+    assert.equal(read('CNAME').trim(), config.SITE_HOST);
+    assert.match(read('robots.txt'), new RegExp(`Sitemap: ${config.SITE_URL}/sitemap.xml`));
+});
+
+test('content fragments and scripts never hard-code the site host', () => {
+    const dirs = ['src/pages', '.'];
+    for (const dir of dirs) {
+        for (const f of fs.readdirSync(path.join(root, dir))) {
+            if (!/\.(html|js)$/.test(f) || (dir === '.' && f.endsWith('.html'))) continue;
+            const text = read(path.join(dir, f));
+            assert.ok(!text.includes(config.SITE_HOST), `${dir}/${f} indeholder ${config.SITE_HOST}`);
+            for (const legacy of config.LEGACY_HOSTS) assert.ok(!text.includes(legacy), `${dir}/${f} indeholder ${legacy}`);
+        }
+    }
+});
+
+test('building with another SITE_URL changes every absolute URL (single source of truth)', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bl-site-'));
+    try {
+        execFileSync(process.execPath, ['scripts/build.mjs', '--out', tmp], { cwd: root, env: { ...process.env, SITE_URL: 'https://example.test' }, encoding: 'utf8' });
+        const files = htmlFiles(tmp);
+        assert.ok(files.length > 300);
+        for (const file of [...files, 'sitemap.xml', 'robots.txt', 'CNAME']) {
+            const text = read(file, tmp).replace(/data-domains="[^"]*"/g, '');
+            assert.ok(!text.includes(config.SITE_HOST), `${file} har stadig ${config.SITE_HOST} med en anden SITE_URL`);
+        }
+        assert.match(read('index.html', tmp), /<link rel="canonical" href="https:\/\/example\.test\/">/);
+        assert.equal(read('CNAME', tmp).trim(), 'example.test');
+    } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+    }
+});
+
+test('every page has the right lang attribute and reciprocal hreflang links', () => {
+    for (const file of htmlFiles()) {
+        const html = read(file);
+        const lang = file.startsWith('da/') ? 'da' : 'en';
+        assert.match(html, new RegExp(`<html lang="${lang}">`), `${file}: forkert lang`);
+        if (file.endsWith('404.html')) continue;
+        const self = config.SITE_URL + '/' + file.replace(/(^|\/)index\.html$/, '$1');
+        const alts = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
+        assert.deepEqual(Object.keys(alts).sort(), ['da', 'en', 'x-default'], `${file}: hreflang`);
+        assert.equal(alts[lang], self, `${file}: hreflang peger ikke på siden selv`);
+        assert.equal(alts['x-default'], alts.en, `${file}: x-default skal være engelsk`);
+        const otherLang = lang === 'en' ? 'da' : 'en';
+        const otherFile = urlToFile(alts[otherLang].slice(config.SITE_URL.length));
+        assert.ok(fs.existsSync(path.join(root, otherFile)), `${file}: ${otherFile} findes ikke`);
+        assert.ok(read(otherFile).includes(`hreflang="${lang}" href="${self}"`), `${otherFile} linker ikke tilbage til ${file}`);
+    }
+});
+
+test('every internal link and asset points to a file that exists', () => {
+    const missing = new Set();
+    for (const file of htmlFiles()) {
+        const html = read(file);
+        for (const m of html.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)) {
+            const target = urlToFile(m[1]);
+            if (!fs.existsSync(path.join(root, target))) missing.add(`${file} -> ${m[1]}`);
+        }
+    }
+    assert.deepEqual([...missing], []);
+});
+
+test('the sitemap lists every indexable page in both languages with alternates', () => {
+    const xml = read('sitemap.xml');
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const pages = htmlFiles().filter((f) => !f.endsWith('404.html'));
+    assert.equal(locs.length, pages.length);
+    for (const loc of locs) {
+        assert.ok(loc.startsWith(config.SITE_URL + '/'), loc);
+        assert.ok(fs.existsSync(path.join(root, urlToFile(loc.slice(config.SITE_URL.length)))), `${loc} findes ikke`);
+    }
+    for (const m of xml.matchAll(/href="([^"]+)"/g)) assert.ok(m[1].startsWith(config.SITE_URL + '/'), m[1]);
+});
+
+test('the service worker precaches every page and every asset the pages load', () => {
+    const sw = read('sw.js');
+    const version = sw.match(/const CACHE = 'bouldering-lingo-([0-9a-f]{12})'/);
+    assert.ok(version, 'cache-version mangler');
+    const core = JSON.parse(sw.match(/const CORE = (\[[\s\S]*?\]);/)[1]);
+    const pages = JSON.parse(sw.match(/const PAGES = (\[[\s\S]*?\]);/)[1]);
+    const cached = new Set([...core, ...pages]);
+    for (const file of htmlFiles()) {
+        const url = '/' + file.replace(/(^|\/)index\.html$/, '$1');
+        assert.ok(cached.has(url), `${url} er ikke i service workerens cache`);
+        for (const m of read(file).matchAll(/<(?:script|link)\b[^>]*(?:src|href)="(\/[^"]+\.(?:js|css)\?v=[0-9a-f]+)"/g)) {
+            assert.ok(cached.has(m[1]), `${file}: ${m[1]} er ikke i cachen`);
+        }
+    }
+});
+
+test('both manifests are installable: icons exist, start_url and scope are set', () => {
+    for (const file of ['manifest.webmanifest', 'da/manifest.webmanifest']) {
+        const m = JSON.parse(read(file));
+        assert.equal(m.display, 'standalone');
+        assert.equal(m.scope, '/');
+        assert.ok(m.start_url.startsWith('/'));
+        const sizes = m.icons.map((i) => i.sizes);
+        assert.ok(sizes.includes('192x192') && sizes.includes('512x512'), `${file}: ikonstørrelser`);
+        assert.ok(m.icons.some((i) => i.purpose === 'maskable'), `${file}: maskable ikon mangler`);
+        for (const icon of m.icons) assert.ok(fs.existsSync(path.join(root, icon.src.slice(1))), `${icon.src} mangler`);
+    }
+});

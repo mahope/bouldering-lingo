@@ -1,0 +1,130 @@
+// Term data, UI strings and gym data: both languages must always be complete.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const data = require('../data.js');
+const gymsData = require('../gyms.js');
+const LANGS = ['en', 'da'];
+const CARD_FIELDS = ['term', 'definition', 'example'];
+
+const slugify = (text) => text.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const isText = (v) => typeof v === 'string' && v.trim().length > 0;
+
+test('every term has every field in both English and Danish', () => {
+    for (const card of data.cards) {
+        for (const lang of LANGS) {
+            assert.ok(card[lang] && typeof card[lang] === 'object', `${card.id}: mangler sproget ${lang}`);
+            for (const field of CARD_FIELDS) {
+                assert.ok(isText(card[lang][field]), `${card.id}: ${lang}.${field} mangler eller er tom`);
+            }
+            assert.deepEqual(Object.keys(card[lang]).sort(), [...CARD_FIELDS].sort(), `${card.id}: ${lang} har ukendte felter`);
+        }
+        const extra = Object.keys(card).filter((k) => !['id', 'category', 'beginner', 'related', ...LANGS].includes(k));
+        assert.deepEqual(extra, [], `${card.id}: ukendte felter ${extra}`);
+    }
+});
+
+test('there are at least 150 terms with unique ids and valid categories', () => {
+    assert.ok(data.cards.length >= 150, `kun ${data.cards.length} termer`);
+    const ids = new Set();
+    for (const card of data.cards) {
+        assert.match(card.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, `ugyldigt id ${card.id}`);
+        assert.ok(!ids.has(card.id), `dublet-id ${card.id}`);
+        ids.add(card.id);
+        assert.ok(data.categories[card.category], `${card.id}: ukendt kategori ${card.category}`);
+    }
+});
+
+test('term URLs (slugs) are unique within each language', () => {
+    for (const lang of LANGS) {
+        const seen = new Map();
+        for (const card of data.cards) {
+            const slug = slugify(card[lang].term);
+            assert.ok(slug, `${card.id}: tom slug på ${lang}`);
+            assert.ok(!seen.has(slug), `${lang}: ${card.id} og ${seen.get(slug)} får samme URL (${slug})`);
+            seen.set(slug, card.id);
+        }
+    }
+});
+
+test('related terms point to existing, other terms', () => {
+    const ids = new Set(data.cards.map((c) => c.id));
+    for (const card of data.cards) {
+        for (const rel of card.related || []) {
+            assert.ok(ids.has(rel), `${card.id}: relateret term ${rel} findes ikke`);
+            assert.notEqual(rel, card.id, `${card.id}: peger på sig selv`);
+        }
+    }
+});
+
+test('categories have a name and description in both languages, and every category has terms', () => {
+    for (const [id, cat] of Object.entries(data.categories)) {
+        for (const lang of LANGS) {
+            assert.ok(isText(cat[lang] && cat[lang].name), `${id}: ${lang}.name mangler`);
+            assert.ok(isText(cat[lang] && cat[lang].description), `${id}: ${lang}.description mangler`);
+        }
+        assert.ok(data.cards.some((c) => c.category === id), `${id}: ingen termer`);
+    }
+});
+
+test('the beginner list has around 20 terms', () => {
+    const n = data.cards.filter((c) => c.beginner).length;
+    assert.ok(n >= 15 && n <= 30, `${n} begyndertermer`);
+});
+
+test('UI strings have exactly the same keys in English and Danish', async () => {
+    const { UI } = await import('../scripts/lib/i18n.mjs');
+    const keys = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, prefix + k + '.') : [prefix + k]));
+    assert.deepEqual(keys(UI.da).sort(), keys(UI.en).sort());
+    for (const lang of LANGS) {
+        for (const key of keys(UI[lang])) {
+            const value = key.split('.').reduce((o, k) => o[k], UI[lang]);
+            assert.ok(isText(value), `${lang}.${key} er tom`);
+        }
+    }
+});
+
+test('every content page exists in both languages with title and description', () => {
+    const dir = path.join(root, 'src', 'pages');
+    const ids = new Set(fs.readdirSync(dir).map((f) => f.split('.')[0]));
+    for (const id of ids) {
+        for (const lang of LANGS) {
+            const file = path.join(dir, `${id}.${lang}.html`);
+            assert.ok(fs.existsSync(file), `${id}.${lang}.html mangler`);
+            const head = fs.readFileSync(file, 'utf8').split('---')[1] || '';
+            assert.match(head, /\ntitle: .+/, `${id}.${lang}: title mangler`);
+            assert.match(head, /\ndescription: .+/, `${id}.${lang}: description mangler`);
+        }
+    }
+});
+
+test('gym data follows the world-ready schema', () => {
+    assert.equal(gymsData.schemaVersion, 1);
+    const ids = new Set();
+    for (const g of gymsData.gyms) {
+        assert.match(g.id, /^[a-z]{2}-[a-z0-9-]+$/, `ugyldigt id ${g.id}`);
+        assert.ok(!ids.has(g.id), `dublet ${g.id}`);
+        ids.add(g.id);
+        assert.ok(g.id.startsWith(g.country.toLowerCase() + '-'), `${g.id}: id skal starte med landekoden`);
+        assert.ok(gymsData.countries[g.country], `${g.id}: ukendt land ${g.country}`);
+        assert.ok(gymsData.regions[g.region] && gymsData.regions[g.region].country === g.country, `${g.id}: ukendt region ${g.region}`);
+        assert.ok(gymsData.sources[g.source], `${g.id}: ukendt kilde ${g.source}`);
+        assert.ok(gymsData.licenses[g.license], `${g.id}: ukendt licens ${g.license}`);
+        assert.ok(isText(g.name) && isText(g.city), `${g.id}: navn eller by mangler`);
+        assert.ok(g.lat >= -90 && g.lat <= 90 && g.lng >= -180 && g.lng <= 180, `${g.id}: ugyldige koordinater`);
+        assert.match(g.website, /^https:\/\//, `${g.id}: hjemmeside skal være https`);
+        assert.ok(Array.isArray(g.disciplines) && g.disciplines.length && g.disciplines.every((d) => ['boulder', 'rope'].includes(d)), `${g.id}: disciplines`);
+        assert.ok(['commercial', 'club'].includes(g.operator), `${g.id}: operator`);
+    }
+    for (const region of Object.values(gymsData.regions)) {
+        for (const lang of LANGS) assert.ok(isText(region[lang]), 'region mangler navn på ' + lang);
+    }
+    for (const source of Object.values(gymsData.sources)) {
+        for (const lang of LANGS) assert.ok(isText(source.note[lang]), 'kilde mangler note på ' + lang);
+    }
+});

@@ -1,384 +1,214 @@
-// ===== State =====
-let cards = [...flashcardsData.cards];
-let currentIndex = 0;
-let score = 0;
-let streak = 0;
-let activeCategory = 'all';
+// ===== Flashcards with spaced repetition =====
+(function () {
+    'use strict';
 
-// ===== DOM Elements =====
-const html = document.documentElement;
-const flashcard = document.getElementById('flashcard');
-const cardContainer = document.getElementById('cardContainer');
-const termEl = document.getElementById('term');
-const definitionEl = document.getElementById('definition');
-const exampleEl = document.getElementById('example');
-const categoryBadgeEl = document.getElementById('categoryBadge');
-const currentEl = document.getElementById('current');
-const totalEl = document.getElementById('total');
-const scoreEl = document.getElementById('score');
-const streakEl = document.getElementById('streak');
-const progressFill = document.getElementById('progressFill');
-const skipBtn = document.getElementById('skipBtn');
-const knewBtn = document.getElementById('knewBtn');
-const shuffleBtn = document.getElementById('shuffleBtn');
-const resetBtn = document.getElementById('resetBtn');
-const categoryButtonsEl = document.getElementById('categoryButtons');
-const themeToggle = document.getElementById('themeToggle');
+    var page = window.BL && window.BL.page;
+    var root = document.getElementById('trainer');
+    if (!page || !root || !window.flashcardsData || !window.BLLearn) return;
 
-// ===== Theme Management =====
-function initTheme() {
-    const savedTheme = localStorage.getItem('bouldering-lingo-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-    setTheme(theme);
-}
+    var data = window.flashcardsData;
+    var store = window.BLLearn.store;
+    var s = page.strings;
+    var lang = page.lang;
+    var fmt = window.BL.format;
+    var byId = {};
+    data.cards.forEach(function (c) { byId[c.id] = c; });
 
-function setTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem('bouldering-lingo-theme', theme);
-    
-    // Update meta theme-color for mobile browsers
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-        metaTheme.setAttribute('content', theme === 'dark' ? '#0a0a0b' : '#f5f5f7');
+    var el = function (id) { return document.getElementById(id); };
+    var card = el('flashcard');
+    var front = card.querySelector('.flashcard-front');
+    var back = el('cardBack');
+    var statusEl = el('trainerStatus');
+    var flipBtn = el('flipBtn');
+    var againBtn = el('againBtn');
+    var knewBtn = el('knewBtn');
+    var answerButtons = el('answerButtons');
+    var actions = el('trainerActions');
+    var done = el('trainerDone');
+    var more = el('cardMore');
+    var announce = document.createElement('p');
+    announce.className = 'visually-hidden';
+    announce.setAttribute('aria-live', 'polite');
+    root.appendChild(announce);
+
+    var category = 'all';
+    var session = [];   // ids left in this session
+    var requeued = {};  // id -> times sent back in this session
+    var flipped = false;
+    var practiceMode = false;
+
+    // Static texts
+    flipBtn.textContent = s.flipCard;
+    againBtn.textContent = s.again;
+    knewBtn.textContent = s.knew;
+    el('anywayBtn').textContent = s.practiceAnyway;
+    el('doneTitle').textContent = s.doneTitle;
+    el('doneText').textContent = s.doneText;
+    el('keyboardHint').textContent = s.keyboardHint;
+    el('cardHint').textContent = window.matchMedia('(hover: hover)').matches ? s.flipHintKeys : s.flipHint;
+    back.hidden = false;
+    back.setAttribute('aria-hidden', 'true');
+    more.tabIndex = -1;
+
+    function idsFor(cat) {
+        return data.cards.filter(function (c) { return cat === 'all' || c.category === cat; }).map(function (c) { return c.id; });
     }
-}
 
-function toggleTheme() {
-    const current = html.getAttribute('data-theme');
-    const newTheme = current === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-}
-
-// ===== Initialize =====
-function init() {
-    initTheme();
-    renderCategoryButtons();
-    filterCards();
-    shuffle();
-    updateCard();
-    updateProgress();
-    bindEvents();
-}
-
-// ===== Render category filter buttons =====
-function renderCategoryButtons() {
-    const totalCards = flashcardsData.cards.length;
-    let html = `<button class="category-btn active" data-category="all">Alle (${totalCards})</button>`;
-    
-    for (const [key, label] of Object.entries(flashcardsData.categories)) {
-        const count = flashcardsData.cards.filter(c => c.category === key).length;
-        html += `<button class="category-btn" data-category="${key}">${label} (${count})</button>`;
+    function categoryName(id) {
+        return data.categories[id][lang].name;
     }
-    
-    categoryButtonsEl.innerHTML = html;
-}
 
-// ===== Filter cards by category =====
-function filterCards() {
-    if (activeCategory === 'all') {
-        cards = [...flashcardsData.cards];
-    } else {
-        cards = flashcardsData.cards.filter(card => card.category === activeCategory);
+    function startSession(practice) {
+        practiceMode = !!practice;
+        requeued = {};
+        if (practiceMode) {
+            session = window.BLLearn.shuffle(idsFor(category));
+        } else {
+            session = store.queue(idsFor(category), { maxNew: 20 }).items;
+        }
+        show();
     }
-    currentIndex = 0;
-    totalEl.textContent = cards.length;
-}
 
-// ===== Shuffle cards (Fisher-Yates) =====
-function shuffle() {
-    for (let i = cards.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [cards[i], cards[j]] = [cards[j], cards[i]];
+    function setFlipped(value) {
+        flipped = value;
+        card.classList.toggle('is-flipped', value);
+        front.setAttribute('aria-hidden', value ? 'true' : 'false');
+        back.setAttribute('aria-hidden', value ? 'false' : 'true');
+        more.tabIndex = value ? 0 : -1;
+        flipBtn.hidden = value;
+        answerButtons.hidden = !value;
     }
-    currentIndex = 0;
-    updateCard();
-    updateProgress();
-}
 
-// ===== Update displayed card =====
-function updateCard() {
-    if (cards.length === 0) {
-        termEl.textContent = "Ingen kort";
-        definitionEl.textContent = "Vælg en kategori med kort";
-        exampleEl.textContent = "";
-        categoryBadgeEl.textContent = "";
-        categoryBadgeEl.style.display = 'none';
-        return;
+    function updateStatus() {
+        var q = store.queue(idsFor(category), { shuffleNew: false });
+        statusEl.textContent = fmt(s.dueNew, { due: q.due.length, new: q.fresh.length });
     }
-    
-    const card = cards[currentIndex];
-    
-    // Reset flip state
-    flashcard.classList.remove('flipped');
-    
-    // Update content with slight delay for smooth transition
-    setTimeout(() => {
-        termEl.textContent = card.term;
-        definitionEl.textContent = card.definition;
-        exampleEl.textContent = card.example || "";
-        
-        // Update category badge
-        const categoryLabel = flashcardsData.categories[card.category] || card.category;
-        categoryBadgeEl.textContent = categoryLabel;
-        categoryBadgeEl.style.display = 'block';
-    }, 50);
-    
-    // Update stats
-    currentEl.textContent = currentIndex + 1;
-    totalEl.textContent = cards.length;
-}
 
-// ===== Update progress bar =====
-function updateProgress() {
-    const progress = cards.length > 0 ? ((currentIndex + 1) / cards.length) * 100 : 0;
-    progressFill.style.width = `${progress}%`;
-}
-
-// ===== Update streak display =====
-function updateStreak() {
-    if (streak >= 3) {
-        streakEl.hidden = false;
-        streakEl.style.animation = 'none';
-        streakEl.offsetHeight; // Trigger reflow
-        streakEl.style.animation = 'pulse 0.5s ease';
-    } else {
-        streakEl.hidden = true;
+    function show() {
+        updateStatus();
+        var id = session[0];
+        if (!id) {
+            card.hidden = true;
+            actions.hidden = true;
+            done.hidden = false;
+            return;
+        }
+        done.hidden = true;
+        card.hidden = false;
+        actions.hidden = false;
+        var c = byId[id];
+        var d = c[lang];
+        setFlipped(false);
+        el('cardCategory').textContent = categoryName(c.category);
+        el('cardTerm').textContent = d.term;
+        el('cardTermBack').textContent = d.term;
+        el('cardDefinition').textContent = d.definition;
+        el('cardExample').textContent = lang === 'da' ? '»' + d.example + '«' : '“' + d.example + '”';
+        more.textContent = fmt(s.readMore, { term: d.term });
+        more.href = page.urls.termDir + page.slugs[id] + '.html';
     }
-}
 
-// ===== Go to next card with animation =====
-function nextCard() {
-    currentIndex++;
-    if (currentIndex >= cards.length) {
-        const summary = { score: score, total: cards.length, category: activeCategory };
-        showCompletion();
-        window.trackEvent?.('Session Complete', summary);
-        return;
+    function flip() {
+        if (flipped || !session.length) return;
+        setFlipped(true);
+        var d = byId[session[0]][lang];
+        announce.textContent = s.meaningLabel + ': ' + d.definition;
+        knewBtn.focus();
     }
-    
-    // Add animation class
-    cardContainer.classList.remove('animate-next');
-    void cardContainer.offsetWidth; // Trigger reflow
-    cardContainer.classList.add('animate-next');
-    
-    updateCard();
-    updateProgress();
-}
 
-// ===== Show completion message =====
-function showCompletion() {
-    flashcard.classList.remove('flipped');
-    categoryBadgeEl.style.display = 'none';
-    
-    const percentage = cards.length > 0 ? Math.round((score / cards.length) * 100) : 0;
-    let message = "";
-    let emoji = "🎉";
-    
-    if (percentage === 100) {
-        emoji = "🏆";
-        message = "Perfekt score! Du er en ægte klatreekspert!";
-    } else if (percentage >= 80) {
-        emoji = "🔥";
-        message = "Stærkt! Du kender din klatre-lingo!";
-    } else if (percentage >= 60) {
-        emoji = "💪";
-        message = "Godt gået! Bliv ved med at øve!";
-    } else {
-        emoji = "📚";
-        message = "God øvelse! Prøv igen for at lære mere!";
+    function answer(knew) {
+        var id = session[0];
+        if (!id || !flipped) return;
+        var box = store.answer(id, knew);
+        session.shift();
+        if (!knew && (requeued[id] || 0) < 2) {
+            requeued[id] = (requeued[id] || 0) + 1;
+            session.splice(Math.min(3, session.length), 0, id);
+        }
+        window.BL.track('Flashcard', { action: knew ? 'knew' : 'again', box: String(box), category: category, lang: lang, mode: practiceMode ? 'practice' : 'review' });
+        if (!session.length) {
+            window.BL.track('Flashcards Done', { category: category, lang: lang, mode: practiceMode ? 'practice' : 'review' });
+        }
+        show();
+        renderProgress();
+        if (session.length) flipBtn.focus();
+        else el('doneTitle').focus();
     }
-    
-    setTimeout(() => {
-        termEl.textContent = `${emoji} Færdig!`;
-        definitionEl.innerHTML = `
-            <strong>${score} ud af ${cards.length}</strong> rigtige (${percentage}%)
-            <br><br>
-            ${message}
-        `;
-        exampleEl.textContent = "";
-    }, 50);
-    
-    currentEl.textContent = cards.length;
-    updateProgress();
-}
 
-// ===== Reset game =====
-function reset() {
-    currentIndex = 0;
-    score = 0;
-    streak = 0;
-    scoreEl.textContent = score;
-    streakEl.hidden = true;
-    shuffle();
-    updateProgress();
-}
+    // ===== Category chips =====
+    var chips = root.querySelectorAll('.chip[data-category]');
+    function selectCategory(cat, track) {
+        category = cat;
+        Array.prototype.forEach.call(chips, function (chip) {
+            chip.setAttribute('aria-pressed', chip.getAttribute('data-category') === cat ? 'true' : 'false');
+        });
+        startSession(false);
+        if (track) window.BL.track('Category', { category: cat, lang: lang, page: 'flashcards' });
+    }
+    Array.prototype.forEach.call(chips, function (chip) {
+        chip.addEventListener('click', function () { selectCategory(chip.getAttribute('data-category'), true); });
+    });
 
-// ===== Bind event listeners =====
-function bindEvents() {
-    // Theme toggle
-    themeToggle.addEventListener('click', toggleTheme);
-    
-    // Flip card on click
-    flashcard.addEventListener('click', () => {
-        if (currentIndex < cards.length) {
-            flashcard.classList.toggle('flipped');
+    // ===== Progress per category =====
+    var progressPanel = el('progressPanel');
+    function renderProgress() {
+        el('progressHeading').textContent = s.progressHeading;
+        var all = store.progress(idsFor('all'));
+        el('progressSummary').textContent = fmt(s.learned, { learned: all.learned, total: all.total });
+        el('progressHelp').textContent = s.boxHelp;
+        el('storageNote').textContent = s.storageNote;
+        var list = el('progressList');
+        list.innerHTML = '';
+        Object.keys(data.categories).forEach(function (cat) {
+            var p = store.progress(idsFor(cat));
+            var li = document.createElement('li');
+            li.innerHTML = '<span class="progress-name"></span><span class="progress-track" role="img"><span class="progress-fill"></span></span><span class="progress-value"></span>';
+            li.querySelector('.progress-name').textContent = categoryName(cat);
+            li.querySelector('.progress-track').setAttribute('aria-label', fmt(s.learned, { learned: p.learned, total: p.total }));
+            li.querySelector('.progress-fill').style.width = p.pct + '%';
+            li.querySelector('.progress-value').textContent = p.learned + '/' + p.total;
+            list.appendChild(li);
+        });
+    }
+    var resetBtn = el('resetBtn');
+    resetBtn.textContent = s.resetProgress;
+    resetBtn.addEventListener('click', function () {
+        if (!window.confirm(s.confirmReset)) return;
+        store.reset();
+        window.BL.track('Progress Reset', { lang: lang });
+        renderProgress();
+        startSession(false);
+    });
+
+    // ===== Events =====
+    flipBtn.addEventListener('click', flip);
+    card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        flip();
+    });
+    againBtn.addEventListener('click', function () { answer(false); });
+    knewBtn.addEventListener('click', function () { answer(true); });
+    el('anywayBtn').addEventListener('click', function () {
+        startSession(true);
+        flipBtn.focus();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === ' ' && !flipped && session.length && tag !== 'BUTTON' && tag !== 'A') {
+            e.preventDefault();
+            flip();
+        } else if (e.key === '1' && flipped) {
+            answer(false);
+        } else if (e.key === '2' && flipped) {
+            answer(true);
         }
     });
-    
-    // Skip button
-    skipBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const term = cards[currentIndex]?.term;
-        streak = 0;
-        updateStreak();
-        nextCard();
-        window.trackEvent?.('Flashcard', { action: 'skip', term: term });
-    });
-    
-    // Knew it button
-    knewBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const term = cards[currentIndex]?.term;
-        score++;
-        streak++;
-        scoreEl.textContent = score;
-        updateStreak();
-        
-        // Success animation
-        knewBtn.classList.add('success');
-        setTimeout(() => knewBtn.classList.remove('success'), 300);
 
-        nextCard();
-        window.trackEvent?.('Flashcard', { action: 'knew', term: term });
-    });
-    
-    // Shuffle button
-    shuffleBtn.addEventListener('click', () => {
-        shuffle();
-        window.trackEvent?.('Flashcard', { action: 'shuffle' });
-    });
-    
-    // Reset button
-    resetBtn.addEventListener('click', () => {
-        const before = { action: 'reset', score: score, total: cards.length };
-        reset();
-        window.trackEvent?.('Flashcard', before);
-    });
-    
-    // Category buttons
-    categoryButtonsEl.addEventListener('click', (e) => {
-        if (e.target.classList.contains('category-btn')) {
-            // Update active state
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            e.target.classList.add('active');
-            
-            // Filter and reset
-            activeCategory = e.target.dataset.category;
-            score = 0;
-            streak = 0;
-            scoreEl.textContent = score;
-            streakEl.hidden = true;
-            filterCards();
-            shuffle();
-            updateProgress();
-            window.trackEvent?.('Category', { category: activeCategory });
-        }
-    });
-    
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
-        // Don't trigger if user is typing in an input
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        
-        switch(e.key) {
-            case ' ':
-            case 'Enter':
-                e.preventDefault();
-                if (currentIndex < cards.length) {
-                    flashcard.classList.toggle('flipped');
-                }
-                break;
-            case 'ArrowRight':
-            case 'n':
-                streak = 0;
-                updateStreak();
-                nextCard();
-                break;
-            case 'ArrowLeft':
-            case 'p':
-                if (currentIndex > 0) {
-                    currentIndex--;
-                    updateCard();
-                    updateProgress();
-                }
-                break;
-            case 'k':
-                if (currentIndex < cards.length) {
-                    score++;
-                    streak++;
-                    scoreEl.textContent = score;
-                    updateStreak();
-                    knewBtn.classList.add('success');
-                    setTimeout(() => knewBtn.classList.remove('success'), 300);
-                    nextCard();
-                }
-                break;
-            case 's':
-                shuffle();
-                break;
-            case 'r':
-                reset();
-                break;
-            case 't':
-                toggleTheme();
-                break;
-        }
-    });
-    
-    // Touch gestures for mobile
-    let touchStartX = 0;
-    let touchStartY = 0;
-    
-    cardContainer.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-        touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-    
-    cardContainer.addEventListener('touchend', (e) => {
-        const touchEndX = e.changedTouches[0].screenX;
-        const touchEndY = e.changedTouches[0].screenY;
-        const deltaX = touchEndX - touchStartX;
-        const deltaY = touchEndY - touchStartY;
-        
-        // Only trigger swipe if horizontal movement is greater than vertical
-        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
-            if (deltaX < 0) {
-                // Swipe left - skip
-                streak = 0;
-                updateStreak();
-                nextCard();
-            } else {
-                // Swipe right - previous
-                if (currentIndex > 0) {
-                    currentIndex--;
-                    updateCard();
-                    updateProgress();
-                }
-            }
-        }
-    }, { passive: true });
-    
-    // Listen for system theme changes
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        // Only auto-switch if user hasn't manually set a preference
-        if (!localStorage.getItem('bouldering-lingo-theme')) {
-            setTheme(e.matches ? 'dark' : 'light');
-        }
-    });
-}
-
-// ===== Start the app =====
-init();
+    // ===== Start =====
+    var wanted = new URLSearchParams(location.search).get('category');
+    progressPanel.hidden = false;
+    renderProgress();
+    selectCategory(wanted && data.categories[wanted] ? wanted : 'all', false);
+})();

@@ -50,7 +50,7 @@ Interaktive flashcards til at lære klatretermer og bouldering-lingo.
 - Vanilla JavaScript (ES6+)
 - Ingen frameworks eller dependencies
 - LocalStorage til tema-præference
-- Besøgsstatistik med selvhostet, cookiefri Umami (`stats.mahoje.dk`): scriptet står i hver side, og `analytics.js` har `trackEvent()` samt tracking af udgående links. Test med `npm test`.
+- Besøgsstatistik med selvhostet, cookiefri Umami (`stats.mahoje.dk`): scriptet står i hver side, og `page-extras.js` (neutralt navn, så adblockere ikke rammer det) har `window.trackEvent?.()`, rensning af query-strenge og tracking af udgående links. Test med `npm test`.
 
 ## 🚀 Kør lokalt
 

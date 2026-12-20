@@ -151,8 +151,9 @@ function updateStreak() {
 function nextCard() {
     currentIndex++;
     if (currentIndex >= cards.length) {
-        trackEvent('Session Complete', { score: score, total: cards.length, category: activeCategory });
+        const summary = { score: score, total: cards.length, category: activeCategory };
         showCompletion();
+        window.trackEvent?.('Session Complete', summary);
         return;
     }
     
@@ -228,16 +229,17 @@ function bindEvents() {
     // Skip button
     skipBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        trackEvent('Flashcard', { action: 'skip', term: cards[currentIndex]?.term });
+        const term = cards[currentIndex]?.term;
         streak = 0;
         updateStreak();
         nextCard();
+        window.trackEvent?.('Flashcard', { action: 'skip', term: term });
     });
     
     // Knew it button
     knewBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        trackEvent('Flashcard', { action: 'knew', term: cards[currentIndex]?.term });
+        const term = cards[currentIndex]?.term;
         score++;
         streak++;
         scoreEl.textContent = score;
@@ -246,20 +248,22 @@ function bindEvents() {
         // Success animation
         knewBtn.classList.add('success');
         setTimeout(() => knewBtn.classList.remove('success'), 300);
-        
+
         nextCard();
+        window.trackEvent?.('Flashcard', { action: 'knew', term: term });
     });
     
     // Shuffle button
     shuffleBtn.addEventListener('click', () => {
-        trackEvent('Flashcard', { action: 'shuffle' });
         shuffle();
+        window.trackEvent?.('Flashcard', { action: 'shuffle' });
     });
     
     // Reset button
     resetBtn.addEventListener('click', () => {
-        trackEvent('Flashcard', { action: 'reset', score: score, total: cards.length });
+        const before = { action: 'reset', score: score, total: cards.length };
         reset();
+        window.trackEvent?.('Flashcard', before);
     });
     
     // Category buttons
@@ -273,7 +277,6 @@ function bindEvents() {
             
             // Filter and reset
             activeCategory = e.target.dataset.category;
-            trackEvent('Category', { category: activeCategory });
             score = 0;
             streak = 0;
             scoreEl.textContent = score;
@@ -281,6 +284,7 @@ function bindEvents() {
             filterCards();
             shuffle();
             updateProgress();
+            window.trackEvent?.('Category', { category: activeCategory });
         }
     });
     

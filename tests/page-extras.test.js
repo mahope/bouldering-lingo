@@ -10,7 +10,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const WEBSITE_ID = 'b8fa3d63-c118-4879-a6fe-437dc6c82614';
 const pages = fs.readdirSync(root).filter((file) => file.endsWith('.html'));
 
-test('there are 9 pages and every one loads the self-hosted Umami script and analytics.js', () => {
+test('there are 9 pages and every one loads page-extras.js and then the self-hosted Umami script', () => {
     assert.equal(pages.length, 9);
     for (const page of pages) {
         const html = read(page);
@@ -18,30 +18,41 @@ test('there are 9 pages and every one loads the self-hosted Umami script and ana
         assert.ok(tag, `${page}: Umami-scriptet mangler`);
         assert.ok(tag[0].includes(`data-website-id="${WEBSITE_ID}"`), `${page}: forkert website-id`);
         assert.ok(tag[0].includes('data-domains="boulder.holstjensen.nu"'), `${page}: data-domains mangler`);
-        assert.ok(/<script[^>]*src="analytics\.js\?v=\d+"/.test(html), `${page}: analytics.js mangler`);
+        assert.ok(tag[0].includes('data-before-send="umamiBeforeSend"'), `${page}: data-before-send mangler`);
+        const extras = html.match(/<script[^>]*src="page-extras\.js\?v=\d+"[^>]*>/);
+        assert.ok(extras, `${page}: page-extras.js mangler`);
+        assert.ok(html.indexOf(extras[0]) < html.indexOf(tag[0]), `${page}: page-extras.js skal komme før s.js`);
+        assert.ok(!html.includes('analytics.js'), `${page}: henviser stadig til analytics.js`);
         const scriptHosts = [...html.matchAll(/<script[^>]*src="https?:\/\/([^/"]+)/g)].map((m) => m[1]);
         assert.ok(!scriptHosts.some((host) => host.startsWith('analytics.')), `${page}: gammelt analytics-script`);
     }
 });
 
-test('no page defines its own trackEvent any more', () => {
+test('every call site is guarded, so a blocked helper file cannot throw in the UI', () => {
     for (const file of [...pages, 'app.js']) {
-        assert.ok(!/function trackEvent/.test(read(file)), `${file} har sin egen trackEvent`);
+        const text = read(file);
+        assert.ok(!/function trackEvent/.test(text), `${file} har sin egen trackEvent`);
+        const unguarded = text.match(/trackEvent\s*\(/g) || [];
+        assert.equal(unguarded.length, 0, `${file} har uguardede trackEvent-kald`);
     }
+    assert.ok(read('app.js').includes('window.trackEvent?.('), 'app.js bruger ikke trackEvent');
 });
 
-// Kør analytics.js som en klassisk script i en sandbox med et lille DOM-stub.
+// Kør page-extras.js som en klassisk script i en sandbox med et lille DOM-stub.
 function boot(extraWindow = {}) {
     const handlers = {};
-    const window = { location: { href: 'https://boulder.holstjensen.nu/termer.html', host: 'boulder.holstjensen.nu' }, ...extraWindow };
+    const location = { origin: 'https://boulder.holstjensen.nu', href: 'https://boulder.holstjensen.nu/termer.html', host: 'boulder.holstjensen.nu' };
+    const window = { location, ...extraWindow };
     const sandbox = {
         window,
+        location,
         document: { addEventListener: (type, fn) => (handlers[type] = fn) },
         URL,
+        URLSearchParams,
         Date,
         setTimeout
     };
-    vm.runInNewContext(read('analytics.js'), sandbox);
+    vm.runInNewContext(read('page-extras.js'), sandbox);
     return { sandbox, window, handlers };
 }
 
@@ -90,4 +101,32 @@ test('outbound links are reported, internal links, mailto and right-clicks are n
     handlers.click({ type: 'click', target: link('mailto:kontakt@example.org') });
     handlers.auxclick({ type: 'auxclick', button: 2, target: link('https://example.org/') });
     assert.deepEqual(calls, [['Outbound Link: Click', { url: 'https://example.org/hal' }]]);
+});
+
+// Ny sandbox pr. kald: funktionen husker den sidste sti, den har set.
+function scrub(url, referrer, name) {
+    const result = boot().window.umamiBeforeSend('event', { url, referrer, name });
+    return result === false ? false : { url: result.url, referrer: result.referrer };
+}
+
+test('umamiBeforeSend strips the query string but keeps utm_* and ref', () => {
+    assert.equal(scrub('/termer.html?token=hemmelig&x=1').url, '/termer.html');
+    assert.equal(scrub('/?utm_source=nyhedsbrev&token=hemmelig&REF=abc').url, '/?utm_source=nyhedsbrev&REF=abc');
+});
+
+test('umamiBeforeSend reduces referrers: external to origin and path, same site to the path', () => {
+    assert.equal(scrub('/', 'https://example.org/side?token=hemmelig#x').referrer, 'https://example.org/side');
+    assert.equal(scrub('/', '/haller.html?soeg=x').referrer, '/haller.html');
+    assert.equal(scrub('/', 'https://boulder.holstjensen.nu/haller.html?soeg=x').referrer, '/haller.html');
+    assert.equal(scrub('http://'), false);
+    assert.equal(scrub('/', 'http://').referrer, undefined);
+});
+
+test('umamiBeforeSend counts the same cleaned path once in a row, but never named events', () => {
+    const { window } = boot();
+    const send = window.umamiBeforeSend;
+    assert.ok(send('event', { url: '/haller.html?filter=a' }));
+    assert.equal(send('event', { url: '/haller.html?filter=b' }), false);
+    assert.ok(send('event', { url: '/om.html' }));
+    assert.ok(send('event', { url: '/om.html', name: 'Filter' }));
 });

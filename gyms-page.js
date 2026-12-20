@@ -26,6 +26,7 @@
             return;
         }
         holder.innerHTML = '';
+        // A fixed country view (not fitBounds): zooming out further makes a map tile the largest paint on phones.
         map = window.L.map(holder, { scrollWheelZoom: false }).setView(page.center, page.zoom);
         window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,

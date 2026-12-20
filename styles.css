@@ -251,6 +251,13 @@ html:not(.js) .js-only { display: none !important; }
     .js .nav-links.open { display: flex; }
     .js .nav-links a { width: 100%; border-radius: var(--radius-sm); }
 }
+@media (max-width: 420px) {
+    .logo { font-size: 1rem; gap: 0.45rem; }
+    .header-inner { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .header-tools { gap: 0.25rem; }
+    .lang-switch { padding: 0 0.5rem; font-size: 0.85rem; }
+    .js .header-inner { gap: 0.3rem; }
+}
 @media (min-width: 900px) {
     .header-inner { flex-wrap: nowrap; }
     .main-nav { order: 2; width: auto; }

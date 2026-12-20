@@ -8,6 +8,7 @@ import path from 'node:path';
 import { SITE_URL, SITE_HOST, SITE_NAME, AUTHOR, LANGS, THEME_COLORS } from './config.mjs';
 import { UI, t } from './lib/i18n.mjs';
 import { renderPage } from './lib/layout.mjs';
+import { nginxConfig } from './lib/nginx.mjs';
 import {
     ROOT, PAGES, TERM_DIR, loadData, loadGyms, pageUrl, termUrl, termSlug, abs, esc, asset, fileForUrl,
     hashContent, sortedCards, truncate, otherLang
@@ -604,6 +605,7 @@ for (const lang of LANGS) {
 }
 buildSitemap();
 buildManifests();
+out('nginx.conf', nginxConfig());
 const swVersion = buildServiceWorker();
 
 // Directories fully owned by the generator: files there that we did not generate are stale.

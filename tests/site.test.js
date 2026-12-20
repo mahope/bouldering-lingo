@@ -166,6 +166,24 @@ test('the service worker precaches every page and every asset the pages load', (
     }
 });
 
+test('nginx answers on the new and the old host, redirects old Danish URLs and allows the inline theme script', async () => {
+    const conf = read('nginx.conf');
+    const { LEGACY_REDIRECTS } = await import('../scripts/lib/site.mjs');
+    assert.match(conf, new RegExp(`server_name ${config.SITE_HOST} ${config.LEGACY_HOSTS.join(' ')} _;`));
+    assert.match(conf, new RegExp(`server_name www\\.${config.SITE_HOST};\\s+return 301 https://${config.SITE_HOST}\\$request_uri;`));
+    for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) {
+        assert.ok(conf.includes(`location = ${from} { return 301 ${to}; }`), `mangler redirect for ${from}`);
+        assert.ok(fs.existsSync(path.join(root, urlToFile(to))), `${to} findes ikke`);
+        assert.ok(!fs.existsSync(path.join(root, urlToFile(from))), `${from} ligger der stadig og ville skygge for redirecten`);
+    }
+    const inline = read('index.html').match(/<script>([^<]+)<\/script>/)[1];
+    const hash = require('node:crypto').createHash('sha256').update(inline).digest('base64');
+    assert.ok(conf.includes(`'sha256-${hash}'`), 'CSP mangler hash for det inline tema-script');
+    // Every location that sets headers must repeat the security headers (nginx drops inherited ones).
+    const blocks = conf.split(/\n\s*location /).slice(1).filter((b) => b.includes('add_header'));
+    for (const block of blocks) assert.ok(block.includes('Content-Security-Policy'), `location ${block.split('{')[0]} mangler sikkerhedsheaders`);
+});
+
 test('both manifests are installable: icons exist, start_url and scope are set', () => {
     for (const file of ['manifest.webmanifest', 'da/manifest.webmanifest']) {
         const m = JSON.parse(read(file));

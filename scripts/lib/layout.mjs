@@ -7,7 +7,7 @@ const NAV = ['home', 'quiz', 'terms', 'gyms', 'grades', 'guide'];
 const FOOTER = ['home', 'quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'what', 'guide', 'about'];
 
 // Sets the saved theme and the `js` class before first paint (no flash of the wrong theme).
-const THEME_BOOT = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();";
+export const THEME_BOOT = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();";
 
 const LOGO = '<svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><circle cx="10" cy="22" r="3.2" fill="var(--logo-dot)"/><circle cx="17" cy="14" r="2.6" fill="var(--logo-dot)"/><circle cx="23.5" cy="8.5" r="2.2" fill="var(--logo-dot)"/></svg>';
 

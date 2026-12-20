@@ -1,0 +1,17 @@
+.git
+.gitignore
+.dockerignore
+.forgejo
+.github
+.claude-handoff.md
+node_modules
+src
+scripts
+tests
+docs
+package.json
+package-lock.json
+README.md
+AGENTS.md
+CLAUDE.md
+CNAME

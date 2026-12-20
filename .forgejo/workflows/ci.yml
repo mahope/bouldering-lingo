@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: docker
+    container:
+      image: node:24-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      # The tests only use Node's built-in modules, so no npm install is needed.
+      - name: Check generated files and run tests
+        run: |
+          node scripts/build.mjs --check
+          npm test
+
+  docker:
+    runs-on: docker-build
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (runs nginx -t)
+        run: docker build -t bouldering-lingo:ci-${{ github.sha }} .
+      - name: Smoke test the image
+        run: |
+          set -eu
+          name="bouldering-lingo-ci-${{ github.run_id }}"
+          docker run -d --rm --name "$name" bouldering-lingo:ci-${{ github.sha }}
+          trap 'docker stop "$name" >/dev/null 2>&1 || true; docker rmi bouldering-lingo:ci-${{ github.sha }} >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 20); do docker exec "$name" wget -q -O /dev/null http://127.0.0.1/ && break; sleep 0.5; done
+          docker exec "$name" wget -q -O - http://127.0.0.1/ | grep -q '<html lang="en">'
+          docker exec "$name" wget -q -O - http://127.0.0.1/da/ | grep -q '<html lang="da">'
+          docker exec "$name" wget -q -O - http://127.0.0.1/terms/crimp.html | grep -q 'Crimp'
+          docker exec "$name" sh -c 'wget -S -O /dev/null http://127.0.0.1/termer.html 2>&1 | grep -q "Location: /da/termer.html"'

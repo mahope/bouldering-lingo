@@ -1,9 +1,13 @@
 {
+  "name": "bouldering-lingo",
+  "private": true,
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "images": "node scripts/build-images.mjs",
     "test": "node --test \"tests/*.test.js\""
   },
   "devDependencies": {
-    "canvas": "^3.2.3",
     "sharp": "^0.35.4"
   }
 }

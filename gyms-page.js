@@ -17,25 +17,28 @@
     var markers = {};
     var COLORS = { boulder: '#7c3aed', rope: '#1d4ed8', both: '#15803d' };
 
+    // Markers are not in the tab order (keyboard: false): the list below has the same links and is easier to use.
     function initMap() {
         var holder = document.getElementById('gymMap');
         if (!holder) return;
         if (!window.L) {
-            holder.querySelector('.map-loading').textContent = s.mapUnavailable;
+            mapFailed();
             return;
         }
         holder.innerHTML = '';
         map = window.L.map(holder, { scrollWheelZoom: false }).setView(page.center, page.zoom);
         window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
+            // Sharp tiles on high-density screens (and smaller tiles, so the text stays the largest paint).
+            detectRetina: true,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(map);
         gyms.forEach(function (g) {
             var icon = window.L.divIcon({
                 className: 'gym-marker',
                 html: '<span style="background:' + COLORS[g.d] + '"></span>',
-                iconSize: [22, 22],
-                iconAnchor: [11, 11]
+                iconSize: [26, 26],
+                iconAnchor: [13, 13]
             });
             var popup = document.createElement('div');
             var title = document.createElement('strong');
@@ -49,7 +52,7 @@
             popup.appendChild(title);
             popup.appendChild(meta);
             popup.appendChild(link);
-            markers[g.id] = window.L.marker([g.lat, g.lng], { icon: icon, title: g.name, alt: g.name }).bindPopup(popup).addTo(map);
+            markers[g.id] = window.L.marker([g.lat, g.lng], { icon: icon, title: g.name, alt: g.name, keyboard: false }).bindPopup(popup).addTo(map);
         });
     }
 
@@ -101,11 +104,34 @@
         });
     }
 
-    try {
-        initMap();
-    } catch (e) {
+    function mapFailed() {
         var holder = document.getElementById('gymMap');
-        if (holder) holder.textContent = s.mapUnavailable;
+        if (holder) holder.innerHTML = '<p class="map-loading"></p>';
+        if (holder) holder.firstChild.textContent = s.mapUnavailable;
     }
+
+    // Leaflet (vendored, ~40 KB gzip) is loaded after the page itself, so the list and text show first.
+    function loadMap() {
+        if (!page.leaflet || !document.getElementById('gymMap')) return;
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = page.leaflet.css;
+        document.head.appendChild(css);
+        var js = document.createElement('script');
+        js.src = page.leaflet.js;
+        js.onload = function () {
+            try {
+                initMap();
+                render();
+            } catch (e) {
+                mapFailed();
+            }
+        };
+        js.onerror = mapFailed;
+        document.head.appendChild(js);
+    }
+
     render();
+    if (document.readyState === 'complete') loadMap();
+    else window.addEventListener('load', loadMap);
 })();

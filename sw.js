@@ -4,7 +4,7 @@
 // Assets (with ?v=<hash>): cache first, because a new file always gets a new URL.
 'use strict';
 
-const CACHE = 'bouldering-lingo-d0a3b55c502e';
+const CACHE = 'bouldering-lingo-37012ea537a9';
 const CORE = [
     "/",
     "/404.html",
@@ -28,16 +28,16 @@ const CORE = [
     "/quiz.html",
     "/terms.html",
     "/what-is-bouldering.html",
-    "/styles.css?v=6e937eb9e9",
-    "/page-scripts.js?v=32a46f3c9e",
+    "/styles.css?v=0d2a761475",
+    "/page-scripts.js?v=c8d313d88e",
     "/page-extras.js?v=b5954c7770",
     "/data.js?v=f4966872a4",
     "/learn.js?v=3e23947fcd",
     "/app.js?v=10c6fc4391",
     "/quiz.js?v=fca64919ab",
-    "/terms-page.js?v=4b8476d6d1",
+    "/terms-page.js?v=7151a1017e",
     "/categories-page.js?v=427bf3b060",
-    "/gyms-page.js?v=1cf43e3d0e",
+    "/gyms-page.js?v=373b203279",
     "/vendor/leaflet-1.9.4/leaflet.css?v=a783710282",
     "/vendor/leaflet-1.9.4/leaflet.js?v=db49d009c8",
     "/images/favicon.svg",

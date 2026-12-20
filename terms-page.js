@@ -28,7 +28,7 @@
             li.hidden = !match;
             if (match) shown++;
         });
-        countEl.textContent = window.BL.format(s.searchResults, { n: shown });
+        countEl.textContent = shown === 1 ? s.searchResultsOne : window.BL.format(s.searchResults, { n: shown });
         empty.textContent = s.noResults;
         empty.hidden = shown !== 0;
         return shown;

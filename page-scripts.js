@@ -119,13 +119,6 @@
         header.parentNode.insertBefore(banner, header.nextSibling);
     }
 
-    // ===== Elements that only make sense with JavaScript =====
-    function revealJsOnly() {
-        Array.prototype.forEach.call(document.querySelectorAll('.js-only[hidden]'), function (el) {
-            if (!el.hasAttribute('data-keep-hidden')) el.hidden = false;
-        });
-    }
-
     // ===== Offline support =====
     function registerServiceWorker() {
         if (!('serviceWorker' in navigator)) return;
@@ -139,7 +132,6 @@
         initTheme();
         initNav();
         initLanguage();
-        revealJsOnly();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

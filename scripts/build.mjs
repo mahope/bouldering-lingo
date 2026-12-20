@@ -139,6 +139,15 @@ function buildFragmentPage(id, lang, ogType = 'article') {
 
 // ---------- generated pages ----------
 
+// Progress rows are rendered with 0 learned, so the panel has its final size before JavaScript runs.
+function progressRows(lang) {
+    return categoryIds.map((id) => {
+        const total = cards.filter((c) => c.category === id).length;
+        const label = t(lang, "client.learned", { learned: 0, total });
+        return `<li><span class="progress-name">${esc(categoryName(id, lang))}</span><span class="progress-track" role="img" aria-label="${esc(label)}"><span class="progress-fill"></span></span><span class="progress-value">0/${total}</span></li>`;
+    }).join("");
+}
+
 function buildHome(lang) {
     const ui = UI[lang];
     const url = pageUrl('home', lang);
@@ -149,9 +158,9 @@ function buildHome(lang) {
         <p class="lead">${esc(t(lang, 'home.intro', { count: COUNT }))}</p>
     </section>
     <noscript><p class="notice">${esc(ui.home.noscript)} <a href="${pageUrl('terms', lang)}">${esc(ui.nav.terms)}</a></p></noscript>
-    <section class="trainer js-only" id="trainer" hidden aria-label="${esc(ui.nav.home)}">
+    <section class="trainer js-only" id="trainer" aria-label="${esc(ui.nav.home)}">
         ${chips(lang, 'category')}
-        <p class="trainer-status" id="trainerStatus" aria-live="polite"></p>
+        <p class="trainer-status" id="trainerStatus" aria-live="polite">${esc(t(lang, "client.dueNew", { due: 0, new: COUNT }))}</p>
         <div class="flashcard" id="flashcard">
             <div class="flashcard-inner">
                 <div class="flashcard-face flashcard-front">
@@ -168,7 +177,7 @@ function buildHome(lang) {
             </div>
         </div>
         <div class="trainer-actions" id="trainerActions">
-            <button type="button" class="btn btn-primary btn-wide" id="flipBtn"></button>
+            <button type="button" class="btn btn-primary btn-wide" id="flipBtn">${esc(ui.client.flipCard)}</button>
             <div class="answer-buttons" id="answerButtons" hidden>
                 <button type="button" class="btn btn-secondary" id="againBtn"></button>
                 <button type="button" class="btn btn-primary" id="knewBtn"></button>
@@ -179,14 +188,14 @@ function buildHome(lang) {
             <p id="doneText"></p>
             <p class="cta-row"><button type="button" class="btn btn-primary" id="anywayBtn"></button> <a class="btn btn-secondary" href="${pageUrl('quiz', lang)}">${esc(ui.nav.quiz)}</a></p>
         </div>
-        <p class="keyboard-hint" id="keyboardHint"></p>
+        <p class="keyboard-hint" id="keyboardHint">${esc(ui.client.keyboardHint)}</p>
     </section>
-    <section class="progress-panel js-only" id="progressPanel" hidden aria-labelledby="progressHeading">
-        <h2 id="progressHeading"></h2>
-        <p class="muted" id="progressSummary"></p>
-        <ul class="progress-list" id="progressList"></ul>
-        <p class="muted small" id="progressHelp"></p>
-        <p class="small"><span id="storageNote"></span> <button type="button" class="link-button" id="resetBtn"></button></p>
+    <section class="progress-panel js-only" id="progressPanel" aria-labelledby="progressHeading">
+        <h2 id="progressHeading">${esc(ui.client.progressHeading)}</h2>
+        <p class="muted" id="progressSummary">${esc(t(lang, "client.learned", { learned: 0, total: COUNT }))}</p>
+        <ul class="progress-list" id="progressList">${progressRows(lang)}</ul>
+        <p class="muted small" id="progressHelp">${esc(ui.client.boxHelp)}</p>
+        <p class="small"><span id="storageNote">${esc(ui.client.storageNote)}</span> <button type="button" class="link-button" id="resetBtn">${esc(ui.client.resetProgress)}</button></p>
     </section>
     <section class="start-here">
         <h2>${esc(ui.home.moreHeading)}</h2>
@@ -216,7 +225,7 @@ function buildQuiz(lang) {
         <p class="lead">${esc(ui.quiz.intro)}</p>
     </section>
     <noscript><p class="notice">${esc(ui.quiz.noscript)} <a href="${pageUrl('terms', lang)}">${esc(ui.nav.terms)}</a></p></noscript>
-    <section class="quiz js-only" id="quiz" hidden aria-label="${esc(ui.nav.quiz)}">
+    <section class="quiz js-only" id="quiz" aria-label="${esc(ui.nav.quiz)}">
         <div id="quizSetup">
             ${chips(lang, 'category')}
             <p><button type="button" class="btn btn-primary btn-wide" id="quizStart"></button></p>
@@ -257,12 +266,12 @@ function buildTerms(lang) {
         <h1>${esc(ui.terms.h1)}</h1>
         <p class="lead">${esc(t(lang, 'terms.intro', { count: COUNT, categories: CATEGORY_COUNT }))}</p>
     </section>
-    <div class="term-tools js-only" hidden>
+    <div class="term-tools js-only">
         <label class="search-field"><span class="visually-hidden">${esc(ui.terms.searchLabel)}</span>
             <input type="search" id="termSearch" placeholder="${esc(ui.terms.searchPlaceholder)}" autocomplete="off" spellcheck="false">
         </label>
         ${chips(lang, 'category')}
-        <p class="muted small" id="termCount" aria-live="polite"></p>
+        <p class="muted small" id="termCount" aria-live="polite">${esc(t(lang, "client.searchResults", { n: COUNT }))}</p>
     </div>
     <ul class="term-grid" id="termGrid">
 ${list}
@@ -292,7 +301,7 @@ function buildCategories(lang) {
         <p class="muted">${esc(t(lang, 'client.searchResults', { n: inCat.length }))}</p>
         <p>${esc(cat[lang].description)}</p>
         <ul class="inline-list">${sample}</ul>
-        <div class="category-progress js-only" hidden><div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div><p class="small muted category-progress-label"></p></div>
+        <div class="category-progress" hidden><div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div><p class="small muted category-progress-label"></p></div>
         <p class="cta-row">
             <a class="btn btn-secondary btn-small" href="${pageUrl('terms', lang)}?category=${id}">${esc(ui.categories.seeTerms)}</a>
             <a class="btn btn-secondary btn-small" href="${pageUrl('home', lang)}?category=${id}">${esc(ui.nav.home)}</a>
@@ -443,14 +452,14 @@ ${items}
         <h1>${esc(g.h1)}</h1>
         <p class="lead">${esc(t(lang, 'gyms.intro', { count: gyms.length }))}</p>
     </section>
-    <div class="map js-only" id="gymMap" role="region" aria-label="${esc(g.mapLabel)}" hidden><p class="map-loading">${esc(g.mapLoading)}</p></div>
-    <ul class="map-legend js-only" hidden>${['boulder', 'rope', 'both'].map((k) => `<li><span class="legend-dot legend-${k}" aria-hidden="true"></span>${esc(label(k))}</li>`).join('')}</ul>
-    <div class="term-tools js-only" hidden>
+    <div class="map js-only" id="gymMap" role="region" aria-label="${esc(g.mapLabel)}"><p class="map-loading">${esc(g.mapLoading)}</p></div>
+    <ul class="map-legend js-only">${['boulder', 'rope', 'both'].map((k) => `<li><span class="legend-dot legend-${k}" aria-hidden="true"></span>${esc(label(k))}</li>`).join('')}</ul>
+    <div class="term-tools js-only">
         <label class="search-field"><span class="visually-hidden">${esc(g.searchLabel)}</span>
             <input type="search" id="gymSearch" placeholder="${esc(g.searchPlaceholder)}" autocomplete="off" spellcheck="false">
         </label>
         <div class="chips" role="group" aria-label="${esc(g.filterLabel)}">${filters}</div>
-        <p class="muted small" id="gymCount" aria-live="polite"></p>
+        <p class="muted small" id="gymCount" aria-live="polite">${esc(t(lang, "gyms.countLabel", { n: gyms.length }))}</p>
     </div>
     <div id="gymList">
 ${groups}
@@ -474,9 +483,8 @@ ${groups}
             }))
         }],
         main,
-        styles: ['/vendor/leaflet-1.9.4/leaflet.css'],
-        scripts: ['/vendor/leaflet-1.9.4/leaflet.js', '/gyms-page.js'],
-        clientData: { ...clientBase(lang), gyms: gymData, labels: { boulder: g.boulder, rope: g.rope, both: g.both }, countLabel: g.countLabel, center: gymsData.countries.DK.center, zoom: gymsData.countries.DK.zoom }
+        scripts: ['/gyms-page.js'],
+        clientData: { ...clientBase(lang), gyms: gymData, labels: { boulder: g.boulder, rope: g.rope, both: g.both }, countLabel: g.countLabel, leaflet: { css: asset('/vendor/leaflet-1.9.4/leaflet.css'), js: asset('/vendor/leaflet-1.9.4/leaflet.js') }, center: gymsData.countries.DK.center, zoom: gymsData.countries.DK.zoom }
     }));
 }
 

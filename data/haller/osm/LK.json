@@ -1,0 +1,46 @@
+{
+ "country": "LK",
+ "fetched": "2026-12-21T19:00:43.488Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n11618147004",
+   "osm": "node/11618147004",
+   "name": "SEUSL Sports Centre",
+   "country": "LK",
+   "city": null,
+   "lat": 7.297559,
+   "lng": 81.861951,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7090566400",
+   "osm": "node/7090566400",
+   "name": null,
+   "country": "LK",
+   "city": "Ella",
+   "lat": 6.865467,
+   "lng": 81.062705,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

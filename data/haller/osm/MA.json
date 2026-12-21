@@ -1,0 +1,137 @@
+{
+ "country": "MA",
+ "fetched": "2026-12-21T19:02:10.247Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 7,
+ "gyms": [
+  {
+   "id": "osm-n10589289460",
+   "osm": "node/10589289460",
+   "name": "facile escalade",
+   "country": "MA",
+   "city": null,
+   "lat": 30.608903,
+   "lng": -9.520606,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11889791750",
+   "osm": "node/11889791750",
+   "name": null,
+   "country": "MA",
+   "city": "Toudgha El Oulia ⵜⵓⴷⵖⴰ ⵓⴼⵍⵍⴰ تودغى العليا",
+   "lat": 31.590891,
+   "lng": -5.595697,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13075417473",
+   "osm": "node/13075417473",
+   "name": "Anda ntamghrat  أندا نتمغرات",
+   "country": "MA",
+   "city": "آيت حسان جماعة أولاد علي يوسف دائرة أوطاط الحاج  جهة فاس مكناس إقليم بولمان",
+   "lat": 33.500247,
+   "lng": -4.049446,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1225473360",
+   "osm": "way/1225473360",
+   "name": "facile escalade",
+   "country": "MA",
+   "city": null,
+   "lat": 30.589881,
+   "lng": -9.509364,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1232981841",
+   "osm": "way/1232981841",
+   "name": "escalade facile",
+   "country": "MA",
+   "city": null,
+   "lat": 30.58666,
+   "lng": -9.509122,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1360563585",
+   "osm": "way/1360563585",
+   "name": null,
+   "country": "MA",
+   "city": "Touarga ⵜⵡⴰⵔⴳⴰ توارگة",
+   "lat": 33.989933,
+   "lng": -6.844414,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1360563586",
+   "osm": "way/1360563586",
+   "name": "mur d'escalade",
+   "country": "MA",
+   "city": "Touarga ⵜⵡⴰⵔⴳⴰ توارگة",
+   "lat": 33.997151,
+   "lng": -6.834876,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

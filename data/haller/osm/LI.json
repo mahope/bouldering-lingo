@@ -1,0 +1,43 @@
+{
+ "country": "LI",
+ "fetched": "2026-12-21T19:00:18.624Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n12379439691",
+   "osm": "node/12379439691",
+   "name": "Kletterturm LAV Malbun",
+   "country": "LI",
+   "city": null,
+   "lat": 47.105101,
+   "lng": 9.604391,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1563777272",
+   "osm": "way/1563777272",
+   "name": "Rhiblok Kletterhalle",
+   "country": "LI",
+   "city": "Vaduz",
+   "lat": 47.153341,
+   "lng": 9.505258,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.rhiblok.li/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

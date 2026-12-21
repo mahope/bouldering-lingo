@@ -1,0 +1,208 @@
+{
+ "country": "MT",
+ "fetched": "2026-12-21T19:06:14.723Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 11,
+ "gyms": [
+  {
+   "id": "osm-n11687766208",
+   "osm": "node/11687766208",
+   "name": "Il-Ħajt l-Aħmar",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.820223,
+   "lng": 14.456387,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13279637005",
+   "osm": "node/13279637005",
+   "name": "Abseil to a crag",
+   "country": "MT",
+   "city": "Ir-Rabat",
+   "lat": 36.032661,
+   "lng": 14.226656,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13437924050",
+   "osm": "node/13437924050",
+   "name": "Crashpad Climbing Centre",
+   "country": "MT",
+   "city": "Ħal Qormi",
+   "lat": 35.885371,
+   "lng": 14.473986,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13873463216",
+   "osm": "node/13873463216",
+   "name": null,
+   "country": "MT",
+   "city": "Pembroke",
+   "lat": 35.93335,
+   "lng": 14.476505,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14129420459",
+   "osm": "node/14129420459",
+   "name": "Il-Ħajt il-Blu",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.820378,
+   "lng": 14.456522,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9357868537",
+   "osm": "node/9357868537",
+   "name": "Twin Caves",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.828127,
+   "lng": 14.426802,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9360332305",
+   "osm": "node/9360332305",
+   "name": "Pillar Box Cave",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.820466,
+   "lng": 14.462971,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9360342473",
+   "osm": "node/9360342473",
+   "name": "Spooky Cave",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.820833,
+   "lng": 14.460415,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9360346639",
+   "osm": "node/9360346639",
+   "name": "Garden of Eden",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.820869,
+   "lng": 14.461172,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9360358250",
+   "osm": "node/9360358250",
+   "name": "Għar Il-Barbaġann",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.820707,
+   "lng": 14.461249,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9398792615",
+   "osm": "node/9398792615",
+   "name": "McCarthy's Cave",
+   "country": "MT",
+   "city": "Iż-Żurrieq",
+   "lat": 35.828186,
+   "lng": 14.429066,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

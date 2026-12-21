@@ -139,8 +139,9 @@
 
     function gymMarker(g) {
         var icon = window.L.divIcon({ className: 'gym-marker gym-marker-' + g.type, html: '<span></span>', iconSize: [26, 26], iconAnchor: [13, 13] });
+        // The popup is built when it opens: a country can have hundreds of gyms.
         // Markers stay out of the tab order: the list on the page has the same links and is easier to use.
-        return window.L.marker([g.lat, g.lng], { icon: icon, title: g.name, alt: g.name, keyboard: false }).bindPopup(gymPopup(g));
+        return window.L.marker([g.lat, g.lng], { icon: icon, title: g.name, alt: g.name, keyboard: false }).bindPopup(function () { return gymPopup(g); });
     }
 
     function clusterIcon(group) {

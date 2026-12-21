@@ -719,6 +719,8 @@ a.badge:hover { text-decoration: underline; }
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
 }
+/* Cards outside the screen are not laid out until they get near it (Germany has over 400). */
+#gymList .gym-card { content-visibility: auto; contain-intrinsic-size: auto 9rem; }
 .gym-card h3 { font-size: 1.05rem; margin: 0 0 0.2rem; }
 .gym-card p { margin: 0 0 0.35rem; }
 .gym-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }

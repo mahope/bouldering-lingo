@@ -1,0 +1,117 @@
+{
+ "country": "AZ",
+ "fetched": "2026-12-21T11:32:08.762Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 6,
+ "gyms": [
+  {
+   "id": "osm-n12822785496",
+   "osm": "node/12822785496",
+   "name": "Frozen wave",
+   "country": "AZ",
+   "city": null,
+   "lat": 40.957249,
+   "lng": 49.234194,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12822880812",
+   "osm": "node/12822880812",
+   "name": "Mammond",
+   "country": "AZ",
+   "city": null,
+   "lat": 40.955917,
+   "lng": 49.234037,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12823752684",
+   "osm": "node/12823752684",
+   "name": "Lion's head",
+   "country": "AZ",
+   "city": null,
+   "lat": 40.957241,
+   "lng": 49.234759,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12823797115",
+   "osm": "node/12823797115",
+   "name": "Ram Forehad",
+   "country": "AZ",
+   "city": null,
+   "lat": 40.957159,
+   "lng": 49.235878,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12825339489",
+   "osm": "node/12825339489",
+   "name": "Nardaran Lighthouse - Sector B",
+   "country": "AZ",
+   "city": null,
+   "lat": 40.584174,
+   "lng": 49.984933,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12825353733",
+   "osm": "node/12825353733",
+   "name": "Nardaran Lighthouse - Sector C",
+   "country": "AZ",
+   "city": null,
+   "lat": 40.583992,
+   "lng": 49.984722,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

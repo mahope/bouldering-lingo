@@ -1,0 +1,47 @@
+{
+ "country": "CU",
+ "fetched": "2026-12-21T12:54:24.579Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n4563471403",
+   "osm": "node/4563471403",
+   "name": null,
+   "country": "CU",
+   "city": null,
+   "lat": 21.928796,
+   "lng": -80.312009,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5403947525",
+   "osm": "node/5403947525",
+   "name": null,
+   "country": "CU",
+   "city": "Viñales",
+   "lat": 22.624667,
+   "lng": -83.71914,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

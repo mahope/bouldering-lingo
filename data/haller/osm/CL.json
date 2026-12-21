@@ -1,0 +1,958 @@
+{
+ "country": "CL",
+ "fetched": "2026-12-21T12:43:45.968Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 53,
+ "gyms": [
+  {
+   "id": "osm-n10684158291",
+   "osm": "node/10684158291",
+   "name": null,
+   "country": "CL",
+   "city": null,
+   "lat": -34.46847,
+   "lng": -71.16359,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10983217955",
+   "osm": "node/10983217955",
+   "name": "Zona de Escalada",
+   "country": "CL",
+   "city": "Peñaflor",
+   "lat": -33.596786,
+   "lng": -70.895483,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11258865188",
+   "osm": "node/11258865188",
+   "name": "Centro de Escalada Parque Cerrillos",
+   "country": "CL",
+   "city": "Cerrillos",
+   "lat": -33.499152,
+   "lng": -70.704393,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11503938137",
+   "osm": "node/11503938137",
+   "name": "Muro de Escalada",
+   "country": "CL",
+   "city": "Valparaíso",
+   "lat": -33.086553,
+   "lng": -71.657822,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12217545820",
+   "osm": "node/12217545820",
+   "name": "Rocas de Escalada Los Mayos",
+   "country": "CL",
+   "city": null,
+   "lat": -34.543286,
+   "lng": -71.177086,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12272089266",
+   "osm": "node/12272089266",
+   "name": "Escalada Silla del Diablo",
+   "country": "CL",
+   "city": null,
+   "lat": -33.82083,
+   "lng": -70.014997,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://andesmagazine.com/magazines/silla-del-diablo/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12998453275",
+   "osm": "node/12998453275",
+   "name": "Pilar Verde",
+   "country": "CL",
+   "city": null,
+   "lat": -34.706954,
+   "lng": -70.36156,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12998453276",
+   "osm": "node/12998453276",
+   "name": "Aguja de la Paz",
+   "country": "CL",
+   "city": null,
+   "lat": -34.708708,
+   "lng": -70.358006,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12998453277",
+   "osm": "node/12998453277",
+   "name": "Pared de la Paz",
+   "country": "CL",
+   "city": null,
+   "lat": -34.709281,
+   "lng": -70.356648,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13231996404",
+   "osm": "node/13231996404",
+   "name": "Boulder Plan Viña del Mar",
+   "country": "CL",
+   "city": "Viña del Mar",
+   "lat": -33.022179,
+   "lng": -71.544721,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13337747027",
+   "osm": "node/13337747027",
+   "name": null,
+   "country": "CL",
+   "city": null,
+   "lat": -43.619914,
+   "lng": -71.809127,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13484790401",
+   "osm": "node/13484790401",
+   "name": "Ragni Climbing",
+   "country": "CL",
+   "city": "Santiago",
+   "lat": -33.4072,
+   "lng": -70.57025,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13502823201",
+   "osm": "node/13502823201",
+   "name": "Gravity Boulder",
+   "country": "CL",
+   "city": null,
+   "lat": -33.371143,
+   "lng": -70.506661,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13895347202",
+   "osm": "node/13895347202",
+   "name": "Ironwall",
+   "country": "CL",
+   "city": "Santiago",
+   "lat": -33.403359,
+   "lng": -70.575146,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://ironwall.cl/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13895347401",
+   "osm": "node/13895347401",
+   "name": "Boulder Arawi Lagunita",
+   "country": "CL",
+   "city": "Maitencillo",
+   "lat": -32.627925,
+   "lng": -71.416782,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13895455801",
+   "osm": "node/13895455801",
+   "name": "Boulder Factory",
+   "country": "CL",
+   "city": "Santiago",
+   "lat": -33.457091,
+   "lng": -70.544391,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14029407498",
+   "osm": "node/14029407498",
+   "name": "Balance Muro De Escalada",
+   "country": "CL",
+   "city": "Talca",
+   "lat": -35.428905,
+   "lng": -71.629009,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14339338715",
+   "osm": "node/14339338715",
+   "name": null,
+   "country": "CL",
+   "city": null,
+   "lat": -33.352543,
+   "lng": -70.311075,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2642814883",
+   "osm": "node/2642814883",
+   "name": "Centro de Ski Las Araucarias;Centro de Ski Las Araucarias",
+   "country": "CL",
+   "city": null,
+   "lat": -38.685692,
+   "lng": -71.800778,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.skiaraucarias.cl/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2686205621",
+   "osm": "node/2686205621",
+   "name": "Climbhouse Boulder",
+   "country": "CL",
+   "city": "Puerto Varas",
+   "lat": -41.328209,
+   "lng": -72.956792,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2862225841",
+   "osm": "node/2862225841",
+   "name": "Palestra Climbing Tornamesa",
+   "country": "CL",
+   "city": "Valparaíso",
+   "lat": -33.037781,
+   "lng": -71.603294,
+   "type": "unknown",
+   "indoor": false,
+   "website": "https://www.tornamesavalpo.cl/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2931277674",
+   "osm": "node/2931277674",
+   "name": "Quebrada de Nacimiento",
+   "country": "CL",
+   "city": null,
+   "lat": -23.616734,
+   "lng": -67.851701,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3667170626",
+   "osm": "node/3667170626",
+   "name": "Bio-Boulder",
+   "country": "CL",
+   "city": "Concepción",
+   "lat": -36.81891,
+   "lng": -73.05445,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3847145498",
+   "osm": "node/3847145498",
+   "name": "La Máquina",
+   "country": "CL",
+   "city": null,
+   "lat": -41.154212,
+   "lng": -72.434022,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4544155989",
+   "osm": "node/4544155989",
+   "name": "Rocas de Escalada Llifen",
+   "country": "CL",
+   "city": null,
+   "lat": -40.205844,
+   "lng": -72.260204,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4589584582",
+   "osm": "node/4589584582",
+   "name": "Pared Talca",
+   "country": "CL",
+   "city": null,
+   "lat": -35.96842,
+   "lng": -70.566535,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5249415020",
+   "osm": "node/5249415020",
+   "name": null,
+   "country": "CL",
+   "city": "Arica",
+   "lat": -18.464926,
+   "lng": -70.306144,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8225590326",
+   "osm": "node/8225590326",
+   "name": "Muro de Escalada RAUBB",
+   "country": "CL",
+   "city": "Concepción",
+   "lat": -36.822011,
+   "lng": -73.015723,
+   "type": "boulder",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8666309421",
+   "osm": "node/8666309421",
+   "name": null,
+   "country": "CL",
+   "city": null,
+   "lat": -30.058669,
+   "lng": -71.380346,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8666309520",
+   "osm": "node/8666309520",
+   "name": null,
+   "country": "CL",
+   "city": null,
+   "lat": -30.059093,
+   "lng": -71.380247,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8666309619",
+   "osm": "node/8666309619",
+   "name": null,
+   "country": "CL",
+   "city": null,
+   "lat": -30.058628,
+   "lng": -71.379214,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n886368782",
+   "osm": "node/886368782",
+   "name": "Centro de Ski y Montaña Volcán Osorno",
+   "country": "CL",
+   "city": "Puerto Varas",
+   "lat": -41.127755,
+   "lng": -72.530007,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8984794344",
+   "osm": "node/8984794344",
+   "name": "Muros de Escalada",
+   "country": "CL",
+   "city": "Santiago",
+   "lat": -33.410243,
+   "lng": -70.675245,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9021004005",
+   "osm": "node/9021004005",
+   "name": null,
+   "country": "CL",
+   "city": null,
+   "lat": -34.242451,
+   "lng": -70.369524,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9107755624",
+   "osm": "node/9107755624",
+   "name": "Bienvenido a Coliumo",
+   "country": "CL",
+   "city": "Dichato",
+   "lat": -36.523785,
+   "lng": -72.961199,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9107798706",
+   "osm": "node/9107798706",
+   "name": "Zona de escalada",
+   "country": "CL",
+   "city": "Dichato",
+   "lat": -36.523218,
+   "lng": -72.962056,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9524709846",
+   "osm": "node/9524709846",
+   "name": "Decathlon",
+   "country": "CL",
+   "city": "Viña del Mar",
+   "lat": -33.005996,
+   "lng": -71.545243,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.decathlon.cl/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9955991537",
+   "osm": "node/9955991537",
+   "name": "Silly Monkeys",
+   "country": "CL",
+   "city": "Rancagua",
+   "lat": -34.17367,
+   "lng": -70.740794,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1006839535",
+   "osm": "way/1006839535",
+   "name": "Puelche",
+   "country": "CL",
+   "city": "Valdivia",
+   "lat": -39.819488,
+   "lng": -73.245774,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.instagram.com/puelche.valdivia/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1138940453",
+   "osm": "way/1138940453",
+   "name": null,
+   "country": "CL",
+   "city": "Arica",
+   "lat": -18.512451,
+   "lng": -70.285915,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1198088920",
+   "osm": "way/1198088920",
+   "name": "Rocódromo de Escalada",
+   "country": "CL",
+   "city": "Quinta Normal",
+   "lat": -33.410503,
+   "lng": -70.716781,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1220175140",
+   "osm": "way/1220175140",
+   "name": "Muro de Escalada",
+   "country": "CL",
+   "city": "Las Condes",
+   "lat": -33.409771,
+   "lng": -70.58438,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1384081388",
+   "osm": "way/1384081388",
+   "name": "Alma Boulder",
+   "country": "CL",
+   "city": "Pucón",
+   "lat": -39.29917,
+   "lng": -71.940769,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.almaboulder.cl/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1497021496",
+   "osm": "way/1497021496",
+   "name": "Polideportivo municipal de Talagante",
+   "country": "CL",
+   "city": "Talagante",
+   "lat": -33.657505,
+   "lng": -70.925379,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1529486351",
+   "osm": "way/1529486351",
+   "name": "Polideportivo Catemu",
+   "country": "CL",
+   "city": "Catemu",
+   "lat": -32.774778,
+   "lng": -70.965608,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w154894316",
+   "osm": "way/154894316",
+   "name": "Campo Deportivo Catemu",
+   "country": "CL",
+   "city": "Catemu",
+   "lat": -32.773209,
+   "lng": -70.966106,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w156894813",
+   "osm": "way/156894813",
+   "name": null,
+   "country": "CL",
+   "city": "Santiago",
+   "lat": -33.440824,
+   "lng": -70.635927,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w379436274",
+   "osm": "way/379436274",
+   "name": "El Muro",
+   "country": "CL",
+   "city": "Las Condes",
+   "lat": -33.427157,
+   "lng": -70.576208,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://gimnasioelmuro.cl/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w602680947",
+   "osm": "way/602680947",
+   "name": "Muro de escalada",
+   "country": "CL",
+   "city": "Curicó",
+   "lat": -35.00322,
+   "lng": -71.230129,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w636015860",
+   "osm": "way/636015860",
+   "name": "Elmuro Escalada",
+   "country": "CL",
+   "city": "Santiago",
+   "lat": -33.452769,
+   "lng": -70.565957,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w735004879",
+   "osm": "way/735004879",
+   "name": null,
+   "country": "CL",
+   "city": "Puente Alto",
+   "lat": -33.570783,
+   "lng": -70.597715,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w905486032",
+   "osm": "way/905486032",
+   "name": "Muro Pirque",
+   "country": "CL",
+   "city": "Pirque",
+   "lat": -33.699395,
+   "lng": -70.562393,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w921469365",
+   "osm": "way/921469365",
+   "name": "Casa Boulder Escalada",
+   "country": "CL",
+   "city": "Providencia",
+   "lat": -33.442963,
+   "lng": -70.626379,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

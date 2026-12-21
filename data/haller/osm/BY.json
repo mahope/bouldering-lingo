@@ -1,0 +1,578 @@
+{
+ "country": "BY",
+ "fetched": "2026-12-21T12:12:14.071Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 32,
+ "gyms": [
+  {
+   "id": "osm-n10025390955",
+   "osm": "node/10025390955",
+   "name": null,
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.850465,
+   "lng": 27.462649,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11025258226",
+   "osm": "node/11025258226",
+   "name": "Турклуб і скаладром «Геліёс»",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.872735,
+   "lng": 27.628014,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://xn--n1aekh.xn--90ais/%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8/%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D0%BA%D0%BB%D1%83%D0%B1",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11295569252",
+   "osm": "node/11295569252",
+   "name": null,
+   "country": "BY",
+   "city": "Бараўляны",
+   "lat": 53.950488,
+   "lng": 27.668587,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12150302459",
+   "osm": "node/12150302459",
+   "name": "Скала",
+   "country": "BY",
+   "city": "Ліда",
+   "lat": 53.891397,
+   "lng": 25.26097,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://polyaris.by/uslugi/skalodrom/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13152970364",
+   "osm": "node/13152970364",
+   "name": "Скаладром",
+   "country": "BY",
+   "city": null,
+   "lat": 52.938643,
+   "lng": 25.630914,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://parkyarki.by/active/skalodrom",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13367775179",
+   "osm": "node/13367775179",
+   "name": "Вершина",
+   "country": "BY",
+   "city": "Брэст",
+   "lat": 52.093065,
+   "lng": 23.738614,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://skalodrom-vershina.by/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n14234765823",
+   "osm": "node/14234765823",
+   "name": "Скаладром «Дынама»",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.896621,
+   "lng": 27.559678,
+   "type": "rope",
+   "indoor": true,
+   "website": "https://stadium-dinamo.by/uslugi/skalodrom",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n14460182124",
+   "osm": "node/14460182124",
+   "name": "Black Yard",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.889263,
+   "lng": 27.570912,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3765510840",
+   "osm": "node/3765510840",
+   "name": "Скаладром",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.908042,
+   "lng": 27.53838,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3765510841",
+   "osm": "node/3765510841",
+   "name": "Скаладром ФАЦ",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.902625,
+   "lng": 27.449256,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3766184211",
+   "osm": "node/3766184211",
+   "name": "Скаладром ЦКЭ",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.94645,
+   "lng": 27.595302,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4943773449",
+   "osm": "node/4943773449",
+   "name": "Тарзанія",
+   "country": "BY",
+   "city": "Бараўляны",
+   "lat": 53.964385,
+   "lng": 27.624787,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6407762701",
+   "osm": "node/6407762701",
+   "name": null,
+   "country": "BY",
+   "city": "Гродна",
+   "lat": 53.686606,
+   "lng": 23.839165,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6656925965",
+   "osm": "node/6656925965",
+   "name": "Madness Functional Fitness",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.924387,
+   "lng": 27.56371,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://madness.by/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6690792886",
+   "osm": "node/6690792886",
+   "name": "Маўглі Парк",
+   "country": "BY",
+   "city": "Гродна",
+   "lat": 53.645592,
+   "lng": 23.859785,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6700823537",
+   "osm": "node/6700823537",
+   "name": "Канатны парк",
+   "country": "BY",
+   "city": "Гродна",
+   "lat": 53.710065,
+   "lng": 23.817237,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6724055028",
+   "osm": "node/6724055028",
+   "name": null,
+   "country": "BY",
+   "city": "Паставы",
+   "lat": 55.153513,
+   "lng": 26.851363,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6862403044",
+   "osm": "node/6862403044",
+   "name": null,
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.825347,
+   "lng": 27.535369,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6862403045",
+   "osm": "node/6862403045",
+   "name": "Скаладром «Трапецыя»",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.885977,
+   "lng": 27.581261,
+   "type": "both",
+   "indoor": true,
+   "website": "https://trapezia.by/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6928589072",
+   "osm": "node/6928589072",
+   "name": null,
+   "country": "BY",
+   "city": "Гродна",
+   "lat": 53.645606,
+   "lng": 23.859946,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7101641185",
+   "osm": "node/7101641185",
+   "name": "Скаладром Плато",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.914659,
+   "lng": 27.571186,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://plato.by/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8792168235",
+   "osm": "node/8792168235",
+   "name": "Вяровачны горад",
+   "country": "BY",
+   "city": null,
+   "lat": 53.407671,
+   "lng": 27.387285,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9207323313",
+   "osm": "node/9207323313",
+   "name": "Скаўт парк",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.850121,
+   "lng": 27.433524,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9817694232",
+   "osm": "node/9817694232",
+   "name": null,
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.919481,
+   "lng": 27.619791,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w25319028",
+   "osm": "way/25319028",
+   "name": "Манеж",
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.847947,
+   "lng": 27.659839,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w282848756",
+   "osm": "way/282848756",
+   "name": "Джунглі парк",
+   "country": "BY",
+   "city": "Гродна",
+   "lat": 53.679547,
+   "lng": 23.784583,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://jpp.by/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w614471785",
+   "osm": "way/614471785",
+   "name": null,
+   "country": "BY",
+   "city": "Мінск",
+   "lat": 53.853688,
+   "lng": 27.604798,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w656895688",
+   "osm": "way/656895688",
+   "name": null,
+   "country": "BY",
+   "city": "Брэст",
+   "lat": 52.087256,
+   "lng": 23.648562,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w691166260",
+   "osm": "way/691166260",
+   "name": "Вяровачны гарадок",
+   "country": "BY",
+   "city": "Свіслач",
+   "lat": 53.674008,
+   "lng": 27.966267,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w694354924",
+   "osm": "way/694354924",
+   "name": null,
+   "country": "BY",
+   "city": "Гродна",
+   "lat": 53.708147,
+   "lng": 23.830632,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w709244393",
+   "osm": "way/709244393",
+   "name": null,
+   "country": "BY",
+   "city": "Гродна",
+   "lat": 53.679465,
+   "lng": 23.895407,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w979807010",
+   "osm": "way/979807010",
+   "name": "Паласа перашкодаў",
+   "country": "BY",
+   "city": "Свіслач",
+   "lat": 53.672017,
+   "lng": 27.964534,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "country": "CR",
+ "fetched": "2026-12-21T12:53:44.202Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 3,
+ "gyms": [
+  {
+   "id": "osm-n11191740462",
+   "osm": "node/11191740462",
+   "name": "TamaRock",
+   "country": "CR",
+   "city": null,
+   "lat": 10.333567,
+   "lng": -85.794624,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12434247150",
+   "osm": "node/12434247150",
+   "name": "La Roca de Tamarindo",
+   "country": "CR",
+   "city": null,
+   "lat": 10.296575,
+   "lng": -85.839181,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.larocadetamarindo.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1429848499",
+   "osm": "way/1429848499",
+   "name": "Gimnasio Blue Búfalo",
+   "country": "CR",
+   "city": "San Nicolás",
+   "lat": 9.875919,
+   "lng": -83.934455,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.facebook.com/GimnasioBlueBuffalo/?locale=es_LA",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

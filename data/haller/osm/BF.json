@@ -1,0 +1,27 @@
+{
+ "country": "BF",
+ "fetched": "2026-12-21T11:39:58.041Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n3743383529",
+   "osm": "node/3743383529",
+   "name": "Mur d'escalade",
+   "country": "BF",
+   "city": null,
+   "lat": 12.075869,
+   "lng": 1.786711,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

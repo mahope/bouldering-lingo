@@ -1,0 +1,275 @@
+{
+ "country": "BA",
+ "fetched": "2026-12-21T11:34:13.965Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 15,
+ "gyms": [
+  {
+   "id": "osm-n11300023258",
+   "osm": "node/11300023258",
+   "name": "HPD Prenj 1933",
+   "country": "BA",
+   "city": "Mostar",
+   "lat": 43.346688,
+   "lng": 17.801085,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.hpd-prenj1933.ba/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12292014429",
+   "osm": "node/12292014429",
+   "name": "Umjetna stijena za penjanje",
+   "country": "BA",
+   "city": "Tuzla",
+   "lat": 44.525093,
+   "lng": 18.673477,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12301487652",
+   "osm": "node/12301487652",
+   "name": "Nahorevo",
+   "country": "BA",
+   "city": "Sarajevo",
+   "lat": 43.907102,
+   "lng": 18.420644,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12301517067",
+   "osm": "node/12301517067",
+   "name": "Crvene stijene",
+   "country": "BA",
+   "city": null,
+   "lat": 43.254757,
+   "lng": 17.905494,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14408554112",
+   "osm": "node/14408554112",
+   "name": "Flmingo loopgole / Kes Spectrum",
+   "country": "BA",
+   "city": "Bihać",
+   "lat": 44.811765,
+   "lng": 15.871989,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5114979473",
+   "osm": "node/5114979473",
+   "name": "Penjačka dvorana No Comment",
+   "country": "BA",
+   "city": "Sarajevo",
+   "lat": 43.855258,
+   "lng": 18.414913,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://penjanje.ba/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5594620130",
+   "osm": "node/5594620130",
+   "name": "Bolder polje - Visočica",
+   "country": "BA",
+   "city": null,
+   "lat": 43.591721,
+   "lng": 18.240795,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6799417045",
+   "osm": "node/6799417045",
+   "name": "Oker",
+   "country": "BA",
+   "city": "Banja Luka",
+   "lat": 44.683944,
+   "lng": 17.170813,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1318336399",
+   "osm": "way/1318336399",
+   "name": null,
+   "country": "BA",
+   "city": "Ilidža",
+   "lat": 43.848723,
+   "lng": 18.336376,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1323449974",
+   "osm": "way/1323449974",
+   "name": null,
+   "country": "BA",
+   "city": "Banja Luka",
+   "lat": 44.777572,
+   "lng": 17.211859,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1547064967",
+   "osm": "way/1547064967",
+   "name": null,
+   "country": "BA",
+   "city": null,
+   "lat": 43.609258,
+   "lng": 17.643465,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w184894697",
+   "osm": "way/184894697",
+   "name": "GYM-FIT",
+   "country": "BA",
+   "city": "Bihać",
+   "lat": 44.817393,
+   "lng": 15.877118,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w326375281",
+   "osm": "way/326375281",
+   "name": "Penjački klub pk Extreme",
+   "country": "BA",
+   "city": "Banja Luka",
+   "lat": 44.776018,
+   "lng": 17.210468,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.extremebl.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w398915573",
+   "osm": "way/398915573",
+   "name": "Pecka",
+   "country": "BA",
+   "city": null,
+   "lat": 44.32645,
+   "lng": 16.893462,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w577968138",
+   "osm": "way/577968138",
+   "name": "Penjalište Drežnica",
+   "country": "BA",
+   "city": null,
+   "lat": 43.521994,
+   "lng": 17.737326,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://www.scorpio.ba/index.php/bs/nasi-centri/penjacki-centar-dreznica",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

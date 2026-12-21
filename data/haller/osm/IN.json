@@ -1,0 +1,778 @@
+{
+ "country": "IN",
+ "fetched": "2026-12-21T18:44:28.250Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 43,
+ "gyms": [
+  {
+   "id": "osm-n10223352118",
+   "osm": "node/10223352118",
+   "name": "DSA Indoor Stadium",
+   "country": "IN",
+   "city": "Haflong",
+   "lat": 25.165253,
+   "lng": 93.013042,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10302395860",
+   "osm": "node/10302395860",
+   "name": "Golden Boulders Climbing & Adventure",
+   "country": "IN",
+   "city": "Kamalapura",
+   "lat": 15.348613,
+   "lng": 76.466256,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.goldenboulders.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10598471421",
+   "osm": "node/10598471421",
+   "name": "Climb Central Delhi",
+   "country": "IN",
+   "city": "New Delhi",
+   "lat": 28.484486,
+   "lng": 77.129079,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.climbcentral.in/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10633402099",
+   "osm": "node/10633402099",
+   "name": "Equilibrium Climbing Station",
+   "country": "IN",
+   "city": "Indiranagar, Bangalore",
+   "lat": 12.978128,
+   "lng": 77.637902,
+   "type": "both",
+   "indoor": true,
+   "website": "https://equilibriumclimbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10761297949",
+   "osm": "node/10761297949",
+   "name": "Badami Climbing Adventure",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.920772,
+   "lng": 75.677278,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://rockclimbingbadami.in/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10799133070",
+   "osm": "node/10799133070",
+   "name": "IITK Wall Climbing Facility",
+   "country": "IN",
+   "city": "Kanpur",
+   "lat": 26.504712,
+   "lng": 80.229782,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11096994405",
+   "osm": "node/11096994405",
+   "name": "Delhi Rock",
+   "country": "IN",
+   "city": "Noida",
+   "lat": 28.535002,
+   "lng": 77.246722,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://delhirock.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11390945284",
+   "osm": "node/11390945284",
+   "name": "Kalinga Stadium Climbing Wall",
+   "country": "IN",
+   "city": "Bhubaneswar",
+   "lat": 20.292025,
+   "lng": 85.825086,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12002537737",
+   "osm": "node/12002537737",
+   "name": "Wolcher Sector",
+   "country": "IN",
+   "city": null,
+   "lat": 28.36471,
+   "lng": 77.185352,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12119968134",
+   "osm": "node/12119968134",
+   "name": "Equilibrium",
+   "country": "IN",
+   "city": "Calangute",
+   "lat": 15.578541,
+   "lng": 73.758364,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12143384463",
+   "osm": "node/12143384463",
+   "name": null,
+   "country": "IN",
+   "city": "New Delhi",
+   "lat": 28.599103,
+   "lng": 77.180985,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12622868654",
+   "osm": "node/12622868654",
+   "name": "Climbing Rope",
+   "country": "IN",
+   "city": null,
+   "lat": 11.178349,
+   "lng": 77.211288,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12669651422",
+   "osm": "node/12669651422",
+   "name": null,
+   "country": "IN",
+   "city": "Bengaluru",
+   "lat": 12.970569,
+   "lng": 77.592555,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3324740338",
+   "osm": "node/3324740338",
+   "name": "Cheerful Cheese Canyon Climbing Club",
+   "country": "IN",
+   "city": "Kottakuppam",
+   "lat": 11.983876,
+   "lng": 79.834556,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3632677649",
+   "osm": "node/3632677649",
+   "name": "Rock Climbing",
+   "country": "IN",
+   "city": "Bengaluru",
+   "lat": 12.911657,
+   "lng": 77.67532,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4984201651",
+   "osm": "node/4984201651",
+   "name": "Spider",
+   "country": "IN",
+   "city": "Delhi",
+   "lat": 28.674742,
+   "lng": 77.198707,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5448360578",
+   "osm": "node/5448360578",
+   "name": "sports room",
+   "country": "IN",
+   "city": "NARASARAOPET",
+   "lat": 16.198509,
+   "lng": 80.056695,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6615554124",
+   "osm": "node/6615554124",
+   "name": "Prakritik Yodha",
+   "country": "IN",
+   "city": "Hyderabad",
+   "lat": 17.327857,
+   "lng": 78.581821,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.prakritikyodha.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7195554501",
+   "osm": "node/7195554501",
+   "name": "Raje Shivaji Climbing Wall",
+   "country": "IN",
+   "city": "Pune",
+   "lat": 18.525388,
+   "lng": 73.851134,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8454114962",
+   "osm": "node/8454114962",
+   "name": "Nanraul Sports Club",
+   "country": "IN",
+   "city": "Narnaul",
+   "lat": 28.051058,
+   "lng": 76.110262,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1055741442",
+   "osm": "way/1055741442",
+   "name": null,
+   "country": "IN",
+   "city": "Navi Mumbai",
+   "lat": 19.032475,
+   "lng": 73.021656,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1065763489",
+   "osm": "way/1065763489",
+   "name": "Elevate",
+   "country": "IN",
+   "city": "Electronic City",
+   "lat": 12.88088,
+   "lng": 77.673167,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1130691813",
+   "osm": "way/1130691813",
+   "name": "Temple Area climbing sector",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.913259,
+   "lng": 75.688609,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1130964978",
+   "osm": "way/1130964978",
+   "name": "Badami Deluxe climbing sector",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.916221,
+   "lng": 75.68543,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1131224448",
+   "osm": "way/1131224448",
+   "name": "Ganesh Plateau climbing sector",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.928932,
+   "lng": 75.682505,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1131224449",
+   "osm": "way/1131224449",
+   "name": "Saraswathi climbing sector",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.930002,
+   "lng": 75.679596,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1133043487",
+   "osm": "way/1133043487",
+   "name": "Waterfall/Hermit climbing sector",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.919744,
+   "lng": 75.689872,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1133043488",
+   "osm": "way/1133043488",
+   "name": "Dyamamma climbing sector",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.912765,
+   "lng": 75.691924,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1133043489",
+   "osm": "way/1133043489",
+   "name": "Kannaragavi climbing sector",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.912442,
+   "lng": 75.695188,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1137301505",
+   "osm": "way/1137301505",
+   "name": "Boulder Box",
+   "country": "IN",
+   "city": "Delhi Cantonment",
+   "lat": 28.529354,
+   "lng": 77.149002,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://boulderbox.in/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1157162607",
+   "osm": "way/1157162607",
+   "name": "Powerstar Community crag",
+   "country": "IN",
+   "city": "Badami",
+   "lat": 15.926845,
+   "lng": 75.681343,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1234546578",
+   "osm": "way/1234546578",
+   "name": "NCC Obstacles Training Track",
+   "country": "IN",
+   "city": "Coimbatore",
+   "lat": 10.999689,
+   "lng": 76.974535,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1238682341",
+   "osm": "way/1238682341",
+   "name": null,
+   "country": "IN",
+   "city": "Bikaner",
+   "lat": 28.028786,
+   "lng": 73.325727,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1249183953",
+   "osm": "way/1249183953",
+   "name": null,
+   "country": "IN",
+   "city": "Thane",
+   "lat": 19.22809,
+   "lng": 72.989254,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1249183990",
+   "osm": "way/1249183990",
+   "name": null,
+   "country": "IN",
+   "city": "Thane",
+   "lat": 19.227874,
+   "lng": 72.989615,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1252541716",
+   "osm": "way/1252541716",
+   "name": "Bangalore Boulder",
+   "country": "IN",
+   "city": "Bengaluru",
+   "lat": 13.005369,
+   "lng": 77.563962,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1295220280",
+   "osm": "way/1295220280",
+   "name": "The Crashpad Mangar",
+   "country": "IN",
+   "city": null,
+   "lat": 28.367281,
+   "lng": 77.181004,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1383266147",
+   "osm": "way/1383266147",
+   "name": null,
+   "country": "IN",
+   "city": "Delhi",
+   "lat": 28.684692,
+   "lng": 77.213418,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w194706385",
+   "osm": "way/194706385",
+   "name": null,
+   "country": "IN",
+   "city": "Lonavala",
+   "lat": 18.781779,
+   "lng": 73.390628,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w621308727",
+   "osm": "way/621308727",
+   "name": "Aries Rope Access Training Centre",
+   "country": "IN",
+   "city": "Aluva",
+   "lat": 10.089528,
+   "lng": 76.397494,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w766601991",
+   "osm": "way/766601991",
+   "name": "Rock Climbing",
+   "country": "IN",
+   "city": "Bengaluru",
+   "lat": 12.973169,
+   "lng": 77.563308,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w894945027",
+   "osm": "way/894945027",
+   "name": "Court centre",
+   "country": "IN",
+   "city": "Charummoodu",
+   "lat": 9.208502,
+   "lng": 76.599568,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w947436485",
+   "osm": "way/947436485",
+   "name": "Decathlon",
+   "country": "IN",
+   "city": "Kalamassery",
+   "lat": 10.065488,
+   "lng": 76.326071,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

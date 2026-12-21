@@ -1,0 +1,222 @@
+{
+ "country": "IS",
+ "fetched": "2026-12-21T18:43:24.266Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 12,
+ "gyms": [
+  {
+   "id": "osm-n12879791028",
+   "osm": "node/12879791028",
+   "name": "Klifurfélag Vestfjarða",
+   "country": "IS",
+   "city": "Ísafjörður",
+   "lat": 66.07445,
+   "lng": -23.120973,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://klifra.is/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3313290015",
+   "osm": "node/3313290015",
+   "name": "Klifurhúsið",
+   "country": "IS",
+   "city": "Reykjavík",
+   "lat": 64.136145,
+   "lng": -21.877557,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://klifurhusid.is/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n472224402",
+   "osm": "node/472224402",
+   "name": null,
+   "country": "IS",
+   "city": null,
+   "lat": 64.02919,
+   "lng": -21.537022,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n472225310",
+   "osm": "node/472225310",
+   "name": "Valshamar",
+   "country": "IS",
+   "city": null,
+   "lat": 64.303363,
+   "lng": -21.634278,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n472225760",
+   "osm": "node/472225760",
+   "name": null,
+   "country": "IS",
+   "city": null,
+   "lat": 63.892749,
+   "lng": -16.594697,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6898077069",
+   "osm": "node/6898077069",
+   "name": "Smiðjuloftið",
+   "country": "IS",
+   "city": "Akranes",
+   "lat": 64.32715,
+   "lng": -22.057493,
+   "type": "both",
+   "indoor": true,
+   "website": "https://www.siftravel.is/smidjuloftid",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n800909653",
+   "osm": "node/800909653",
+   "name": "Hörzl",
+   "country": "IS",
+   "city": null,
+   "lat": 63.85807,
+   "lng": -22.63147,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8568307690",
+   "osm": "node/8568307690",
+   "name": "600Klifur",
+   "country": "IS",
+   "city": "Akureyri",
+   "lat": 65.686603,
+   "lng": -18.107919,
+   "type": "both",
+   "indoor": true,
+   "website": "https://600klifur.is/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8993583382",
+   "osm": "node/8993583382",
+   "name": null,
+   "country": "IS",
+   "city": "Reykjavík",
+   "lat": 64.136377,
+   "lng": -21.911164,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w173202164",
+   "osm": "way/173202164",
+   "name": "Klifurturn",
+   "country": "IS",
+   "city": "Kópavogur",
+   "lat": 64.144157,
+   "lng": -21.80861,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w229204349",
+   "osm": "way/229204349",
+   "name": null,
+   "country": "IS",
+   "city": null,
+   "lat": 64.095454,
+   "lng": -21.047479,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w888010846",
+   "osm": "way/888010846",
+   "name": null,
+   "country": "IS",
+   "city": "Garðabær",
+   "lat": 64.086925,
+   "lng": -21.887121,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

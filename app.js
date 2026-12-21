@@ -103,7 +103,7 @@
         el('cardTerm').textContent = d.term;
         el('cardTermBack').textContent = d.term;
         el('cardDefinition').textContent = d.definition;
-        el('cardExample').textContent = lang === 'da' ? '»' + d.example + '«' : '“' + d.example + '”';
+        el('cardExample').textContent = (page.quote ? page.quote[0] : '“') + d.example + (page.quote ? page.quote[1] : '”');
         more.textContent = fmt(s.readMore, { term: d.term });
         more.href = page.urls.termDir + page.slugs[id] + '.html';
     }

@@ -1,20 +1,19 @@
 // Bouldering Lingo service worker (template). scripts/build.mjs fills in the cache version and file lists.
-// Pages: network first, so new content shows up straight away, with the cached copy as offline fallback.
+// Precached (CORE): every asset plus each language's home, quiz, term list and 404 page.
+// Pages: network first, so new content shows up straight away; every page you visit is cached and is the
+// offline fallback next time. Offline and not cached: the home page of the language you are in.
 // Assets (with ?v=<hash>): cache first, because a new file always gets a new URL.
 'use strict';
 
 const CACHE = 'bouldering-lingo-__CACHE_VERSION__';
 const CORE = __CORE__;
-const PAGES = __PAGES__;
+// Language prefix ('/', '/da/', …) -> that language's home page.
+const OFFLINE = __OFFLINE__;
 
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
         const cache = await caches.open(CACHE);
         await cache.addAll(CORE);
-        // Term pages: cache them too, but a single failed page must not block the install.
-        for (let i = 0; i < PAGES.length; i += 20) {
-            await Promise.all(PAGES.slice(i, i + 20).map((url) => cache.add(url).catch(() => {})));
-        }
         await self.skipWaiting();
     })());
 });
@@ -27,6 +26,11 @@ self.addEventListener('activate', (event) => {
     })());
 });
 
+function offlineHome(pathname) {
+    const prefix = Object.keys(OFFLINE).find((p) => p !== '/' && pathname.startsWith(p)) || '/';
+    return OFFLINE[prefix];
+}
+
 async function networkFirst(request) {
     const cache = await caches.open(CACHE);
     try {
@@ -37,7 +41,7 @@ async function networkFirst(request) {
         const url = new URL(request.url);
         const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
-        return (await cache.match(url.pathname.startsWith('/da/') ? '/da/' : '/')) || Response.error();
+        return (await cache.match(offlineHome(url.pathname))) || Response.error();
     }
 }
 

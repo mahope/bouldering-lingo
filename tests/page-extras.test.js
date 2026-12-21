@@ -55,7 +55,7 @@ test('quiz and spaced repetition events only send enum values', () => {
     const ENUMS = {
         action: ['knew', 'again', 'start', 'complete'],
         box: ['1', '2', '3', '4', '5'],
-        lang: ['en', 'da'],
+        lang: ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'],
         mode: ['practice', 'review'],
         score_band: ['0-49', '50-79', '80-99', '100'],
         results: ['some', 'none'],
@@ -165,4 +165,37 @@ test('umamiBeforeSend counts the same cleaned path once in a row, but never name
     assert.equal(send('event', { url: '/gyms.html?filter=b' }), false);
     assert.ok(send('event', { url: '/about.html' }));
     assert.ok(send('event', { url: '/about.html', name: 'Filter' }));
+});
+
+// page-scripts.js exposes BL.pickLanguage: which language (if any) to suggest. Never redirects by itself.
+function pickLanguage() {
+    const window = { matchMedia: null, addEventListener() {} };
+    const sandbox = {
+        window,
+        document: { readyState: 'loading', addEventListener() {}, getElementById: () => null, documentElement: { getAttribute: () => 'en', setAttribute() {}, classList: { add() {} } } },
+        navigator: {},
+        location: { protocol: 'https:', hostname: 'boulderlingo.com', href: 'https://boulderlingo.com/' },
+        localStorage: { getItem: () => null, setItem() {} },
+        URL
+    };
+    vm.runInNewContext(read('page-scripts.js'), sandbox);
+    return window.BL.pickLanguage;
+}
+
+test('the language suggestion picks the first supported browser language that differs from the page', () => {
+    const pick = pickLanguage();
+    const all = ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'];
+    assert.equal(pick(['de-AT', 'en'], 'en', all), 'de');
+    assert.equal(pick(['fr-CA'], 'sv', all), 'fr');
+    assert.equal(pick(['pl-PL', 'nl-BE', 'en'], 'en', all), 'nl', 'springer over sprog, sitet ikke har');
+    assert.equal(pick(['nb-NO'], 'en', all), 'da', 'norsk får dansk');
+    assert.equal(pick(['en-GB', 'de'], 'en', all), null, 'læser allerede et foretrukket sprog');
+    assert.equal(pick(['de'], 'en', ['en', 'da']), null, 'kun sprog, siden faktisk findes på');
+    assert.equal(pick([''], 'en', all), null);
+    assert.equal(pick(['pt-BR', 'ja'], 'de', all), null);
+});
+
+test('no page script redirects by language on its own', () => {
+    const text = read('page-scripts.js');
+    assert.ok(!/location\.(href|assign|replace)\s*[=(]/.test(text.replace(/location\.href\)/g, '')), 'page-scripts.js må ikke omdirigere');
 });

@@ -9,10 +9,23 @@ import { SITE_URL, LANGS, LANG_META } from '../config.mjs';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const require = createRequire(import.meta.url);
 
+// Terms: data.js holds ids, categories, relations and the English + Danish text. Every other language lives in
+// content/terms/<lang>.json ({ categories: { id: { name, description } }, terms: { id: { term, definition, example } } })
+// and is merged in here, so every card ends up with card[lang] for all LANGS. Missing translations are left out
+// (tests/data.test.js fails on them); scripts/check-translation.mjs checks one language in detail.
 export function loadData() {
     const file = path.join(ROOT, 'data.js');
     delete require.cache[file];
-    return require(file);
+    const data = structuredClone(require(file));
+    for (const lang of LANGS) {
+        if (lang === 'en' || lang === 'da') continue;
+        const trFile = path.join(ROOT, 'content', 'terms', `${lang}.json`);
+        if (!fs.existsSync(trFile)) continue;
+        const tr = JSON.parse(fs.readFileSync(trFile, 'utf8'));
+        for (const [id, cat] of Object.entries(data.categories)) if (tr.categories?.[id]) cat[lang] = tr.categories[id];
+        for (const card of data.cards) if (tr.terms?.[card.id]) card[lang] = tr.terms[card.id];
+    }
+    return data;
 }
 
 export function loadGyms() {
@@ -21,23 +34,34 @@ export function loadGyms() {
     return require(file);
 }
 
-// Page ids and their path per language. English at the root, Danish under /da/.
-export const PAGES = {
-    home: { en: '/', da: '/da/' },
-    quiz: { en: '/quiz.html', da: '/da/quiz.html' },
-    terms: { en: '/terms.html', da: '/da/termer.html' },
-    categories: { en: '/categories.html', da: '/da/kategorier.html' },
-    beginners: { en: '/climbing-terms-for-beginners.html', da: '/da/klatretermer-for-begyndere.html' },
-    gyms: { en: '/gyms.html', da: '/da/haller.html' },
-    grades: { en: '/grades.html', da: '/da/gradering.html' },
-    what: { en: '/what-is-bouldering.html', da: '/da/hvad-er-bouldering.html' },
-    guide: { en: '/beginners-guide.html', da: '/da/begynderguide.html' },
-    about: { en: '/about.html', da: '/da/om.html' },
-    notFound: { en: '/404.html', da: '/da/404.html' }
+// Page ids and their path per language. English at the root, every other language under /<lang>/.
+// en and da keep the URLs they have had since the site went bilingual.
+const PAGE_SLUGS = {
+    //            quiz        terms            categories          beginners                                 gyms                 grades                   what                          guide                 about
+    en: ['quiz.html', 'terms.html', 'categories.html', 'climbing-terms-for-beginners.html', 'gyms.html', 'grades.html', 'what-is-bouldering.html', 'beginners-guide.html', 'about.html'],
+    da: ['quiz.html', 'termer.html', 'kategorier.html', 'klatretermer-for-begyndere.html', 'haller.html', 'gradering.html', 'hvad-er-bouldering.html', 'begynderguide.html', 'om.html'],
+    de: ['quiz.html', 'begriffe.html', 'kategorien.html', 'kletterbegriffe-fuer-anfaenger.html', 'kletterhallen.html', 'schwierigkeitsgrade.html', 'was-ist-bouldern.html', 'anfaenger-guide.html', 'ueber.html'],
+    fr: ['quiz.html', 'termes.html', 'categories.html', 'termes-escalade-debutants.html', 'salles-escalade.html', 'cotations.html', 'qu-est-ce-que-le-bloc.html', 'guide-debutant.html', 'a-propos.html'],
+    es: ['quiz.html', 'terminos.html', 'categorias.html', 'terminos-escalada-principiantes.html', 'rocodromos.html', 'grados.html', 'que-es-el-boulder.html', 'guia-principiantes.html', 'acerca-de.html'],
+    it: ['quiz.html', 'termini.html', 'categorie.html', 'termini-arrampicata-principianti.html', 'palestre.html', 'gradi.html', 'cos-e-il-bouldering.html', 'guida-principianti.html', 'chi-siamo.html'],
+    nl: ['quiz.html', 'termen.html', 'categorieen.html', 'klimtermen-voor-beginners.html', 'klimhallen.html', 'graderingen.html', 'wat-is-boulderen.html', 'beginnersgids.html', 'over.html'],
+    sv: ['quiz.html', 'termer.html', 'kategorier.html', 'klattertermer-for-nyborjare.html', 'klatterhallar.html', 'gradering.html', 'vad-ar-bouldering.html', 'nyborjarguide.html', 'om.html']
 };
+const PAGE_IDS = ['quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'what', 'guide', 'about'];
+
+export const PAGES = { home: {}, ...Object.fromEntries(PAGE_IDS.map((id) => [id, {}])), notFound: {} };
+for (const lang of LANGS) {
+    const prefix = LANG_META[lang].prefix;
+    PAGES.home[lang] = prefix + '/';
+    PAGE_IDS.forEach((id, i) => { PAGES[id][lang] = `${prefix}/${PAGE_SLUGS[lang][i]}`; });
+    PAGES.notFound[lang] = prefix + '/404.html';
+}
 
 // Directory for term pages per language.
-export const TERM_DIR = { en: '/terms/', da: '/da/termer/' };
+export const TERM_DIR = {
+    en: '/terms/', da: '/da/termer/', de: '/de/begriffe/', fr: '/fr/termes/', es: '/es/terminos/',
+    it: '/it/termini/', nl: '/nl/termen/', sv: '/sv/termer/'
+};
 
 // Old Danish URLs from before the site went bilingual. nginx redirects them (301) to the new Danish pages.
 export const LEGACY_REDIRECTS = {
@@ -111,6 +135,12 @@ export function hashContent(content, length = 10) {
 
 const assetHashCache = new Map();
 // Cache-busting: /styles.css -> /styles.css?v=<hash of the file>. nginx caches assets for 30 days.
+// Generated assets (written by the build in the same run) register their content first, so the hash is the hash
+// of what is about to be written, not of a possibly stale file on disk.
+export function registerGeneratedAsset(urlPath, content) {
+    assetHashCache.set(urlPath, hashContent(content));
+}
+
 export function asset(urlPath) {
     if (!assetHashCache.has(urlPath)) {
         const file = path.join(ROOT, urlPath.replace(/^\//, ''));
@@ -119,12 +149,23 @@ export function asset(urlPath) {
     return `${urlPath}?v=${assetHashCache.get(urlPath)}`;
 }
 
-export function otherLang(lang) {
-    return LANGS.find((l) => l !== lang);
+// Every language except the given one, in LANGS order.
+export function otherLangs(lang) {
+    return LANGS.filter((l) => l !== lang);
+}
+
+// { en: url, da: url, … } for a function lang -> url.
+export function byLang(fn) {
+    return Object.fromEntries(LANGS.map((l) => [l, fn(l)]));
+}
+
+export function quote(text, lang) {
+    const [open, close] = LANG_META[lang].quote;
+    return open + text + close;
 }
 
 export function localeCompare(lang) {
-    const collator = new Intl.Collator(lang === 'da' ? 'da' : 'en', { sensitivity: 'base' });
+    const collator = new Intl.Collator(lang, { sensitivity: 'base' });
     return (a, b) => collator.compare(a, b);
 }
 

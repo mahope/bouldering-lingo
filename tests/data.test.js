@@ -1,21 +1,29 @@
-// Term data, UI strings and gym data: both languages must always be complete.
+// Term data, UI strings and gym data: every language must always be complete.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const data = require('../data.js');
 const gymsData = require('../gyms.js');
-const LANGS = ['en', 'da'];
 const CARD_FIELDS = ['term', 'definition', 'example'];
+// The site's languages. Kept literal here on purpose: dropping a language from config.mjs must be a visible change.
+const LANGS = ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'];
 
-const slugify = (text) => text.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa')
-    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+// data.js (en + da) merged with content/terms/<lang>.json, exactly as the build sees it.
+let data;
+let slugify;
+test.before(async () => {
+    const site = await import('../scripts/lib/site.mjs');
+    const config = await import('../scripts/config.mjs');
+    assert.deepEqual(config.LANGS, LANGS, 'config.mjs LANGS');
+    data = site.loadData();
+    slugify = site.slugify;
+});
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 
-test('every term has every field in both English and Danish', () => {
+test('every term has every field in every language', () => {
     for (const card of data.cards) {
         for (const lang of LANGS) {
             assert.ok(card[lang] && typeof card[lang] === 'object', `${card.id}: mangler sproget ${lang}`);
@@ -44,7 +52,7 @@ test('term URLs (slugs) are unique within each language', () => {
     for (const lang of LANGS) {
         const seen = new Map();
         for (const card of data.cards) {
-            const slug = slugify(card[lang].term);
+            const slug = slugify(card[lang].term, lang);
             assert.ok(slug, `${card.id}: tom slug på ${lang}`);
             assert.ok(!seen.has(slug), `${lang}: ${card.id} og ${seen.get(slug)} får samme URL (${slug})`);
             seen.set(slug, card.id);
@@ -62,7 +70,7 @@ test('related terms point to existing, other terms', () => {
     }
 });
 
-test('categories have a name and description in both languages, and every category has terms', () => {
+test('categories have a name and description in every language, and every category has terms', () => {
     for (const [id, cat] of Object.entries(data.categories)) {
         for (const lang of LANGS) {
             assert.ok(isText(cat[lang] && cat[lang].name), `${id}: ${lang}.name mangler`);
@@ -77,10 +85,18 @@ test('the beginner list has around 20 terms', () => {
     assert.ok(n >= 15 && n <= 30, `${n} begyndertermer`);
 });
 
-test('UI strings have exactly the same keys in English and Danish', async () => {
+test('UI strings have exactly the same keys and placeholders in every language', async () => {
     const { UI } = await import('../scripts/lib/i18n.mjs');
     const keys = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, prefix + k + '.') : [prefix + k]));
-    assert.deepEqual(keys(UI.da).sort(), keys(UI.en).sort());
+    assert.deepEqual(Object.keys(UI).sort(), [...LANGS].sort());
+    const vars = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+    for (const lang of LANGS) {
+        assert.deepEqual(keys(UI[lang]).sort(), keys(UI.en).sort(), `UI-nøgler på ${lang} afviger fra engelsk`);
+        for (const key of keys(UI.en)) {
+            const get = (l) => key.split('.').reduce((o, k) => o[k], UI[l]);
+            assert.equal(vars(get(lang)), vars(get('en')), `${lang}.${key}: andre {pladsholdere} end på engelsk`);
+        }
+    }
     for (const lang of LANGS) {
         for (const key of keys(UI[lang])) {
             const value = key.split('.').reduce((o, k) => o[k], UI[lang]);
@@ -89,7 +105,7 @@ test('UI strings have exactly the same keys in English and Danish', async () => 
     }
 });
 
-test('every content page exists in both languages with title and description', () => {
+test('every content page exists in every language with title and description', () => {
     const dir = path.join(root, 'src', 'pages');
     const ids = new Set(fs.readdirSync(dir).map((f) => f.split('.')[0]));
     for (const id of ids) {
@@ -122,9 +138,9 @@ test('gym data follows the world-ready schema', () => {
         assert.ok(['commercial', 'club'].includes(g.operator), `${g.id}: operator`);
     }
     for (const region of Object.values(gymsData.regions)) {
-        for (const lang of LANGS) assert.ok(isText(region[lang]), 'region mangler navn på ' + lang);
+        for (const lang of ['en', 'da']) assert.ok(isText(region[lang]), 'region mangler navn på ' + lang);
     }
     for (const source of Object.values(gymsData.sources)) {
-        for (const lang of LANGS) assert.ok(isText(source.note[lang]), 'kilde mangler note på ' + lang);
+        for (const lang of ['en', 'da']) assert.ok(isText(source.note[lang]), 'kilde mangler note på ' + lang);
     }
 });

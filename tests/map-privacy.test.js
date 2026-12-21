@@ -13,10 +13,10 @@ const pageData = JSON.parse(read('gyms.html').match(/<script type="application\/
 const TILE = /^https:\/\/tile\.openstreetmap\.org\/(\d+)\/(\d+)\/(\d+)\.png$/;
 const SIZE = { width: 800, height: 500 };
 
-// The Gulf of Bothnia off Oulu and the Alps: far enough from the nearest gyms that a map centred on, or stretched to,
-// the position would ask for other tiles.
+// The Atlantic west of Ireland, with every gym to the east, and the Alps, with gyms all around. A map stretched to the
+// position asks for other tiles in the first case, a map centred on it in both.
 const POSITIONS = [
-    { latitude: 64.8123456, longitude: 24.1876543 },
+    { latitude: 53.4123456, longitude: -11.9876543, outside: true },
     { latitude: 46.5432109, longitude: 9.8765432 }
 ];
 
@@ -158,6 +158,7 @@ for (const position of POSITIONS) {
         const nearest = gyms.slice(0, 10);
         assert.ok(nearest.length > 1);
         assert.ok(nearest[0].d > 5, 'positionen skal ligge et stykke fra hallerne');
+        if (position.outside) assert.ok(nearest.every((g) => g.lng > pos.lng + 1), 'positionen skal ligge uden for hallernes udsnit');
 
         const [{ sent, ids, world, near }, expected] = await Promise.all([nearMe(position), tilesFor(nearest)]);
         assert.equal(ids.nearResults.hidden, false);

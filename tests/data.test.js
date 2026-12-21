@@ -89,7 +89,8 @@ test('UI strings have exactly the same keys and placeholders in every language',
     const { UI } = await import('../scripts/lib/i18n.mjs');
     const keys = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, prefix + k + '.') : [prefix + k]));
     assert.deepEqual(Object.keys(UI).sort(), [...LANGS].sort());
-    const vars = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+    // {inCountry} is {country} with the language's "in" and article; German and French phrase it without "in".
+    const vars = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => (m[1] === 'inCountry' ? 'country' : m[1])).sort().join(',');
     for (const lang of LANGS) {
         assert.deepEqual(keys(UI[lang]).sort(), keys(UI.en).sort(), `UI-nøgler på ${lang} afviger fra engelsk`);
         for (const key of keys(UI.en)) {

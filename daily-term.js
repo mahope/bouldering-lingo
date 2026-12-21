@@ -34,6 +34,9 @@
 
     document.getElementById('dailyName').textContent = text.term;
     document.getElementById('dailyDefinition').textContent = text.definition;
-    document.getElementById('dailyLink').href = page.urls.termDir + page.slugs[card.id] + '.html';
+    var more = document.getElementById('dailyLink');
+    more.href = page.urls.termDir + page.slugs[card.id] + '.html';
+    // A link text that names the term ("Read more about Crimp"), not a bare "Read more".
+    if (page.strings && page.strings.readMore && window.BL.format) more.textContent = window.BL.format(page.strings.readMore, { term: text.term });
     box.hidden = false;
 })();

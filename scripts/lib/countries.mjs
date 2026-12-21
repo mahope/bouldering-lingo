@@ -50,6 +50,20 @@ export const COUNTRY_TILES = {
     IN: [[6, 68, 22, 98], [22, 68, 37, 98]]
 };
 
+// "in <country>" as a whole phrase, for the country-page templates ({inCountry}). Countries that take an article
+// get it here ("in the United States", "negli Stati Uniti", "in de Verenigde Staten"); German and French templates
+// avoid the phrase (article and gender per country), so they have no entry.
+const IN_PREFIX = { en: 'in', da: 'i', es: 'en', it: 'in', nl: 'in', sv: 'i' };
+const IN_SPECIAL = {
+    en: { US: 'in the United States', GB: 'in the United Kingdom', NL: 'in the Netherlands', PH: 'in the Philippines', AE: 'in the United Arab Emirates', DO: 'in the Dominican Republic', BS: 'in the Bahamas' },
+    it: { US: 'negli Stati Uniti', GB: 'nel Regno Unito', NL: 'nei Paesi Bassi', PH: 'nelle Filippine', AE: 'negli Emirati Arabi Uniti', DO: 'nella Repubblica Dominicana' },
+    nl: { US: 'in de Verenigde Staten', GB: 'in het Verenigd Koninkrijk', PH: 'in de Filipijnen', AE: 'in de Verenigde Arabische Emiraten', DO: 'in de Dominicaanse Republiek' },
+    es: { GB: 'en el Reino Unido' }
+};
+export function inCountry(cc, lang) {
+    return (IN_SPECIAL[lang] && IN_SPECIAL[lang][cc]) || `${IN_PREFIX[lang] || 'in'} ${countryName(cc, lang)}`;
+}
+
 // Country names through Intl. Falls back to the code if the runtime does not know the region.
 const displayNames = new Map();
 export function countryName(cc, lang) {

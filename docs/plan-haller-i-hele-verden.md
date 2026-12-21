@@ -50,6 +50,6 @@ Alternativet, Forgejo-CI i et natvindue, er muligt, men et job på 2-4 timer med
 
 ## Næste skridt
 
-1. Hent de resterende lande (se listen i haller-status.md). Overpass-instanserne gav mange 502/504 den 21/12, så det kræver flere natlige kørsler.
+1. ~~Hent de resterende lande.~~ Gjort 21/12: alle 202 lande er hentet (de fleste via overpass.openstreetmap.fr, da de andre instanser var overbelastede).
 2. Tilføj Wikidata som supplement, når dækningen er målt.
 3. Overvej `type=unknown`-hallerne: en lille regel for navne ("Boulder", "Bloc", "Kletterhalle") kan give type uden at gætte på inde/ude.

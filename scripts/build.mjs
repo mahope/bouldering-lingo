@@ -16,6 +16,7 @@ import {
 } from './lib/site.mjs';
 import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
 import { buildWorld, readOsmCache, countryName, geoJson, reportUrl, directionsUrl, MIN_GYMS_FOR_PAGE } from './lib/world-gyms.mjs';
+import { inCountry } from './lib/countries.mjs';
 
 const data = loadData();
 const gymsData = loadGyms();
@@ -650,7 +651,7 @@ ${rest.map((g) => gymCard(g, lang)).join('\n')}
             </ul>
         </section>`);
     }
-    const vars = { country: name, count: n(c.gyms.length) };
+    const vars = { country: name, inCountry: inCountry(c.cc, lang), count: n(c.gyms.length) };
     const main = `<div class="container">
     <nav class="crumbs small" aria-label="${esc(ui.term.breadcrumb)}"><a href="${pageUrl('gyms', lang)}">${esc(w.allCountries)}</a></nav>
     <section class="hero">

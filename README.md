@@ -158,7 +158,9 @@ Gyms worldwide come from two sources, merged by `scripts/lib/world-gyms.mjs` at 
   same simplified name within 1 km) and keep their own details.
 - `data/haller/osm/<CC>.json`: OpenStreetMap data (ODbL), one cached file per country, fetched by
   `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, honours `Retry-After`, stops on
-  401/403/429, resumable; `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). The cache is committed.
+  401/403/429, resumable; `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). It tries several public Overpass
+  instances in turn (override with `OVERPASS_URL=a,b`). The cache is committed and covers all 202 countries
+  (counts per country in `docs/haller-status.md`).
 
 Only gyms known to be indoors, with a name and a website, and not marked closed are published (`isShown` in
 `scripts/lib/osm-gyms.mjs`). The build writes:

@@ -100,6 +100,10 @@ test('gym pages credit OpenStreetMap, link the open data page and offer "report 
             const cards = (html.match(/class="gym-card"/g) || []).length;
             const reports = (html.match(/href="https:\/\/www\.openstreetmap\.org\/note\/new\?/g) || []).length;
             assert.equal(reports, cards, `${url}: hver hal skal have "Ret en fejl"`);
+            // WCAG 2.5.3 (label in name): a link's aria-label must start with its visible text.
+            for (const [, label, text] of html.matchAll(/<a [^>]*aria-label="([^"]*)"[^>]*>([^<]*)<\/a>/g)) {
+                assert.ok(label.toLowerCase().startsWith(text.trim().toLowerCase()), `${url}: aria-label "${label}" begynder ikke med "${text}"`);
+            }
         }
         const data = read(site.PAGES.data[lang].replace(/^\//, '') + 'index.html');
         assert.match(data, /"@type":"Dataset"/);
@@ -128,4 +132,18 @@ test('"near me" keeps the position in the browser: no storage, no position in re
     assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(js), 'positionen må ikke gemmes');
     for (const m of js.matchAll(/fetch\(([^)]*)\)/g)) assert.ok(!/pos|coords|lat|lng/.test(m[1]), `fetch med position: ${m[1]}`);
     for (const m of js.matchAll(/BL\.track\('([^']+)', \{([^}]*)\}\)/g)) assert.ok(!/pos|coords|lat|lng|km/.test(m[2]), `${m[1]} sender position`);
+});
+
+test('country pages read naturally: articles where the language needs them and no leftover placeholders', () => {
+    const h1 = (file) => (read(file).match(/<h1>([^<]*)<\/h1>/) || [])[1];
+    assert.equal(h1('gyms/united-states.html'), 'Climbing gyms in the United States');
+    assert.equal(h1('gyms/germany.html'), 'Climbing gyms in Germany');
+    assert.equal(h1('it/palestre/stati-uniti.html'), 'Palestre di arrampicata negli Stati Uniti');
+    assert.equal(h1('nl/klimhallen/verenigde-staten.html'), 'Klimhallen in de Verenigde Staten');
+    for (const lang of config.LANGS) {
+        const dir = site.GYM_DIR[lang].slice(1);
+        for (const f of fs.readdirSync(path.join(root, dir)).filter((x) => x.endsWith('.html'))) {
+            assert.ok(!/\{\w+\}/.test(read(dir + f).replace(/<script[\s\S]*?<\/script>/g, '')), `${dir}${f}: uerstattet {pladsholder}`);
+        }
+    }
 });

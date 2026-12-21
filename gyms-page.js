@@ -211,7 +211,7 @@
                     var only = page.ids ? new Set(page.ids) : null;
                     var gyms = data.features.map(featureToGym).filter(function (g) { return !only || only.has(g.id); });
                     createMap();
-                    cluster = window.L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50, iconCreateFunction: clusterIcon });
+                    cluster = window.L.markerClusterGroup({ showCoverageOnHover: false, chunkedLoading: true, maxClusterRadius: 70, iconCreateFunction: clusterIcon });
                     gyms.forEach(function (g) { markers[g.id] = gymMarker(g); });
                     map.addLayer(cluster);
                     if (page.bbox) map.fitBounds([[page.bbox[1], page.bbox[0]], [page.bbox[3], page.bbox[2]]], { padding: [20, 20], maxZoom: 12 });

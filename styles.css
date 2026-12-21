@@ -648,6 +648,10 @@ a.badge:hover { text-decoration: underline; }
 }
 .leaflet-container { font: inherit; }
 .leaflet-container a { color: #116530; }
+/* Higher specificity than leaflet.css (loaded later), so links in the map stay AA in both themes. */
+.leaflet-container .leaflet-control-attribution { background: rgba(255, 255, 255, 0.92); color: #333333; }
+.leaflet-container .leaflet-control-attribution a,
+.leaflet-container .leaflet-popup-content a { color: #0d5328; }
 .leaflet-popup-content { margin: 0.75rem 1rem; line-height: 1.45; color: #141814; }
 .leaflet-popup-content strong { display: block; font-size: 1rem; }
 .gym-marker span {
@@ -669,9 +673,12 @@ a.badge:hover { text-decoration: underline; }
 .gym-marker-rope span { background: #1d4ed8; }
 .gym-marker-both span { background: #15803d; }
 .gym-marker-unknown span { background: #57534e; }
-.gym-cluster {
-    display: grid;
-    place-items: center;
+/* .leaflet-marker-icon in the selector: leaflet.css loads after this file and would win otherwise. */
+.leaflet-marker-icon.gym-cluster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     border-radius: 50%;
     background: #141814;
     color: #ffffff;

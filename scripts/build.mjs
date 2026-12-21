@@ -610,7 +610,7 @@ ${city.gyms.map((g) => gymCard(g, lang, { showCity: false })).join('\n')}
     const rest = c.gyms.filter((g) => !inBigCity.has(g.id)).sort((a, b) => cmp(a.city || '~', b.city || '~') || cmp(a.name, b.name));
     if (rest.length) {
         groups.push(`<section class="gym-region">
-            ${c.bigCities.length ? `<h2>${esc(w.otherPlaces)} <span class="muted small">(${n(rest.length)})</span></h2>` : ''}
+            ${c.bigCities.length ? `<h2>${esc(w.otherPlaces)} <span class="muted small">(${n(rest.length)})</span></h2>` : `<h2 class="visually-hidden">${esc(ui.gyms.h1)}</h2>`}
             <ul class="gym-grid">
 ${rest.map((g) => gymCard(g, lang)).join('\n')}
             </ul>
@@ -671,7 +671,7 @@ function buildGymsCity(c, city, lang) {
         <p class="muted small" id="gymCount" aria-live="polite">${esc(t(lang, 'gyms.countLabel', { n: n(city.gyms.length) }))}</p>
     </div>
     <div id="gymList">
-        <section class="gym-region"><ul class="gym-grid">
+        <section class="gym-region"><h2 class="visually-hidden">${esc(ui.gyms.h1)}</h2><ul class="gym-grid">
 ${city.gyms.map((g) => gymCard(g, lang, { showCity: false })).join('\n')}
         </ul></section>
     </div>

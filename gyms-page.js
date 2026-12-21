@@ -273,13 +273,22 @@
             box.appendChild(el('strong', null, c.name));
             box.appendChild(el('div', null, window.BL.format(words.countLabel, { n: c.n })));
             if (c.url) box.appendChild(link(c.url, c.name, 'noopener'));
-            return window.L.marker([c.lat, c.lng], { icon: icon, title: c.name, alt: c.name, keyboard: false }).bindPopup(box);
+            return window.L.marker([c.lat, c.lng], { icon: icon, title: c.name, alt: c.name, keyboard: false, gyms: c.n }).bindPopup(box);
+        }
+
+        // Neighbouring countries overlap at world zoom: cluster them and show the sum of their gyms.
+        function countryClusterIcon(group) {
+            var n = group.getAllChildMarkers().reduce(function (sum, m) { return sum + (m.options.gyms || 0); }, 0);
+            var size = n < 100 ? 42 : 50;
+            return window.L.divIcon({ className: 'gym-cluster', html: '<span>' + n + '</span>', iconSize: [size, size] });
         }
 
         function startMap() {
-            loadLeaflet(false, function () {
+            loadLeaflet(true, function () {
                 createMap().setView([30, 10], 2);
-                page.countries.forEach(function (c) { countryMarker(c).addTo(map); });
+                var group = window.L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 40, iconCreateFunction: countryClusterIcon });
+                group.addLayers(page.countries.map(countryMarker));
+                map.addLayer(group);
             });
         }
 

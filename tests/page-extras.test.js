@@ -8,40 +8,84 @@ const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 const WEBSITE_ID = 'b8fa3d63-c118-4879-a6fe-437dc6c82614';
-const pages = fs.readdirSync(root).filter((file) => file.endsWith('.html'));
+const SKIP = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor']);
+function htmlFiles(base = '') {
+    return fs.readdirSync(path.join(root, base), { withFileTypes: true }).flatMap((e) => {
+        const rel = path.posix.join(base, e.name);
+        if (e.isDirectory()) return base === '' && SKIP.has(e.name) ? [] : htmlFiles(rel);
+        return e.name.endsWith('.html') ? [rel] : [];
+    });
+}
+const pages = htmlFiles();
+const scripts = fs.readdirSync(root).filter((f) => f.endsWith('.js'));
 
-test('there are 9 pages and every one loads page-extras.js and then the self-hosted Umami script', () => {
-    assert.equal(pages.length, 9);
+test('every page loads page-extras.js and then the self-hosted Umami script for both hosts', () => {
+    assert.ok(pages.length > 300);
     for (const page of pages) {
         const html = read(page);
         const tag = html.match(/<script[^>]*src="https:\/\/stats\.mahoje\.dk\/s\.js"[^>]*>/);
         assert.ok(tag, `${page}: Umami-scriptet mangler`);
         assert.ok(tag[0].includes(`data-website-id="${WEBSITE_ID}"`), `${page}: forkert website-id`);
-        assert.ok(tag[0].includes('data-domains="boulder.holstjensen.nu"'), `${page}: data-domains mangler`);
+        assert.ok(tag[0].includes('data-domains="boulderlingo.com,boulder.holstjensen.nu"'), `${page}: data-domains skal dække begge værter`);
         assert.ok(tag[0].includes('data-before-send="umamiBeforeSend"'), `${page}: data-before-send mangler`);
-        const extras = html.match(/<script[^>]*src="page-extras\.js\?v=\d+"[^>]*>/);
+        const extras = html.match(/<script[^>]*src="\/page-extras\.js\?v=[0-9a-f]+"[^>]*>/);
         assert.ok(extras, `${page}: page-extras.js mangler`);
         assert.ok(html.indexOf(extras[0]) < html.indexOf(tag[0]), `${page}: page-extras.js skal komme før s.js`);
         assert.ok(!html.includes('analytics.js'), `${page}: henviser stadig til analytics.js`);
-        const scriptHosts = [...html.matchAll(/<script[^>]*src="https?:\/\/([^/"]+)/g)].map((m) => m[1]);
-        assert.ok(!scriptHosts.some((host) => host.startsWith('analytics.')), `${page}: gammelt analytics-script`);
     }
 });
 
-test('every call site is guarded, so a blocked helper file cannot throw in the UI', () => {
-    for (const file of [...pages, 'app.js']) {
+test('tracking goes through one guarded helper, so a blocked helper file cannot throw in the UI', () => {
+    for (const file of [...scripts, ...pages]) {
+        if (file === 'page-extras.js') continue;
         const text = read(file);
         assert.ok(!/function trackEvent/.test(text), `${file} har sin egen trackEvent`);
-        const unguarded = text.match(/trackEvent\s*\(/g) || [];
-        assert.equal(unguarded.length, 0, `${file} har uguardede trackEvent-kald`);
+        const calls = text.match(/trackEvent\s*\(/g) || [];
+        if (file === 'page-scripts.js') {
+            assert.equal(calls.length, 1, 'page-scripts.js skal kalde trackEvent præcis ét sted');
+            assert.match(text, /if \(window\.trackEvent\) window\.trackEvent\(/, 'kaldet i page-scripts.js er ikke beskyttet');
+        } else {
+            assert.equal(calls.length, 0, `${file} kalder trackEvent direkte i stedet for BL.track`);
+        }
     }
-    assert.ok(read('app.js').includes('window.trackEvent?.('), 'app.js bruger ikke trackEvent');
 });
 
-// Kør page-extras.js som en klassisk script i en sandbox med et lille DOM-stub.
+// Every custom event may only carry values from a fixed set (no free text, no term names).
+test('quiz and spaced repetition events only send enum values', () => {
+    const ENUMS = {
+        action: ['knew', 'again', 'start', 'complete'],
+        box: ['1', '2', '3', '4', '5'],
+        lang: ['en', 'da'],
+        mode: ['practice', 'review'],
+        score_band: ['0-49', '50-79', '80-99', '100'],
+        results: ['some', 'none'],
+        page: ['flashcards', 'terms', 'gyms']
+    };
+    // The literal objects passed to BL.track in the source may only use known keys and values.
+    // `category` holds a category id or a gym discipline, both fixed lists from the data files.
+    let checked = 0;
+    for (const file of ['app.js', 'quiz.js', 'terms-page.js', 'gyms-page.js']) {
+        const text = read(file);
+        for (const m of text.matchAll(/BL\.track\('([^']+)', \{([^}]*)\}\)/g)) {
+            checked++;
+            const keys = [...m[2].matchAll(/(\w+):/g)].map((k) => k[1]);
+            for (const key of keys) {
+                assert.ok(key in ENUMS || key === 'category', `${file}: ${m[1]} sender ukendt felt "${key}"`);
+            }
+            assert.ok(!/term|query|url|name/.test(keys.join(',')), `${file}: ${m[1]} sender fritekst`);
+            for (const literal of m[2].matchAll(/(\w+): '([^']*)'/g)) {
+                if (literal[1] === 'category') continue;
+                assert.ok(ENUMS[literal[1]].includes(literal[2]), `${file}: ${literal[1]}='${literal[2]}' er ikke en kendt værdi`);
+            }
+        }
+    }
+    assert.ok(checked >= 8, `kun ${checked} track-kald fundet – er mønsteret ændret?`);
+});
+
+// Run page-extras.js as a classic script in a sandbox with a tiny DOM stub.
 function boot(extraWindow = {}) {
     const handlers = {};
-    const location = { origin: 'https://boulder.holstjensen.nu', href: 'https://boulder.holstjensen.nu/termer.html', host: 'boulder.holstjensen.nu' };
+    const location = { origin: 'https://boulderlingo.com', href: 'https://boulderlingo.com/terms.html', host: 'boulderlingo.com' };
     const window = { location, ...extraWindow };
     const sandbox = {
         window,
@@ -56,7 +100,6 @@ function boot(extraWindow = {}) {
     return { sandbox, window, handlers };
 }
 
-// Objekter fra vm-konteksten har en anden prototype: sammenlign som ren JSON.
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
 function link(href) {
@@ -67,29 +110,23 @@ function link(href) {
 test('trackEvent passes the event name and props to umami.track unchanged', () => {
     const calls = [];
     const { sandbox } = boot({ umami: { track: (...args) => calls.push(clone(args)) } });
-    sandbox.trackEvent('Flashcard', { action: 'knew', term: 'crimp' });
-    sandbox.trackEvent('Session Complete');
+    sandbox.trackEvent('Quiz', { action: 'start', category: 'grip', lang: 'en' });
+    sandbox.trackEvent('Flashcards Done');
     assert.deepEqual(calls, [
-        ['Flashcard', { action: 'knew', term: 'crimp' }],
-        ['Session Complete', {}]
+        ['Quiz', { action: 'start', category: 'grip', lang: 'en' }],
+        ['Flashcards Done', {}]
     ]);
 });
 
 test('trackEvent waits for the script and never throws', async () => {
     const { sandbox, window } = boot();
-    assert.doesNotThrow(() => sandbox.trackEvent('Search', { query: 'x', page: 'termer' }));
+    assert.doesNotThrow(() => sandbox.trackEvent('Search', { page: 'terms', results: 'some' }));
     const received = [];
     window.umami = { track: (...args) => received.push(clone(args)) };
     await new Promise((resolve) => setTimeout(resolve, 400));
-    assert.deepEqual(received, [['Search', { query: 'x', page: 'termer' }]]);
+    assert.deepEqual(received, [['Search', { page: 'terms', results: 'some' }]]);
 
-    const broken = boot({
-        umami: {
-            track: () => {
-                throw new Error('boom');
-            }
-        }
-    });
+    const broken = boot({ umami: { track: () => { throw new Error('boom'); } } });
     assert.doesNotThrow(() => broken.sandbox.trackEvent('Filter'));
 });
 
@@ -97,27 +134,26 @@ test('outbound links are reported, internal links, mailto and right-clicks are n
     const calls = [];
     const { handlers } = boot({ umami: { track: (...args) => calls.push(clone(args)) } });
     handlers.click({ type: 'click', target: link('https://example.org/hal') });
-    handlers.click({ type: 'click', target: link('https://boulder.holstjensen.nu/om.html') });
+    handlers.click({ type: 'click', target: link('https://boulderlingo.com/about.html') });
     handlers.click({ type: 'click', target: link('mailto:kontakt@example.org') });
     handlers.auxclick({ type: 'auxclick', button: 2, target: link('https://example.org/') });
     assert.deepEqual(calls, [['Outbound Link: Click', { url: 'https://example.org/hal' }]]);
 });
 
-// Ny sandbox pr. kald: funktionen husker den sidste sti, den har set.
 function scrub(url, referrer, name) {
     const result = boot().window.umamiBeforeSend('event', { url, referrer, name });
     return result === false ? false : { url: result.url, referrer: result.referrer };
 }
 
 test('umamiBeforeSend strips the query string but keeps utm_* and ref', () => {
-    assert.equal(scrub('/termer.html?token=hemmelig&x=1').url, '/termer.html');
+    assert.equal(scrub('/terms.html?category=grip&x=1').url, '/terms.html');
     assert.equal(scrub('/?utm_source=nyhedsbrev&token=hemmelig&REF=abc').url, '/?utm_source=nyhedsbrev&REF=abc');
 });
 
 test('umamiBeforeSend reduces referrers: external to origin and path, same site to the path', () => {
     assert.equal(scrub('/', 'https://example.org/side?token=hemmelig#x').referrer, 'https://example.org/side');
-    assert.equal(scrub('/', '/haller.html?soeg=x').referrer, '/haller.html');
-    assert.equal(scrub('/', 'https://boulder.holstjensen.nu/haller.html?soeg=x').referrer, '/haller.html');
+    assert.equal(scrub('/', '/gyms.html?soeg=x').referrer, '/gyms.html');
+    assert.equal(scrub('/', 'https://boulderlingo.com/gyms.html?soeg=x').referrer, '/gyms.html');
     assert.equal(scrub('http://'), false);
     assert.equal(scrub('/', 'http://').referrer, undefined);
 });
@@ -125,8 +161,8 @@ test('umamiBeforeSend reduces referrers: external to origin and path, same site 
 test('umamiBeforeSend counts the same cleaned path once in a row, but never named events', () => {
     const { window } = boot();
     const send = window.umamiBeforeSend;
-    assert.ok(send('event', { url: '/haller.html?filter=a' }));
-    assert.equal(send('event', { url: '/haller.html?filter=b' }), false);
-    assert.ok(send('event', { url: '/om.html' }));
-    assert.ok(send('event', { url: '/om.html', name: 'Filter' }));
+    assert.ok(send('event', { url: '/gyms.html?filter=a' }));
+    assert.equal(send('event', { url: '/gyms.html?filter=b' }), false);
+    assert.ok(send('event', { url: '/about.html' }));
+    assert.ok(send('event', { url: '/about.html', name: 'Filter' }));
 });

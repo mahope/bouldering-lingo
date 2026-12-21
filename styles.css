@@ -753,6 +753,15 @@ caption { text-align: left; padding: 0.7rem 0.9rem; font-weight: 700; caption-si
 th, td { padding: 0.6rem 0.9rem; text-align: left; border-top: 1px solid var(--border); vertical-align: top; }
 thead th { background: var(--surface-2); border-top: 0; }
 .grade-table td:first-child, .grade-table td:nth-child(2) { font-variant-numeric: tabular-nums; font-weight: 650; }
+.grade-table tr.is-match th, .grade-table tr.is-match td { background: var(--accent-soft); color: var(--accent-text); }
+.grade-converter { margin-top: 2.5rem; }
+.converter-form { display: grid; gap: 0.4rem; max-width: 26rem; margin: 0 0 1.25rem; }
+.converter-form label { font-weight: 600; }
+.converter-form select { min-height: 44px; padding: 0.5rem 0.7rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.converter-result { min-height: 1.5em; font-weight: 600; }
+.daily-term { margin: 2rem 0; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--accent); border-radius: var(--radius-sm); }
+.daily-term h2 { font-size: 1rem; margin: 0 0 0.3rem; color: var(--muted); }
+.daily-term-name { font-size: 1.5rem; font-weight: 750; margin: 0 0 0.3rem; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
 .info-card {
     padding: 1rem 1.15rem;

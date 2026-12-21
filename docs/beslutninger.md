@@ -29,3 +29,9 @@ Tekniske og designmæssige valg truffet undervejs, med begrundelse. Nyeste neder
 
 - **Sitemap-indeks** (`/sitemap.xml`) med én sitemap pr. sprog og type (`/sitemaps/<sprog>-pages|terms|gyms.xml`). `lastmod` sættes kun, hvor vi har en rigtig dato (hal-siderne: datoen landet blev hentet); termer og artikler får ingen opdigtet dato.
 - **Strukturerede data:** `SportsActivityLocation` i `ItemList` på lande- og bysider, `BreadcrumbList` på alle hal-sider, `Dataset` på `/data/`.
+
+## Nye funktioner
+
+- **Dagens term vælges i browseren** ud fra den lokale dato (`daily-term.js`), så den statiske forside ikke skal bygges om hver dag. Indekset er dag × skridt modulo antal termer, med et skridt der er indbyrdes primisk med antallet, så alle termer vises én gang, før nogen gentages. Termerne sorteres efter id, så nye oversættelser ikke flytter rækkefølgen.
+- **Graderingsomregneren har to adskilte tabeller** (boulder: Font/V; ruter: fransk/UIAA/YDS/britisk teknisk). Boulder- og rutegrader omregnes ikke til hinanden. Tabellerne står i HTML'en og virker uden JavaScript; vælgeren fremhæver rækkerne og skriver resultatet i en `role="status"`. Kilde: sammenligningstabellerne i Wikipedia-artiklen "Grade (climbing)". Britisk teknisk grad udelades over 9a, hvor den ikke bruges om hele ruter.
+- **Tysk skalanavn "Fb"** for Fontainebleau-skalaen, som tyske klatrere skriver den.

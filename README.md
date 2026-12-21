@@ -142,6 +142,14 @@ week, box 5 two weeks. Answering a card early never moves it up, so "learned" (b
 on several different days. The quiz feeds the same boxes. Everything is stored under
 `bouldering-lingo-progress-v1` in `localStorage`; nothing leaves the browser.
 
+## Term of the day and grade converter
+
+- The home page shows a term of the day (`daily-term.js`): picked in the browser from the local date, the same for
+  everyone on the same day, and every term comes round once before any repeats. No server, no rebuild.
+- The grades page has a grade converter: two server-rendered tables (boulder: Font and V-scale; routes: French,
+  UIAA, YDS and British technical, from `scripts/lib/grades.mjs`) plus a picker (`grades-page.js`) that shows the
+  rough equivalents and highlights the rows. Boulder and route grades are never converted into each other.
+
 ## Gym data
 
 Gyms worldwide come from two sources, merged by `scripts/lib/world-gyms.mjs` at build time:
@@ -206,6 +214,7 @@ carry values from fixed lists:
 | `Flashcards Done` | `category`, `lang`, `mode` |
 | `Quiz` | `action` (start/complete), `category`, `lang`, `score_band` (0-49/50-79/80-99/100, on complete) |
 | `NearMe` | `result` (found/none/denied), `lang` (never the position) |
+| `Grade` | `category` (boulder/route), `lang` (never the grade) |
 | `Category`, `Filter` | `category` (category id or gym discipline), `lang`, `page` |
 | `Search` | `page`, `lang`, `results` (some/none) – never the search text |
 | `Progress Reset` | `lang` |

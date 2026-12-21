@@ -14,6 +14,7 @@ import {
     ROOT, PAGES, TERM_DIR, GYM_DIR, GEO_DIR, loadData, loadGyms, pageUrl, termUrl, termSlug, abs, esc, asset, fileForUrl,
     hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, slugify, localeCompare
 } from './lib/site.mjs';
+import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
 import { buildWorld, readOsmCache, countryName, geoJson, reportUrl, directionsUrl, MIN_GYMS_FOR_PAGE } from './lib/world-gyms.mjs';
 
 const data = loadData();
@@ -141,15 +142,42 @@ function faqLd(html, url) {
     };
 }
 
+// Grade converter: both tables are server-rendered (they work without JavaScript); grades-page.js adds the picker.
+function gradeConverter(lang) {
+    const x = UI[lang].extras;
+    const table = (kind, caption, scales, rows) => `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="grade-table" id="grades-${kind}">
+            <caption>${esc(caption)}</caption>
+            <thead><tr>${scales.map((s) => `<th scope="col">${esc(x.scales[s])}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map((r, i) => `<tr data-row="${kind}-${i}">${r.map((v, j) => j === 0 ? `<th scope="row">${esc(v)}</th>` : `<td>${esc(v || '–')}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>`;
+    const options = (kind, scales, rows) => scales.map((s, j) => `<optgroup label="${esc(x.scales[s])}">${[...new Set(rows.map((r) => r[j]).filter(Boolean))].map((v) => `<option value="${kind}:${j}:${esc(v)}">${esc(v)} (${esc(x.scales[s])})</option>`).join('')}</optgroup>`).join('');
+    return `
+<section class="grade-converter" id="converter" aria-labelledby="converterHeading">
+    <h2 id="converterHeading">${esc(x.converterHeading)}</h2>
+    <p>${esc(x.converterIntro)}</p>
+    <div class="js-only converter-form">
+        <label for="gradePick">${esc(x.converterLabel)}</label>
+        <select id="gradePick"><option value="">${esc(x.converterChoose)}</option>${options('boulder', BOULDER_SCALES, BOULDER)}${options('route', ROUTE_SCALES, ROUTE)}</select>
+        <p class="converter-result" id="gradeResult" role="status" aria-live="polite"></p>
+    </div>
+    ${table('boulder', x.boulderCaption, BOULDER_SCALES, BOULDER)}
+    ${table('route', x.routeCaption, ROUTE_SCALES, ROUTE)}
+    <p class="muted small">${esc(x.caveat)} ${x.sourceHtml}</p>
+</section>
+`;
+}
+
 function buildFragmentPage(id, lang, ogType = 'article') {
     const { meta, html } = readFragment(id, lang);
     const url = pageUrl(id, lang);
     const ld = [{ '@type': id === 'about' ? 'AboutPage' : 'Article', headline: meta.title, description: meta.description, inLanguage: lang, url: abs(url), author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url }, isPartOf: { '@id': abs('/#website') } }];
     const faq = faqLd(html, url);
     if (faq) ld.push(faq);
+    const extra = id === 'grades' ? gradeConverter(lang) : '';
     out(url, renderPage({
         id, lang, path: url, alternates: alternates(id), title: meta.title, description: meta.description,
-        ogType, jsonLd: ld, active: id, main: `<div class="container">\n${html}</div>`
+        ogType, jsonLd: ld, active: id, main: `<div class="container">\n${html}${extra}</div>`,
+        ...(extra ? { scripts: ['/grades-page.js'], clientData: { ...clientBase(lang), grades: { boulder: { scales: BOULDER_SCALES, rows: BOULDER }, route: { scales: ROUTE_SCALES, rows: ROUTE } }, scaleNames: UI[lang].extras.scales, result: UI[lang].extras.converterResult } } : {})
     }));
 }
 
@@ -206,6 +234,12 @@ function buildHome(lang) {
         </div>
         <p class="keyboard-hint" id="keyboardHint">${esc(ui.client.keyboardHint)}</p>
     </section>
+    <section class="daily-term js-only" id="dailyTerm" aria-labelledby="dailyHeading" hidden>
+        <h2 id="dailyHeading">${esc(ui.extras.dailyHeading)}</h2>
+        <p class="daily-term-name" id="dailyName"></p>
+        <p id="dailyDefinition"></p>
+        <p><a id="dailyLink" href="${pageUrl('terms', lang)}">${esc(ui.extras.dailyMore)}</a></p>
+    </section>
     <section class="progress-panel js-only" id="progressPanel" aria-labelledby="progressHeading">
         <h2 id="progressHeading">${esc(ui.client.progressHeading)}</h2>
         <p class="muted" id="progressSummary">${esc(t(lang, "client.learned", { learned: 0, total: COUNT }))}</p>
@@ -227,7 +261,7 @@ function buildHome(lang) {
             operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
             author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url }
         }],
-        main, scripts: [termDataUrl(lang), '/learn.js', '/app.js'],
+        main, scripts: [termDataUrl(lang), '/learn.js', '/app.js', '/daily-term.js'],
         clientData: { ...clientBase(lang), slugs: slugMap(lang) }
     }));
 }
@@ -851,7 +885,7 @@ function buildManifests() {
 function buildServiceWorker() {
     const staticAssets = [
         '/styles.css', '/page-scripts.js', '/page-extras.js', ...LANGS.map(termDataUrl), '/learn.js', '/app.js', '/quiz.js',
-        '/terms-page.js', '/categories-page.js', '/gyms-page.js', ...Object.values(MAP_ASSETS)
+        '/terms-page.js', '/categories-page.js', '/gyms-page.js', '/grades-page.js', '/daily-term.js', ...Object.values(MAP_ASSETS)
     ].map(asset);
     const images = ['/images/favicon.svg', '/images/favicon-32x32.png', '/images/apple-touch-icon.png', '/images/icon-192.png', '/images/icon-512.png', '/images/mads-profile.webp'];
     const htmlFiles = [...outputs.keys()].filter((f) => f.endsWith('.html'));

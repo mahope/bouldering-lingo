@@ -65,7 +65,7 @@ test('quiz and spaced repetition events only send enum values', () => {
     // The literal objects passed to BL.track in the source may only use known keys and values.
     // `category` holds a category id or a gym discipline, both fixed lists from the data files.
     let checked = 0;
-    for (const file of ['app.js', 'quiz.js', 'terms-page.js', 'gyms-page.js']) {
+    for (const file of ['app.js', 'quiz.js', 'terms-page.js', 'gyms-page.js', 'grades-page.js']) {
         const text = read(file);
         for (const m of text.matchAll(/BL\.track\('([^']+)', \{([^}]*)\}\)/g)) {
             checked++;

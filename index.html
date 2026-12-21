@@ -41,7 +41,7 @@
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
-    <link rel="stylesheet" href="/styles.css?v=1e7e8c4142">
+    <link rel="stylesheet" href="/styles.css?v=ec70cad35d">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://boulderlingo.com/#website","url":"https://boulderlingo.com/","name":"Bouldering Lingo","inLanguage":["en","da","de","fr","es","it","nl","sv"]},{"@type":"WebApplication","name":"Bouldering Lingo","url":"https://boulderlingo.com/","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Mads Holst Jensen","url":"https://mahoje.dk"}}]}</script>
     <script defer src="/page-extras.js?v=b5954c7770"></script>
     <script defer src="https://stats.mahoje.dk/s.js" data-website-id="b8fa3d63-c118-4879-a6fe-437dc6c82614" data-domains="boulderlingo.com,boulder.holstjensen.nu" data-before-send="umamiBeforeSend"></script>
@@ -100,6 +100,12 @@
         </div>
         <p class="keyboard-hint" id="keyboardHint">Keys: Space flips, 1 = not yet, 2 = knew it.</p>
     </section>
+    <section class="daily-term js-only" id="dailyTerm" aria-labelledby="dailyHeading" hidden>
+        <h2 id="dailyHeading">Term of the day</h2>
+        <p class="daily-term-name" id="dailyName"></p>
+        <p id="dailyDefinition"></p>
+        <p><a id="dailyLink" href="/terms.html">Read more</a></p>
+    </section>
     <section class="progress-panel js-only" id="progressPanel" aria-labelledby="progressHeading">
         <h2 id="progressHeading">Your progress</h2>
         <p class="muted" id="progressSummary">0 of 163 learned</p>
@@ -128,5 +134,6 @@
 <script defer src="/terms-data/en.js?v=92cc2e0924"></script>
 <script defer src="/learn.js?v=3e23947fcd"></script>
 <script defer src="/app.js?v=8de84922e1"></script>
+<script defer src="/daily-term.js?v=92db63e55b"></script>
 </body>
 </html>

@@ -1,0 +1,118 @@
+{
+ "country": "SN",
+ "fetched": "2026-12-21T19:18:15.712Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 6,
+ "gyms": [
+  {
+   "id": "osm-n2348042814",
+   "osm": "node/2348042814",
+   "name": "SNE des Mamelles secteur Aquarium/Gwihen",
+   "country": "SN",
+   "city": "Dakar",
+   "lat": 14.720149,
+   "lng": -17.503508,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2348042815",
+   "osm": "node/2348042815",
+   "name": "SNE des Mamelles secteur Gargouille",
+   "country": "SN",
+   "city": "Dakar",
+   "lat": 14.720482,
+   "lng": -17.503764,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2348042816",
+   "osm": "node/2348042816",
+   "name": "SNE des Mamelles secteur Remontée",
+   "country": "SN",
+   "city": "Dakar",
+   "lat": 14.721347,
+   "lng": -17.503892,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2348042817",
+   "osm": "node/2348042817",
+   "name": "SNE des Mamelles secteur baignade",
+   "country": "SN",
+   "city": "Dakar",
+   "lat": 14.718118,
+   "lng": -17.500268,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2348042818",
+   "osm": "node/2348042818",
+   "name": "SNE des Mamelles secteur des chèvres",
+   "country": "SN",
+   "city": "Dakar",
+   "lat": 14.717992,
+   "lng": -17.498578,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3634131023",
+   "osm": "node/3634131023",
+   "name": null,
+   "country": "SN",
+   "city": "Dakar",
+   "lat": 14.721538,
+   "lng": -17.503964,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

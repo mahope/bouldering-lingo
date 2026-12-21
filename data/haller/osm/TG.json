@@ -1,0 +1,84 @@
+{
+ "country": "TG",
+ "fetched": "2026-12-21T19:21:29.631Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 4,
+ "gyms": [
+  {
+   "id": "osm-n2497006444",
+   "osm": "node/2497006444",
+   "name": "Dispositif de Grimpé Lyta",
+   "country": "TG",
+   "city": "Tabligbo",
+   "lat": 6.597839,
+   "lng": 1.498861,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5328279588",
+   "osm": "node/5328279588",
+   "name": null,
+   "country": "TG",
+   "city": "Lomé",
+   "lat": 6.141947,
+   "lng": 1.261765,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5328279589",
+   "osm": "node/5328279589",
+   "name": null,
+   "country": "TG",
+   "city": "Lomé",
+   "lat": 6.141929,
+   "lng": 1.261772,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5328279590",
+   "osm": "node/5328279590",
+   "name": null,
+   "country": "TG",
+   "city": "Lomé",
+   "lat": 6.141915,
+   "lng": 1.261777,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

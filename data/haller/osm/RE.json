@@ -1,0 +1,279 @@
+{
+ "country": "RE",
+ "fetched": "2026-12-21T19:14:49.424Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 15,
+ "gyms": [
+  {
+   "id": "osm-n10862924041",
+   "osm": "node/10862924041",
+   "name": null,
+   "country": "RE",
+   "city": "Cilaos",
+   "lat": -21.130234,
+   "lng": 55.446105,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4975488727",
+   "osm": "node/4975488727",
+   "name": "Gymnase Noé Phalaris",
+   "country": "RE",
+   "city": "Saint-Leu",
+   "lat": -21.15092,
+   "lng": 55.317271,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6920520180",
+   "osm": "node/6920520180",
+   "name": "Basalte Evolution 2",
+   "country": "RE",
+   "city": "Saint-Denis",
+   "lat": -20.899682,
+   "lng": 55.474031,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.basaltevolution.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8643739227",
+   "osm": "node/8643739227",
+   "name": "Basalte Evolution",
+   "country": "RE",
+   "city": "Saint-Pierre",
+   "lat": -21.311622,
+   "lng": 55.45055,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.basaltevolution.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8761665018",
+   "osm": "node/8761665018",
+   "name": null,
+   "country": "RE",
+   "city": "Saint-Paul",
+   "lat": -21.013953,
+   "lng": 55.288654,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8761670075",
+   "osm": "node/8761670075",
+   "name": null,
+   "country": "RE",
+   "city": "Saint-Paul",
+   "lat": -21.012542,
+   "lng": 55.287055,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1023896097",
+   "osm": "way/1023896097",
+   "name": "Gymnase Bédier",
+   "country": "RE",
+   "city": "Saint-André",
+   "lat": -20.956864,
+   "lng": 55.64757,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1077033649",
+   "osm": "way/1077033649",
+   "name": "Site d'escalade de Niagara",
+   "country": "RE",
+   "city": "Sainte-Suzanne",
+   "lat": -20.919839,
+   "lng": 55.603382,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1077033650",
+   "osm": "way/1077033650",
+   "name": "Site d'escalade de La Montagne",
+   "country": "RE",
+   "city": "Saint-Denis",
+   "lat": -20.881625,
+   "lng": 55.434004,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1077033651",
+   "osm": "way/1077033651",
+   "name": "Site d'escalade de La Grande Chaloupe",
+   "country": "RE",
+   "city": "La Possession",
+   "lat": -20.921701,
+   "lng": 55.383797,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1077033652",
+   "osm": "way/1077033652",
+   "name": "Site d'escalade des Gaillards",
+   "country": "RE",
+   "city": "Saint-Paul",
+   "lat": -21.016519,
+   "lng": 55.271862,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1077033653",
+   "osm": "way/1077033653",
+   "name": "Site d'escalade des Lianes",
+   "country": "RE",
+   "city": "Saint-Paul",
+   "lat": -21.017232,
+   "lng": 55.272979,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w147782735",
+   "osm": "way/147782735",
+   "name": null,
+   "country": "RE",
+   "city": "Le Tampon",
+   "lat": -21.258742,
+   "lng": 55.509052,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w76395326",
+   "osm": "way/76395326",
+   "name": "Gymnase Michel Debré",
+   "country": "RE",
+   "city": "Saint-André",
+   "lat": -20.966806,
+   "lng": 55.655235,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w956119876",
+   "osm": "way/956119876",
+   "name": "Gymnase Jean Perrin",
+   "country": "RE",
+   "city": "Saint-André",
+   "lat": -20.962636,
+   "lng": 55.654628,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

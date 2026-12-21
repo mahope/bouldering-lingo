@@ -1,0 +1,849 @@
+{
+  "categories": {
+    "grip": {
+      "name": "Griffe & Griffhaltungen",
+      "description": "Die Formen, an denen du dich hältst und auf denen du stehst, und wie du sie greifst: Leisten, Sloper, Zangen, Löcher und mehr."
+    },
+    "move": {
+      "name": "Züge & Technik",
+      "description": "Fußtechnik, Hooks, Dynos und all die anderen Bewegungen, mit denen du einen Boulder hochkommst."
+    },
+    "body": {
+      "name": "Körperposition",
+      "description": "Wie du deinen Körper an der Wand hältst: Körperspannung, Hüfte, lange Arme und Blockieren."
+    },
+    "wall": {
+      "name": "Wände & Boards",
+      "description": "Platten, Überhänge, Dächer, Kanten und die Trainingsboards, die dir in der Halle begegnen."
+    },
+    "grade": {
+      "name": "Schwierigkeitsgrade",
+      "description": "Wie Schwierigkeit beschrieben wird: V-Skala, Fb-Skala, Farbsysteme und die Begriffe drumherum."
+    },
+    "gear": {
+      "name": "Ausrüstung",
+      "description": "Kletterschuhe, Chalk, Bürsten, Crashpads und Trainingsgeräte."
+    },
+    "general": {
+      "name": "Hallensprache & Kultur",
+      "description": "Durchstieg, Beta, Schlüsselstelle, Flash und der ganze restliche Alltagsjargon in der Boulderhalle."
+    }
+  },
+  "terms": {
+    "hold": {
+      "term": "Griff",
+      "definition": "Alles an der Wand, woran du dich halten oder worauf du stehen kannst – die Formen aus Kunststoff und Holz, die in der Halle an die Wand geschraubt sind. Am Fels übernehmen natürliche Strukturen diese Aufgabe.",
+      "example": "Bei dem hier zählen nur die blauen Griffe."
+    },
+    "foothold": {
+      "term": "Tritt",
+      "definition": "Ein Griff oder eine Stelle, auf die du deine Füße stellst. In der Halle haben die Tritte meist dieselbe Farbe wie die Griffe, außer die Füße sind beim Boulder frei.",
+      "example": "Schau erst nach dem Tritt, bevor du weitergreifst."
+    },
+    "start-hold": {
+      "term": "Startgriff",
+      "definition": "Der markierte Griff oder die markierten Griffe, an denen ein Boulder in der Halle beginnt, meist mit einem Schild oder Tape daneben.",
+      "example": "Beide Hände an den Startgriff und dann hinsetzen."
+    },
+    "top-hold": {
+      "term": "Topgriff",
+      "definition": "Der letzte markierte Griff eines Boulders. Meist musst du ihn mit beiden Händen kontrolliert halten, bevor der Durchstieg zählt.",
+      "example": "Halt den Topgriff kurz mit beiden Händen, bevor du runterspringst."
+    },
+    "jug": {
+      "term": "Henkel",
+      "definition": "Ein großer, tiefer Griff, den du mit der ganzen Hand umfassen kannst – die leichteste Griffart und der perfekte Ort zum Ausruhen. Viele sagen auch Jug.",
+      "example": "Auf halber Höhe ist ein riesiger Henkel. Da kannst du ausschütteln."
+    },
+    "crimp": {
+      "term": "Crimp",
+      "definition": "Eine kleine Leiste, die du mit stark angewinkelten Fingern hältst – auf Deutsch sagt man „aufgestellt“ greifen. Liegt der Daumen über dem Zeigefinger, ist das ein Full Crimp: sehr kräftig, aber belastend für Sehnen und Ringbänder.",
+      "example": "Die Schlüsselstelle sind zwei winzige Crimps. Greif sie halb aufgestellt, wenn es geht."
+    },
+    "half-crimp": {
+      "term": "Halb aufgestellt",
+      "definition": "Eine Griffhaltung, bei der die Finger im Mittelgelenk etwa 90° gebeugt sind und der Daumen nicht mitgreift. Schonender als voll aufgestellt und die Standardhaltung an den meisten Leisten.",
+      "example": "Versuch es halb aufgestellt – deine Finger werden es dir danken."
+    },
+    "open-hand": {
+      "term": "Hängend greifen",
+      "definition": "Greifen mit nur leicht gebeugten Fingern, bei dem Reibung und eine lockere Hand die Arbeit machen. Auch Open Hand genannt. Die schonendste Griffhaltung und die natürliche Wahl an Slopern und runden Leisten.",
+      "example": "Nimm die Schiene hängend und lass den Arm lang."
+    },
+    "sloper": {
+      "term": "Sloper",
+      "definition": "Ein abgerundeter Griff ohne richtige Kante, früher meist Aufleger genannt. Du hältst ihn über die Reibung der ganzen Hand, deshalb sind Körperposition und ein tiefer Schwerpunkt wichtiger als Kraft.",
+      "example": "Bleib tief und halt die Hüfte an der Wand, dann halten die Sloper."
+    },
+    "pinch": {
+      "term": "Zange",
+      "definition": "Ein Griff, den du zwischen Daumen und Fingern zusammendrückst, so wie ein dickes Buch am Buchrücken. Viele sagen auch Pinch.",
+      "example": "Das Volumen in der Mitte ist eine große Zange. Drück richtig zu."
+    },
+    "pocket": {
+      "term": "Loch",
+      "definition": "Ein Griff mit einer Öffnung, in die du einen oder mehrere Finger steckst. Zwei- und Dreifingerlöcher sind häufig; kleine Löcher belasten die Sehnen stark.",
+      "example": "Mittel- und Ringfinger ins Zweifingerloch."
+    },
+    "mono": {
+      "term": "Einfingerloch",
+      "definition": "Ein Loch, in das nur ein Finger passt, oft einfach Mono genannt. Sehr anspruchsvoll und einer der riskantesten Griffe für Fingerverletzungen – lass sie, bis du schon eine Weile kletterst.",
+      "example": "Zieh nicht voll an dem Einfingerloch, solange du nicht aufgewärmt bist."
+    },
+    "undercling": {
+      "term": "Untergriff",
+      "definition": "Ein Griff, der nach unten zeigt und den du von unten mit der Handfläche nach oben hältst. Funktioniert am besten mit hohen Füßen und einem Körper, der sich vom Griff weglehnt.",
+      "example": "Erst die Füße hoch, dann aus dem Untergriff aufstehen."
+    },
+    "sidepull": {
+      "term": "Seitgriff",
+      "definition": "Ein senkrechter Griff, an dem du seitlich ziehst, während Körper und Füße dagegenhalten.",
+      "example": "Lehn dich aus dem Seitgriff raus, dann kommst du an den nächsten Griff."
+    },
+    "gaston": {
+      "term": "Gaston",
+      "definition": "Ein Griff, den du nach außen wegdrückst, Daumen nach unten und Ellbogen raus, als würdest du eine Aufzugstür aufschieben. Benannt nach dem französischen Bergsteiger Gaston Rébuffat.",
+      "example": "Nimm die Leiste als Gaston und drück mit der Schulter nach außen."
+    },
+    "edge": {
+      "term": "Leiste",
+      "definition": "Eine flache Kante an einem Griff oder im Fels, an der du dich halten oder auf der du stehen kannst. Gute Leisten nennt man positiv, sehr kleine heißen oft einfach Crimps.",
+      "example": "Für den rechten Fuß gibt es nur eine winzige Leiste."
+    },
+    "rail": {
+      "term": "Schiene",
+      "definition": "Eine lange, waagrechte Leiste, an der du mit den Händen entlangwandern kannst. Viele sagen auch Rail. Oft griffig und angenehm zu halten.",
+      "example": "Hangel dich an der Schiene entlang bis in die Ecke."
+    },
+    "incut": {
+      "term": "Incut",
+      "definition": "Ein Griff oder eine Leiste, die nach innen geneigt ist, sodass sich die Finger hinter der Kante verhaken. Auch „eingeschnitten“ genannt. Das Gegenteil eines Slopers.",
+      "example": "Sieht klein aus, ist aber incut. Vertrau dem Griff."
+    },
+    "positive": {
+      "term": "Positiv",
+      "definition": "Beschreibt einen Griff, der sich leicht halten lässt, weil die Kante flach oder incut ist. Das Gegenteil ist ein schlechter oder abschüssiger Griff.",
+      "example": "Nach der Schlüsselstelle werden die Griffe positiver."
+    },
+    "wrap": {
+      "term": "Umklammern",
+      "definition": "Einen Griff oder eine Struktur mit der ganzen Hand umschließen, zum Beispiel eine Kante oder einen großen runden Griff. Viele sagen auch Wrap.",
+      "example": "Mit der linken Hand kannst du die ganze Kante umklammern."
+    },
+    "horn": {
+      "term": "Horn",
+      "definition": "Ein Griff oder eine Struktur, die wie ein Horn absteht, sodass du sie mit der Hand umfassen oder mit dem Fuß einhaken kannst.",
+      "example": "Toe Hook hinters Horn und lass die Füße ruhig schwingen."
+    },
+    "volume": {
+      "term": "Volumen",
+      "definition": "Eine große, hohle Form an der Wand – Dreieck, Kiste oder Kuppel –, die du als Griff oder Tritt nutzen kannst und auf die man weitere Griffe schrauben kann.",
+      "example": "Der ganze Boulder ist auf Volumen geschraubt."
+    },
+    "macro": {
+      "term": "Makro",
+      "definition": "Ein sehr großer Griff – größer als ein normaler Griff, aber kleiner als ein Volumen. Das Gegenteil eines Chips.",
+      "example": "Der Start sind zwei dicke Makros. Einfach als Zange nehmen."
+    },
+    "chip": {
+      "term": "Chip",
+      "definition": "Ein winziger Griff, meist als Tritt gedacht und oft mit kleinen Holzschrauben statt mit einer großen Schraube befestigt – daher auch Schraubtritt oder Spax genannt. Typisch für Platten und technische Boulder.",
+      "example": "Auf der Platte gibt es nur Chips für die Füße – da musst du genau antreten."
+    },
+    "feature": {
+      "term": "Struktur",
+      "definition": "Eine Form, die in die Wand selbst eingebaut ist – ein Grat, ein Bauch oder eine Ecke –, im Gegensatz zu aufgeschraubten Griffen. Die Halle sagt dir, ob Strukturen bei einem Boulder erlaubt sind.",
+      "example": "Hier ist Struktur erlaubt, du darfst also die Kante vom Paneel nehmen."
+    },
+    "dyno": {
+      "term": "Dyno",
+      "definition": "Ein dynamischer Sprung, bei dem du die Wand komplett verlässt – beide Hände und oft auch die Füße –, um einen Griff außer Reichweite zu fangen. Manche sagen auch Dynamo.",
+      "example": "Zum Schluss kommt ein großer Dyno an den Henkel."
+    },
+    "double-dyno": {
+      "term": "Double Dyno",
+      "definition": "Ein Dyno, bei dem beide Hände gleichzeitig loslassen und gleichzeitig fangen, oft an zwei verschiedenen Griffen.",
+      "example": "Im Finale gab es einen wilden Double Dyno zwischen zwei Volumen."
+    },
+    "deadpoint": {
+      "term": "Deadpoint",
+      "definition": "Ein kontrollierter dynamischer Zug, bei dem du den nächsten Griff am höchsten Punkt der Bewegung greifst – am „toten Punkt“, an dem du kurz schwerelos bist. Anders als beim Dyno bleibt mindestens eine Hand oder ein Fuß an der Wand. Oft auch Schnapper genannt.",
+      "example": "Timing beim Deadpoint: Greif zu, wenn du nicht mehr steigst."
+    },
+    "paddle-dyno": {
+      "term": "Paddle Dyno",
+      "definition": "Ein Wettkampfzug, bei dem du springst und mehrere Griffe nacheinander antippst, Hand für Hand, bevor du den letzten festhältst.",
+      "example": "Im Halbfinale gab es einen Paddle Dyno über drei Griffe."
+    },
+    "run-and-jump": {
+      "term": "Run and Jump",
+      "definition": "Ein Wettkampfstart, bei dem du über den Boden oder ein Volumen Anlauf nimmst und an die Wand springst.",
+      "example": "Der neue Wettkampfboulder startet mit einem Run and Jump."
+    },
+    "static": {
+      "term": "Statisch",
+      "definition": "Langsam und kontrolliert klettern, mit drei Kontaktpunkten an der Wand – das Gegenteil von dynamisch. Gutes statisches Klettern spart Kraft.",
+      "example": "Geht das statisch, oder musst du springen?"
+    },
+    "mantle": {
+      "term": "Mantle",
+      "definition": "Auf einer Kante oder dem Blockende nach unten drücken, um den Körper hoch und darüber zu bringen, wie beim Rausklettern aus dem Schwimmbecken. Auf Deutsch auch Aufstützen genannt.",
+      "example": "Der Ausstieg ist ein unangenehmer Mantle."
+    },
+    "heel-hook": {
+      "term": "Heel Hook",
+      "definition": "Die Ferse auf einen Griff setzen und mit dem hinteren Oberschenkel ziehen, um die Arme zu entlasten. Sehr effektiv in Überhängen und an Kanten. Wird oft zu „hooken“ eingedeutscht.",
+      "example": "Heel Hook aufs Volumen und zieh dich ran."
+    },
+    "toe-hook": {
+      "term": "Toe Hook",
+      "definition": "Die Oberseite der Zehen hinter einen Griff oder eine Kante haken und ziehen, oft damit der Körper in steilen Wänden nicht rausschwingt.",
+      "example": "Da gibt es einen versteckten Toe Hook, mit dem die Schlüsselstelle viel leichter wird."
+    },
+    "bicycle": {
+      "term": "Fahrrad",
+      "definition": "Ein Fuß drückt von oben auf einen Griff, während der andere ihn von unten per Toe Hook hält, sodass der Griff zwischen den Füßen eingeklemmt ist. International heißt das Bicycle.",
+      "example": "Mach am Volumen ein Fahrrad, dann wird der nächste Zug viel leichter."
+    },
+    "drop-knee": {
+      "term": "Ägypter",
+      "definition": "Ein Knie nach innen und unten drehen, sodass die Hüfte sich zur Wand eindreht. Das bringt Reichweite und entlastet die Arme. Viele sagen auch Drop Knee.",
+      "example": "Mach rechts einen Ägypter, dann kommst du locker hin."
+    },
+    "flag": {
+      "term": "Flaggen",
+      "definition": "Ein Bein zur Seite ausstrecken, ohne auf etwas zu stehen, um das Gleichgewicht zu halten und das Rausdrehen zu verhindern.",
+      "example": "Flagg mit dem linken Bein, sonst geht die Tür auf."
+    },
+    "backstep": {
+      "term": "Eindrehen",
+      "definition": "Mit der Außenkante des Schuhs antreten und die Hüfte seitlich zur Wand drehen. Das bringt in steilen Wänden zusätzliche Reichweite. Auch Backstep genannt.",
+      "example": "Dreh auf dem Tritt ein, dann kommst du an den Sloper."
+    },
+    "barn-door": {
+      "term": "Offene Tür",
+      "definition": "Wenn dein Körper wie eine aufschwingende Tür von der Wand wegdreht, meist weil Hände und Füße auf einer Linie sind. Man sagt dann: „Die Tür geht auf.“ Auf Englisch heißt das Barn Door.",
+      "example": "An der Schlüsselstelle ist mir dreimal die Tür aufgegangen."
+    },
+    "campus": {
+      "term": "Campusen",
+      "definition": "Nur mit den Händen klettern, ohne die Füße an der Wand.",
+      "example": "Er hat den ganzen Boulder campust, nur um anzugeben."
+    },
+    "smear": {
+      "term": "Reibungstritt",
+      "definition": "Die Schuhsohle flach gegen die Wand drücken, wo es keinen richtigen Tritt gibt, und sich auf die Reibung verlassen. Viele sagen auch Smearen oder „auf Reibung stehen“.",
+      "example": "Hier gibt es keine Tritte – du musst einfach auf Reibung stehen."
+    },
+    "edging": {
+      "term": "Kantentechnik",
+      "definition": "Präzise mit der Innen- oder Außenkante des Schuhs auf einer kleinen Leiste antreten.",
+      "example": "Tritt den Chip mit der Innenkante am großen Zeh an."
+    },
+    "match": {
+      "term": "Zusammengreifen",
+      "definition": "Beide Hände – oder beide Füße – auf denselben Griff bringen. In der Halle hört man auch oft „matchen“ oder „nachsetzen“.",
+      "example": "Greif am Henkel zusammen und ruh dich vor der Schlüsselstelle aus."
+    },
+    "hand-foot-match": {
+      "term": "Hand-Fuß-Match",
+      "definition": "Den Fuß auf denselben Griff setzen, an dem schon die Hand ist, meist um hochzukommen, wenn es keinen anderen Tritt gibt.",
+      "example": "Hand-Fuß-Match am Henkel und dann drüberdrücken."
+    },
+    "foot-swap": {
+      "term": "Umsteigen",
+      "definition": "Auf einem Tritt den Fuß wechseln, ohne abzusteigen, zum Beispiel indem ein Fuß rausgleitet, während der andere reinkommt.",
+      "example": "Steig auf der Leiste um und dann flaggen."
+    },
+    "high-step": {
+      "term": "Hoch antreten",
+      "definition": "Einen Fuß sehr hoch setzen, oft etwa auf Hüfthöhe, damit der nächste Zug kürzer wird. Auch High Step genannt.",
+      "example": "Tritt hoch aufs Volumen an und steh dann auf."
+    },
+    "rockover": {
+      "term": "Rockover",
+      "definition": "Das ganze Gewicht über einen hohen Fuß verlagern und darauf hochdrücken, sodass die Hüfte über den Fuß kippt.",
+      "example": "Mach einen Rockover über den rechten Fuß und drück dich zur Leiste hoch."
+    },
+    "cross-through": {
+      "term": "Überkreuzen",
+      "definition": "Vor dem Körper vorbeigreifen, sodass eine Hand auf dem Weg zum nächsten Griff an der anderen vorbeigeht, statt zusammenzugreifen.",
+      "example": "Überkreuz zum Seitgriff, statt zusammenzugreifen."
+    },
+    "rose-move": {
+      "term": "Rose Move",
+      "definition": "Ein schweres Überkreuzen, bei dem eine Hand unter dem anderen Arm hindurch zu einem Griff weit auf der anderen Seite greift, sodass sich der Körper verdreht.",
+      "example": "Durch kommst du nur mit einem Rose Move zum linken Seitgriff."
+    },
+    "bump": {
+      "term": "Bump",
+      "definition": "Dieselbe Hand zweimal hintereinander bewegen – erst an einen Zwischengriff, dann weiter zum nächsten Griff. Manche sagen auch „nachschnappen“.",
+      "example": "Mach mit rechts einen Bump an die bessere Leiste."
+    },
+    "palming": {
+      "term": "Palming",
+      "definition": "Mit der flachen Hand gegen die Wand oder eine Struktur drücken, statt zu greifen. Häufig in Platten und Verschneidungen. Auch „mit der Handfläche stützen“ genannt.",
+      "example": "Keine Griffe mehr – stütz dich mit der flachen Hand aufs Volumen und steig hoch."
+    },
+    "stemming": {
+      "term": "Spreizen",
+      "definition": "Mit den Füßen, manchmal auch mit den Händen, nach außen gegen zwei gegenüberliegende Wände drücken, zum Beispiel in einer Verschneidung.",
+      "example": "Spreiz zwischen den beiden Volumen und gönn deinen Armen eine Pause."
+    },
+    "layback": {
+      "term": "Piazen",
+      "definition": "Seitlich an einer Kante oder einem Riss ziehen und gleichzeitig mit den Füßen in die Gegenrichtung gegen die Wand drücken, sodass du dich vom Griff weglehnst. Benannt nach dem Südtiroler Kletterer Tita Piaz; auf Englisch Layback.",
+      "example": "Piaz die Kante hoch – lehn dich raus und lauf mit den Füßen mit."
+    },
+    "cut-loose": {
+      "term": "Cut Loose",
+      "definition": "Wenn deine Füße von der Wand kommen und du nur noch an den Armen schwingst – aus Versehen oder bei steilen Zügen auch mit Absicht. Man sagt auch: „Die Füße kommen.“",
+      "example": "Halt den Rumpf fest, sonst kommen dir die Füße."
+    },
+    "figure-four": {
+      "term": "Figure Four",
+      "definition": "Ein ungewöhnlicher Zug, bei dem du an einem Arm hängst und das gegenüberliegende Bein über diesen Arm legst, um höher zu kommen. Auf Deutsch manchmal „Vierer“. An modernen Bouldern selten.",
+      "example": "Im Finale hat sie eine Figure Four ausgepackt."
+    },
+    "bat-hang": {
+      "term": "Fledermaus",
+      "definition": "Kopfüber nur an beiden Füßen in Toe Hooks hängen, ohne Hände, wie eine Fledermaus. Auf Englisch Bat Hang. Vor allem eine Rastposition oder ein Partytrick im Dach.",
+      "example": "Mitten im Dach kannst du als Fledermaus abhängen."
+    },
+    "kneebar": {
+      "term": "Knieklemmer",
+      "definition": "Knie und Fuß zwischen zwei Strukturen oder zwischen Griff und Wand verklemmen, sodass das Bein fest sitzt. Auf Englisch Kneebar. Oft eine Rast ganz ohne Hände.",
+      "example": "Kurz vor dem Top gibt es einen Knieklemmer, da kannst du beide Hände loslassen."
+    },
+    "jam": {
+      "term": "Klemmen",
+      "definition": "Hand, Faust oder Fuß in einen Riss stecken, sodass er durch Aufspreizen oder Verdrehen hält. Die Grundtechnik beim Rissklettern; je nach Körperteil spricht man von Handklemmer, Faustklemmer oder Fußklemmer.",
+      "example": "Schieb die Hand in den Riss und mach sie hohl, dann klemmt sie."
+    },
+    "spotting": {
+      "term": "Spotten",
+      "definition": "Hinter einer Kletterin oder einem Kletterer stehen, die Hände oben, bereit, den Sturz auf die Matte zu lenken. Du schützt Kopf und Rücken – du fängst die Person nicht auf.",
+      "example": "Kannst du mich am Highball spotten?"
+    },
+    "sit-start": {
+      "term": "Sitzstart",
+      "definition": "Einen Boulder sitzend auf der Matte beginnen, wodurch unten Züge dazukommen. Auch SDS (sit-down start) oder auf Französisch „assis“.",
+      "example": "Das ist ein Sitzstart – der Hintern verlässt die Matte als Letztes."
+    },
+    "stand-start": {
+      "term": "Stehstart",
+      "definition": "Einen Boulder im Stehen beginnen – so starten die meisten Boulder in der Halle.",
+      "example": "Mit Stehstart ist es 6A, mit Sitzstart 6C."
+    },
+    "tension": {
+      "term": "Körperspannung",
+      "definition": "Den ganzen Körper von den Fingern bis zu den Zehen fest halten, damit die Füße an der Wand bleiben, vor allem im Überhang.",
+      "example": "Halt die Körperspannung, sonst kommen die Füße."
+    },
+    "compression": {
+      "term": "Kompression",
+      "definition": "Zwischen zwei Griffen oder Strukturen auf gegenüberliegenden Seiten nach innen drücken, mit Armen, Schultern und Rumpf. Man sagt auch „auf Kompression klettern“ oder einfach „Druck machen“.",
+      "example": "Die Kante ist reine Kompression. Drück mit allem, was du hast."
+    },
+    "body-position": {
+      "term": "Körperposition",
+      "definition": "Wo dein Körper im Verhältnis zu den Griffen und zur Wand ist. Kleine Änderungen – Hüfte rein, Hüfte eingedreht, tiefer stehen – bringen oft mehr als Kraft.",
+      "example": "Dass du den Sloper nicht halten kannst, liegt an deiner Körperposition."
+    },
+    "hips-in": {
+      "term": "Hüfte an die Wand",
+      "definition": "Die Hüfte nah an der Wand halten, damit dein Gewicht über den Füßen liegt und die Arme weniger arbeiten müssen.",
+      "example": "Hüfte an die Wand – du hängst viel zu weit draußen."
+    },
+    "straight-arms": {
+      "term": "Lange Arme",
+      "definition": "An gestreckten Armen hängen, damit das Skelett die Last trägt und du die Kraft für die Züge sparst, die gebeugte Arme brauchen. „Lange Arme!“ ist wohl der häufigste Tipp in jeder Boulderhalle.",
+      "example": "Zwischen den schweren Zügen mit langen Armen ausruhen."
+    },
+    "lock-off": {
+      "term": "Blockieren",
+      "definition": "Den Körper mit einem gebeugten, fest gehaltenen Arm ruhig halten, während die andere Hand zum nächsten Griff greift. Auf Englisch Lock-off.",
+      "example": "An der Schlüsselstelle musst du rechts hart blockieren."
+    },
+    "twist-lock": {
+      "term": "Twist Lock",
+      "definition": "Blockieren mit eingedrehtem Körper: Du drehst die Seite zur Wand, sodass die Schulter des blockierenden Arms nah an der Wand bleibt und der andere Arm weiter reicht.",
+      "example": "Mit einem Twist Lock kommst du an die weite Leiste."
+    },
+    "core": {
+      "term": "Rumpf",
+      "definition": "Die Muskeln rund um Bauch, Rücken und Hüfte, die den Körper unter Spannung und die Füße an der Wand halten, vor allem in steilen Wänden. In der Halle sagt man oft einfach Core.",
+      "example": "Trainier den Rumpf, wenn du steiler klettern willst."
+    },
+    "center-of-gravity": {
+      "term": "Körperschwerpunkt",
+      "definition": "Der Punkt, um den sich das Gewicht deines Körpers verteilt, ungefähr auf Hüfthöhe. Bringst du ihn über die Füße, fühlst du dich an der Wand leichter.",
+      "example": "Bring den Körperschwerpunkt über den linken Fuß, bevor du weitergreifst."
+    },
+    "opposition": {
+      "term": "Gegendruck",
+      "definition": "In entgegengesetzte Richtungen drücken oder ziehen – mit beiden Händen oder mit Hand und Fuß –, sodass dich die Kräfte an der Wand halten.",
+      "example": "Zieh am Seitgriff und drück mit dem Fuß dagegen – alles Gegendruck."
+    },
+    "three-points": {
+      "term": "Drei-Punkt-Regel",
+      "definition": "Drei deiner vier Gliedmaßen bleiben an der Wand, während sich die vierte bewegt. Die Grundlage für ruhiges, statisches Klettern.",
+      "example": "Denk an die Drei-Punkt-Regel und beweg immer nur einen Arm oder ein Bein."
+    },
+    "silent-feet": {
+      "term": "Leise Füße",
+      "definition": "Eine Übung, bei der du deine Füße so präzise setzt, dass man nichts hört. Auf Englisch Silent Feet. Ideal für die Fußtechnik.",
+      "example": "Wärm dich mit leisen Füßen auf – kein Getrampel."
+    },
+    "reading": {
+      "term": "Boulder lesen",
+      "definition": "Einen Boulder vom Boden aus anschauen und die Zugfolge planen, bevor du einsteigst.",
+      "example": "Nimm dir eine Minute zum Lesen – das spart Versuche."
+    },
+    "ape-index": {
+      "term": "Ape-Index",
+      "definition": "Deine Armspannweite minus deine Körpergröße. Ein positiver Ape-Index bedeutet, dass deine Spannweite größer ist als du selbst.",
+      "example": "Mit plus fünf Zentimetern Ape-Index liegen ihm die weiten Züge."
+    },
+    "slab": {
+      "term": "Platte",
+      "definition": "Eine Wand, die nach hinten geneigt und flacher als senkrecht ist. In der Platte geht es um Gleichgewicht, präzise Füße und Vertrauen in die Reibung der Schuhe statt um Kraft.",
+      "example": "Platte ist reine Kopfsache. Vertrau deinen Füßen."
+    },
+    "vertical": {
+      "term": "Senkrechte Wand",
+      "definition": "Eine Wand mit 90 Grad, also genau senkrecht. Auch hier leisten die Füße den Großteil der Arbeit.",
+      "example": "An der senkrechten Wand kannst du nicht nur ziehen – steh auf deinen Füßen."
+    },
+    "overhang": {
+      "term": "Überhang",
+      "definition": "Eine Wand, die steiler als senkrecht ist und über dich hinausragt. Je steiler, desto mehr Kraft, Körperspannung und gute Füße brauchst du.",
+      "example": "Der 45-Grad-Überhang hat mich fertiggemacht."
+    },
+    "roof": {
+      "term": "Dach",
+      "definition": "Ein Wandabschnitt, der waagrecht oder fast waagrecht ist und an dessen Unterseite du kletterst. Hart für Rumpf und Arme.",
+      "example": "Das Dach ist brutal – keine einzige Rast."
+    },
+    "lip": {
+      "term": "Dachkante",
+      "definition": "Die Kante, an der ein Dach oder Überhang endet und die Wand darüber beginnt. Über die Dachkante zu kommen, ist oft die Schlüsselstelle.",
+      "example": "Geh über die Dachkante und drück dich hoch."
+    },
+    "bulge": {
+      "term": "Bauch",
+      "definition": "Ein gewölbter Abschnitt, an dem die Wand ihren Winkel ändert, oft von senkrecht zu überhängend. Darüber zu kommen ist meist das Schwierigste.",
+      "example": "Halt die Füße hoch, dann kommst du über den Bauch."
+    },
+    "arete": {
+      "term": "Kante",
+      "definition": "Eine vorspringende Außenecke der Wand, die du halten, umklammern oder hochklettern kannst. Auch Arête genannt. Check in der Halle, ob die Kante beim Boulder erlaubt ist.",
+      "example": "Die Kante darfst du nehmen, aber nicht die Griffe auf der anderen Seite."
+    },
+    "dihedral": {
+      "term": "Verschneidung",
+      "definition": "Eine Innenecke, in der zwei Wände aufeinandertreffen, wie ein aufgeschlagenes Buch. Perfekt zum Spreizen. Auf Englisch Dihedral oder Corner, auf Französisch Dièdre.",
+      "example": "Spreiz die Verschneidung hoch und schüttel aus."
+    },
+    "prow": {
+      "term": "Bug",
+      "definition": "Ein Wandabschnitt, der spitz hervorsteht wie der Bug eines Schiffs, sodass du links, rechts oder auf beiden Seiten gleichzeitig klettern kannst. Auf Englisch Prow.",
+      "example": "Am großen Bug sind neue Boulder geschraubt."
+    },
+    "cave": {
+      "term": "Höhle",
+      "definition": "Ein sehr steiler, ausgehöhlter Teil der Wand, oft mit Dach. Verlangt Kraft und Körperspannung.",
+      "example": "Die Höhle ist durchgehend steil – da brauchst du Rumpf."
+    },
+    "crack": {
+      "term": "Riss",
+      "definition": "Ein Spalt im Fels oder in der Wand, den du kletterst, indem du Hände, Finger und Füße darin verklemmst.",
+      "example": "Der Riss ist zu breit für Handklemmer – probier es mit der Faust."
+    },
+    "spray-wall": {
+      "term": "Spraywall",
+      "definition": "Eine Trainingswand voller Griffe in allen Winkeln, an der sich die Kletterer ihre Boulder selbst ausdenken.",
+      "example": "An der Spraywall kannst du gezielt einzelne Züge trainieren."
+    },
+    "moonboard": {
+      "term": "MoonBoard",
+      "definition": "Ein standardisiertes Trainingsboard mit denselben Griffen an denselben Positionen auf der ganzen Welt, meist mit 40 Grad Neigung. Die Boulder werden per App geteilt und mit LEDs angezeigt.",
+      "example": "Mit den Benchmarks am MoonBoard verfolge ich meinen Fortschritt."
+    },
+    "kilter-board": {
+      "term": "Kilter Board",
+      "definition": "Ein verstellbares LED-Trainingsboard mit festem Griffbild und Bouldern in einer App. Der Winkel lässt sich ändern, typischerweise von senkrecht bis 70 Grad.",
+      "example": "Stell das Kilter auf 40 – heute will ich Maximalkraft trainieren."
+    },
+    "tension-board": {
+      "term": "Tension Board",
+      "definition": "Ein LED-Trainingsboard mit Holzgriffen und festem Griffbild, bekannt dafür, Körperspannung und präzise Fußarbeit zu belohnen.",
+      "example": "Sessions am Tension Board sind brutal für den Rumpf."
+    },
+    "system-board": {
+      "term": "Systemwand",
+      "definition": "Eine symmetrische Trainingswand mit gleichen Griffen auf beiden Seiten, um bestimmte Griffarten und Bewegungen mit beiden Armen gleichmäßig zu trainieren. Auch Systemboard genannt.",
+      "example": "Nutz die Systemwand, um an deinen schwachen Crimps zu arbeiten."
+    },
+    "woodie": {
+      "term": "Heimwand",
+      "definition": "Eine selbstgebaute Kletterwand aus Holz, oft in der Garage oder im Keller, meist steil und voller Griffe. Auf Englisch Woodie.",
+      "example": "Im Lockdown habe ich mir in der Garage eine Heimwand gebaut."
+    },
+    "kickboard": {
+      "term": "Kickboard",
+      "definition": "Der Streifen ganz unten an einem Trainingsboard oder einer Wand mit kleinen Tritten, auf die du zum Start die Füße stellst.",
+      "example": "Füße zum Start aufs Kickboard."
+    },
+    "competition-wall": {
+      "term": "Wettkampfwand",
+      "definition": "Eine Wand für Boulderwettkämpfe, meist mit großen Volumen, unterschiedlichen Winkeln und Platz für Sprünge und Koordinationszüge.",
+      "example": "An der Wettkampfwand hängen riesige 3D-Volumen."
+    },
+    "grade": {
+      "term": "Schwierigkeitsgrad",
+      "definition": "Eine Zahl oder ein Buchstabe, der angibt, wie schwer ein Boulder oder eine Route ist. Grade sind Einschätzungen, die auf Konsens beruhen, deshalb weichen sie zwischen Hallen und Gebieten ab.",
+      "example": "Welcher Schwierigkeitsgrad ist der Blaue?"
+    },
+    "v-scale": {
+      "term": "V-Skala",
+      "definition": "Die Boulderskala aus Hueco Tanks in Texas, benannt nach John „Vermin“ Sherman. Sie reicht von VB (basic) und V0 bis V17 und wird vor allem in Nordamerika verwendet.",
+      "example": "Ich arbeite an meinem ersten V6."
+    },
+    "font-scale": {
+      "term": "Fb-Skala",
+      "definition": "Die Boulderskala aus Fontainebleau in Frankreich, geschrieben mit Zahlen, Buchstaben und Pluszeichen (6A, 6B+, 7C), oft Font- oder Fb-Skala genannt. Standard in Europa und großen Teilen der Welt; die schwersten Boulder sind 9A.",
+      "example": "Das ist 7A nach Fb-Skala."
+    },
+    "color-grade": {
+      "term": "Farbskala",
+      "definition": "Ein System in der Halle, bei dem die Farbe der Griffe oder des Schilds einen Schwierigkeitsbereich angibt statt eines genauen Grads. Jede Halle hat ihre eigene Farbskala.",
+      "example": "Schau auf die Tafel der Halle – Gelb hier kann woanders Blau sein."
+    },
+    "french-grade": {
+      "term": "Französische Skala",
+      "definition": "Die Skala für Sportkletterrouten mit Seil in Europa, geschrieben in Kleinbuchstaben (6a, 7b+). Nicht mit der Fb-Skala für Boulder verwechseln, die Großbuchstaben nutzt. In Deutschland und Österreich ist für Routen auch die UIAA-Skala (zum Beispiel 7+) verbreitet.",
+      "example": "Die Route ist 6b, aber der Boulder daneben ist 6B."
+    },
+    "yds": {
+      "term": "YDS",
+      "definition": "Das Yosemite Decimal System für Seilrouten in Nordamerika, geschrieben 5.10a, 5.12c und so weiter. Boulder werden dort stattdessen nach V-Skala bewertet.",
+      "example": "5.12a ist ungefähr eine französische 7a+."
+    },
+    "soft": {
+      "term": "Soft",
+      "definition": "Wenn sich ein Boulder leichter anfühlt als sein Grad. Man sagt auch, er ist „großzügig bewertet“.",
+      "example": "Die 6B ist soft – fühlt sich eher wie 6A an."
+    },
+    "sandbagged": {
+      "term": "Sandbag",
+      "definition": "Ein Boulder, der schwerer ist, als der Grad vermuten lässt – also unterbewertet, das Gegenteil von soft. Alte Klassikergebiete sind dafür berüchtigt.",
+      "example": "Der V4 ist ein Sandbag. Das ist locker ein V5."
+    },
+    "stiff": {
+      "term": "Knackig",
+      "definition": "Streng bewertet – schwerer, als man für den Grad erwarten würde. Ähnlich wie ein Sandbag, aber meist milder.",
+      "example": "Die alten Klassiker in Fontainebleau sind bekannt knackig bewertet."
+    },
+    "benchmark": {
+      "term": "Benchmark",
+      "definition": "Ein Boulder, über dessen Grad sich die meisten einig sind und der als Referenz für ein Gebiet, ein Board oder dein eigenes Niveau dient.",
+      "example": "Mach die Benchmarks am MoonBoard, um dein Niveau zu checken."
+    },
+    "downgrade": {
+      "term": "Abwerten",
+      "definition": "Finden, dass ein Boulder einen niedrigeren Grad verdient, oder wenn der Grad gesenkt wird, nachdem mehr Leute ihn geklettert sind. Auch Downgrade genannt.",
+      "example": "Alle werten ihn ab, aber ich fand ihn schwer."
+    },
+    "upgrade": {
+      "term": "Aufwerten",
+      "definition": "Finden, dass ein Boulder einen höheren Grad verdient, zum Beispiel nachdem ein Griff ausgebrochen ist. Auch Upgrade genannt.",
+      "example": "Ein Griff ist ausgebrochen, deshalb wurde er aufgewertet."
+    },
+    "chalk": {
+      "term": "Chalk",
+      "definition": "Magnesiumcarbonat-Pulver, das den Schweiß an den Händen trocknet und für besseren Grip sorgt. Ältere Kletterer sagen oft Magnesia oder kurz Mag. Gibt es lose, im Chalkball oder als Liquid Chalk.",
+      "example": "Ich brauch mehr Chalk – meine Hände schwitzen."
+    },
+    "chalk-bag": {
+      "term": "Chalkbag",
+      "definition": "Ein kleiner Beutel für Chalk, den du am Gurt trägst oder an die Wand stellst. Eine größere Version für den Boden heißt Chalk Bucket oder Boulderbag.",
+      "example": "Kannst du mir mal den Chalkbag geben?"
+    },
+    "liquid-chalk": {
+      "term": "Liquid Chalk",
+      "definition": "Chalk mit Alkohol vermischt, den du auf die Hände reibst und trocknen lässt. Auch Flüssigchalk genannt. Hält länger, und viele Hallen mögen es, weil es weniger staubt.",
+      "example": "Erst Liquid Chalk, dann ein bisschen loses Chalk drüber."
+    },
+    "chalk-ball": {
+      "term": "Chalkball",
+      "definition": "Chalk in einem durchlässigen Stoffsäckchen, das deutlich weniger staubt. Manche Hallen erlauben nur Chalkballs oder Liquid Chalk.",
+      "example": "In dieser Halle sind nur Chalkballs erlaubt."
+    },
+    "brush": {
+      "term": "Bürste",
+      "definition": "Eine harte Bürste, mit der du Chalk und Hautfett von den Griffen entfernst, damit sie wieder besser halten. Nach deinem Versuch die Griffe abzubürsten, gehört zum guten Ton.",
+      "example": "Bürste mal die Crimps ab – die sind total speckig."
+    },
+    "climbing-shoes": {
+      "term": "Kletterschuhe",
+      "definition": "Eng sitzende Schuhe mit haftender Gummisohle. Flache, bequeme Schuhe passen für Anfänger; stark vorgespannte, aggressive Schuhe für steile Wände.",
+      "example": "Meine aggressiven Schuhe sind im Überhang am besten."
+    },
+    "downturned": {
+      "term": "Downturned",
+      "definition": "Beschreibt einen Kletterschuh, dessen Spitze wie eine Kralle nach unten gebogen ist, auf Deutsch auch „stark vorgespannt“. Hilft im Überhang und bei Toe Hooks, ist für Anfänger aber weniger bequem.",
+      "example": "Mit Downturned-Schuhen kannst du die Minitritte im Überhang überhaupt erst nutzen."
+    },
+    "resole": {
+      "term": "Neubesohlung",
+      "definition": "Das abgenutzte Gummi an den Kletterschuhen ersetzen lassen, statt neue zu kaufen. Mach das, bevor das Gummi bis auf den Randgummi durchgelaufen ist.",
+      "example": "Bring sie zur Neubesohlung, bevor das Loch noch größer wird."
+    },
+    "crash-pad": {
+      "term": "Crashpad",
+      "definition": "Eine dicke, klappbare Schaumstoffmatte, die du wie einen Rucksack trägst und draußen unter den Block legst, um darauf zu landen. Oft kurz Pad genannt.",
+      "example": "Für den Highball brauchen wir mindestens drei Pads."
+    },
+    "mats": {
+      "term": "Matten",
+      "definition": "Der dicke, gepolsterte Boden in der Boulderhalle, auf dem du landest. Auch Weichboden genannt. Setz dich nie unter jemanden, der gerade klettert, und lauf dort nicht durch.",
+      "example": "Setz dich nicht auf die Matten unter jemandem, der klettert."
+    },
+    "tape": {
+      "term": "Tape",
+      "definition": "Fingertape, das die Haut schützt, schmerzende Finger stützt oder Wunden abdeckt. In der Halle markieren Tapestreifen neben Griffen außerdem Starts und Boulder.",
+      "example": "Tape die aufgerissene Fingerkuppe, bevor du es noch mal probierst."
+    },
+    "knee-pad": {
+      "term": "Kneepad",
+      "definition": "Ein Polster mit Haftgummi, das du am Oberschenkel direkt über dem Knie trägst, damit Knieklemmer besser halten und weniger wehtun.",
+      "example": "Zieh dein Kneepad an für den Knieklemmer."
+    },
+    "hangboard": {
+      "term": "Fingerboard",
+      "definition": "Ein Brett mit Leisten und Löchern, an dem du hängst, um Fingerkraft zu trainieren. Auf Englisch oft Hangboard. Lass es, bis du schon eine Weile kletterst.",
+      "example": "Zehn Sekunden hängen am Fingerboard, zweimal die Woche."
+    },
+    "campus-board": {
+      "term": "Campusboard",
+      "definition": "Ein überhängendes Brett mit Holzleisten, an dem du ohne Füße kletterst, um Maximalkraft und Schnellkraft zu trainieren. Hart für die Finger und nur für erfahrene Kletterer gedacht.",
+      "example": "Die Leisten am Campusboard machen deine Finger fertig – wärm dich gut auf."
+    },
+    "bouldering": {
+      "term": "Bouldern",
+      "definition": "Klettern an kurzen Bouldern in Absprunghöhe, ohne Seil und Gurt, mit Matten oder Crashpads zum Landen.",
+      "example": "Bouldern ist der einfachste Einstieg ins Klettern."
+    },
+    "problem": {
+      "term": "Boulder",
+      "definition": "Eine „Route“ beim Bouldern. Im Englischen heißt sie Problem, weil man sie wie ein Rätsel löst; auf Deutsch sagt man meist einfach der Boulder, manchmal auch Problem.",
+      "example": "Im Überhang sind neue Boulder geschraubt."
+    },
+    "send": {
+      "term": "Durchstieg",
+      "definition": "Einen Boulder oder eine Route von Anfang bis Ende schaffen, ohne zu fallen oder abzusteigen. In der Halle hört man auch oft „getoppt“ oder einfach Send.",
+      "example": "Heute endlich der Durchstieg von meinem Projekt!"
+    },
+    "flash": {
+      "term": "Flash",
+      "definition": "Einen Boulder im ersten Versuch schaffen, aber mit Beta – du hast vielleicht anderen zugeschaut oder dir erklären lassen, wie es geht.",
+      "example": "Starker Flash – der ist echt schwer."
+    },
+    "onsight": {
+      "term": "Onsight",
+      "definition": "Im ersten Versuch schaffen, ganz ohne Beta – du hast niemanden klettern sehen und dir nichts erklären lassen. Wird vor allem beim Seilklettern verwendet.",
+      "example": "Ein Onsight ist schwerer als ein Flash – keine Beta erlaubt."
+    },
+    "redpoint": {
+      "term": "Rotpunkt",
+      "definition": "Eine Route oder einen Boulder schaffen, nachdem du sie in früheren Versuchen geübt hast. Der Begriff stammt aus Franken: Kurt Albert malte einen roten Punkt an den Einstieg frei gekletterter Routen. Die meisten schweren Durchstiege sind Rotpunkt-Begehungen.",
+      "example": "Nach zwanzig Versuchen hab ich ihn rotpunkt geklettert."
+    },
+    "beta": {
+      "term": "Beta",
+      "definition": "Infos dazu, wie man einen Boulder klettert: die Zugfolge, welche Griffe man nimmt und wie.",
+      "example": "Kannst du mir die Beta für die Schlüsselstelle geben?"
+    },
+    "beta-spray": {
+      "term": "Beta-Spray",
+      "definition": "Beta geben, nach der niemand gefragt hat. Frag lieber vorher – manche wollen es selbst herausfinden.",
+      "example": "Bitte kein Beta-Spray – ich will selbst draufkommen."
+    },
+    "spray": {
+      "term": "Sprayen",
+      "definition": "Angeben oder ständig über die eigenen Kletterleistungen reden.",
+      "example": "Der sprayt dauernd über seine Durchstiege."
+    },
+    "project": {
+      "term": "Projekt",
+      "definition": "Ein Boulder, an dem du über mehrere Sessions arbeitest, bevor du ihn schaffst.",
+      "example": "Die 7B ist seit drei Monaten mein Projekt."
+    },
+    "crux": {
+      "term": "Schlüsselstelle",
+      "definition": "Der schwerste Zug oder Abschnitt eines Boulders oder einer Route. Viele sagen auch Crux.",
+      "example": "Die Schlüsselstelle ist der weite Zug an den Sloper."
+    },
+    "top-out": {
+      "term": "Ausstieg",
+      "definition": "Ganz oben auf den Block klettern, statt nur den letzten Griff anzufassen oder mit beiden Händen zu halten. Viele sagen auch Top-out oder „aussteigen“.",
+      "example": "Denk an den Ausstieg – fertig bist du erst, wenn du oben stehst."
+    },
+    "highball": {
+      "term": "Highball",
+      "definition": "Ein hoher Boulder, bei dem ein Sturz von oben ernst ist, deshalb brauchst du mehrere Pads und Spotter.",
+      "example": "Der Highball braucht mindestens vier Pads."
+    },
+    "lowball": {
+      "term": "Lowball",
+      "definition": "Ein Boulder ganz nah am Boden, oft ein Sitzstart unter einem niedrigen Dach.",
+      "example": "Das ist ein Lowball – dein Hintern schleift fast übers Pad."
+    },
+    "traverse": {
+      "term": "Quergang",
+      "definition": "Seitwärts an der Wand entlangklettern statt nach oben. Gut zum Aufwärmen und für die Ausdauer. Auch Traverse genannt.",
+      "example": "Mach zum Aufwärmen einen Quergang über die ganze Wand."
+    },
+    "eliminate": {
+      "term": "Eliminate",
+      "definition": "Ein Boulder mit Regeln, die bestimmte Griffe ausschließen, zum Beispiel „Kante tabu“ oder „nur markierte Griffe“.",
+      "example": "Das ist ein Eliminate – keine Kante, keine linken Tritte."
+    },
+    "link-up": {
+      "term": "Link-up",
+      "definition": "Teile von zwei oder mehr Bouldern zu einem längeren Boulder verbinden. Auf Deutsch auch Kombi genannt.",
+      "example": "Probier mal den Link-up: Start im Blauen, Ende im Roten."
+    },
+    "route-setter": {
+      "term": "Routenschrauber",
+      "definition": "Die Person, die in der Halle die Boulder plant und schraubt. Oft einfach Schrauber oder Setter genannt.",
+      "example": "Die Schrauber haben sich echt kreative Züge ausgedacht."
+    },
+    "reset": {
+      "term": "Umschrauben",
+      "definition": "Wenn die Halle alle Griffe von einer Wand abschraubt und dort neue Boulder schraubt.",
+      "example": "Sektor B wird am Montag umgeschraubt."
+    },
+    "session": {
+      "term": "Session",
+      "definition": "Ein Hallenbesuch oder eine Trainingseinheit – oder als Verb „sessionen“: gemeinsam mit anderen an einem Boulder arbeiten.",
+      "example": "Gute Session heute – alle haben an ihren Projekten gearbeitet."
+    },
+    "send-train": {
+      "term": "Send Train",
+      "definition": "Wenn mehrere Kletterer denselben Boulder nacheinander schaffen und jeder den nächsten mitreißt.",
+      "example": "Da kam ein richtiger Send Train in Gang – alle haben ihn getoppt."
+    },
+    "burn": {
+      "term": "Versuch",
+      "definition": "Ein Anlauf an einem Boulder oder einer Route. Auf Englisch sagt man auch Burn oder Go.",
+      "example": "Noch ein Versuch, dann hör ich auf."
+    },
+    "rest": {
+      "term": "Rast",
+      "definition": "Eine Stelle in einem Boulder, an der du die Arme entlasten und dich erholen kannst – oder die Pause zwischen deinen Versuchen.",
+      "example": "Gönn dir zwischen den Versuchen an deinem Projekt drei Minuten Rast."
+    },
+    "pump": {
+      "term": "Pump",
+      "definition": "Wenn deine Unterarme anschwellen, hart werden und keine Kraft mehr haben, weil das Blut bei anhaltender Belastung nicht schnell genug zirkuliert. Man sagt auch, man hat „dicke Arme“ oder ist „gepumpt“. Typisch bei langen Bouldern und Routen.",
+      "example": "Ich war so gepumpt, ich konnte nicht mal mehr die Henkel halten."
+    },
+    "power-endurance": {
+      "term": "Kraftausdauer",
+      "definition": "Die Fähigkeit, viele harte Züge hintereinander zu klettern, ohne dicke Arme zu bekommen. Entscheidend bei langen Bouldern und Routen.",
+      "example": "Lange Boulder in der Höhle trainieren die Kraftausdauer."
+    },
+    "dab": {
+      "term": "Dab",
+      "definition": "Während eines Versuchs aus Versehen den Boden, ein Pad oder einen Spotter berühren. Streng genommen zählt der Durchstieg dann nicht.",
+      "example": "Das zählt nicht – du hast das Pad berührt."
+    },
+    "downclimb": {
+      "term": "Abklettern",
+      "definition": "Wieder runterklettern, statt zu springen. Das schont Knie und Sprunggelenke.",
+      "example": "Bei den hohen Bouldern lieber abklettern statt springen."
+    },
+    "warm-up": {
+      "term": "Aufwärmen",
+      "definition": "Leichtes Klettern und Bewegen, bevor du etwas Schweres probierst, um Verletzungen vorzubeugen – vor allem an den Fingern.",
+      "example": "Lass nie das Aufwärmen weg – deine Finger werden es dir danken."
+    },
+    "burly": {
+      "term": "Athletisch",
+      "definition": "Beschreibt einen Boulder, der rohe Kraft verlangt, oft steil mit großen Zügen. Im Englischen sagt man burly.",
+      "example": "Der ist athletisch – reine Kraft."
+    },
+    "techy": {
+      "term": "Technisch",
+      "definition": "Beschreibt einen Boulder, der eher präzise Technik und Gleichgewicht verlangt als Kraft.",
+      "example": "Die Platten hier sind extrem technisch."
+    },
+    "reachy": {
+      "term": "Reachy",
+      "definition": "Beschreibt Züge, die weit auseinanderliegen und großen Kletterern oder einer großen Spannweite entgegenkommen. Auf Deutsch heißt es auch einfach: „Ist halt was für Große.“",
+      "example": "Ziemlich reachy – da muss ich springen."
+    },
+    "morpho": {
+      "term": "Morpho",
+      "definition": "Kurz für morphologisch: ein Boulder, der je nach Körpergröße oder Körperbau deutlich leichter oder schwerer ist.",
+      "example": "Der ist ziemlich morpho – als Kleiner hast du es schwer."
+    },
+    "conditions": {
+      "term": "Conditions",
+      "definition": "Wetter, Temperatur und Luftfeuchtigkeit, die die Reibung beeinflussen. Kalt und trocken ist meist am besten. Oft kurz „Condis“ oder einfach Bedingungen.",
+      "example": "Lass uns auf bessere Conditions warten – es ist zu feucht."
+    },
+    "skin": {
+      "term": "Haut",
+      "definition": "Der Zustand der Haut an deinen Fingerkuppen. Gute Haut heißt mehr Reibung; abgenutzte oder aufgerissene Haut kann eine Session beenden.",
+      "example": "Ich muss aufhören – meine Haut ist durch."
+    },
+    "flapper": {
+      "term": "Flapper",
+      "definition": "Ein abgerissener Hautlappen an Finger oder Handfläche, meist von einem scharfen oder rauen Griff.",
+      "example": "An dem Crimp hab ich mir einen Flapper geholt."
+    },
+    "zone": {
+      "term": "Zone",
+      "definition": "Ein markierter Griff auf halber Strecke eines Wettkampfboulders. Wer ihn erreicht, bekommt Punkte, auch ohne Top.",
+      "example": "Bei drei von vier Bouldern hatte ich die Zone."
+    },
+    "first-ascent": {
+      "term": "Erstbegehung",
+      "definition": "Das erste Mal, dass jemand einen Boulder oder eine Route klettert, abgekürzt EB (international FA). Wer die Erstbegehung macht, gibt meist Namen und Grad.",
+      "example": "Wer hat die Erstbegehung von der Linie gemacht?"
+    },
+    "repeat": {
+      "term": "Wiederholung",
+      "definition": "Einen Boulder klettern, den schon jemand geklettert hat, vor allem kurz nach der Erstbegehung.",
+      "example": "Seit der Erstbegehung gab es erst zwei Wiederholungen."
+    },
+    "topo": {
+      "term": "Topo",
+      "definition": "Eine Zeichnung oder ein Foto im Kletterführer, das zeigt, wo Boulder und Routen verlaufen, mit Namen und Graden.",
+      "example": "Schau ins Topo – der Boulder startet links."
+    },
+    "tick-list": {
+      "term": "Tickliste",
+      "definition": "Eine Liste mit Bouldern oder Routen, die du klettern willst oder schon geklettert hast. Einen Boulder zu „ticken“ heißt, den Durchstieg einzutragen.",
+      "example": "Diesen Monat stehen noch drei Boulder auf meiner Tickliste."
+    },
+    "allez": {
+      "term": "Allez!",
+      "definition": "Französisch für „los!“ – wird von Kletterern überall gerufen, um jemanden durch einen schweren Zug zu feuern. Im deutschsprachigen Raum hört man auch „Zieh!“ oder „Komm!“.",
+      "example": "Allez, allez, du schaffst das!"
+    },
+    "psyched": {
+      "term": "Psyched",
+      "definition": "Begeistert und motiviert zum Klettern. Auch „stoked“ oder einfach „voll heiß drauf“.",
+      "example": "Ich bin so psyched auf die neuen Boulder."
+    },
+    "gumby": {
+      "term": "Gumby",
+      "definition": "Liebevoller Spitzname für Anfänger, die sich noch nicht auskennen. Jeder war mal ein Gumby.",
+      "example": "Im ersten Jahr war ich echt ein Gumby."
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+ "country": "AD",
+ "fetched": "2026-12-21T10:21:47.391Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 10,
+ "gyms": [
+  {
+   "id": "osm-n12033359688",
+   "osm": "node/12033359688",
+   "name": "Viladomat",
+   "country": "AD",
+   "city": "Andorra la Vella",
+   "lat": 42.508251,
+   "lng": 1.532376,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13743773379",
+   "osm": "node/13743773379",
+   "name": "Roc d'Esquers",
+   "country": "AD",
+   "city": "les Escaldes",
+   "lat": 42.502529,
+   "lng": 1.554316,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3143668913",
+   "osm": "node/3143668913",
+   "name": "Via ferrada Tossal Gran d'Aixovall",
+   "country": "AD",
+   "city": "Sant Julià de Lòria",
+   "lat": 42.478981,
+   "lng": 1.488635,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3870463570",
+   "osm": "node/3870463570",
+   "name": "Via ferrada Canal del Grau",
+   "country": "AD",
+   "city": "Canillo",
+   "lat": 42.563867,
+   "lng": 1.587941,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4235152216",
+   "osm": "node/4235152216",
+   "name": "Via ferrada de Sant Vicenç d'Enclar",
+   "country": "AD",
+   "city": "Andorra la Vella",
+   "lat": 42.495396,
+   "lng": 1.495505,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9208010564",
+   "osm": "node/9208010564",
+   "name": null,
+   "country": "AD",
+   "city": "Andorra la Vella",
+   "lat": 42.501752,
+   "lng": 1.505939,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9812543340",
+   "osm": "node/9812543340",
+   "name": "Roc Vertical",
+   "country": "AD",
+   "city": "Canillo",
+   "lat": 42.56565,
+   "lng": 1.596959,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w308687563",
+   "osm": "way/308687563",
+   "name": "Rocòdrom d'Ordino",
+   "country": "AD",
+   "city": "Ordino",
+   "lat": 42.555988,
+   "lng": 1.532551,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w330823767",
+   "osm": "way/330823767",
+   "name": "Rocòdrom de Canillo",
+   "country": "AD",
+   "city": "Canillo",
+   "lat": 42.572231,
+   "lng": 1.61541,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://visitandorra.com/ca/winter/que-fer/rocodrom-de-canillo/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w996943060",
+   "osm": "way/996943060",
+   "name": null,
+   "country": "AD",
+   "city": "Encamp",
+   "lat": 42.5389,
+   "lng": 1.631087,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

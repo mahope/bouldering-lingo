@@ -1,0 +1,849 @@
+{
+  "categories": {
+    "grip": {
+      "name": "Prese e impugnature",
+      "description": "Le forme a cui ti tieni e su cui metti i piedi, e i modi per tenerle: tacche, svasi, pinze, buchi e molto altro."
+    },
+    "move": {
+      "name": "Movimenti e tecnica",
+      "description": "Lavoro di piedi, agganci, lanci e tutti gli altri movimenti che ti portano in cima a un blocco."
+    },
+    "body": {
+      "name": "Posizione del corpo",
+      "description": "Come tieni il corpo sulla parete: tensione, bacino, braccia tese e bloccaggi."
+    },
+    "wall": {
+      "name": "Pareti e pannelli",
+      "description": "Placche, strapiombi, tetti, spigoli e i pannelli da allenamento che trovi nelle sale."
+    },
+    "grade": {
+      "name": "Gradi",
+      "description": "Come si descrive la difficoltà: scala V, scala Font, gradi a colori e le parole che ci girano intorno."
+    },
+    "gear": {
+      "name": "Attrezzatura",
+      "description": "Scarpette, magnesite, spazzolini, crash pad e attrezzi per allenarsi."
+    },
+    "general": {
+      "name": "Gergo e cultura della sala",
+      "description": "Chiudere, metodo, passo chiave, flash e il resto del linguaggio di tutti i giorni in sala."
+    }
+  },
+  "terms": {
+    "hold": {
+      "term": "Presa",
+      "definition": "Qualsiasi cosa sulla parete a cui puoi tenerti o su cui puoi mettere i piedi: le forme di resina e di legno avvitate ai muri della sala. Su roccia lo stesso lavoro lo fanno le forme naturali.",
+      "example": "Su questo blocco valgono solo le prese blu."
+    },
+    "foothold": {
+      "term": "Appoggio",
+      "definition": "Una presa o un punto su cui metti i piedi. In sala gli appoggi sono di solito dello stesso colore delle prese per le mani, a meno che il blocco non preveda i piedi liberi.",
+      "example": "Prima di spostare la mano, cerca l'appoggio."
+    },
+    "start-hold": {
+      "term": "Presa di partenza",
+      "definition": "La presa o le prese segnate da cui parte un blocco in sala, di solito con un'etichetta o un pezzo di nastro accanto.",
+      "example": "Tutte e due le mani sulla presa di partenza, poi siediti."
+    },
+    "top-hold": {
+      "term": "Presa finale",
+      "definition": "L'ultima presa segnata di un blocco in sala, che molti chiamano semplicemente top. Di solito devi accoppiarla e tenerla in controllo perché il blocco valga come chiuso.",
+      "example": "Accoppia la presa finale e tienila un secondo prima di saltare giù."
+    },
+    "jug": {
+      "term": "Maniglia",
+      "definition": "Una presa grande e profonda che puoi afferrare a mano piena: il tipo di presa più facile e il posto perfetto per riposare. Quelle enormi si chiamano anche vasconi.",
+      "example": "A metà c'è una maniglia enorme. Lì scarica le braccia."
+    },
+    "crimp": {
+      "term": "Arcuato",
+      "definition": "Il modo di tenere una tacca piccola con le dita molto piegate all'altezza della falange centrale, spesso con il pollice chiuso sopra l'indice (arcuato pieno). Molto forte, ma pesante per tendini e pulegge. In inglese si dice crimp, e anche in sala lo senti spesso.",
+      "example": "Il passo chiave sono due tacchette minuscole. Se riesci, tienile semiarcuato."
+    },
+    "half-crimp": {
+      "term": "Semiarcuato",
+      "definition": "Un arcuato con le dita piegate a circa 90° nella falange centrale e il pollice libero. È più gentile dell'arcuato pieno ed è la presa standard sulla maggior parte delle tacche.",
+      "example": "Prova semiarcuato: le dita ti ringrazieranno."
+    },
+    "open-hand": {
+      "term": "Mano aperta",
+      "definition": "Tenere con le dita appena piegate, lasciando lavorare l'attrito e una mano rilassata. È la presa più gentile per le dita e la scelta naturale su svasi e tacche arrotondate.",
+      "example": "Tieni il listone a mano aperta e il braccio teso."
+    },
+    "sloper": {
+      "term": "Svaso",
+      "definition": "Una presa arrotondata senza un vero bordo. La tieni con l'attrito di tutta la mano, quindi la posizione del corpo e il peso tenuto sotto la presa contano più della forza.",
+      "example": "Sugli svasi stai basso e tieni il bacino vicino alla parete."
+    },
+    "pinch": {
+      "term": "Pinza",
+      "definition": "Una presa che stringi tra il pollice e le altre dita, come quando afferri un libro spesso per il dorso.",
+      "example": "Il volume in mezzo è una grossa pinza. Stringila."
+    },
+    "pocket": {
+      "term": "Buco",
+      "definition": "Un foro in cui infili una o più dita. Sono comuni i buchi a due e a tre dita (biditi e triditi); i buchi piccoli sono pesanti per i tendini.",
+      "example": "Medio e anulare nel bidito."
+    },
+    "mono": {
+      "term": "Monodito",
+      "definition": "Un buco in cui entra un solo dito. Molto impegnativo e tra le prese più a rischio di infortuni alle dita: lascialo stare finché non arrampichi da un po'.",
+      "example": "Non tirare forte su quel monodito senza esserti scaldato."
+    },
+    "undercling": {
+      "term": "Rovescio",
+      "definition": "Una presa rivolta verso il basso, che tieni da sotto con il palmo in su. Funziona meglio con i piedi alti e il corpo che si allontana dalla parete.",
+      "example": "Alza i piedi, poi spingi in piedi tirando il rovescio."
+    },
+    "sidepull": {
+      "term": "Laterale",
+      "definition": "Una presa verticale che tiri di lato, usando l'opposizione di corpo e piedi per restare in parete.",
+      "example": "Sbilanciati sul laterale per arrivare alla presa dopo."
+    },
+    "gaston": {
+      "term": "Gaston",
+      "definition": "Una presa che spingi verso l'esterno, con il pollice in giù e il gomito in fuori, come per aprire a forza le porte di un ascensore. Prende il nome dall'alpinista francese Gaston Rébuffat.",
+      "example": "Prendi la tacca in gaston e spingi in fuori con la spalla."
+    },
+    "edge": {
+      "term": "Tacca",
+      "definition": "Un bordo piatto su una presa o sulla roccia che puoi tenere o su cui puoi stare in piedi. Le tacche buone si dicono nette; quelle molto piccole si chiamano tacchette.",
+      "example": "Per il piede destro c'è solo una tacchetta minuscola."
+    },
+    "rail": {
+      "term": "Listone",
+      "definition": "Un bordo lungo e orizzontale su cui puoi spostare le mani. Spesso è rientrante e comodo da tenere. Molti lo chiamano anche rail.",
+      "example": "Spostati lungo il listone fino all'angolo."
+    },
+    "incut": {
+      "term": "Rientrante",
+      "definition": "Una presa o una tacca inclinata verso l'interno, così le dita si agganciano dietro il bordo. È il contrario di uno svaso. Si sente dire anche incut.",
+      "example": "Sembra piccola, ma è rientrante. Fidati."
+    },
+    "positive": {
+      "term": "Netta",
+      "definition": "Si dice di una presa facile da tenere perché il bordo è piatto o rientrante. Il contrario è una presa brutta o svasa.",
+      "example": "Dopo il passo chiave le prese diventano più nette."
+    },
+    "wrap": {
+      "term": "Avvolgere",
+      "definition": "Tenere una presa o una forma avvolgendoci attorno la mano, per esempio uno spigolo o una grossa presa arrotondata.",
+      "example": "Con la sinistra puoi avvolgere tutto lo spigolo."
+    },
+    "horn": {
+      "term": "Corno",
+      "definition": "Una presa o una forma che sporge come un corno, così puoi avvolgerla con la mano o agganciarla con un piede.",
+      "example": "Aggancia il corno di punta e lascia pendolare i piedi."
+    },
+    "volume": {
+      "term": "Volume",
+      "definition": "Una grande forma cava avvitata alla parete, come un triangolo, una scatola o una cupola, che puoi usare come presa o appoggio e su cui si possono montare altre prese.",
+      "example": "Il blocco è tutto tracciato sui volumi."
+    },
+    "macro": {
+      "term": "Macro",
+      "definition": "Una presa molto grande: più grande di una presa normale ma più piccola di un volume. Il contrario di un puntino.",
+      "example": "La partenza sono due macro belle grosse. Basta pinzarle."
+    },
+    "chip": {
+      "term": "Puntino",
+      "definition": "Una presa minuscola, di solito per i piedi, spesso fissata con le viti invece che con il bullone. Comune su placche e blocchi tecnici. In inglese chip.",
+      "example": "Sulla placca per i piedi ci sono solo puntini: serve precisione."
+    },
+    "feature": {
+      "term": "Struttura",
+      "definition": "Una forma che fa parte della parete stessa, come una costola, una pancia o un angolo, e non una presa avvitata. In sala ti dicono se per un blocco le strutture sono buone, cioè se si possono usare.",
+      "example": "Qui le strutture sono buone, quindi puoi usare il bordo del pannello."
+    },
+    "dyno": {
+      "term": "Lancio",
+      "definition": "Un salto dinamico in cui ti stacchi del tutto dalla parete, con entrambe le mani e spesso anche i piedi, per prendere una presa fuori portata. Molti dicono anche dyno.",
+      "example": "L'uscita è un gran lancio alla maniglia."
+    },
+    "double-dyno": {
+      "term": "Lancio a due mani",
+      "definition": "Un lancio in cui entrambe le mani partono e prendono nello stesso momento, spesso su due prese diverse.",
+      "example": "In finale c'era un lancio a due mani assurdo tra due volumi."
+    },
+    "deadpoint": {
+      "term": "Dinamico",
+      "definition": "Un movimento dinamico controllato in cui prendi la presa successiva nel punto più alto dello slancio, il punto morto in cui per un attimo sei senza peso. A differenza del lancio, almeno una mano o un piede resta in parete. Si dice anche deadpoint.",
+      "example": "Prendi bene il tempo del dinamico: afferra quando smetti di salire."
+    },
+    "paddle-dyno": {
+      "term": "Paddle dyno",
+      "definition": "Un movimento da gara in cui salti e tocchi più prese di fila, una mano dopo l'altra, prima di tenere l'ultima.",
+      "example": "In semifinale c'era un paddle dyno su tre prese."
+    },
+    "run-and-jump": {
+      "term": "Run and jump",
+      "definition": "Una partenza da gara in cui prendi la rincorsa sul materasso o su un volume e salti in parete. Si dice anche partenza in corsa.",
+      "example": "Il nuovo blocco da gara parte con un run and jump."
+    },
+    "static": {
+      "term": "Statico",
+      "definition": "Muoversi lentamente e in controllo, tenendo tre punti di appoggio: il contrario di dinamico. Arrampicare bene in statico fa risparmiare energia.",
+      "example": "Riesci a farlo in statico o devi lanciare?"
+    },
+    "mantle": {
+      "term": "Ristabilimento",
+      "definition": "Spingere verso il basso su un bordo o sulla cima di un masso per portarci sopra il corpo, come quando esci dalla piscina senza scaletta.",
+      "example": "L'uscita è un ristabilimento che mette paura."
+    },
+    "heel-hook": {
+      "term": "Tallonaggio",
+      "definition": "Mettere il tallone su una presa e tirare con i muscoli posteriori della coscia, togliendo peso alle braccia. Molto efficace su strapiombi e spigoli. Si dice anche heel hook.",
+      "example": "Tallona il volume e tirati verso la parete."
+    },
+    "toe-hook": {
+      "term": "Aggancio di punta",
+      "definition": "Agganciare la parte superiore della punta del piede dietro una presa o un bordo e tirare, spesso per non far partire il corpo in fuori sulle pareti ripide. Molti dicono anche toe hook.",
+      "example": "C'è un aggancio di punta nascosto che rende il passo chiave molto più facile."
+    },
+    "bicycle": {
+      "term": "Bicicletta",
+      "definition": "Spingere con un piede sopra una presa mentre l'altro la aggancia di punta da sotto, stringendo la presa tra i due piedi.",
+      "example": "Fai la bicicletta sul volume e il passo dopo diventa molto più facile."
+    },
+    "drop-knee": {
+      "term": "Lolotte",
+      "definition": "Ruotare un ginocchio verso l'interno e verso il basso, così l'anca si gira verso la parete. Dà allungo e toglie peso alle braccia. La parola viene dal francese; in inglese si dice drop knee.",
+      "example": "Fai lolotte a destra e ci arrivi facile."
+    },
+    "flag": {
+      "term": "Bandiera",
+      "definition": "Portare una gamba di lato senza appoggiarla da nessuna parte, per fare da contrappeso e non far ruotare il corpo.",
+      "example": "Fai bandiera con la sinistra, così non fai la porta."
+    },
+    "backstep": {
+      "term": "Backstep",
+      "definition": "Appoggiare il piede con il bordo esterno della scarpetta, con l'anca girata verso la parete. Dà più allungo sulle pareti ripide. Si dice anche mettere il piede d'esterno.",
+      "example": "Fai backstep su quell'appoggio e arrivi allo svaso."
+    },
+    "barn-door": {
+      "term": "Porta",
+      "definition": "Quando il corpo ruota via dalla parete come una porta che si apre, di solito perché mani e piedi sono tutti sulla stessa linea. Si dice fare la porta.",
+      "example": "Sul passo chiave ho fatto la porta tre volte."
+    },
+    "campus": {
+      "term": "Campus",
+      "definition": "Arrampicare solo con le mani, con i piedi staccati dalla parete. Si dice anche campussare.",
+      "example": "Ha fatto tutto il blocco in campus per mettersi in mostra."
+    },
+    "smear": {
+      "term": "Aderenza",
+      "definition": "Premere la suola della scarpetta piatta contro la parete dove non c'è un vero appoggio, fidandosi dell'attrito. Si dice mettere il piede in aderenza.",
+      "example": "Qui non ci sono appoggi: devi andare in aderenza."
+    },
+    "edging": {
+      "term": "Appoggio di taglio",
+      "definition": "Stare in piedi con precisione su un bordo piccolo usando il bordo interno o esterno della scarpetta.",
+      "example": "Metti l'alluce di taglio sul puntino."
+    },
+    "match": {
+      "term": "Accoppiare",
+      "definition": "Mettere entrambe le mani, o entrambi i piedi, sulla stessa presa.",
+      "example": "Accoppia sulla maniglia e riposa prima del passo chiave."
+    },
+    "hand-foot-match": {
+      "term": "Mano-piede",
+      "definition": "Mettere il piede sulla stessa presa su cui hai la mano, di solito per salirci sopra quando non c'è nessun altro appoggio.",
+      "example": "Fai mano-piede sulla maniglia e carica il peso sopra."
+    },
+    "foot-swap": {
+      "term": "Cambio piede",
+      "definition": "Scambiare il piede su un appoggio senza scendere, per esempio facendo scivolare via un piede mentre entra l'altro.",
+      "example": "Cambia piede sulla tacca, poi fai bandiera."
+    },
+    "high-step": {
+      "term": "Piede alto",
+      "definition": "Portare un piede molto in alto, spesso all'altezza dell'anca, così il movimento successivo diventa più corto.",
+      "example": "Piede alto sul volume, poi alzati."
+    },
+    "rockover": {
+      "term": "Rockover",
+      "definition": "Spostare tutto il peso sopra un piede alto e spingere su quello, portando il bacino sopra il piede. Spesso si dice semplicemente caricare il piede.",
+      "example": "Fai rockover sul piede destro e spingi fino alla tacca."
+    },
+    "cross-through": {
+      "term": "Incrocio",
+      "definition": "Allungarti davanti al corpo così che una mano superi l'altra per arrivare alla presa successiva, invece di accoppiare.",
+      "example": "Incrocia sul laterale invece di accoppiare."
+    },
+    "rose-move": {
+      "term": "Rose move",
+      "definition": "Un incrocio difficile in cui una mano passa sotto l'altro braccio per arrivare a una presa lontana dall'altra parte, torcendo tutto il corpo.",
+      "example": "L'unico modo per passare è un rose move sul laterale a sinistra."
+    },
+    "bump": {
+      "term": "Rilancio",
+      "definition": "Muovere la stessa mano due volte di fila: prima su una presa intermedia, poi su quella successiva. In inglese bump.",
+      "example": "Rilancia con la destra sulla tacca più buona."
+    },
+    "palming": {
+      "term": "Spinta di palmo",
+      "definition": "Spingere sulla parete o su una forma con il palmo aperto invece di afferrare. Comune su placche e diedri.",
+      "example": "Non ci sono più prese: spingi di palmo sul volume e sali col piede."
+    },
+    "stemming": {
+      "term": "Spaccata",
+      "definition": "Spingere verso l'esterno con i piedi, e a volte con le mani, contro due pareti opposte, per esempio in un diedro.",
+      "example": "Fai spaccata tra i due volumi e riposa le braccia."
+    },
+    "layback": {
+      "term": "Dülfer",
+      "definition": "Tirare di lato su un bordo o una fessura spingendo con i piedi contro la parete nella direzione opposta, sbilanciandoti all'indietro. Prende il nome dall'alpinista tedesco Hans Dülfer; in inglese layback.",
+      "example": "Sali lo spigolo in Dülfer: sbilanciati indietro e cammina con i piedi."
+    },
+    "cut-loose": {
+      "term": "Staccare i piedi",
+      "definition": "Quando i piedi si staccano dalla parete e resti appeso alle braccia, per sbaglio oppure apposta nei movimenti ripidi. Si sente dire anche che ti partono i piedi.",
+      "example": "Tieni il core in tensione, così non stacchi i piedi."
+    },
+    "figure-four": {
+      "term": "Figure four",
+      "definition": "Un movimento insolito in cui sei appeso a un braccio e passi la gamba opposta sopra quel braccio per arrivare più in alto. Detto anche il quattro. Raro sui blocchi moderni.",
+      "example": "In finale ha tirato fuori un figure four."
+    },
+    "bat-hang": {
+      "term": "Pipistrello",
+      "definition": "Stare appesi a testa in giù con entrambi i piedi agganciati di punta, senza mani, come un pipistrello. Più che altro un riposo o un numero da circo nei tetti.",
+      "example": "A metà tetto c'è un riposo a pipistrello."
+    },
+    "kneebar": {
+      "term": "Incastro di ginocchio",
+      "definition": "Incastrare ginocchio e piede tra due forme, o tra una presa e la parete, così la gamba si blocca. Spesso permette di riposare senza mani. Si dice anche kneebar.",
+      "example": "Poco prima dell'uscita c'è un incastro di ginocchio per riposare senza mani."
+    },
+    "jam": {
+      "term": "Incastro",
+      "definition": "Incastrare una mano, un pugno o un piede in una fessura, così che tenga allargandosi o ruotando. È la tecnica base dell'arrampicata in fessura.",
+      "example": "Infila la mano nella fessura e chiudila a coppa per fare incastro."
+    },
+    "spotting": {
+      "term": "Parata",
+      "definition": "Stare dietro chi arrampica con le mani alzate, pronto a guidarne la caduta sul materasso. Proteggi testa e schiena: non devi prenderlo al volo.",
+      "example": "Mi pari sull'highball?"
+    },
+    "sit-start": {
+      "term": "Partenza seduta",
+      "definition": "Iniziare un blocco seduti sul materasso, il che aggiunge movimenti in basso. Si scrive anche SDS (sit-down start) o assis, come dicono i francesi.",
+      "example": "È partenza seduta: il sedere è l'ultima cosa che lascia il materasso."
+    },
+    "stand-start": {
+      "term": "Partenza in piedi",
+      "definition": "Iniziare un blocco stando in piedi: il modo normale di partire sulla maggior parte dei blocchi in sala.",
+      "example": "Da in piedi è 6A, da seduto è 6C."
+    },
+    "tension": {
+      "term": "Tensione",
+      "definition": "Tenere tutto il corpo in tensione, dalle dita delle mani a quelle dei piedi, così i piedi restano in parete, soprattutto negli strapiombi.",
+      "example": "Tieni la tensione o ti partono i piedi."
+    },
+    "compression": {
+      "term": "Compressione",
+      "definition": "Stringere verso l'interno tra due prese o forme su lati opposti, usando braccia, spalle e addominali.",
+      "example": "Quello spigolo è pura compressione. Stringi con tutto."
+    },
+    "body-position": {
+      "term": "Posizione del corpo",
+      "definition": "Dove si trova il tuo corpo rispetto alle prese e alla parete. Piccoli cambiamenti, come il bacino vicino alla parete, un'anca girata o una posizione più bassa, spesso contano più della forza.",
+      "example": "Non tieni lo svaso perché la posizione del corpo è sbagliata."
+    },
+    "hips-in": {
+      "term": "Bacino alla parete",
+      "definition": "Tenere il bacino vicino alla parete, così il peso è sopra i piedi e le braccia lavorano meno.",
+      "example": "Porta il bacino alla parete: sei troppo in fuori."
+    },
+    "straight-arms": {
+      "term": "Braccia tese",
+      "definition": "Stare appesi a braccia tese così che il carico vada sullo scheletro, risparmiando forza per i movimenti che richiedono le braccia piegate.",
+      "example": "Tra un passo duro e l'altro riposa a braccia tese."
+    },
+    "lock-off": {
+      "term": "Bloccaggio",
+      "definition": "Tenere fermo il corpo con un braccio piegato e bloccato mentre l'altra mano va alla presa successiva.",
+      "example": "Il passo chiave richiede un bloccaggio duro sul braccio destro."
+    },
+    "twist-lock": {
+      "term": "Twist lock",
+      "definition": "Un bloccaggio in cui giri il fianco verso la parete, così la spalla del braccio bloccato resta vicina al muro e l'altro braccio arriva più lontano.",
+      "example": "Usa un twist lock per arrivare alla tacca lontana."
+    },
+    "core": {
+      "term": "Core",
+      "definition": "I muscoli di addome, schiena e bacino che tengono il corpo in tensione e i piedi in parete, soprattutto sulle pareti ripide.",
+      "example": "Se vuoi arrampicare sullo strapiombo, allena il core."
+    },
+    "center-of-gravity": {
+      "term": "Baricentro",
+      "definition": "Il punto in cui si concentra il peso del corpo, più o meno all'altezza del bacino. Tienilo sopra i piedi e ti sentirai più leggero in parete.",
+      "example": "Prima di allungarti, porta il baricentro sopra il piede sinistro."
+    },
+    "opposition": {
+      "term": "Opposizione",
+      "definition": "Spingere o tirare in direzioni opposte, con due mani oppure con una mano e un piede, così che le forze ti tengano in parete.",
+      "example": "Tira il laterale e spingi in fuori col piede: è tutta opposizione."
+    },
+    "three-points": {
+      "term": "Tre punti di appoggio",
+      "definition": "Tenere tre dei quattro arti in parete mentre il quarto si muove. È la base di un'arrampicata stabile e statica.",
+      "example": "Tieni tre punti di appoggio e muovi un arto alla volta."
+    },
+    "silent-feet": {
+      "term": "Piedi silenziosi",
+      "definition": "Un esercizio in cui appoggi i piedi con tanta precisione da non fare rumore. Ottimo per il lavoro di piedi.",
+      "example": "Scaldati con i piedi silenziosi: niente colpi sulla parete."
+    },
+    "reading": {
+      "term": "Lettura",
+      "definition": "Studiare un blocco da terra e pianificare la sequenza prima di provarlo.",
+      "example": "Prenditi un minuto per leggerlo: risparmi tentativi."
+    },
+    "ape-index": {
+      "term": "Ape index",
+      "definition": "La tua apertura di braccia meno la tua altezza. Un ape index positivo significa che l'apertura di braccia è maggiore dell'altezza.",
+      "example": "Con un ape index di più cinque centimetri, i passi lunghi gli vengono bene."
+    },
+    "slab": {
+      "term": "Placca",
+      "definition": "Una parete inclinata all'indietro, meno ripida della verticale. In placca contano l'equilibrio, i piedi precisi e la fiducia nell'attrito delle scarpette, più della forza.",
+      "example": "La placca è tutta di testa. Fidati dei piedi."
+    },
+    "vertical": {
+      "term": "Verticale",
+      "definition": "Una parete a 90 gradi, dritta su e giù. Anche qui sono i piedi a fare gran parte del lavoro.",
+      "example": "Sul verticale non puoi solo tirare: stai sui piedi."
+    },
+    "overhang": {
+      "term": "Strapiombo",
+      "definition": "Una parete più ripida della verticale, che pende verso di te. Più è ripida, più servono forza, tensione del corpo e buoni piedi.",
+      "example": "Quello strapiombo a 45 gradi mi ha distrutto."
+    },
+    "roof": {
+      "term": "Tetto",
+      "definition": "Un tratto di parete orizzontale o quasi, che si sale dalla parte di sotto. Duro per addominali e braccia.",
+      "example": "Il tetto è brutale: non c'è un riposo."
+    },
+    "lip": {
+      "term": "Labbro",
+      "definition": "Il bordo dove finisce un tetto o uno strapiombo e comincia la parete sopra. Passare il labbro è spesso il passo chiave.",
+      "example": "Passa il labbro e fai il ristabilimento."
+    },
+    "bulge": {
+      "term": "Pancia",
+      "definition": "Un tratto arrotondato in cui la parete cambia inclinazione, spesso da verticale a strapiombante. Di solito superarla è la parte difficile.",
+      "example": "Tieni i piedi alti per passare la pancia."
+    },
+    "arete": {
+      "term": "Spigolo",
+      "definition": "Un angolo esterno della parete che sporge, che puoi tenere, avvolgere o salire. In sala controlla se per quel blocco lo spigolo è buono, cioè se si può usare.",
+      "example": "Lo spigolo puoi usarlo, ma non le prese dall'altra parte."
+    },
+    "dihedral": {
+      "term": "Diedro",
+      "definition": "Un angolo interno dove si incontrano due pareti, come un libro aperto. Perfetto per la spaccata. In francese si dice dièdre.",
+      "example": "Sali il diedro in spaccata e scarica le braccia."
+    },
+    "prow": {
+      "term": "Prua",
+      "definition": "Un tratto di parete che sporge a punta come la prua di una nave, così puoi salirla da un lato, dall'altro o da tutti e due insieme.",
+      "example": "Hanno tracciato blocchi nuovi sulla prua grande."
+    },
+    "cave": {
+      "term": "Grotta",
+      "definition": "Una parte della parete molto ripida e scavata, spesso con un tetto. Richiede forza e tensione del corpo.",
+      "example": "La grotta è ripida dall'inizio alla fine: serve core."
+    },
+    "crack": {
+      "term": "Fessura",
+      "definition": "Una spaccatura nella roccia o nella parete che sali incastrando mani, dita e piedi.",
+      "example": "La fessura è troppo larga per gli incastri di mano: prova di pugno."
+    },
+    "spray-wall": {
+      "term": "Spray wall",
+      "definition": "Una parete da allenamento piena di prese a tutte le inclinazioni, dove gli arrampicatori si inventano i propri blocchi.",
+      "example": "La spray wall è perfetta per allenare movimenti specifici."
+    },
+    "moonboard": {
+      "term": "MoonBoard",
+      "definition": "Un pannello da allenamento standard con le stesse prese nelle stesse posizioni in tutto il mondo, di solito a 40 gradi. I blocchi si condividono in un'app e si illuminano con i LED.",
+      "example": "Uso i benchmark della MoonBoard per vedere i miei progressi."
+    },
+    "kilter-board": {
+      "term": "Kilter Board",
+      "definition": "Un pannello da allenamento a LED regolabile, con una disposizione di prese standard e i blocchi in un'app. L'inclinazione si può cambiare, di solito dalla verticale fino a 70 gradi.",
+      "example": "Metti la Kilter a 40: oggi voglio allenare la potenza."
+    },
+    "tension-board": {
+      "term": "Tension Board",
+      "definition": "Un pannello da allenamento a LED con prese di legno e una disposizione standard, noto perché premia la tensione del corpo e i piedi precisi.",
+      "example": "Le sessioni sulla Tension Board sono brutali per il core."
+    },
+    "system-board": {
+      "term": "System board",
+      "definition": "Una parete da allenamento simmetrica con prese uguali sui due lati, usata per allenare tipi di presa e movimenti specifici in modo uguale su entrambe le braccia.",
+      "example": "Usa il system board per lavorare sulle tacche, che sono il tuo punto debole."
+    },
+    "woodie": {
+      "term": "Pannello",
+      "definition": "Una parete d'arrampicata in legno costruita in casa, spesso in garage o in cantina, di solito ripida e piena di prese. In inglese woodie.",
+      "example": "Durante il lockdown mi sono fatto il pannello in garage."
+    },
+    "kickboard": {
+      "term": "Kickboard",
+      "definition": "La fascia in fondo a un pannello o a una parete con piccoli appoggi, usata per mettere i piedi in partenza.",
+      "example": "Parti con i piedi sul kickboard."
+    },
+    "competition-wall": {
+      "term": "Parete da gara",
+      "definition": "Una parete costruita per le gare di boulder, di solito con grandi volumi, inclinazioni diverse e spazio per salti e movimenti di coordinazione.",
+      "example": "La parete da gara ha volumi 3D enormi."
+    },
+    "grade": {
+      "term": "Grado",
+      "definition": "Un numero o una lettera che descrive quanto è difficile un blocco o una via. I gradi sono opinioni basate sul consenso, quindi cambiano da sala a sala e da zona a zona.",
+      "example": "Che grado è il blu?"
+    },
+    "v-scale": {
+      "term": "Scala V",
+      "definition": "La scala boulder nata a Hueco Tanks, in Texas, e chiamata così per John «Vermin» Sherman. Va da VB (basic) e V0 fino a V17 ed è usata soprattutto in Nord America.",
+      "example": "Sto lavorando il mio primo V6."
+    },
+    "font-scale": {
+      "term": "Scala Font",
+      "definition": "La scala boulder nata a Fontainebleau, in Francia, scritta con numeri, lettere e segni più (6A, 6B+, 7C). È lo standard in Europa e in gran parte del mondo; i blocchi più duri sono 9A.",
+      "example": "Nella scala Font è 7A."
+    },
+    "color-grade": {
+      "term": "Grado a colori",
+      "definition": "Un sistema delle sale in cui il colore delle prese o dell'etichetta indica una fascia di difficoltà invece di un grado preciso. Ogni sala ha la sua tabella dei colori.",
+      "example": "Guarda la tabella della sala: qui il giallo può valere quanto il blu da un'altra parte."
+    },
+    "french-grade": {
+      "term": "Scala francese",
+      "definition": "La scala per le vie sportive in corda in Europa, scritta in minuscolo (6a, 7b+). Da non confondere con la scala Font per il boulder, che usa le maiuscole.",
+      "example": "La via è 6b, ma il blocco accanto è 6B."
+    },
+    "yds": {
+      "term": "YDS",
+      "definition": "Lo Yosemite Decimal System per le vie in corda in Nord America, scritto 5.10a, 5.12c e così via. Per il boulder si usa invece la scala V.",
+      "example": "5.12a è più o meno un 7a+ francese."
+    },
+    "soft": {
+      "term": "Regalato",
+      "definition": "Si dice di un blocco che sembra più facile del suo grado. Si sente anche soft.",
+      "example": "Quel 6B è regalato: sembra più un 6A."
+    },
+    "sandbagged": {
+      "term": "Sottogradato",
+      "definition": "Si dice di un blocco più duro di quanto dica il grado: il contrario di regalato. Le zone storiche hanno questa fama. Si sente anche sandbag.",
+      "example": "Quel V4 è sottogradato. È un V5 pieno."
+    },
+    "stiff": {
+      "term": "Stretto",
+      "definition": "Si dice di gradi dati con severità, più duri di quanto ti aspetteresti. Simile a sottogradato, ma di solito in modo più lieve.",
+      "example": "Sui vecchi classici di Font i gradi sono notoriamente stretti."
+    },
+    "benchmark": {
+      "term": "Benchmark",
+      "definition": "Un blocco il cui grado è condiviso da quasi tutti, usato come riferimento per una zona, un pannello o il tuo livello.",
+      "example": "Fai i benchmark della MoonBoard per capire il tuo livello."
+    },
+    "downgrade": {
+      "term": "Downgrade",
+      "definition": "Proporre che un blocco meriti un grado più basso, oppure il grado che viene abbassato dopo che più persone lo hanno salito.",
+      "example": "Continuano a dargli il downgrade, ma per me era duro."
+    },
+    "upgrade": {
+      "term": "Upgrade",
+      "definition": "Proporre che un blocco meriti un grado più alto, per esempio dopo che si è rotta una presa.",
+      "example": "Si è rotta una presa, quindi ha preso un upgrade."
+    },
+    "chalk": {
+      "term": "Magnesite",
+      "definition": "Polvere di carbonato di magnesio che asciuga il sudore delle mani per tenere meglio. Si trova in polvere, in pallina o liquida.",
+      "example": "Mi serve altra magnesite: ho le mani sudate."
+    },
+    "chalk-bag": {
+      "term": "Sacchetto portamagnesite",
+      "definition": "Un piccolo sacchetto per la magnesite, da portare in vita o da appoggiare vicino alla parete. La versione grande da terra si chiama secchiello.",
+      "example": "Mi passi il sacchetto della magnesite?"
+    },
+    "liquid-chalk": {
+      "term": "Magnesite liquida",
+      "definition": "Magnesite mescolata con alcol che spalmi sulle mani e lasci asciugare. Dura di più, e molte sale la preferiscono perché fa meno polvere.",
+      "example": "Prima la magnesite liquida, poi un po' di quella in polvere sopra."
+    },
+    "chalk-ball": {
+      "term": "Pallina di magnesite",
+      "definition": "Magnesite chiusa in una pallina di tessuto poroso, che riduce la polvere. Alcune sale permettono solo la pallina o la magnesite liquida.",
+      "example": "In questa sala si può usare solo la pallina."
+    },
+    "brush": {
+      "term": "Spazzolino",
+      "definition": "Una spazzola dura per pulire le prese da magnesite e unto, così tengono meglio. Spazzolare le prese dopo il tuo tentativo è buona educazione.",
+      "example": "Spazzola le tacche: sono unte."
+    },
+    "climbing-shoes": {
+      "term": "Scarpette",
+      "definition": "Scarpe aderenti con suole di gomma molto grippante. Le scarpette piatte e comode vanno bene per chi inizia; quelle downturned e aggressive per le pareti ripide.",
+      "example": "Sugli strapiombi le mie scarpette aggressive vanno alla grande."
+    },
+    "downturned": {
+      "term": "Downturned",
+      "definition": "Si dice di una scarpetta con la punta piegata verso il basso come un artiglio. Aiuta negli strapiombi e negli agganci di punta, ma è meno comoda per chi inizia. Si dice anche scarpetta arcuata.",
+      "example": "Con le downturned anche i puntini sullo strapiombo diventano usabili."
+    },
+    "resole": {
+      "term": "Risuolatura",
+      "definition": "Sostituire la gomma consumata delle scarpette invece di comprarne di nuove. Va fatta prima che la gomma si consumi fino al bordino laterale (il rand).",
+      "example": "Falle risuolare prima che il buco diventi più grande."
+    },
+    "crash-pad": {
+      "term": "Crash pad",
+      "definition": "Un materasso pieghevole di gommapiuma spessa che porti come uno zaino e metti sotto i massi all'aperto per atterrare. Spesso si dice solo pad.",
+      "example": "Per quell'highball servono almeno tre pad."
+    },
+    "mats": {
+      "term": "Materassi",
+      "definition": "Il pavimento imbottito e spesso di una sala boulder, su cui atterri. Non sederti e non camminare mai sotto qualcuno che sta arrampicando.",
+      "example": "Non sederti sui materassi sotto chi arrampica."
+    },
+    "tape": {
+      "term": "Nastro",
+      "definition": "Il nastro per le dita, usato per proteggere la pelle, sostenere le dita doloranti o coprire i tagli. In sala un pezzo di nastro accanto alle prese segna anche partenze e blocchi. Molti dicono tape.",
+      "example": "Metti il nastro su quel polpastrello spaccato prima di riprovare."
+    },
+    "knee-pad": {
+      "term": "Ginocchiera",
+      "definition": "Una fascia con gomma grippante da mettere sulla coscia appena sopra il ginocchio, per rendere gli incastri di ginocchio più solidi e meno dolorosi.",
+      "example": "Mettiti la ginocchiera per riposare in incastro di ginocchio."
+    },
+    "hangboard": {
+      "term": "Trave",
+      "definition": "Una tavola con tacche e buchi a cui ti appendi per allenare la forza delle dita. Chiamata anche hangboard o fingerboard. Meglio aspettare finché non arrampichi da un po'.",
+      "example": "Sospensioni da dieci secondi alla trave, due volte a settimana."
+    },
+    "campus-board": {
+      "term": "Campus board",
+      "definition": "Un pannello strapiombante con listelli di legno che sali senza piedi per allenare la potenza. Duro per le dita e pensato per arrampicatori esperti.",
+      "example": "I listelli del campus distruggono le dita: scaldati bene."
+    },
+    "bouldering": {
+      "term": "Boulder",
+      "definition": "Arrampicare su blocchi brevi vicino al suolo senza corda né imbrago, con materassi o crash pad per atterrare. Si dice fare boulder; molti usano anche bouldering.",
+      "example": "Il boulder è il modo più facile per iniziare ad arrampicare."
+    },
+    "problem": {
+      "term": "Blocco",
+      "definition": "Un percorso boulder, l'equivalente di una via. In inglese si chiama problem perché lo risolvi come un rompicapo. Si dice anche boulder o problema.",
+      "example": "Hanno tracciato blocchi nuovi nello strapiombo."
+    },
+    "send": {
+      "term": "Chiudere",
+      "definition": "Completare un blocco o una via dall'inizio alla fine senza cadere e senza scendere. In inglese send.",
+      "example": "Oggi finalmente ho chiuso il mio progetto!"
+    },
+    "flash": {
+      "term": "Flash",
+      "definition": "Chiudere un blocco al primo tentativo sapendo già il metodo: magari hai visto altri salirlo o qualcuno ti ha spiegato come fare.",
+      "example": "Bel flash, quello è duro."
+    },
+    "onsight": {
+      "term": "A vista",
+      "definition": "Chiudere al primo tentativo senza nessuna informazione: non hai visto nessuno salirlo e nessuno ti ha detto come fare. Si usa soprattutto per le vie in corda. Si dice anche onsight.",
+      "example": "Un a vista è più difficile di un flash: niente metodo."
+    },
+    "redpoint": {
+      "term": "Lavorato",
+      "definition": "Chiudere una via o un blocco dopo averlo provato nei tentativi precedenti. Sulle vie si dice anche rotpunkt. Quasi tutte le salite dure sono lavorate.",
+      "example": "L'ho chiuso lavorato dopo venti tentativi."
+    },
+    "beta": {
+      "term": "Metodo",
+      "definition": "Le informazioni su come salire un blocco: la sequenza, quali prese usare e come usarle. Molti dicono anche beta.",
+      "example": "Mi dai il metodo per il passo chiave?"
+    },
+    "beta-spray": {
+      "term": "Spoilerare",
+      "definition": "Dare il metodo quando nessuno l'ha chiesto. In inglese beta spray. Chiedi prima: c'è chi vuole arrivarci da solo.",
+      "example": "Non spoilerarmi il metodo, per favore: voglio capirlo da solo."
+    },
+    "spray": {
+      "term": "Tirarsela",
+      "definition": "Vantarsi o parlare tanto delle proprie salite. In inglese spray.",
+      "example": "Se la tira sempre con i blocchi che ha chiuso."
+    },
+    "project": {
+      "term": "Progetto",
+      "definition": "Un blocco su cui lavori per più sessioni prima di chiuderlo.",
+      "example": "Quel 7B è il mio progetto da tre mesi."
+    },
+    "crux": {
+      "term": "Passo chiave",
+      "definition": "Il movimento o il tratto più difficile di un blocco o di una via. Si dice anche crux.",
+      "example": "Il passo chiave è il movimento lungo allo svaso."
+    },
+    "top-out": {
+      "term": "Uscita",
+      "definition": "Salire fin sopra la cima del masso, invece di toccare o accoppiare soltanto l'ultima presa. Si dice uscire, o anche fare top out.",
+      "example": "Ricordati di uscire: non è finito finché non sei in piedi in cima."
+    },
+    "highball": {
+      "term": "Highball",
+      "definition": "Un blocco alto in cui una caduta dalla cima è seria, quindi servono diversi crash pad e più persone a parare.",
+      "example": "Quell'highball vuole almeno quattro pad."
+    },
+    "lowball": {
+      "term": "Lowball",
+      "definition": "Un blocco molto vicino al suolo, spesso una partenza seduta sotto un tetto basso.",
+      "example": "È un lowball: col sedere quasi strisci sul pad."
+    },
+    "traverse": {
+      "term": "Traverso",
+      "definition": "Arrampicare di lato lungo la parete invece che verso l'alto. Ottimo per scaldarsi e per costruire resistenza.",
+      "example": "Fai il traverso di tutta la parete per scaldarti."
+    },
+    "eliminate": {
+      "term": "Eliminate",
+      "definition": "Un blocco con regole che escludono certe prese, per esempio niente spigolo o solo le prese segnate.",
+      "example": "È un eliminate: niente spigolo e niente appoggi a sinistra."
+    },
+    "link-up": {
+      "term": "Concatenamento",
+      "definition": "Unire parti di due o più blocchi in un unico blocco più lungo. Si dice anche link-up.",
+      "example": "Prova il concatenamento: parti sul blu e finisci sul rosso."
+    },
+    "route-setter": {
+      "term": "Tracciatore",
+      "definition": "La persona che progetta e monta i blocchi in una sala.",
+      "example": "I tracciatori si sono inventati dei movimenti davvero creativi."
+    },
+    "reset": {
+      "term": "Cambio blocchi",
+      "definition": "Quando una sala smonta le prese di una parete e ci traccia blocchi nuovi.",
+      "example": "Lunedì c'è il cambio blocchi nel settore B."
+    },
+    "session": {
+      "term": "Sessione",
+      "definition": "Una giornata di arrampicata o un allenamento, ma anche il provare un blocco insieme ad altri.",
+      "example": "Bella sessione oggi: abbiamo provato tutti i nostri progetti."
+    },
+    "send-train": {
+      "term": "Send train",
+      "definition": "Quando più arrampicatori chiudono lo stesso blocco uno dopo l'altro, e ognuno dà la carica al successivo.",
+      "example": "È partito il send train: l'hanno chiuso tutti."
+    },
+    "burn": {
+      "term": "Tentativo",
+      "definition": "Una prova su un blocco o una via. Si dice anche giro, e in inglese burn o go.",
+      "example": "Ancora un giro e poi smetto."
+    },
+    "rest": {
+      "term": "Riposo",
+      "definition": "Un punto del blocco dove puoi togliere peso alle braccia e recuperare, oppure il tempo che ti prendi tra un tentativo e l'altro.",
+      "example": "Tra un tentativo e l'altro sul progetto riposa tre minuti."
+    },
+    "pump": {
+      "term": "Ghisa",
+      "definition": "Quando gli avambracci si gonfiano, diventano duri e non tengono più perché durante uno sforzo lungo il sangue non circola abbastanza in fretta. Comune su blocchi lunghi e vie. Si dice essere ghisati.",
+      "example": "Ero così ghisato che non tenevo neanche le maniglie."
+    },
+    "power-endurance": {
+      "term": "Forza resistente",
+      "definition": "La capacità di fare tanti movimenti duri di fila senza ghisarti. Fondamentale per blocchi lunghi e vie.",
+      "example": "I blocchi lunghi in grotta allenano la forza resistente."
+    },
+    "dab": {
+      "term": "Dab",
+      "definition": "Toccare per sbaglio il suolo, un pad o chi ti para durante un tentativo. A rigore, con un dab il blocco non vale.",
+      "example": "Non vale: hai fatto dab sul pad."
+    },
+    "downclimb": {
+      "term": "Disarrampicata",
+      "definition": "Scendere arrampicando invece di saltare, che è più gentile con ginocchia e caviglie.",
+      "example": "Sui blocchi alti disarrampica invece di saltare."
+    },
+    "warm-up": {
+      "term": "Riscaldamento",
+      "definition": "Arrampicata facile e movimento prima di provare qualcosa di duro, per evitare infortuni, soprattutto alle dita.",
+      "example": "Non saltare mai il riscaldamento: le dita ti ringrazieranno."
+    },
+    "burly": {
+      "term": "Fisico",
+      "definition": "Si dice di un blocco che richiede forza pura, spesso ripido e con movimenti ampi.",
+      "example": "Quello è fisico: pura forza."
+    },
+    "techy": {
+      "term": "Tecnico",
+      "definition": "Si dice di un blocco che richiede tecnica precisa ed equilibrio più che forza.",
+      "example": "Qui le placche sono tecnicissime."
+    },
+    "reachy": {
+      "term": "Lungo",
+      "definition": "Si dice di movimenti con prese molto distanti, che favoriscono chi è alto o ha un grande allungo.",
+      "example": "È lungo: dovrò lanciare."
+    },
+    "morpho": {
+      "term": "Morfo",
+      "definition": "Abbreviazione di morfologico: un blocco molto più facile o più difficile a seconda della tua altezza o corporatura.",
+      "example": "È parecchio morfo: se sei basso è duro."
+    },
+    "conditions": {
+      "term": "Condizioni",
+      "definition": "Il tempo, la temperatura e l'umidità che influenzano l'attrito. Di solito freddo e secco è il meglio. In inglese spesso abbreviato conds.",
+      "example": "Aspettiamo condizioni migliori: c'è troppa umidità."
+    },
+    "skin": {
+      "term": "Pelle",
+      "definition": "Lo stato della pelle dei polpastrelli. Pelle buona vuol dire più attrito; pelle consumata o spaccata può chiudere la sessione.",
+      "example": "Devo smettere: ho finito la pelle."
+    },
+    "flapper": {
+      "term": "Flapper",
+      "definition": "Un lembo di pelle strappato su un dito o sul palmo, di solito per colpa di una presa tagliente o ruvida.",
+      "example": "Mi sono fatto un flapper su quella tacca."
+    },
+    "zone": {
+      "term": "Zona",
+      "definition": "Una presa segnata a metà di un blocco di gara. Arrivarci dà punti anche se non arrivi al top.",
+      "example": "Ho preso la zona su tre blocchi su quattro."
+    },
+    "first-ascent": {
+      "term": "Prima salita",
+      "definition": "La prima volta che qualcuno sale un blocco o una via, abbreviata FA. Chi fa la prima salita di solito gli dà il nome e il grado.",
+      "example": "Chi ha fatto la prima salita di quella linea?"
+    },
+    "repeat": {
+      "term": "Ripetizione",
+      "definition": "Salire un blocco che qualcun altro ha già salito, soprattutto poco dopo la prima salita.",
+      "example": "Dalla prima salita ha avuto solo due ripetizioni."
+    },
+    "topo": {
+      "term": "Topo",
+      "definition": "Un disegno o una foto della guida che mostra dove passano blocchi e vie, con nomi e gradi. Chiamato anche schizzo.",
+      "example": "Guarda il topo: il blocco parte a sinistra."
+    },
+    "tick-list": {
+      "term": "Tick list",
+      "definition": "Un elenco di blocchi o vie che vuoi salire, o che hai già salito. Spuntare un blocco (in inglese tick) vuol dire segnarlo come chiuso.",
+      "example": "Questo mese ho ancora tre blocchi sulla tick list."
+    },
+    "allez": {
+      "term": "Dai!",
+      "definition": "Il grido con cui si fa il tifo per chi sta lottando su un passo duro. In sala e alle gare si sente spesso anche il francese allez!, che vuol dire «vai!».",
+      "example": "Dai, dai, ce l'hai!"
+    },
+    "psyched": {
+      "term": "Gasato",
+      "definition": "Carico e motivato ad arrampicare. Si dice anche psyched o stoked.",
+      "example": "Sono gasatissimo per i blocchi nuovi."
+    },
+    "gumby": {
+      "term": "Pivello",
+      "definition": "Modo affettuoso per chiamare un principiante che non conosce ancora il mestiere. Tutti siamo stati pivelli.",
+      "example": "Il primo anno ero proprio un pivello."
+    }
+  }
+}

@@ -1,0 +1,959 @@
+{
+ "country": "TW",
+ "fetched": "2026-12-21T18:29:46.883Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 53,
+ "gyms": [
+  {
+   "id": "osm-n12198361101",
+   "osm": "node/12198361101",
+   "name": "嗨翻",
+   "country": "TW",
+   "city": "臺南市",
+   "lat": 23.011325,
+   "lng": 120.190074,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://highfun2017.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13295191398",
+   "osm": "node/13295191398",
+   "name": "BABO PAPAK",
+   "country": "TW",
+   "city": "新竹市",
+   "lat": 24.803287,
+   "lng": 120.978662,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://linktr.ee/babopapak",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13417522409",
+   "osm": "node/13417522409",
+   "name": "原岩攀岩館-明德店",
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.108259,
+   "lng": 121.514239,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13437893337",
+   "osm": "node/13437893337",
+   "name": null,
+   "country": "TW",
+   "city": "臺南市",
+   "lat": 22.998071,
+   "lng": 120.215464,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4074616534",
+   "osm": "node/4074616534",
+   "name": "攀岩場",
+   "country": "TW",
+   "city": "臺中市",
+   "lat": 24.181224,
+   "lng": 120.648369,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4526316791",
+   "osm": "node/4526316791",
+   "name": "瑠公攀岩基地",
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 24.970434,
+   "lng": 121.542023,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170086",
+   "osm": "node/5162170086",
+   "name": "龍洞攀岩場 鐘塔",
+   "country": "TW",
+   "city": null,
+   "lat": 25.111425,
+   "lng": 121.922558,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170087",
+   "osm": "node/5162170087",
+   "name": "龍洞攀岩場 黃金谷",
+   "country": "TW",
+   "city": null,
+   "lat": 25.106668,
+   "lng": 121.922573,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170088",
+   "osm": "node/5162170088",
+   "name": "龍洞攀岩場 第一洞",
+   "country": "TW",
+   "city": null,
+   "lat": 25.109304,
+   "lng": 121.922103,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170089",
+   "osm": "node/5162170089",
+   "name": "龍洞攀岩場 校門口",
+   "country": "TW",
+   "city": null,
+   "lat": 25.11297,
+   "lng": 121.921763,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170090",
+   "osm": "node/5162170090",
+   "name": "龍洞攀岩場 長巷",
+   "country": "TW",
+   "city": null,
+   "lat": 25.110725,
+   "lng": 121.922734,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170091",
+   "osm": "node/5162170091",
+   "name": "龍洞攀岩場 後門",
+   "country": "TW",
+   "city": null,
+   "lat": 25.104798,
+   "lng": 121.922798,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170092",
+   "osm": "node/5162170092",
+   "name": "龍洞攀岩場 音樂廳",
+   "country": "TW",
+   "city": null,
+   "lat": 25.110354,
+   "lng": 121.922623,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170093",
+   "osm": "node/5162170093",
+   "name": "龍洞攀岩場 第二洞",
+   "country": "TW",
+   "city": null,
+   "lat": 25.108544,
+   "lng": 121.922239,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162170094",
+   "osm": "node/5162170094",
+   "name": "龍洞攀岩場 大禮堂",
+   "country": "TW",
+   "city": null,
+   "lat": 25.109687,
+   "lng": 121.922151,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5377430582",
+   "osm": "node/5377430582",
+   "name": null,
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.007618,
+   "lng": 121.527764,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5655150586",
+   "osm": "node/5655150586",
+   "name": "攀岩塔",
+   "country": "TW",
+   "city": "卓蘭鎮",
+   "lat": 24.306412,
+   "lng": 120.861726,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6794354109",
+   "osm": "node/6794354109",
+   "name": "The Bivy",
+   "country": "TW",
+   "city": "新北市",
+   "lat": 25.122007,
+   "lng": 121.915286,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.taiwanrockclimbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7282088085",
+   "osm": "node/7282088085",
+   "name": "久淘攀岩館",
+   "country": "TW",
+   "city": "宜蘭縣",
+   "lat": 24.752705,
+   "lng": 121.749611,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.portaly.cc/jioutauclimbimg",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "disused"
+   ]
+  },
+  {
+   "id": "osm-n7596936848",
+   "osm": "node/7596936848",
+   "name": "崩岩館",
+   "country": "TW",
+   "city": "花蓮縣",
+   "lat": 23.987765,
+   "lng": 121.601825,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://hualienbonus.tw/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8330698331",
+   "osm": "node/8330698331",
+   "name": "原岩中和店",
+   "country": "TW",
+   "city": "新北市",
+   "lat": 25.006253,
+   "lng": 121.486091,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9316739471",
+   "osm": "node/9316739471",
+   "name": "passion climbing爬森攀岩館",
+   "country": "TW",
+   "city": "桃園市",
+   "lat": 25.021612,
+   "lng": 121.300495,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9467562650",
+   "osm": "node/9467562650",
+   "name": null,
+   "country": "TW",
+   "city": "西湖鄉",
+   "lat": 24.556555,
+   "lng": 120.753096,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9481324542",
+   "osm": "node/9481324542",
+   "name": "壽山岩場",
+   "country": "TW",
+   "city": "高雄市",
+   "lat": 22.625032,
+   "lng": 120.273584,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9501881753",
+   "osm": "node/9501881753",
+   "name": "攀岩場",
+   "country": "TW",
+   "city": "大同鄉",
+   "lat": 24.661508,
+   "lng": 121.618471,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9524456390",
+   "osm": "node/9524456390",
+   "name": "迪卡儂",
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.05262,
+   "lng": 121.519112,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.decathlon.tw/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9862100448",
+   "osm": "node/9862100448",
+   "name": "攀岩場",
+   "country": "TW",
+   "city": "東區",
+   "lat": 24.793497,
+   "lng": 120.990603,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-r13707059",
+   "osm": "relation/13707059",
+   "name": null,
+   "country": "TW",
+   "city": "臺中市",
+   "lat": 24.153166,
+   "lng": 120.639624,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-r20671094",
+   "osm": "relation/20671094",
+   "name": "宜蘭國民運動中心",
+   "country": "TW",
+   "city": "宜蘭縣",
+   "lat": 24.738933,
+   "lng": 121.755782,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://yilansports.com.tw/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-r22787238",
+   "osm": "relation/22787238",
+   "name": "迪卡儂",
+   "country": "TW",
+   "city": "高雄市",
+   "lat": 22.63302,
+   "lng": 120.355447,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1016526111",
+   "osm": "way/1016526111",
+   "name": "原岩攀岩館-楊梅店",
+   "country": "TW",
+   "city": "桃園市",
+   "lat": 24.920042,
+   "lng": 121.145174,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1158096957",
+   "osm": "way/1158096957",
+   "name": "安樂社區攀爬樂園",
+   "country": "TW",
+   "city": "基隆市",
+   "lat": 25.122764,
+   "lng": 121.722279,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1377997014",
+   "osm": "way/1377997014",
+   "name": "攀岩運動區",
+   "country": "TW",
+   "city": "大園區",
+   "lat": 25.015832,
+   "lng": 121.210054,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1467096805",
+   "osm": "way/1467096805",
+   "name": "永和獅子攀岩廣場",
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.007559,
+   "lng": 121.527726,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1536509589",
+   "osm": "way/1536509589",
+   "name": "嘉義市國民運動中心",
+   "country": "TW",
+   "city": "嘉義市",
+   "lat": 23.471551,
+   "lng": 120.46287,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1567346215",
+   "osm": "way/1567346215",
+   "name": null,
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.051731,
+   "lng": 121.607487,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w193248286",
+   "osm": "way/193248286",
+   "name": "體育活動中心",
+   "country": "TW",
+   "city": "壽豐鄉",
+   "lat": 23.902381,
+   "lng": 121.536851,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w193249153",
+   "osm": "way/193249153",
+   "name": "體育館",
+   "country": "TW",
+   "city": "花蓮縣",
+   "lat": 23.901394,
+   "lng": 121.540532,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w194580871",
+   "osm": "way/194580871",
+   "name": "大安運動中心",
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.020705,
+   "lng": 121.546035,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://dasc.cyc.org.tw/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w286922783",
+   "osm": "way/286922783",
+   "name": "攀岩場地",
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.067652,
+   "lng": 121.57352,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w344665661",
+   "osm": "way/344665661",
+   "name": "三重國民運動中心",
+   "country": "TW",
+   "city": "新北市",
+   "lat": 25.054618,
+   "lng": 121.487951,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w356901118",
+   "osm": "way/356901118",
+   "name": null,
+   "country": "TW",
+   "city": "臺中市",
+   "lat": 24.117784,
+   "lng": 120.674123,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w362518883",
+   "osm": "way/362518883",
+   "name": null,
+   "country": "TW",
+   "city": "臺中市",
+   "lat": 24.121363,
+   "lng": 120.59747,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w402105183",
+   "osm": "way/402105183",
+   "name": "攀岩場",
+   "country": "TW",
+   "city": "臺中市",
+   "lat": 24.181231,
+   "lng": 120.648369,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w496585246",
+   "osm": "way/496585246",
+   "name": "攀岩場",
+   "country": "TW",
+   "city": null,
+   "lat": 24.853286,
+   "lng": 121.437414,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w527264957",
+   "osm": "way/527264957",
+   "name": "探索教育場",
+   "country": "TW",
+   "city": null,
+   "lat": 24.87276,
+   "lng": 121.407583,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w545409736",
+   "osm": "way/545409736",
+   "name": "體育館",
+   "country": "TW",
+   "city": "花蓮縣",
+   "lat": 23.90138,
+   "lng": 121.539728,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w545409737",
+   "osm": "way/545409737",
+   "name": "體育館",
+   "country": "TW",
+   "city": "花蓮縣",
+   "lat": 23.901291,
+   "lng": 121.540141,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w546233037",
+   "osm": "way/546233037",
+   "name": "體育館",
+   "country": "TW",
+   "city": "花蓮縣",
+   "lat": 23.901718,
+   "lng": 121.540096,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w659878780",
+   "osm": "way/659878780",
+   "name": null,
+   "country": "TW",
+   "city": "臺北市",
+   "lat": 25.108844,
+   "lng": 121.529807,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w673602573",
+   "osm": "way/673602573",
+   "name": "霞雲探索教育基地",
+   "country": "TW",
+   "city": "桃園市",
+   "lat": 24.811665,
+   "lng": 121.351676,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w819112651",
+   "osm": "way/819112651",
+   "name": null,
+   "country": "TW",
+   "city": "基隆市",
+   "lat": 25.097078,
+   "lng": 121.740984,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w820113975",
+   "osm": "way/820113975",
+   "name": null,
+   "country": "TW",
+   "city": "高雄市",
+   "lat": 22.668049,
+   "lng": 120.349414,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

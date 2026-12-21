@@ -1,0 +1,823 @@
+{
+ "country": "RO",
+ "fetched": "2026-12-21T18:27:39.368Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 46,
+ "gyms": [
+  {
+   "id": "osm-n11043736959",
+   "osm": "node/11043736959",
+   "name": "Peretele Memorial",
+   "country": "RO",
+   "city": null,
+   "lat": 45.210769,
+   "lng": 28.253059,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11043736960",
+   "osm": "node/11043736960",
+   "name": "Peretele 3M",
+   "country": "RO",
+   "city": null,
+   "lat": 45.201627,
+   "lng": 28.261386,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11166511507",
+   "osm": "node/11166511507",
+   "name": "Zona Țăncuri",
+   "country": "RO",
+   "city": "Măcin",
+   "lat": 45.249373,
+   "lng": 28.196449,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11299889762",
+   "osm": "node/11299889762",
+   "name": null,
+   "country": "RO",
+   "city": "Covasna",
+   "lat": 45.846412,
+   "lng": 26.215378,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11306584662",
+   "osm": "node/11306584662",
+   "name": "La Insecte",
+   "country": "RO",
+   "city": null,
+   "lat": 45.190002,
+   "lng": 28.268858,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11582214483",
+   "osm": "node/11582214483",
+   "name": "Piatra Râioasă",
+   "country": "RO",
+   "city": "Măcin",
+   "lat": 45.252852,
+   "lng": 28.194214,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11681144987",
+   "osm": "node/11681144987",
+   "name": "One Move Șagului",
+   "country": "RO",
+   "city": "Timișoara",
+   "lat": 45.73769,
+   "lng": 21.210215,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://onemove.ro/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12088691047",
+   "osm": "node/12088691047",
+   "name": "Peretele Amurg",
+   "country": "RO",
+   "city": null,
+   "lat": 45.184143,
+   "lng": 28.272415,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12088691048",
+   "osm": "node/12088691048",
+   "name": "Peretele De Sus",
+   "country": "RO",
+   "city": null,
+   "lat": 45.184296,
+   "lng": 28.272447,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12088691049",
+   "osm": "node/12088691049",
+   "name": "Peretele De Jos",
+   "country": "RO",
+   "city": null,
+   "lat": 45.184296,
+   "lng": 28.272204,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12304080214",
+   "osm": "node/12304080214",
+   "name": "Eldorado",
+   "country": "RO",
+   "city": null,
+   "lat": 44.467918,
+   "lng": 28.48277,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12304080215",
+   "osm": "node/12304080215",
+   "name": "La Picnic",
+   "country": "RO",
+   "city": null,
+   "lat": 44.46739,
+   "lng": 28.479701,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12304080216",
+   "osm": "node/12304080216",
+   "name": "La Pitici",
+   "country": "RO",
+   "city": null,
+   "lat": 44.467797,
+   "lng": 28.48121,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12439098499",
+   "osm": "node/12439098499",
+   "name": "Faleza de jos",
+   "country": "RO",
+   "city": null,
+   "lat": 44.970181,
+   "lng": 22.479557,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12439100024",
+   "osm": "node/12439100024",
+   "name": "KM9",
+   "country": "RO",
+   "city": null,
+   "lat": 44.950652,
+   "lng": 22.476618,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14354445915",
+   "osm": "node/14354445915",
+   "name": "Climb House",
+   "country": "RO",
+   "city": "București",
+   "lat": 44.53709,
+   "lng": 26.095783,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://climbhouse.ro/bucuresti/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2157472704",
+   "osm": "node/2157472704",
+   "name": "Vertical Spirit Baicului",
+   "country": "RO",
+   "city": "București",
+   "lat": 44.448493,
+   "lng": 26.151457,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2632513409",
+   "osm": "node/2632513409",
+   "name": "Panoul de catarare Almontes",
+   "country": "RO",
+   "city": "Sibiu",
+   "lat": 45.797027,
+   "lng": 24.156867,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.bouldering.ro/indoor/Panou%20escalada%20Almontes.html",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2639624468",
+   "osm": "node/2639624468",
+   "name": "Sala de Escaladă Freewall",
+   "country": "RO",
+   "city": "Cluj-Napoca",
+   "lat": 46.764033,
+   "lng": 23.570257,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://freewall.ro/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3487482570",
+   "osm": "node/3487482570",
+   "name": "Fabrica de Cățărat",
+   "country": "RO",
+   "city": "București",
+   "lat": 44.420468,
+   "lng": 26.094431,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.fabricadecatarat.ro/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3487492200",
+   "osm": "node/3487492200",
+   "name": "Carpatic Escaladă & Bouldering",
+   "country": "RO",
+   "city": "București",
+   "lat": 44.44287,
+   "lng": 26.048263,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://carpatic.ro/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3916155152",
+   "osm": "node/3916155152",
+   "name": "Bouldering",
+   "country": "RO",
+   "city": "Cluj-Napoca",
+   "lat": 46.769396,
+   "lng": 23.633127,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4198154989",
+   "osm": "node/4198154989",
+   "name": "Sisif",
+   "country": "RO",
+   "city": "Sinaia",
+   "lat": 45.365063,
+   "lng": 25.520929,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4340373574",
+   "osm": "node/4340373574",
+   "name": null,
+   "country": "RO",
+   "city": "Deva",
+   "lat": 45.887516,
+   "lng": 22.89811,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4345054649",
+   "osm": "node/4345054649",
+   "name": "La Refugiu",
+   "country": "RO",
+   "city": "Zărnești",
+   "lat": 45.522445,
+   "lng": 25.274502,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6627320403",
+   "osm": "node/6627320403",
+   "name": null,
+   "country": "RO",
+   "city": "Botoșani",
+   "lat": 47.743446,
+   "lng": 26.636858,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7600211589",
+   "osm": "node/7600211589",
+   "name": "Sala de Sport a Liceului Tehnologic",
+   "country": "RO",
+   "city": "Iernut",
+   "lat": 46.449288,
+   "lng": 24.228569,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8299113192",
+   "osm": "node/8299113192",
+   "name": "Via Ferrata “Astragalus”",
+   "country": "RO",
+   "city": null,
+   "lat": 46.825649,
+   "lng": 25.850153,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8797481811",
+   "osm": "node/8797481811",
+   "name": "Centrala de escaladă",
+   "country": "RO",
+   "city": "Cluj-Napoca",
+   "lat": 46.786823,
+   "lng": 23.603341,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8911907337",
+   "osm": "node/8911907337",
+   "name": "Blokx",
+   "country": "RO",
+   "city": "București",
+   "lat": 44.479097,
+   "lng": 26.121563,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://blokx.ro/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9018023897",
+   "osm": "node/9018023897",
+   "name": null,
+   "country": "RO",
+   "city": "Reșița",
+   "lat": 45.201503,
+   "lng": 21.874903,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9488068442",
+   "osm": "node/9488068442",
+   "name": "Moove",
+   "country": "RO",
+   "city": "Târgu Mureș",
+   "lat": 46.552683,
+   "lng": 24.545979,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n994665674",
+   "osm": "node/994665674",
+   "name": "Peretele Taberei",
+   "country": "RO",
+   "city": null,
+   "lat": 45.18503,
+   "lng": 28.272341,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1056478487",
+   "osm": "way/1056478487",
+   "name": "Sala multifuncțională",
+   "country": "RO",
+   "city": "Cluj-Napoca",
+   "lat": 46.749259,
+   "lng": 23.554732,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1058083298",
+   "osm": "way/1058083298",
+   "name": "OneMove Arad",
+   "country": "RO",
+   "city": "Arad",
+   "lat": 46.162252,
+   "lng": 21.318739,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1200759684",
+   "osm": "way/1200759684",
+   "name": "Escaladă",
+   "country": "RO",
+   "city": "Cisnădie",
+   "lat": 45.707459,
+   "lng": 24.136305,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1201907827",
+   "osm": "way/1201907827",
+   "name": "Arka Park",
+   "country": "RO",
+   "city": "Sibiu",
+   "lat": 45.800683,
+   "lng": 24.125631,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://arkapark.ro/indoor-climbing-sibiu/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1219301595",
+   "osm": "way/1219301595",
+   "name": "Ride More Center",
+   "country": "RO",
+   "city": "Miercurea Ciuc",
+   "lat": 46.361619,
+   "lng": 25.815848,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://ridemore.ro/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1269120196",
+   "osm": "way/1269120196",
+   "name": "One Move Nord",
+   "country": "RO",
+   "city": "Timișoara",
+   "lat": 45.785361,
+   "lng": 21.223309,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w184951551",
+   "osm": "way/184951551",
+   "name": "cățărare pe zid (in constr)",
+   "country": "RO",
+   "city": "Iași",
+   "lat": 47.181367,
+   "lng": 27.59946,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w469907683",
+   "osm": "way/469907683",
+   "name": "Gym One 1",
+   "country": "RO",
+   "city": "Dumbrăvița - Timișoara",
+   "lat": 45.786352,
+   "lng": 21.235618,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://gymone.ro/locatii/gym-one-1",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w666432349",
+   "osm": "way/666432349",
+   "name": null,
+   "country": "RO",
+   "city": "Calafat",
+   "lat": 43.991083,
+   "lng": 22.94063,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w712186904",
+   "osm": "way/712186904",
+   "name": null,
+   "country": "RO",
+   "city": "Cluj-Napoca",
+   "lat": 46.715962,
+   "lng": 23.641521,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w841814161",
+   "osm": "way/841814161",
+   "name": null,
+   "country": "RO",
+   "city": "Bacău",
+   "lat": 46.56057,
+   "lng": 26.925839,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w964477587",
+   "osm": "way/964477587",
+   "name": "Centrul de Agrement",
+   "country": "RO",
+   "city": "Poiana Brașov",
+   "lat": 45.593463,
+   "lng": 25.554893,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.poianabrasovinfoturist.ro/centrul-de-agrement",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w987017043",
+   "osm": "way/987017043",
+   "name": null,
+   "country": "RO",
+   "city": "Sfântu Gheorghe",
+   "lat": 45.897929,
+   "lng": 25.710656,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

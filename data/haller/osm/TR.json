@@ -1,0 +1,1026 @@
+{
+ "country": "TR",
+ "fetched": "2026-12-21T18:28:09.589Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 56,
+ "gyms": [
+  {
+   "id": "osm-n11518331271",
+   "osm": "node/11518331271",
+   "name": null,
+   "country": "TR",
+   "city": "Batman",
+   "lat": 37.914319,
+   "lng": 41.091472,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992114797",
+   "osm": "node/11992114797",
+   "name": "Kral Yolu 3",
+   "country": "TR",
+   "city": null,
+   "lat": 39.514377,
+   "lng": 31.240562,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992114810",
+   "osm": "node/11992114810",
+   "name": "Koru Ön Yüz",
+   "country": "TR",
+   "city": null,
+   "lat": 39.514583,
+   "lng": 31.241227,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992114836",
+   "osm": "node/11992114836",
+   "name": "Koru Arka Yüz",
+   "country": "TR",
+   "city": null,
+   "lat": 39.514417,
+   "lng": 31.241316,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992114888",
+   "osm": "node/11992114888",
+   "name": "Çeşme Sol",
+   "country": "TR",
+   "city": null,
+   "lat": 39.512538,
+   "lng": 31.242275,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992114906",
+   "osm": "node/11992114906",
+   "name": "Çeşme Ön",
+   "country": "TR",
+   "city": null,
+   "lat": 39.512807,
+   "lng": 31.242509,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992114911",
+   "osm": "node/11992114911",
+   "name": "Çeşme Sağ",
+   "country": "TR",
+   "city": null,
+   "lat": 39.512846,
+   "lng": 31.24212,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992114988",
+   "osm": "node/11992114988",
+   "name": "Tatar Ön Yüz Üst",
+   "country": "TR",
+   "city": null,
+   "lat": 39.515089,
+   "lng": 31.241457,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11992115030",
+   "osm": "node/11992115030",
+   "name": "Tatar Arka Yüz",
+   "country": "TR",
+   "city": null,
+   "lat": 39.514763,
+   "lng": 31.241398,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12153446509",
+   "osm": "node/12153446509",
+   "name": "Rock Doctor",
+   "country": "TR",
+   "city": null,
+   "lat": 39.513462,
+   "lng": 31.240735,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12153446519",
+   "osm": "node/12153446519",
+   "name": "Kreator",
+   "country": "TR",
+   "city": null,
+   "lat": 39.51354,
+   "lng": 31.240662,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12153446534",
+   "osm": "node/12153446534",
+   "name": "Göbete",
+   "country": "TR",
+   "city": null,
+   "lat": 39.513483,
+   "lng": 31.240952,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12153446540",
+   "osm": "node/12153446540",
+   "name": "Göbete",
+   "country": "TR",
+   "city": null,
+   "lat": 39.513453,
+   "lng": 31.240864,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12245055782",
+   "osm": "node/12245055782",
+   "name": "Atatürk Kapalı Spor Salonu",
+   "country": "TR",
+   "city": "Isparta",
+   "lat": 37.831581,
+   "lng": 30.535377,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12631136519",
+   "osm": "node/12631136519",
+   "name": "Adana Tenis, Dağ ve Su Sporları Kulübü Derneği",
+   "country": "TR",
+   "city": "Adana",
+   "lat": 37.039917,
+   "lng": 35.319482,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://atdsk.com/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13030517540",
+   "osm": "node/13030517540",
+   "name": null,
+   "country": "TR",
+   "city": "Sarıyer",
+   "lat": 41.138745,
+   "lng": 29.03411,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13030517544",
+   "osm": "node/13030517544",
+   "name": null,
+   "country": "TR",
+   "city": "Sarıyer",
+   "lat": 41.138759,
+   "lng": 29.034161,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13030517545",
+   "osm": "node/13030517545",
+   "name": null,
+   "country": "TR",
+   "city": "Sarıyer",
+   "lat": 41.138731,
+   "lng": 29.034227,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13260368990",
+   "osm": "node/13260368990",
+   "name": "Üçüncü Blok",
+   "country": "TR",
+   "city": null,
+   "lat": 40.839894,
+   "lng": 29.516334,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13720118061",
+   "osm": "node/13720118061",
+   "name": null,
+   "country": "TR",
+   "city": "Ürgüp",
+   "lat": 38.671671,
+   "lng": 34.889954,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13772872519",
+   "osm": "node/13772872519",
+   "name": "Kısakaya Tırmanış Evi",
+   "country": "TR",
+   "city": null,
+   "lat": 39.857141,
+   "lng": 32.645536,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13963886095",
+   "osm": "node/13963886095",
+   "name": "DuvarX",
+   "country": "TR",
+   "city": "Maltepe",
+   "lat": 40.950504,
+   "lng": 29.124105,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2032892832",
+   "osm": "node/2032892832",
+   "name": "Birinci Blok",
+   "country": "TR",
+   "city": null,
+   "lat": 40.83801,
+   "lng": 29.516003,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2032892992",
+   "osm": "node/2032892992",
+   "name": "İkinci Blok",
+   "country": "TR",
+   "city": null,
+   "lat": 40.838714,
+   "lng": 29.516585,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2032901973",
+   "osm": "node/2032901973",
+   "name": "Third Block (Kirmizi Kaya)",
+   "country": "TR",
+   "city": null,
+   "lat": 40.838622,
+   "lng": 29.518461,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2032915603",
+   "osm": "node/2032915603",
+   "name": "First Block",
+   "country": "TR",
+   "city": null,
+   "lat": 40.836708,
+   "lng": 29.51675,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2032915645",
+   "osm": "node/2032915645",
+   "name": "Duck",
+   "country": "TR",
+   "city": null,
+   "lat": 40.838031,
+   "lng": 29.517983,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2032915647",
+   "osm": "node/2032915647",
+   "name": "Sağ İkinci Blok",
+   "country": "TR",
+   "city": null,
+   "lat": 40.837586,
+   "lng": 29.517147,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2199991703",
+   "osm": "node/2199991703",
+   "name": "Kezban's",
+   "country": "TR",
+   "city": null,
+   "lat": 36.873899,
+   "lng": 30.483108,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2408256732",
+   "osm": "node/2408256732",
+   "name": null,
+   "country": "TR",
+   "city": null,
+   "lat": 37.861525,
+   "lng": 35.102867,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2408256745",
+   "osm": "node/2408256745",
+   "name": null,
+   "country": "TR",
+   "city": null,
+   "lat": 37.86196,
+   "lng": 35.103283,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2519871873",
+   "osm": "node/2519871873",
+   "name": null,
+   "country": "TR",
+   "city": null,
+   "lat": 40.339895,
+   "lng": 29.022097,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3571968693",
+   "osm": "node/3571968693",
+   "name": "KısaKayaAnkaraboulder Gym",
+   "country": "TR",
+   "city": "ankara",
+   "lat": 39.914788,
+   "lng": 32.862885,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.kisakayaboulder.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5377289029",
+   "osm": "node/5377289029",
+   "name": null,
+   "country": "TR",
+   "city": null,
+   "lat": 39.53222,
+   "lng": 28.013822,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7565089131",
+   "osm": "node/7565089131",
+   "name": "The South Club",
+   "country": "TR",
+   "city": "Hatay",
+   "lat": 36.207414,
+   "lng": 36.153089,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.thesouthclub.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7573358554",
+   "osm": "node/7573358554",
+   "name": "Ali Kayası",
+   "country": "TR",
+   "city": null,
+   "lat": 37.724332,
+   "lng": 36.776772,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8071577211",
+   "osm": "node/8071577211",
+   "name": "Boulder İstanbul",
+   "country": "TR",
+   "city": "İstanbul",
+   "lat": 40.993737,
+   "lng": 29.026711,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.boulderistanbul.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9414263644",
+   "osm": "node/9414263644",
+   "name": "Sporant",
+   "country": "TR",
+   "city": "Bursa",
+   "lat": 40.182064,
+   "lng": 29.065457,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9701367817",
+   "osm": "node/9701367817",
+   "name": "Boulderhane",
+   "country": "TR",
+   "city": "Kâğıthane",
+   "lat": 41.08842,
+   "lng": 29.005803,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://boulderhane.net/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9953649530",
+   "osm": "node/9953649530",
+   "name": "Karakayalar Tırmanış Bahçesi",
+   "country": "TR",
+   "city": null,
+   "lat": 39.513796,
+   "lng": 31.241636,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1063536301",
+   "osm": "way/1063536301",
+   "name": null,
+   "country": "TR",
+   "city": "Kütahya",
+   "lat": 39.477052,
+   "lng": 29.899732,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1234274337",
+   "osm": "way/1234274337",
+   "name": null,
+   "country": "TR",
+   "city": "Nilüfer",
+   "lat": 40.200701,
+   "lng": 28.997131,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1292677882",
+   "osm": "way/1292677882",
+   "name": "Tırmanma Duvarı",
+   "country": "TR",
+   "city": "Gaziosmanpaşa",
+   "lat": 41.071696,
+   "lng": 28.923203,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1310886443",
+   "osm": "way/1310886443",
+   "name": "OSB Teknik Koleji Atatürk Spor Salonu",
+   "country": "TR",
+   "city": null,
+   "lat": 37.078779,
+   "lng": 30.626869,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1348501254",
+   "osm": "way/1348501254",
+   "name": null,
+   "country": "TR",
+   "city": null,
+   "lat": 36.878268,
+   "lng": 30.49944,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1349560557",
+   "osm": "way/1349560557",
+   "name": null,
+   "country": "TR",
+   "city": "Kütahya",
+   "lat": 39.4573,
+   "lng": 29.978016,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1358691985",
+   "osm": "way/1358691985",
+   "name": null,
+   "country": "TR",
+   "city": "Nilüfer",
+   "lat": 40.251071,
+   "lng": 28.985467,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1417960528",
+   "osm": "way/1417960528",
+   "name": "Tenis Eskrim Dağcılık Spor Kulübü",
+   "country": "TR",
+   "city": "Sarıyer",
+   "lat": 41.139377,
+   "lng": 29.032985,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w28115990",
+   "osm": "way/28115990",
+   "name": "Büyük Spor Salonu",
+   "country": "TR",
+   "city": "Çankaya",
+   "lat": 39.891392,
+   "lng": 32.787573,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w402460159",
+   "osm": "way/402460159",
+   "name": "ATATÜRK ÜNİVERSİTESİ DOĞA SPORLARI KOMPLEKSİ",
+   "country": "TR",
+   "city": "Erzurum",
+   "lat": 39.898804,
+   "lng": 41.253137,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w489563042",
+   "osm": "way/489563042",
+   "name": null,
+   "country": "TR",
+   "city": null,
+   "lat": 36.543272,
+   "lng": 29.129792,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w660991428",
+   "osm": "way/660991428",
+   "name": "Spor Kompleksi",
+   "country": "TR",
+   "city": "Çiğli",
+   "lat": 38.512686,
+   "lng": 27.029348,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w665506969",
+   "osm": "way/665506969",
+   "name": "Tırmanış Duvarı",
+   "country": "TR",
+   "city": null,
+   "lat": 40.228525,
+   "lng": 28.853409,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w678687612",
+   "osm": "way/678687612",
+   "name": null,
+   "country": "TR",
+   "city": "Gazipaşa",
+   "lat": 36.281234,
+   "lng": 32.276568,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w724418420",
+   "osm": "way/724418420",
+   "name": "Macera Park",
+   "country": "TR",
+   "city": "Ordu",
+   "lat": 40.990421,
+   "lng": 37.856852,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w866074083",
+   "osm": "way/866074083",
+   "name": "İDADİK İzmir Dağcılık ve Doğa Sporları İhtisas Kulübü",
+   "country": "TR",
+   "city": "İzmir",
+   "lat": 38.438252,
+   "lng": 27.146565,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

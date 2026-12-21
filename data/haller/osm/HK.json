@@ -1,0 +1,923 @@
+{
+ "country": "HK",
+ "fetched": "2026-12-21T18:30:29.231Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 51,
+ "gyms": [
+  {
+   "id": "osm-n11121831487",
+   "osm": "node/11121831487",
+   "name": "香港攀爬樂園 Hong Kong Climbing Park",
+   "country": "HK",
+   "city": "元朗 Yuen Long",
+   "lat": 22.451036,
+   "lng": 114.029299,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.hkclimbingpark.com/prices/#YL",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12513736287",
+   "osm": "node/12513736287",
+   "name": "Just Climb",
+   "country": "HK",
+   "city": "馬鞍山 Ma On Shan",
+   "lat": 22.427423,
+   "lng": 114.264814,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://justclimb.hk/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n14069705245",
+   "osm": "node/14069705245",
+   "name": "Central Crag - Soho",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.278858,
+   "lng": 114.147869,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14069705246",
+   "osm": "node/14069705246",
+   "name": "Central Crag - Entrance Wall",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.279,
+   "lng": 114.148043,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14069705247",
+   "osm": "node/14069705247",
+   "name": "Central Crag - Lost Crag",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.279109,
+   "lng": 114.147373,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3478596798",
+   "osm": "node/3478596798",
+   "name": "Central Crag - Soho",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.278913,
+   "lng": 114.147832,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4583627411",
+   "osm": "node/4583627411",
+   "name": "Attic V",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.249465,
+   "lng": 114.167718,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4583629247",
+   "osm": "node/4583629247",
+   "name": "GoNature Climbing Gym",
+   "country": "HK",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.308956,
+   "lng": 114.224694,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4825447984",
+   "osm": "node/4825447984",
+   "name": "Sea Gully",
+   "country": "HK",
+   "city": null,
+   "lat": 22.253904,
+   "lng": 114.295538,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4825447986",
+   "osm": "node/4825447986",
+   "name": "Technical Wall",
+   "country": "HK",
+   "city": null,
+   "lat": 22.254554,
+   "lng": 114.297299,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4878216357",
+   "osm": "node/4878216357",
+   "name": null,
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.307431,
+   "lng": 114.175196,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5023761143",
+   "osm": "node/5023761143",
+   "name": "Verm City Climbing Club",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.292532,
+   "lng": 114.20711,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460722",
+   "osm": "node/5093460722",
+   "name": "Chung Hom Kok - Beach Boulders",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.213006,
+   "lng": 114.202519,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460723",
+   "osm": "node/5093460723",
+   "name": "Chung Hom Kok - Beach Boulders",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.212811,
+   "lng": 114.205593,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460724",
+   "osm": "node/5093460724",
+   "name": "Chung Hom Kok Hillside Boulders",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.214999,
+   "lng": 114.201381,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460725",
+   "osm": "node/5093460725",
+   "name": "Chung Hom Kok Coastline Boulders",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.210403,
+   "lng": 114.198955,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093471729",
+   "osm": "node/5093471729",
+   "name": "Shek O - Rubble Zawn",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.229621,
+   "lng": 114.257944,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093471730",
+   "osm": "node/5093471730",
+   "name": "Shek O - Gaping Zawn",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.229499,
+   "lng": 114.258907,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093471731",
+   "osm": "node/5093471731",
+   "name": "Shek O - Main Wall",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.229901,
+   "lng": 114.259652,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093472849",
+   "osm": "node/5093472849",
+   "name": "Shek O - Village Boulders",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.228377,
+   "lng": 114.256004,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093473557",
+   "osm": "node/5093473557",
+   "name": "Tai Koo Boulders",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.274378,
+   "lng": 114.213746,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104339112",
+   "osm": "node/5104339112",
+   "name": "Mount Stenhouse",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.193051,
+   "lng": 114.125481,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104347068",
+   "osm": "node/5104347068",
+   "name": "The School Yard",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.283091,
+   "lng": 114.196924,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363287",
+   "osm": "node/5104363287",
+   "name": "Central Crag - Bird Nest",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.27884,
+   "lng": 114.146944,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363288",
+   "osm": "node/5104363288",
+   "name": "Central Crag - Cave",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.279185,
+   "lng": 114.147329,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363289",
+   "osm": "node/5104363289",
+   "name": "Central Crag - Austin Powers",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.279103,
+   "lng": 114.147622,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363290",
+   "osm": "node/5104363290",
+   "name": "Central Crag - Mid Levels",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.278788,
+   "lng": 114.147511,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104368776",
+   "osm": "node/5104368776",
+   "name": "Lion Rock - West Face",
+   "country": "HK",
+   "city": "沙田 Sha Tin",
+   "lat": 22.352108,
+   "lng": 114.184631,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123173940",
+   "osm": "node/5123173940",
+   "name": "Eagle Crag",
+   "country": "HK",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.228486,
+   "lng": 113.977793,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123173942",
+   "osm": "node/5123173942",
+   "name": "Temple Crag",
+   "country": "HK",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.230401,
+   "lng": 113.983855,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123173943",
+   "osm": "node/5123173943",
+   "name": "Temple Crag",
+   "country": "HK",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.229739,
+   "lng": 113.983656,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123190833",
+   "osm": "node/5123190833",
+   "name": "Black Kite Crag",
+   "country": "HK",
+   "city": "愉景灣 Discovery Bay",
+   "lat": 22.290717,
+   "lng": 114.020319,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123196274",
+   "osm": "node/5123196274",
+   "name": "Shek Lung Kung",
+   "country": "HK",
+   "city": "荃灣 Tsuen Wan",
+   "lat": 22.378678,
+   "lng": 114.083368,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5127418140",
+   "osm": "node/5127418140",
+   "name": "Lion Rock - East Face",
+   "country": "HK",
+   "city": "沙田 Sha Tin",
+   "lat": 22.352116,
+   "lng": 114.184874,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5127419421",
+   "osm": "node/5127419421",
+   "name": "Lion Rock - Hind Paw Buttress",
+   "country": "HK",
+   "city": "沙田 Sha Tin",
+   "lat": 22.351729,
+   "lng": 114.185542,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5127840750",
+   "osm": "node/5127840750",
+   "name": "Tai Hang Tun",
+   "country": "HK",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.291444,
+   "lng": 114.305524,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5129808143",
+   "osm": "node/5129808143",
+   "name": "Promontory Point",
+   "country": "HK",
+   "city": null,
+   "lat": 22.265532,
+   "lng": 114.305126,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5129808144",
+   "osm": "node/5129808144",
+   "name": "Clubhouse Cliffs",
+   "country": "HK",
+   "city": null,
+   "lat": 22.262376,
+   "lng": 114.300492,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5132063921",
+   "osm": "node/5132063921",
+   "name": "YMCA Climbing Wall",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.295015,
+   "lng": 114.171168,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162207543",
+   "osm": "node/5162207543",
+   "name": "Just Climb",
+   "country": "HK",
+   "city": "沙田 Sha Tin",
+   "lat": 22.334238,
+   "lng": 114.199088,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5197339679",
+   "osm": "node/5197339679",
+   "name": "Salong Crag",
+   "country": "HK",
+   "city": "屯門 Tuen Mun",
+   "lat": 22.380816,
+   "lng": 114.005537,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5216221430",
+   "osm": "node/5216221430",
+   "name": "Big Wall",
+   "country": "HK",
+   "city": null,
+   "lat": 22.253035,
+   "lng": 114.295717,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5279495888",
+   "osm": "node/5279495888",
+   "name": "Central Crag - Forgotten Buttress",
+   "country": "HK",
+   "city": "香港 Hong Kong",
+   "lat": 22.278835,
+   "lng": 114.147665,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7681371312",
+   "osm": "node/7681371312",
+   "name": "香港攀爬樂園 Hong Kong Climbing Park (沙田店 Sha Tin)",
+   "country": "HK",
+   "city": "沙田 Sha Tin",
+   "lat": 22.385649,
+   "lng": 114.19938,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8173511764",
+   "osm": "node/8173511764",
+   "name": "Lingnan Slabs",
+   "country": "HK",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.294726,
+   "lng": 114.243502,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8196216732",
+   "osm": "node/8196216732",
+   "name": "Temple South",
+   "country": "HK",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.228141,
+   "lng": 113.984311,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9883215571",
+   "osm": "node/9883215571",
+   "name": "尚山岩舘",
+   "country": "HK",
+   "city": "葵涌 Kwai Chung",
+   "lat": 22.327824,
+   "lng": 114.162621,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.sheungshan.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1038062261",
+   "osm": "way/1038062261",
+   "name": "運動攀登牆 Sport Climbing Wall",
+   "country": "HK",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.314267,
+   "lng": 114.260093,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w492782296",
+   "osm": "way/492782296",
+   "name": "荃灣體育館 Tsuen Wan Sports Centre",
+   "country": "HK",
+   "city": "荃灣 Tsuen Wan",
+   "lat": 22.366005,
+   "lng": 114.112586,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w632881772",
+   "osm": "way/632881772",
+   "name": "荃灣體育館 Tsuen Wan Sports Centre",
+   "country": "HK",
+   "city": "荃灣 Tsuen Wan",
+   "lat": 22.365929,
+   "lng": 114.112688,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w802195873",
+   "osm": "way/802195873",
+   "name": null,
+   "country": "HK",
+   "city": "東涌 Tung Chung",
+   "lat": 22.29212,
+   "lng": 113.947544,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

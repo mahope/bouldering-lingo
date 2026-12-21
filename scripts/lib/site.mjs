@@ -57,9 +57,19 @@ export function pageUrl(id, lang) {
     return p[lang];
 }
 
-export function slugify(text) {
-    return text
-        .toLowerCase()
+// Language-specific transliteration before the common rules. English and Danish keep the rules they had
+// from the start (æ→ae, ø→oe, å→aa), so no existing URL changes.
+const TRANSLIT = {
+    de: [[/ä/g, 'ae'], [/ö/g, 'oe'], [/ü/g, 'ue'], [/ß/g, 'ss']],
+    sv: [[/å/g, 'a'], [/ä/g, 'a'], [/ö/g, 'o']],
+    fr: [[/œ/g, 'oe']],
+    nl: [[/ĳ/g, 'ij']]
+};
+
+export function slugify(text, lang = 'en') {
+    let s = text.toLowerCase();
+    for (const [re, to] of TRANSLIT[lang] || []) s = s.replace(re, to);
+    return s
         .replace(/æ/g, 'ae')
         .replace(/ø/g, 'oe')
         .replace(/å/g, 'aa')
@@ -70,7 +80,7 @@ export function slugify(text) {
 }
 
 export function termSlug(card, lang) {
-    return slugify(card[lang].term);
+    return slugify(card[lang].term, lang);
 }
 
 export function termUrl(card, lang) {

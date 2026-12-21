@@ -15,6 +15,7 @@ Tekniske og designmæssige valg truffet undervejs, med begrundelse. Nyeste neder
 - **Leaflet.markercluster 1.5.3**, ikke 2.0.0: 2.0.0 kom 25/11-26 (under en måned gammel) og er bygget om til ESM; 1.5.3 er stabil siden 2021, UMD, virker med Leaflet 1.9.4. Hentet med `npm pack` (ingen installationsscripts), integritet tjekket mod registret (`sha512-vPTw/Bnd…`), lagt i `vendor/` med MIT-licensen.
 - **SRI på dynamisk indlæste filer:** `gyms-page.js` sætter `integrity` på Leaflet/markercluster ud fra sha384, som bygget beregner af filerne.
 - **"Nær mig" henter kun de lande, hvis haller ligger inden for ca. 3 grader**, ellers de to nærmeste lande, og viser de 10 nærmeste inden for 300 km. Positionen bruges kun i browseren; analytics får kun `found`/`none`/`denied`.
+- **OSM Frankrigs Overpass-instans (`overpass.openstreetmap.fr`) står først på listen** over instanser. Den 21/12 kl. 18 svarede overpass-api.de, mail.ru og private.coffee kun med 502/504/500, mens openstreetmap.fr havde ledige pladser og friske data. Droslingen er den samme (ét kald ad gangen, 20 s imellem), og netværksfejl flytter nu også næste forsøg til næste instans.
 - **Kildedata (`data/haller/`) kommer ikke med i imaget** (`.dockerignore`); kun de genererede `data/gyms/*.geojson` serveres.
 
 ## Sikkerhed

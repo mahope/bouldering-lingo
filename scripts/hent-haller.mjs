@@ -22,7 +22,7 @@ import { ROOT } from './lib/site.mjs';
 
 // Several public Overpass instances, tried in turn: a 5xx or an unreadable answer moves the next attempt to the next
 // instance, so the load is spread instead of hammering one overloaded server. Still one request at a time.
-export const ENDPOINTS = (process.env.OVERPASS_URL || 'https://maps.mail.ru/osm/tools/overpass/api/interpreter,https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter').split(',');
+export const ENDPOINTS = (process.env.OVERPASS_URL || 'https://overpass.openstreetmap.fr/api/interpreter,https://maps.mail.ru/osm/tools/overpass/api/interpreter,https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter').split(',');
 let endpointIndex = 0;
 const endpoint = () => ENDPOINTS[endpointIndex % ENDPOINTS.length];
 export const USER_AGENT = 'bouldering-lingo-datahentning/1.0';
@@ -83,7 +83,8 @@ async function callOverpass(query) {
             });
         } catch (err) {
             lastCallEnded = Date.now();
-            log(`  network error (${err.name}: ${err.message}), attempt ${attempt}/3`);
+            log(`  network error from ${endpoint()} (${err.name}: ${err.message}), attempt ${attempt}/4`);
+            endpointIndex++;
             continue;
         } finally {
             lastCallEnded = Date.now();

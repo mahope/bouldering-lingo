@@ -2,7 +2,7 @@
 
 Genereres af `node scripts/haller-status.mjs` ud fra cachen i `data/haller/osm/` og `gyms.js`. Ret ikke i hånden.
 
-Senest hentet: 2026-12-21. Lande hentet: 44 af 202. Objekter i cachen: 2279. Haller vist på sitet: 605 i 21 lande.
+Senest hentet: 2026-12-21. Lande hentet: 54 af 202. Objekter i cachen: 10028. Haller vist på sitet: 2310 i 31 lande.
 
 "Vist" er indendørs haller med navn og hjemmeside, som ikke er markeret lukket (se `isShown` i `scripts/lib/osm-gyms.mjs`).
 
@@ -10,10 +10,10 @@ Senest hentet: 2026-12-21. Lande hentet: 44 af 202. Objekter i cachen: 2279. Hal
 
 | Kontinent | Lande hentet | Haller vist |
 |---|---:|---:|
-| europe | 11 af 49 | 415 |
+| europe | 20 af 49 | 1774 |
 | asia | 8 af 50 | 10 |
 | africa | 11 af 55 | 0 |
-| northAmerica | 8 af 26 | 89 |
+| northAmerica | 9 af 26 | 435 |
 | southAmerica | 5 af 12 | 32 |
 | oceania | 1 af 10 | 59 |
 
@@ -21,13 +21,23 @@ Senest hentet: 2026-12-21. Lande hentet: 44 af 202. Objekter i cachen: 2279. Hal
 
 | Land | Kode | I cachen | Vist | Egen side | Bysider | Hentet |
 |---|---|---:|---:|---|---:|---|
+| Tyskland | DE | 1326 | 438 | ja | 30 | 2026-12-21 |
+| USA | US | 1108 | 346 | ja | 19 | 2026-12-21 |
+| Frankrig | FR | 2261 | 330 | ja | 14 | 2026-12-21 |
+| Storbritannien | GB | 520 | 184 | ja | 11 | 2026-12-21 |
+| Italien | IT | 1240 | 109 | ja | 3 | 2026-12-21 |
 | Østrig | AT | 586 | 98 | ja | 2 | 2026-12-21 |
 | Schweiz | CH | 476 | 94 | ja | 2 | 2026-12-21 |
+| Spanien | ES | 793 | 94 | ja | 5 | 2026-12-21 |
 | Canada | CA | 214 | 87 | ja | 4 | 2026-12-21 |
+| Nederlandene | NL | 143 | 85 | ja | 10 | 2026-12-21 |
 | Danmark | DK | 72 | 78 | ja | 5 | 2026-12-21 |
 | Belgien | BE | 137 | 68 | ja | 4 | 2026-12-21 |
 | Australien | AU | 160 | 59 | ja | 6 | 2026-12-21 |
 | Tjekkiet | CZ | 271 | 47 | ja | 2 | 2026-12-21 |
+| Finland | FI | 90 | 45 | ja | 3 | 2026-12-21 |
+| Norge | NO | 187 | 45 | ja | 3 | 2026-12-21 |
+| Sverige | SE | 81 | 29 | ja | 1 | 2026-12-21 |
 | Brasilien | BR | 59 | 16 | ja | 1 | 2026-12-21 |
 | Argentina | AR | 73 | 10 | ja | 0 | 2026-12-21 |
 | Belarus | BY | 32 | 9 | ja | 0 | 2026-12-21 |
@@ -66,6 +76,6 @@ Senest hentet: 2026-12-21. Lande hentet: 44 af 202. Objekter i cachen: 2279. Hal
 | Cuba | CU | 2 | 0 | nej | 0 | 2026-12-21 |
 | Kap Verde | CV | 0 | 0 | nej | 0 | 2026-12-21 |
 
-## Ikke hentet endnu (158)
+## Ikke hentet endnu (148)
 
-CY, DE, EE, ES, FI, FO, FR, GB, GI, GR, HR, HU, IE, IM, IS, IT, JE, GG, LI, LT, LV, MC, MD, ME, MK, MT, NL, NO, PL, PT, RO, RS, SE, SI, SK, SM, UA, XK, CN, GE, HK, ID, IL, IN, IQ, IR, JO, JP, KG, KH, KR, KW, KZ, LA, LB, LK, MM, MN, MO, MV, MY, NP, OM, PH, PK, PS, QA, RU, SA, SG, SY, TH, TJ, TL, TM, TR, TW, UZ, VN, YE, DJ, DZ, EG, ER, ET, GA, GH, GM, GN, GQ, GW, KE, KM, LR, LS, LY, MA, MG, ML, MR, MU, MW, MZ, NA, NE, NG, RE, RW, SC, SD, SL, SN, SO, SS, ST, SZ, TD, TG, TN, TZ, UG, ZA, ZM, ZW, DM, DO, GD, GL, GT, HN, HT, JM, KN, LC, MX, NI, PA, PR, SV, TT, US, VC, EC, GY, PE, PY, SR, UY, VE, FJ, NC, NZ, PF, PG, SB, TO, VU, WS
+CY, EE, FO, GI, GR, HR, HU, IE, IM, IS, JE, GG, LI, LT, LV, MC, MD, ME, MK, MT, PL, PT, RO, RS, SI, SK, SM, UA, XK, CN, GE, HK, ID, IL, IN, IQ, IR, JO, JP, KG, KH, KR, KW, KZ, LA, LB, LK, MM, MN, MO, MV, MY, NP, OM, PH, PK, PS, QA, RU, SA, SG, SY, TH, TJ, TL, TM, TR, TW, UZ, VN, YE, DJ, DZ, EG, ER, ET, GA, GH, GM, GN, GQ, GW, KE, KM, LR, LS, LY, MA, MG, ML, MR, MU, MW, MZ, NA, NE, NG, RE, RW, SC, SD, SL, SN, SO, SS, ST, SZ, TD, TG, TN, TZ, UG, ZA, ZM, ZW, DM, DO, GD, GL, GT, HN, HT, JM, KN, LC, MX, NI, PA, PR, SV, TT, VC, EC, GY, PE, PY, SR, UY, VE, FJ, NC, NZ, PF, PG, SB, TO, VU, WS

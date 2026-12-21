@@ -1,0 +1,46 @@
+{
+ "country": "UY",
+ "fetched": "2026-12-21T19:25:06.182Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n5116241694",
+   "osm": "node/5116241694",
+   "name": null,
+   "country": "UY",
+   "city": "Montevideo",
+   "lat": -34.920601,
+   "lng": -56.168782,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5122775107",
+   "osm": "node/5122775107",
+   "name": "MBC Montevideo Boulder Club",
+   "country": "UY",
+   "city": "Montevideo",
+   "lat": -34.901368,
+   "lng": -56.146434,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

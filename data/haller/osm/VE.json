@@ -1,0 +1,83 @@
+{
+ "country": "VE",
+ "fetched": "2026-12-21T19:26:14.177Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 4,
+ "gyms": [
+  {
+   "id": "osm-n10902260192",
+   "osm": "node/10902260192",
+   "name": "Bouldering La Jungla",
+   "country": "VE",
+   "city": "Caracas",
+   "lat": 10.462597,
+   "lng": -66.908744,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13697091101",
+   "osm": "node/13697091101",
+   "name": "Sector C",
+   "country": "VE",
+   "city": "Caracas",
+   "lat": 10.493852,
+   "lng": -66.854302,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1022444696",
+   "osm": "way/1022444696",
+   "name": null,
+   "country": "VE",
+   "city": "Maracaibo",
+   "lat": 10.657209,
+   "lng": -71.593245,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w966828348",
+   "osm": "way/966828348",
+   "name": null,
+   "country": "VE",
+   "city": "Maracaibo",
+   "lat": 10.65733,
+   "lng": -71.593384,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

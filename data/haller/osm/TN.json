@@ -1,0 +1,83 @@
+{
+ "country": "TN",
+ "fetched": "2026-12-21T19:23:04.413Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 4,
+ "gyms": [
+  {
+   "id": "osm-n11761873265",
+   "osm": "node/11761873265",
+   "name": "Mur d'escalade",
+   "country": "TN",
+   "city": "باب العسل",
+   "lat": 36.834213,
+   "lng": 10.175874,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5621807844",
+   "osm": "node/5621807844",
+   "name": null,
+   "country": "TN",
+   "city": "زغوان",
+   "lat": 36.376177,
+   "lng": 10.117773,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5621848670",
+   "osm": "node/5621848670",
+   "name": null,
+   "country": "TN",
+   "city": null,
+   "lat": 36.611716,
+   "lng": 10.338025,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5622310746",
+   "osm": "node/5622310746",
+   "name": "Vita'Bloc",
+   "country": "TN",
+   "city": "العوينة",
+   "lat": 36.886558,
+   "lng": 10.251446,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

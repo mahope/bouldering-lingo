@@ -1,0 +1,47 @@
+{
+ "country": "UG",
+ "fetched": "2026-12-21T19:24:44.141Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n3940864840",
+   "osm": "node/3940864840",
+   "name": null,
+   "country": "UG",
+   "city": "Bunamwaya",
+   "lat": 0.261539,
+   "lng": 32.522593,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w389624095",
+   "osm": "way/389624095",
+   "name": null,
+   "country": "UG",
+   "city": "Kajjansi",
+   "lat": 0.234737,
+   "lng": 32.563732,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

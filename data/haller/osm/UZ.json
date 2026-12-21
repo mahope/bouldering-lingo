@@ -1,0 +1,137 @@
+{
+ "country": "UZ",
+ "fetched": "2026-12-21T19:25:29.547Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 7,
+ "gyms": [
+  {
+   "id": "osm-n12989150125",
+   "osm": "node/12989150125",
+   "name": null,
+   "country": "UZ",
+   "city": "Toshkent",
+   "lat": 41.30391,
+   "lng": 69.287796,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1920706825",
+   "osm": "node/1920706825",
+   "name": null,
+   "country": "UZ",
+   "city": "Toshkent",
+   "lat": 41.304204,
+   "lng": 69.288085,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2087655297",
+   "osm": "node/2087655297",
+   "name": null,
+   "country": "UZ",
+   "city": "Chirchiq",
+   "lat": 41.4652,
+   "lng": 69.583565,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2329320231",
+   "osm": "node/2329320231",
+   "name": "12 ключей",
+   "country": "UZ",
+   "city": "Chimgan",
+   "lat": 41.530514,
+   "lng": 70.021659,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://12kluchey.uz/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3456896904",
+   "osm": "node/3456896904",
+   "name": "Скалодром",
+   "country": "UZ",
+   "city": "Salar",
+   "lat": 41.355342,
+   "lng": 69.343355,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8145173450",
+   "osm": "node/8145173450",
+   "name": "Скалодром",
+   "country": "UZ",
+   "city": "Nókis",
+   "lat": 42.465436,
+   "lng": 59.61794,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w355385986",
+   "osm": "way/355385986",
+   "name": "Extreme Zone",
+   "country": "UZ",
+   "city": "Salar",
+   "lat": 41.355308,
+   "lng": 69.343407,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

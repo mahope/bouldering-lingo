@@ -59,7 +59,8 @@ test('quiz and spaced repetition events only send enum values', () => {
         mode: ['practice', 'review'],
         score_band: ['0-49', '50-79', '80-99', '100'],
         results: ['some', 'none'],
-        page: ['flashcards', 'terms', 'gyms']
+        page: ['flashcards', 'terms', 'gyms'],
+        result: ['found', 'none', 'denied']
     };
     // The literal objects passed to BL.track in the source may only use known keys and values.
     // `category` holds a category id or a gym discipline, both fixed lists from the data files.

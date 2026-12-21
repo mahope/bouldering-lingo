@@ -5,14 +5,16 @@
 // No dependencies beyond Node itself. The generated HTML is committed, so serving the site needs no build step.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { SITE_URL, SITE_HOST, SITE_NAME, AUTHOR, LANGS, LANG_META, THEME_COLORS } from './config.mjs';
 import { UI, t } from './lib/i18n.mjs';
 import { renderPage, manifestUrl } from './lib/layout.mjs';
 import { nginxConfig } from './lib/nginx.mjs';
 import {
-    ROOT, PAGES, TERM_DIR, loadData, loadGyms, pageUrl, termUrl, termSlug, abs, esc, asset, fileForUrl,
-    hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset
+    ROOT, PAGES, TERM_DIR, GYM_DIR, GEO_DIR, loadData, loadGyms, pageUrl, termUrl, termSlug, abs, esc, asset, fileForUrl,
+    hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, slugify, localeCompare
 } from './lib/site.mjs';
+import { buildWorld, readOsmCache, countryName, geoJson, reportUrl, directionsUrl, MIN_GYMS_FOR_PAGE } from './lib/world-gyms.mjs';
 
 const data = loadData();
 const gymsData = loadGyms();
@@ -435,77 +437,315 @@ ${otherLangs(lang).map((l) => `                <li><span class="muted small">${e
     });
 }
 
-function disciplineKey(g) {
-    return g.disciplines.length > 1 ? 'both' : g.disciplines[0];
+// ---------- climbing gyms worldwide ----------
+
+const world = buildWorld(gymsData.gyms, readOsmCache(ROOT));
+const sri = (urlPath) => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(ROOT, urlPath.slice(1)))).digest('base64');
+const MAP_ASSETS = {
+    css: '/vendor/leaflet-1.9.4/leaflet.css',
+    js: '/vendor/leaflet-1.9.4/leaflet.js',
+    clusterCss: '/vendor/leaflet.markercluster-1.5.3/MarkerCluster.css',
+    clusterJs: '/vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js'
+};
+// Leaflet and markercluster are loaded by gyms-page.js after the page; each file carries its SRI hash.
+const mapClient = Object.fromEntries(Object.entries(MAP_ASSETS).map(([k, url]) => [k, { url: asset(url), sri: sri(url) }]));
+
+function countryUrl(c, lang) {
+    return GYM_DIR[lang] + slugify(countryName(c.cc, lang), lang) + '.html';
+}
+function cityUrl(c, city, lang) {
+    return GYM_DIR[lang] + slugify(countryName(c.cc, lang), lang) + '/' + city.slug + '.html';
+}
+function geoUrl(cc) {
+    return GEO_DIR + cc + '.geojson';
+}
+const fmt = (lang) => (n) => new Intl.NumberFormat(lang).format(n);
+
+function gymTypeLabel(type, lang) {
+    const g = UI[lang].gyms;
+    return type === 'unknown' ? UI[lang].world.unknownType : g[type];
+}
+
+function gymCard(g, lang, { showCity = true } = {}) {
+    const w = UI[lang].world;
+    const place = [showCity && g.city, g.address && g.address !== g.city ? g.address.replace(/, Danmark$/, '') : null].filter(Boolean).join(' · ');
+    return `<li class="gym-card" data-id="${esc(g.id)}" data-discipline="${g.type}" data-search="${esc(`${g.name} ${g.city || ''}`.toLowerCase())}">
+                <h3><a href="${esc(g.website)}" rel="noopener">${esc(g.name)}</a></h3>
+                ${place ? `<p class="muted small">${esc(place)}</p>` : ''}
+                <p class="gym-tags"><span class="badge badge-${g.type}">${esc(gymTypeLabel(g.type, lang))}</span></p>
+                <p class="gym-links small"><a href="${esc(directionsUrl(g))}" rel="noopener">${esc(w.directions)}</a> <a href="${esc(reportUrl(g))}" rel="noopener nofollow" aria-label="${esc(t(lang, 'world.reportErrorLabel', { name: g.name }))}">${esc(w.reportError)}</a></p>
+            </li>`;
+}
+
+function disciplineFilters(lang) {
+    const g = UI[lang].gyms;
+    return `<div class="chips" role="group" aria-label="${esc(g.filterLabel)}">${['all', 'boulder', 'rope'].map((k, i) => `<button type="button" class="chip" data-discipline="${k}" aria-pressed="${i === 0}">${esc(g[k])}</button>`).join('')}</div>`;
+}
+
+function mapLegend(lang) {
+    return `<ul class="map-legend js-only">${['boulder', 'rope', 'both', 'unknown'].map((k) => `<li><span class="legend-dot legend-${k}" aria-hidden="true"></span>${esc(gymTypeLabel(k, lang))}</li>`).join('')}</ul>`;
+}
+
+function creditBlock(lang) {
+    const w = UI[lang].world;
+    return `<p class="muted small data-credit">${w.creditHtml} <a href="${pageUrl('data', lang)}">${esc(w.dataLink)}</a></p>
+    <section class="cta-panel">
+        <h2>${esc(w.fixHeading)}</h2>
+        <p>${esc(w.fixText)}</p>
+    </section>`;
+}
+
+function gymLd(g) {
+    return {
+        '@type': 'SportsActivityLocation', name: g.name, url: g.website,
+        address: { '@type': 'PostalAddress', addressCountry: g.country, ...(g.city ? { addressLocality: g.city } : {}), ...(g.address && g.address !== g.city ? { streetAddress: g.address.replace(/, Danmark$/, '') } : {}) },
+        geo: { '@type': 'GeoCoordinates', latitude: g.lat, longitude: g.lng }
+    };
+}
+
+function gymClient(lang, extra) {
+    const g = UI[lang].gyms;
+    const w = UI[lang].world;
+    return {
+        ...clientBase(lang),
+        map: mapClient,
+        labels: { boulder: g.boulder, rope: g.rope, both: g.both, unknown: w.unknownType },
+        words: { directions: w.directions, reportError: w.reportError, website: g.website, km: w.km, countLabel: g.countLabel, nearMeLoading: w.nearMeLoading, nearMeDenied: w.nearMeDenied, nearMeNone: w.nearMeNone },
+        ...extra
+    };
+}
+
+function buildGymsWorld(lang) {
+    const ui = UI[lang];
+    const w = ui.world;
+    const n = fmt(lang);
+    const url = pageUrl('gyms', lang);
+    const total = world.gyms.length;
+    const cmp = localeCompare(lang);
+    const vars = { count: n(total), countries: n(world.countries.length) };
+    const continentSections = world.continents.map((cont) => {
+        const list = world.countries.filter((c) => c.continent === cont);
+        if (!list.length) return '';
+        const big = list.filter((c) => c.hasPage).sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang)));
+        const small = list.filter((c) => !c.hasPage).sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang)));
+        const bigItems = big.map((c) => {
+            const name = countryName(c.cc, lang);
+            const cities = c.bigCities.map((city) => city.name).join(' ');
+            return `<li class="place-item" data-search="${esc(`${name} ${c.cc} ${cities}`.toLowerCase())}"><a href="${countryUrl(c, lang)}">${esc(name)}</a> <span class="muted small">${esc(t(lang, 'gyms.countLabel', { n: n(c.gyms.length) }))}</span>${c.bigCities.length ? `<ul class="city-list">${c.bigCities.map((city) => `<li data-search="${esc(`${city.name} ${name}`.toLowerCase())}"><a href="${cityUrl(c, city, lang)}">${esc(city.name)}</a> <span class="muted small">${n(city.gyms.length)}</span></li>`).join('')}</ul>` : ''}</li>`;
+        }).join('\n');
+        const smallItems = small.flatMap((c) => c.gyms.map((g) => ({ c, g }))).map(({ c, g }) => {
+            const name = countryName(c.cc, lang);
+            return `<li class="place-item" data-search="${esc(`${name} ${c.cc} ${g.city || ''} ${g.name}`.toLowerCase())}"><a href="${esc(g.website)}" rel="noopener">${esc(g.name)}</a> <span class="muted small">${esc([g.city, name].filter(Boolean).join(', '))}</span></li>`;
+        }).join('\n');
+        return `<section class="gym-region" data-continent="${cont}">
+            <h3>${esc(w.continents[cont])} <span class="muted small">(${n(list.reduce((s, c) => s + c.gyms.length, 0))})</span></h3>
+            ${bigItems ? `<ul class="place-list">${bigItems}</ul>` : ''}
+            ${smallItems ? `<h4 class="small">${esc(w.smallCountriesHeading)}</h4><ul class="place-list place-list-small">${smallItems}</ul>` : ''}
+        </section>`;
+    }).filter(Boolean).join('\n');
+
+    const main = `<div class="container">
+    <section class="hero">
+        <h1>${esc(w.h1)}</h1>
+        <p class="lead">${esc(t(lang, 'world.intro', vars))}</p>
+    </section>
+    <div class="near-me js-only">
+        <button type="button" class="btn btn-primary" id="nearMe">${esc(w.nearMe)}</button>
+        <p class="muted small">${esc(w.nearMeNote)}</p>
+        <p class="small" id="nearStatus" role="status" aria-live="polite"></p>
+        <section id="nearResults" hidden><h2>${esc(w.nearMeHeading)}</h2><ol class="gym-grid near-list" id="nearList"></ol></section>
+    </div>
+    <div class="map map-world js-only" id="gymMap" role="region" aria-label="${esc(ui.gyms.mapLabel)}"><p class="map-loading">${esc(ui.gyms.mapLoading)}</p></div>
+    <h2>${esc(w.countriesHeading)}</h2>
+    <div class="term-tools js-only">
+        <label class="search-field"><span class="visually-hidden">${esc(w.searchLabel)}</span>
+            <input type="search" id="placeSearch" placeholder="${esc(w.searchPlaceholder)}" autocomplete="off" spellcheck="false">
+        </label>
+    </div>
+    <div id="placeList">
+${continentSections}
+    </div>
+    <p class="notice" id="placeEmpty" hidden>${esc(w.noResults)}</p>
+    ${creditBlock(lang)}
+</div>`;
+    const countryPoints = world.countries.map((c) => ({
+        cc: c.cc, n: c.gyms.length, bbox: c.bbox,
+        lat: c.gyms.reduce((s, g) => s + g.lat, 0) / c.gyms.length,
+        lng: c.gyms.reduce((s, g) => s + g.lng, 0) / c.gyms.length,
+        name: countryName(c.cc, lang), url: c.hasPage ? countryUrl(c, lang) : null, geo: asset(geoUrl(c.cc))
+    }));
+    out(url, renderPage({
+        id: 'gyms', lang, path: url, alternates: alternates('gyms'),
+        title: t(lang, 'world.title', vars), description: t(lang, 'world.description', vars), active: 'gyms',
+        jsonLd: [
+            { '@type': 'CollectionPage', name: w.h1, url: abs(url), inLanguage: lang, isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: abs(pageUrl('home', lang)) } },
+            breadcrumbLd([{ name: SITE_NAME, url: pageUrl('home', lang) }, { name: ui.nav.gyms, url }])
+        ],
+        main,
+        scripts: ['/gyms-page.js'],
+        clientData: gymClient(lang, { mode: 'world', countries: countryPoints, geoDir: GEO_DIR, nearKm: 300 })
+    }));
+}
+
+function countryAlternates(c) {
+    return byLang((l) => countryUrl(c, l));
+}
+
+function buildGymsCountry(c, lang) {
+    const ui = UI[lang];
+    const w = ui.world;
+    const n = fmt(lang);
+    const name = countryName(c.cc, lang);
+    const url = countryUrl(c, lang);
+    const cmp = localeCompare(lang);
+    const inBigCity = new Set(c.bigCities.flatMap((x) => x.gyms.map((g) => g.id)));
+    const groups = [...c.cities.filter((x) => x.gyms.length >= MIN_GYMS_FOR_PAGE)]
+        .sort((a, b) => b.gyms.length - a.gyms.length || cmp(a.name, b.name))
+        .map((city) => `<section class="gym-region">
+            <h2><a href="${cityUrl(c, city, lang)}">${esc(city.name)}</a> <span class="muted small">(${n(city.gyms.length)})</span></h2>
+            <ul class="gym-grid">
+${city.gyms.map((g) => gymCard(g, lang, { showCity: false })).join('\n')}
+            </ul>
+        </section>`);
+    const rest = c.gyms.filter((g) => !inBigCity.has(g.id)).sort((a, b) => cmp(a.city || '~', b.city || '~') || cmp(a.name, b.name));
+    if (rest.length) {
+        groups.push(`<section class="gym-region">
+            ${c.bigCities.length ? `<h2>${esc(w.otherPlaces)} <span class="muted small">(${n(rest.length)})</span></h2>` : ''}
+            <ul class="gym-grid">
+${rest.map((g) => gymCard(g, lang)).join('\n')}
+            </ul>
+        </section>`);
+    }
+    const vars = { country: name, count: n(c.gyms.length) };
+    const main = `<div class="container">
+    <nav class="crumbs small" aria-label="${esc(ui.term.breadcrumb)}"><a href="${pageUrl('gyms', lang)}">${esc(w.allCountries)}</a></nav>
+    <section class="hero">
+        <h1>${esc(t(lang, 'world.countryH1', vars))}</h1>
+        <p class="lead">${esc(t(lang, 'world.countryIntro', vars))}</p>
+    </section>
+    <div class="map js-only" id="gymMap" role="region" aria-label="${esc(ui.gyms.mapLabel)}"><p class="map-loading">${esc(ui.gyms.mapLoading)}</p></div>
+    ${mapLegend(lang)}
+    <div class="term-tools js-only">
+        <label class="search-field"><span class="visually-hidden">${esc(ui.gyms.searchLabel)}</span>
+            <input type="search" id="gymSearch" placeholder="${esc(ui.gyms.searchPlaceholder)}" autocomplete="off" spellcheck="false">
+        </label>
+        ${disciplineFilters(lang)}
+        <p class="muted small" id="gymCount" aria-live="polite">${esc(t(lang, 'gyms.countLabel', { n: n(c.gyms.length) }))}</p>
+    </div>
+    <div id="gymList">
+${groups.join('\n')}
+    </div>
+    <p class="notice" id="gymEmpty" hidden>${esc(ui.gyms.noResults)}</p>
+    ${creditBlock(lang)}
+</div>`;
+    out(url, renderPage({
+        id: 'gymCountry', lang, path: url, alternates: countryAlternates(c),
+        title: t(lang, 'world.countryTitle', vars), description: t(lang, 'world.countryDescription', vars), active: 'gyms',
+        jsonLd: [
+            { '@type': 'ItemList', name: t(lang, 'world.countryH1', vars), url: abs(url), numberOfItems: c.gyms.length, itemListElement: c.gyms.map((g, i) => ({ '@type': 'ListItem', position: i + 1, item: gymLd(g) })) },
+            breadcrumbLd([{ name: SITE_NAME, url: pageUrl('home', lang) }, { name: ui.nav.gyms, url: pageUrl('gyms', lang) }, { name, url }])
+        ],
+        main,
+        scripts: ['/gyms-page.js'],
+        clientData: gymClient(lang, { mode: 'country', geo: asset(geoUrl(c.cc)), bbox: c.bbox })
+    }));
+}
+
+function buildGymsCity(c, city, lang) {
+    const ui = UI[lang];
+    const w = ui.world;
+    const n = fmt(lang);
+    const country = countryName(c.cc, lang);
+    const url = cityUrl(c, city, lang);
+    const vars = { city: city.name, country, count: n(city.gyms.length) };
+    const main = `<div class="container">
+    <nav class="crumbs small" aria-label="${esc(ui.term.breadcrumb)}"><a href="${pageUrl('gyms', lang)}">${esc(w.allCountries)}</a> › <a href="${countryUrl(c, lang)}">${esc(country)}</a></nav>
+    <section class="hero">
+        <h1>${esc(t(lang, 'world.cityH1', vars))}</h1>
+        <p class="lead">${esc(t(lang, 'world.cityIntro', vars))}</p>
+    </section>
+    <div class="map js-only" id="gymMap" role="region" aria-label="${esc(ui.gyms.mapLabel)}"><p class="map-loading">${esc(ui.gyms.mapLoading)}</p></div>
+    ${mapLegend(lang)}
+    <div class="term-tools js-only">
+        ${disciplineFilters(lang)}
+        <p class="muted small" id="gymCount" aria-live="polite">${esc(t(lang, 'gyms.countLabel', { n: n(city.gyms.length) }))}</p>
+    </div>
+    <div id="gymList">
+        <section class="gym-region"><ul class="gym-grid">
+${city.gyms.map((g) => gymCard(g, lang, { showCity: false })).join('\n')}
+        </ul></section>
+    </div>
+    <p class="notice" id="gymEmpty" hidden>${esc(ui.gyms.noResults)}</p>
+    ${creditBlock(lang)}
+</div>`;
+    out(url, renderPage({
+        id: 'gymCity', lang, path: url, alternates: byLang((l) => cityUrl(c, city, l)),
+        title: t(lang, 'world.cityTitle', vars), description: t(lang, 'world.cityDescription', vars), active: 'gyms',
+        jsonLd: [
+            { '@type': 'ItemList', name: t(lang, 'world.cityH1', vars), url: abs(url), numberOfItems: city.gyms.length, itemListElement: city.gyms.map((g, i) => ({ '@type': 'ListItem', position: i + 1, item: gymLd(g) })) },
+            breadcrumbLd([{ name: SITE_NAME, url: pageUrl('home', lang) }, { name: ui.nav.gyms, url: pageUrl('gyms', lang) }, { name: country, url: countryUrl(c, lang) }, { name: city.name, url }])
+        ],
+        main,
+        scripts: ['/gyms-page.js'],
+        clientData: gymClient(lang, { mode: 'city', geo: asset(geoUrl(c.cc)), ids: city.gyms.map((g) => g.id) })
+    }));
+}
+
+function buildDataPage(lang) {
+    const ui = UI[lang];
+    const w = ui.world;
+    const n = fmt(lang);
+    const url = pageUrl('data', lang);
+    const cmp = localeCompare(lang);
+    const vars = { count: n(world.gyms.length), countries: n(world.countries.length) };
+    const files = [...world.countries].sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang)))
+        .map((c) => `<li><a href="${geoUrl(c.cc)}" download>${esc(countryName(c.cc, lang))}</a> <span class="muted small">${esc(t(lang, 'world.dataCount', { count: n(c.gyms.length) }))}</span></li>`).join('');
+    const date = world.updated ? new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(world.updated + 'T00:00:00Z')) : '';
+    const main = `<div class="container narrow">
+    <section class="hero">
+        <h1>${esc(w.dataH1)}</h1>
+        <p class="lead">${esc(w.dataIntro)}</p>
+    </section>
+    <h2>${esc(w.dataLicenseHeading)}</h2>
+    <p>${w.dataLicenseHtml}</p>
+    <h2>${esc(w.dataFilesHeading)}</h2>
+    <p>${esc(w.dataFilesText)} ${esc(t(lang, 'world.dataUpdated', { date }))}</p>
+    <p><a class="btn btn-primary" href="${GEO_DIR}world.geojson" download>${esc(w.dataWorld)} (GeoJSON)</a> <span class="muted small">${esc(t(lang, 'world.dataCount', { count: vars.count }))}</span></p>
+    <ul class="place-list place-list-small">${files}</ul>
+    <h2>${esc(w.dataFieldsHeading)}</h2>
+    <p>${esc(w.dataFields)}</p>
+</div>`;
+    out(url, renderPage({
+        id: 'data', lang, path: url, alternates: alternates('data'),
+        title: w.dataTitle, description: t(lang, 'world.dataDescription', vars),
+        jsonLd: [{
+            '@type': 'Dataset', name: w.dataTitle, description: t(lang, 'world.dataDescription', vars), url: abs(url), inLanguage: lang,
+            license: 'https://opendatacommons.org/licenses/odbl/1-0/', isBasedOn: 'https://www.openstreetmap.org/',
+            creator: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url },
+            ...(world.updated ? { dateModified: world.updated } : {}),
+            distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/geo+json', contentUrl: abs(GEO_DIR + 'world.geojson') }]
+        }],
+        main
+    }));
+}
+
+function buildGeoData() {
+    for (const c of world.countries) {
+        const content = JSON.stringify(geoJson(c.gyms)) + '\n';
+        registerGeneratedAsset(geoUrl(c.cc), content);
+        out(geoUrl(c.cc).slice(1), content);
+    }
+    out((GEO_DIR + 'world.geojson').slice(1), JSON.stringify(geoJson(world.gyms)) + '\n');
 }
 
 function buildGyms(lang) {
-    const ui = UI[lang];
-    const g = ui.gyms;
-    const url = pageUrl('gyms', lang);
-    const gyms = gymsData.gyms;
-    const regions = Object.entries(gymsData.regions).sort((a, b) => a[1].order - b[1].order);
-    const label = (key) => g[key];
-    const groups = regions.map(([rid, region]) => {
-        const inRegion = gyms.filter((x) => x.region === rid).sort((a, b) => a.name.localeCompare(b.name, lang));
-        if (!inRegion.length) return '';
-        const regionName = region[lang] || region.en;
-        const items = inRegion.map((x) => {
-            const disc = disciplineKey(x);
-            return `<li class="gym-card" data-id="${x.id}" data-discipline="${disc}" data-search="${esc((x.name + ' ' + x.city + ' ' + regionName).toLowerCase())}">
-                <h3><a href="${esc(x.website)}" rel="noopener">${esc(x.name)}</a></h3>
-                <p class="muted small">${esc(x.city)}${x.address && x.address !== x.city ? ` · ${esc(x.address.replace(/, Danmark$/, ''))}` : ''}</p>
-                <p class="gym-tags"><span class="badge badge-${disc}">${esc(label(disc))}</span> <span class="badge badge-plain">${esc(label(x.operator))}</span></p>
-            </li>`;
-        }).join('\n');
-        return `<section class="gym-region" data-region="${rid}">
-            <h2>${esc(regionName)} <span class="muted small">(${inRegion.length})</span></h2>
-            <ul class="gym-grid">
-${items}
-            </ul>
-        </section>`;
-    }).filter(Boolean).join('\n');
-    const filters = ['all', 'boulder', 'rope', 'both'].map((k, i) => `<button type="button" class="chip" data-discipline="${k}" aria-pressed="${i === 0}">${esc(label(k))}</button>`).join('');
-    const sources = [...new Set(gyms.map((x) => x.source))].map((s) => gymsData.sources[s].note[lang] || gymsData.sources[s].note.en).join(' ');
-    const main = `<div class="container">
-    <section class="hero">
-        <h1>${esc(g.h1)}</h1>
-        <p class="lead">${esc(t(lang, 'gyms.intro', { count: gyms.length }))}</p>
-    </section>
-    <div class="map js-only" id="gymMap" role="region" aria-label="${esc(g.mapLabel)}"><p class="map-loading">${esc(g.mapLoading)}</p></div>
-    <ul class="map-legend js-only">${['boulder', 'rope', 'both'].map((k) => `<li><span class="legend-dot legend-${k}" aria-hidden="true"></span>${esc(label(k))}</li>`).join('')}</ul>
-    <div class="term-tools js-only">
-        <label class="search-field"><span class="visually-hidden">${esc(g.searchLabel)}</span>
-            <input type="search" id="gymSearch" placeholder="${esc(g.searchPlaceholder)}" autocomplete="off" spellcheck="false">
-        </label>
-        <div class="chips" role="group" aria-label="${esc(g.filterLabel)}">${filters}</div>
-        <p class="muted small" id="gymCount" aria-live="polite">${esc(t(lang, "gyms.countLabel", { n: gyms.length }))}</p>
-    </div>
-    <div id="gymList">
-${groups}
-    </div>
-    <p class="notice" id="gymEmpty" hidden>${esc(g.noResults)}</p>
-    <p class="muted small">${esc(t(lang, 'gyms.sourceNote', { note: sources }))} ${esc(g.mapAttribution)}</p>
-    <section class="cta-panel">
-        <h2>${esc(g.missingHeading)}</h2>
-        <p>${g.missingText}</p>
-    </section>
-</div>`;
-    const gymData = gyms.map((x) => ({ id: x.id, name: x.name, lat: x.lat, lng: x.lng, url: x.website, d: disciplineKey(x), city: x.city }));
-    out(url, renderPage({
-        id: 'gyms', lang, path: url, alternates: alternates('gyms'),
-        title: g.title, description: t(lang, 'gyms.description', { count: gyms.length }), active: 'gyms',
-        jsonLd: [{
-            '@type': 'ItemList', name: g.h1, url: abs(url), numberOfItems: gyms.length,
-            itemListElement: gyms.map((x, i) => ({
-                '@type': 'ListItem', position: i + 1,
-                item: { '@type': 'SportsActivityLocation', name: x.name, url: x.website, address: { '@type': 'PostalAddress', addressLocality: x.city, addressCountry: x.country, ...(x.address ? { streetAddress: x.address.replace(/, Danmark$/, '') } : {}) }, geo: { '@type': 'GeoCoordinates', latitude: x.lat, longitude: x.lng } }
-            }))
-        }],
-        main,
-        scripts: ['/gyms-page.js'],
-        clientData: { ...clientBase(lang), gyms: gymData, labels: { boulder: g.boulder, rope: g.rope, both: g.both }, countLabel: g.countLabel, leaflet: { css: asset('/vendor/leaflet-1.9.4/leaflet.css'), js: asset('/vendor/leaflet-1.9.4/leaflet.js') }, center: gymsData.countries.DK.center, zoom: gymsData.countries.DK.zoom }
-    }));
+    buildGymsWorld(lang);
+    for (const c of world.countries) {
+        if (!c.hasPage) continue;
+        buildGymsCountry(c, lang);
+        for (const city of c.bigCities) buildGymsCity(c, city, lang);
+    }
+    buildDataPage(lang);
 }
 
 function buildNotFound(lang) {
@@ -519,28 +759,45 @@ function buildNotFound(lang) {
     }));
 }
 
-// ---------- site files ----------
-
+// Sitemap index (sitemap.xml) pointing to one sitemap per language and type (pages, terms, gyms), each with
+// hreflang alternates. Gym pages carry lastmod from the date their country was fetched from OpenStreetMap.
 function buildSitemap() {
-    const entries = [];
     const indexable = Object.keys(PAGES).filter((id) => id !== 'notFound');
-    for (const id of indexable) entries.push(alternates(id));
-    for (const c of cards) entries.push(byLang((l) => termUrl(c, l)));
-    const urls = [];
-    for (const e of entries) {
+    const groups = {
+        pages: indexable.map((id) => ({ urls: alternates(id) })),
+        terms: cards.map((c) => ({ urls: byLang((l) => termUrl(c, l)) })),
+        gyms: world.countries.filter((c) => c.hasPage).flatMap((c) => [
+            { urls: countryAlternates(c), lastmod: c.lastmod },
+            ...c.bigCities.map((city) => ({ urls: byLang((l) => cityUrl(c, city, l)), lastmod: c.lastmod }))
+        ])
+    };
+    const files = [];
+    for (const [type, entries] of Object.entries(groups)) {
         for (const lang of LANGS) {
-            urls.push(`  <url>
-    <loc>${abs(e[lang])}</loc>
-${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(e[l])}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(e.en)}"/>
+            const urls = entries.map((e) => `  <url>
+    <loc>${abs(e.urls[lang])}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}
+${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(e.urls[l])}"/>`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(e.urls.en)}"/>
   </url>`);
-        }
-    }
-    out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+            if (!urls.length) continue;
+            const name = `/sitemaps/${lang}-${type}.xml`;
+            const lastmods = entries.map((e) => e.lastmod).filter(Boolean).sort();
+            files.push({ name, lastmod: lastmods[lastmods.length - 1] });
+            out(name.slice(1), `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by scripts/build.mjs from SITE_URL. Do not edit by hand. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join('\n')}
 </urlset>
+`);
+        }
+    }
+    out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by scripts/build.mjs from SITE_URL. Do not edit by hand. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${files.map((f) => `  <sitemap>
+    <loc>${abs(f.name)}</loc>${f.lastmod ? `\n    <lastmod>${f.lastmod}</lastmod>` : ''}
+  </sitemap>`).join('\n')}
+</sitemapindex>
 `);
     out('robots.txt', `# Generated by scripts/build.mjs from SITE_URL.
 User-agent: *
@@ -549,6 +806,14 @@ Allow: /
 Sitemap: ${abs('/sitemap.xml')}
 `);
     out('CNAME', `${SITE_HOST}\n`);
+    // security.txt (RFC 9116). Expires 360 days after the newest gym data, so every data update renews it.
+    const expires = new Date(Date.parse((world.updated || '2026-12-21') + 'T00:00:00Z') + 360 * 864e5).toISOString().replace('.000', '');
+    out('.well-known/security.txt', `# Generated by scripts/build.mjs.
+Contact: mailto:mads@mahoje.dk
+Expires: ${expires}
+Preferred-Languages: da, en
+Canonical: ${abs('/.well-known/security.txt')}
+`);
 }
 
 function buildManifests() {
@@ -586,8 +851,7 @@ function buildManifests() {
 function buildServiceWorker() {
     const staticAssets = [
         '/styles.css', '/page-scripts.js', '/page-extras.js', ...LANGS.map(termDataUrl), '/learn.js', '/app.js', '/quiz.js',
-        '/terms-page.js', '/categories-page.js', '/gyms-page.js',
-        '/vendor/leaflet-1.9.4/leaflet.css', '/vendor/leaflet-1.9.4/leaflet.js'
+        '/terms-page.js', '/categories-page.js', '/gyms-page.js', ...Object.values(MAP_ASSETS)
     ].map(asset);
     const images = ['/images/favicon.svg', '/images/favicon-32x32.png', '/images/apple-touch-icon.png', '/images/icon-192.png', '/images/icon-512.png', '/images/mads-profile.webp'];
     const htmlFiles = [...outputs.keys()].filter((f) => f.endsWith('.html'));
@@ -617,6 +881,7 @@ function buildServiceWorker() {
 // ---------- run ----------
 
 buildTermData();
+buildGeoData();
 for (const lang of LANGS) {
     buildHome(lang);
     buildQuiz(lang);
@@ -637,14 +902,18 @@ out('nginx.conf', nginxConfig());
 const swVersion = buildServiceWorker();
 
 // Directories fully owned by the generator: files there that we did not generate are stale.
-const OWNED_DIRS = [...LANGS.map((l) => TERM_DIR[l].slice(1)), TERM_DATA_DIR.slice(1)];
+const OWNED_DIRS = [...LANGS.map((l) => TERM_DIR[l].slice(1)), ...LANGS.map((l) => GYM_DIR[l].slice(1)), TERM_DATA_DIR.slice(1), GEO_DIR.slice(1), 'sitemaps/'];
 function ownedFiles() {
     const found = [];
-    for (const dir of OWNED_DIRS) {
+    const walk = (dir) => {
         const abs = path.join(OUT, dir);
-        if (!fs.existsSync(abs)) continue;
-        for (const f of fs.readdirSync(abs)) found.push(dir + f);
-    }
+        if (!fs.existsSync(abs)) return;
+        for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+            if (entry.isDirectory()) walk(dir + entry.name + '/');
+            else found.push(dir + entry.name);
+        }
+    };
+    for (const dir of OWNED_DIRS) walk(dir);
     return found;
 }
 

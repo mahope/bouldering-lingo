@@ -12,12 +12,13 @@ export function nginxConfig() {
     const csp = [
         "default-src 'self'",
         `script-src 'self' 'sha256-${bootHash}' ${umamiOrigin}`,
-        "style-src 'self' 'unsafe-inline'",
+        // No inline styles anywhere: markup uses classes, scripts set styles through the CSSOM (allowed by CSP).
+        "style-src 'self'",
         "img-src 'self' data: https://tile.openstreetmap.org",
         `connect-src 'self' ${umamiOrigin}`,
         "manifest-src 'self'",
         "worker-src 'self'",
-        "frame-ancestors 'self'",
+        "frame-ancestors 'none'",
         "base-uri 'self'",
         "form-action 'self'",
         "object-src 'none'"
@@ -26,9 +27,13 @@ export function nginxConfig() {
     // add_header in a location replaces the server-level headers, so every location includes them again.
     const security = [
         'add_header X-Content-Type-Options "nosniff" always;',
-        'add_header X-Frame-Options "SAMEORIGIN" always;',
+        'add_header X-Frame-Options "DENY" always;',
         'add_header Referrer-Policy "strict-origin-when-cross-origin" always;',
-        'add_header Permissions-Policy "interest-cohort=(), camera=(), microphone=(), geolocation=()" always;',
+        // Geolocation only for this site itself ("gyms near me"); the position never leaves the browser.
+        'add_header Permissions-Policy "interest-cohort=(), camera=(), microphone=(), payment=(), usb=(), geolocation=(self)" always;',
+        // TLS ends in Traefik, but browsers only read HSTS from HTTPS answers, which these are once proxied.
+        'add_header Strict-Transport-Security "max-age=31536000" always;',
+        'add_header Cross-Origin-Opener-Policy "same-origin" always;',
         `add_header Content-Security-Policy "${csp}" always;`
     ];
     const headers = (indent, cache) => [...security, ...(cache ? [`add_header Cache-Control "${cache}" always;`] : [])].map((l) => indent + l).join('\n');
@@ -103,6 +108,14 @@ ${headers('        ', 'no-cache')}
     location ~* \\.webmanifest$ {
         types { }
         default_type application/manifest+json;
+${headers('        ', 'public, max-age=86400')}
+        try_files $uri =404;
+    }
+
+    # Open gym data (ODbL). Content hash in ?v= on the pages, so a day of caching is safe.
+    location ~* \\.geojson$ {
+        types { }
+        default_type application/geo+json;
 ${headers('        ', 'public, max-age=86400')}
         try_files $uri =404;
     }

@@ -7,7 +7,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..');
-const SKIP_DIRS = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor', 'content', 'data']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor', 'content']);
 
 function htmlFiles(dir = root, base = '') {
     return fs.readdirSync(path.join(dir, base), { withFileTypes: true }).flatMap((entry) => {
@@ -60,7 +60,8 @@ test('JSON-LD only uses SITE_URL for its own URLs', () => {
                     return Object.entries(node).forEach(([k, v]) => walk(v, k, node['@type'] || parentType));
                 }
                 if (typeof node !== 'string' || !/^https?:\/\//.test(node) || key === '@context') return;
-                const external = (parentType === 'Person' && key === 'url') || (parentType === 'SportsActivityLocation' && key === 'url');
+                const external = (parentType === 'Person' && key === 'url') || (parentType === 'SportsActivityLocation' && key === 'url')
+                    || (parentType === 'Dataset' && (key === 'license' || key === 'isBasedOn'));
                 if (!external) assert.ok(node.startsWith(config.SITE_URL + '/'), `${file}: JSON-LD ${key}=${node}`);
             };
             walk(JSON.parse(m[1]));
@@ -152,16 +153,31 @@ test('every internal link and asset points to a file that exists', () => {
     assert.deepEqual([...missing], []);
 });
 
-test('the sitemap lists every indexable page in every language with alternates', () => {
-    const xml = read('sitemap.xml');
-    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+test('the sitemap index lists one sitemap per language and type, which together hold every indexable page once', () => {
+    const index = read('sitemap.xml');
+    assert.match(index, /<sitemapindex /);
+    const maps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].slice(config.SITE_URL.length));
+    for (const lang of config.LANGS) {
+        for (const type of ['pages', 'terms', 'gyms']) assert.ok(maps.includes(`/sitemaps/${lang}-${type}.xml`), `sitemap ${lang}-${type} mangler`);
+    }
+    const locs = [];
+    for (const map of maps) {
+        const xml = read(map.slice(1));
+        const lang = map.match(/\/sitemaps\/(\w+)-/)[1];
+        for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+            locs.push(m[1]);
+            assert.equal(langOf(urlToFile(m[1].slice(config.SITE_URL.length))), lang, `${m[1]} ligger i forkert sprogs sitemap`);
+        }
+        for (const m of xml.matchAll(/href="([^"]+)"/g)) assert.ok(m[1].startsWith(config.SITE_URL + '/'), m[1]);
+        for (const m of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) assert.match(m[1], /^\d{4}-\d{2}-\d{2}$/);
+    }
     const pages = htmlFiles().filter((f) => !f.endsWith('404.html'));
+    assert.equal(new Set(locs).size, locs.length, 'en side står i sitemappet to gange');
     assert.equal(locs.length, pages.length);
     for (const loc of locs) {
         assert.ok(loc.startsWith(config.SITE_URL + '/'), loc);
         assert.ok(fs.existsSync(path.join(root, urlToFile(loc.slice(config.SITE_URL.length)))), `${loc} findes ikke`);
     }
-    for (const m of xml.matchAll(/href="([^"]+)"/g)) assert.ok(m[1].startsWith(config.SITE_URL + '/'), m[1]);
 });
 
 test('the service worker precaches every asset the pages load plus each language\'s core pages', () => {

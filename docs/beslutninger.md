@@ -1,0 +1,31 @@
+# Beslutninger, opgradering 2 (december 2026)
+
+Tekniske og designmæssige valg truffet undervejs, med begrundelse. Nyeste nederst.
+
+## Haller i hele verden
+
+- **Kun OpenStreetMap (ODbL) som ekstern kilde.** Kommercielle kataloger hentes ikke (se planen). Wikidata er udskudt, til OSM-dækningen er målt.
+- **Kun haller, der er kendt indendørs, vises.** Objekter med ukendt inde/ude var i stikprøver for AT og CH mest klipper, butikker og guider. Hellere færre haller end forkerte. Alt bliver i cachen.
+- **Det samlede datasæt udgives under ODbL**, også de manuelt tjekkede danske haller, fordi de flettes med OSM-data i én database (ODbL's share-alike).
+- **"Ret en fejl" = anonym OSM-note** på hallens position (`openstreetmap.org/note/new`). Virker uden konto og uden backend, og rettelsen lander dér, hvor dataene kommer fra. En `mailto:` blev fravalgt, fordi rettelser så skulle indarbejdes i hånden og ville blive overskrevet ved næste OSM-hentning.
+- **Rutevejledning via OpenStreetMap** (`openstreetmap.org/directions?to=…`) frem for Google Maps: ingen tredjepartssporing, og mobilen kan åbne sin egen kortapp derfra.
+- **Ingen tynde sider:** lande og byer får kun egen side med mindst 3 haller. Mindre lande vises direkte på verdensoversigten, mindre byer under "Andre steder" på landesiden. Derfor ingen noindex-sider.
+- **Byers slug er ens på alle sprog** (bynavne oversættes ikke); landes slug følger sproget (`/de/kletterhallen/oesterreich.html`, `/fr/salles-escalade/autriche.html`). Landenavne kommer fra `Intl.DisplayNames`, så der vedligeholdes ingen oversættelser af ~200 lande.
+- **Fransk og tysk landeside-overskrift uden præposition** ("Kletterhallen – Schweiz", "Salles d’escalade – Danemark"), fordi "in der Schweiz"/"au Danemark" kræver artikel og køn pr. land.
+- **Leaflet.markercluster 1.5.3**, ikke 2.0.0: 2.0.0 kom 25/11-26 (under en måned gammel) og er bygget om til ESM; 1.5.3 er stabil siden 2021, UMD, virker med Leaflet 1.9.4. Hentet med `npm pack` (ingen installationsscripts), integritet tjekket mod registret (`sha512-vPTw/Bnd…`), lagt i `vendor/` med MIT-licensen.
+- **SRI på dynamisk indlæste filer:** `gyms-page.js` sætter `integrity` på Leaflet/markercluster ud fra sha384, som bygget beregner af filerne.
+- **"Nær mig" henter kun de lande, hvis haller ligger inden for ca. 3 grader**, ellers de to nærmeste lande, og viser de 10 nærmeste inden for 300 km. Positionen bruges kun i browseren; analytics får kun `found`/`none`/`denied`.
+- **Kildedata (`data/haller/`) kommer ikke med i imaget** (`.dockerignore`); kun de genererede `data/gyms/*.geojson` serveres.
+
+## Sikkerhed
+
+- **CSP uden `unsafe-inline`:** den eneste inline-style (kortmarkørens farve) er flyttet til CSS-klasser. Leaflet sætter styles via CSSOM (`el.style.x = …`), som CSP tillader. Det inline theme-script er fortsat tilladt via sin sha256.
+- **`frame-ancestors 'none'` og `X-Frame-Options: DENY`:** sitet skal ikke kunne indlejres.
+- **HSTS sættes i nginx** (`max-age=31536000`, uden `includeSubDomains`, fordi vi ikke styrer DNS for alle underdomæner af de to værter). Browsere læser kun HSTS over HTTPS, hvilket svarene er, når Traefik terminerer TLS.
+- **`Permissions-Policy: geolocation=(self)`** til "nær mig"; kamera, mikrofon, betaling og USB er slået fra.
+- **`/.well-known/security.txt`** genereres med kontakt på mahoje.dk og udløb 360 dage efter seneste haldata, så hver dataopdatering fornyer den. En test fejler, når den er udløbet.
+
+## SEO
+
+- **Sitemap-indeks** (`/sitemap.xml`) med én sitemap pr. sprog og type (`/sitemaps/<sprog>-pages|terms|gyms.xml`). `lastmod` sættes kun, hvor vi har en rigtig dato (hal-siderne: datoen landet blev hentet); termer og artikler får ingen opdigtet dato.
+- **Strukturerede data:** `SportsActivityLocation` i `ItemList` på lande- og bysider, `BreadcrumbList` på alle hal-sider, `Dataset` på `/data/`.

@@ -1,138 +1,371 @@
-// ===== Climbing gyms: map (Leaflet + OpenStreetMap tiles, no API key) and filters on the server-rendered list =====
+// ===== Climbing gyms: world overview, country and city pages =====
+// Map: Leaflet + markercluster (vendored, loaded with SRI after the page), OpenStreetMap tiles, no API key.
+// The gym list itself is server-rendered; this script filters it, draws the map and finds gyms near you.
+// "Near me" uses the browser's geolocation and computes distances locally: the position is never stored or sent,
+// and analytics only get a fixed result value (found, none, denied).
 (function () {
     'use strict';
 
     var page = window.BL && window.BL.page;
-    if (!page) return;
+    if (!page || !page.mode) return;
     var s = page.strings;
-    var gyms = page.gyms || [];
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.gym-card'));
-    var regions = Array.prototype.slice.call(document.querySelectorAll('.gym-region'));
-    var input = document.getElementById('gymSearch');
-    var chips = document.querySelectorAll('.chip[data-discipline]');
-    var countEl = document.getElementById('gymCount');
-    var empty = document.getElementById('gymEmpty');
-    var discipline = 'all';
+    var words = page.words;
     var map = null;
+    var cluster = null;
     var markers = {};
-    var COLORS = { boulder: '#7c3aed', rope: '#1d4ed8', both: '#15803d' };
 
-    // Markers are not in the tab order (keyboard: false): the list below has the same links and is easier to use.
-    function initMap() {
-        var holder = document.getElementById('gymMap');
-        if (!holder) return;
-        if (!window.L) {
-            mapFailed();
-            return;
-        }
-        holder.innerHTML = '';
-        // A fixed country view (not fitBounds): zooming out further makes a map tile the largest paint on phones.
-        map = window.L.map(holder, { scrollWheelZoom: false }).setView(page.center, page.zoom);
-        window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            // Sharp tiles on high-density screens (and smaller tiles, so the text stays the largest paint).
-            detectRetina: true,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        }).addTo(map);
-        gyms.forEach(function (g) {
-            var icon = window.L.divIcon({
-                className: 'gym-marker',
-                html: '<span style="background:' + COLORS[g.d] + '"></span>',
-                iconSize: [26, 26],
-                iconAnchor: [13, 13]
-            });
-            var popup = document.createElement('div');
-            var title = document.createElement('strong');
-            title.textContent = g.name;
-            var meta = document.createElement('div');
-            meta.textContent = g.city + ' · ' + page.labels[g.d];
-            var link = document.createElement('a');
-            link.href = g.url;
-            link.rel = 'noopener';
-            link.textContent = s.mapPopupWebsite;
-            popup.appendChild(title);
-            popup.appendChild(meta);
-            popup.appendChild(link);
-            markers[g.id] = window.L.marker([g.lat, g.lng], { icon: icon, title: g.name, alt: g.name, keyboard: false }).bindPopup(popup).addTo(map);
-        });
-    }
+    // ---------- helpers ----------
 
     function normalize(text) {
-        return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        return String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     }
 
-    function render() {
-        var q = normalize(input ? input.value.trim() : '');
-        var shown = 0;
-        cards.forEach(function (card) {
-            var d = card.getAttribute('data-discipline');
-            var match = (discipline === 'all' || d === discipline) && (!q || normalize(card.getAttribute('data-search')).indexOf(q) !== -1);
-            card.hidden = !match;
-            if (match) shown++;
-            var marker = markers[card.getAttribute('data-id')];
-            if (marker && map) {
-                if (match && !map.hasLayer(marker)) marker.addTo(map);
-                if (!match && map.hasLayer(marker)) map.removeLayer(marker);
-            }
-        });
-        regions.forEach(function (region) {
-            region.hidden = !region.querySelector('.gym-card:not([hidden])');
-        });
-        if (countEl) countEl.textContent = window.BL.format(page.countLabel, { n: shown });
-        empty.hidden = shown !== 0;
-        return shown;
+    function each(list, fn) {
+        Array.prototype.forEach.call(list, fn);
     }
 
-    Array.prototype.forEach.call(chips, function (chip) {
-        chip.addEventListener('click', function () {
-            discipline = chip.getAttribute('data-discipline');
-            Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-            render();
-            window.BL.track('Filter', { category: discipline, lang: page.lang, page: 'gyms' });
-        });
-    });
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+    }
 
-    var timer = null;
-    if (input) {
-        input.addEventListener('input', function () {
-            var shown = render();
-            clearTimeout(timer);
-            if (input.value.trim().length >= 2) {
-                timer = setTimeout(function () {
-                    window.BL.track('Search', { page: 'gyms', lang: page.lang, results: shown > 0 ? 'some' : 'none' });
-                }, 1200);
-            }
-        });
+    function link(href, text, rel) {
+        var a = el('a', null, text);
+        a.href = href;
+        a.rel = rel || 'noopener';
+        return a;
+    }
+
+    function distanceKm(a, b) {
+        var R = 6371;
+        var toRad = Math.PI / 180;
+        var dLat = (b.lat - a.lat) * toRad;
+        var dLng = (b.lng - a.lng) * toRad;
+        var h = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(a.lat * toRad) * Math.cos(b.lat * toRad) * Math.pow(Math.sin(dLng / 2), 2);
+        return 2 * R * Math.asin(Math.sqrt(h));
+    }
+
+    function directionsUrl(g) {
+        return 'https://www.openstreetmap.org/directions?to=' + g.lat + '%2C' + g.lng;
+    }
+
+    function reportUrl(g) {
+        return 'https://www.openstreetmap.org/note/new?lat=' + g.lat + '&lon=' + g.lng + '#map=19/' + g.lat + '/' + g.lng;
+    }
+
+    function featureToGym(f) {
+        var p = f.properties;
+        return { id: f.id, name: p.name, city: p.city, type: p.type, website: p.website, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] };
+    }
+
+    function matchesDiscipline(type, discipline) {
+        if (discipline === 'all') return true;
+        return type === discipline || type === 'both';
+    }
+
+    // ---------- map loading ----------
+
+    function addCss(asset) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = asset.url;
+        css.integrity = asset.sri;
+        document.head.appendChild(css);
+    }
+
+    function addScript(asset, done, failed) {
+        var js = document.createElement('script');
+        js.src = asset.url;
+        js.integrity = asset.sri;
+        js.onload = done;
+        js.onerror = failed;
+        document.head.appendChild(js);
     }
 
     function mapFailed() {
         var holder = document.getElementById('gymMap');
-        if (holder) holder.innerHTML = '<p class="map-loading"></p>';
-        if (holder) holder.firstChild.textContent = s.mapUnavailable;
+        if (!holder) return;
+        holder.textContent = '';
+        holder.appendChild(el('p', 'map-loading', s.mapUnavailable));
     }
 
-    // Leaflet (vendored, ~40 KB gzip) is loaded after the page itself, so the list and text show first.
-    function loadMap() {
-        if (!page.leaflet || !document.getElementById('gymMap')) return;
-        var css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = page.leaflet.css;
-        document.head.appendChild(css);
-        var js = document.createElement('script');
-        js.src = page.leaflet.js;
-        js.onload = function () {
-            try {
-                initMap();
-                render();
-            } catch (e) {
-                mapFailed();
+    function loadLeaflet(withCluster, done) {
+        if (!document.getElementById('gymMap')) return;
+        addCss(page.map.css);
+        if (withCluster) addCss(page.map.clusterCss);
+        addScript(page.map.js, function () {
+            if (!withCluster) return safely(done);
+            addScript(page.map.clusterJs, function () { safely(done); }, mapFailed);
+        }, mapFailed);
+    }
+
+    function safely(fn) {
+        try {
+            fn();
+        } catch (e) {
+            mapFailed();
+        }
+    }
+
+    function createMap() {
+        var holder = document.getElementById('gymMap');
+        holder.textContent = '';
+        map = window.L.map(holder, { scrollWheelZoom: false, worldCopyJump: true });
+        window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            detectRetina: true,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+        return map;
+    }
+
+    function gymPopup(g) {
+        var box = el('div');
+        box.appendChild(el('strong', null, g.name));
+        box.appendChild(el('div', null, (g.city ? g.city + ' · ' : '') + page.labels[g.type]));
+        var links = el('div', 'popup-links');
+        links.appendChild(link(g.website, words.website));
+        links.appendChild(link(directionsUrl(g), words.directions));
+        links.appendChild(link(reportUrl(g), words.reportError, 'noopener nofollow'));
+        box.appendChild(links);
+        return box;
+    }
+
+    function gymMarker(g) {
+        var icon = window.L.divIcon({ className: 'gym-marker gym-marker-' + g.type, html: '<span></span>', iconSize: [26, 26], iconAnchor: [13, 13] });
+        // Markers stay out of the tab order: the list on the page has the same links and is easier to use.
+        return window.L.marker([g.lat, g.lng], { icon: icon, title: g.name, alt: g.name, keyboard: false }).bindPopup(gymPopup(g));
+    }
+
+    function clusterIcon(group) {
+        var n = group.getChildCount();
+        var size = n < 10 ? 34 : n < 100 ? 42 : 50;
+        return window.L.divIcon({ className: 'gym-cluster', html: '<span>' + n + '</span>', iconSize: [size, size] });
+    }
+
+    // ---------- country and city pages ----------
+
+    function initGymList() {
+        var cards = document.querySelectorAll('.gym-card');
+        var regions = document.querySelectorAll('#gymList .gym-region');
+        var input = document.getElementById('gymSearch');
+        var chips = document.querySelectorAll('.chip[data-discipline]');
+        var countEl = document.getElementById('gymCount');
+        var empty = document.getElementById('gymEmpty');
+        var discipline = 'all';
+
+        function render() {
+            var q = normalize(input ? input.value.trim() : '');
+            var shown = 0;
+            var visible = [];
+            each(cards, function (card) {
+                var match = matchesDiscipline(card.getAttribute('data-discipline'), discipline) && (!q || normalize(card.getAttribute('data-search')).indexOf(q) !== -1);
+                card.hidden = !match;
+                if (match) {
+                    shown++;
+                    if (markers[card.getAttribute('data-id')]) visible.push(markers[card.getAttribute('data-id')]);
+                }
+            });
+            each(regions, function (region) {
+                region.hidden = !region.querySelector('.gym-card:not([hidden])');
+            });
+            if (cluster) {
+                cluster.clearLayers();
+                cluster.addLayers(visible);
             }
-        };
-        js.onerror = mapFailed;
-        document.head.appendChild(js);
+            if (countEl) countEl.textContent = window.BL.format(words.countLabel, { n: shown });
+            if (empty) empty.hidden = shown !== 0;
+            return shown;
+        }
+
+        each(chips, function (chip) {
+            chip.addEventListener('click', function () {
+                discipline = chip.getAttribute('data-discipline');
+                each(chips, function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+                render();
+                window.BL.track('Filter', { category: discipline, lang: page.lang, page: 'gyms' });
+            });
+        });
+
+        var timer = null;
+        if (input) {
+            input.addEventListener('input', function () {
+                var shown = render();
+                clearTimeout(timer);
+                if (input.value.trim().length >= 2) {
+                    timer = setTimeout(function () {
+                        window.BL.track('Search', { page: 'gyms', lang: page.lang, results: shown > 0 ? 'some' : 'none' });
+                    }, 1200);
+                }
+            });
+        }
+
+        function startMap() {
+            loadLeaflet(true, function () {
+                fetch(page.geo).then(function (r) {
+                    if (!r.ok) throw new Error('geojson ' + r.status);
+                    return r.json();
+                }).then(function (data) {
+                    var only = page.ids ? new Set(page.ids) : null;
+                    var gyms = data.features.map(featureToGym).filter(function (g) { return !only || only.has(g.id); });
+                    createMap();
+                    cluster = window.L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50, iconCreateFunction: clusterIcon });
+                    gyms.forEach(function (g) { markers[g.id] = gymMarker(g); });
+                    map.addLayer(cluster);
+                    if (page.bbox) map.fitBounds([[page.bbox[1], page.bbox[0]], [page.bbox[3], page.bbox[2]]], { padding: [20, 20], maxZoom: 12 });
+                    else map.fitBounds(gyms.map(function (g) { return [g.lat, g.lng]; }), { padding: [30, 30], maxZoom: 14 });
+                    render();
+                }).catch(mapFailed);
+            });
+        }
+
+        render();
+        if (document.readyState === 'complete') startMap();
+        else window.addEventListener('load', startMap);
     }
 
-    render();
-    if (document.readyState === 'complete') loadMap();
-    else window.addEventListener('load', loadMap);
+    // ---------- world page ----------
+
+    function initWorld() {
+        var input = document.getElementById('placeSearch');
+        var items = document.querySelectorAll('#placeList .place-item');
+        var sections = document.querySelectorAll('#placeList .gym-region');
+        var empty = document.getElementById('placeEmpty');
+        var timer = null;
+
+        function renderSearch() {
+            var q = normalize(input.value.trim());
+            var shown = 0;
+            each(items, function (item) {
+                var match = !q || normalize(item.getAttribute('data-search')).indexOf(q) !== -1;
+                item.hidden = !match;
+                if (match) shown++;
+            });
+            each(sections, function (section) {
+                section.hidden = !section.querySelector('.place-item:not([hidden])');
+                each(section.querySelectorAll('h4'), function (h) {
+                    var list = h.nextElementSibling;
+                    h.hidden = !list || !list.querySelector('.place-item:not([hidden])');
+                });
+            });
+            empty.hidden = shown !== 0;
+            return shown;
+        }
+
+        if (input) {
+            input.addEventListener('input', function () {
+                var shown = renderSearch();
+                clearTimeout(timer);
+                if (input.value.trim().length >= 2) {
+                    timer = setTimeout(function () {
+                        window.BL.track('Search', { page: 'gyms', lang: page.lang, results: shown > 0 ? 'some' : 'none' });
+                    }, 1200);
+                }
+            });
+        }
+
+        function countryMarker(c) {
+            var size = c.n < 10 ? 34 : c.n < 100 ? 42 : 50;
+            var icon = window.L.divIcon({ className: 'gym-cluster', html: '<span>' + c.n + '</span>', iconSize: [size, size] });
+            var box = el('div');
+            box.appendChild(el('strong', null, c.name));
+            box.appendChild(el('div', null, window.BL.format(words.countLabel, { n: c.n })));
+            if (c.url) box.appendChild(link(c.url, c.name, 'noopener'));
+            return window.L.marker([c.lat, c.lng], { icon: icon, title: c.name, alt: c.name, keyboard: false }).bindPopup(box);
+        }
+
+        function startMap() {
+            loadLeaflet(false, function () {
+                createMap().setView([30, 10], 2);
+                page.countries.forEach(function (c) { countryMarker(c).addTo(map); });
+            });
+        }
+
+        // ----- near me -----
+        var button = document.getElementById('nearMe');
+        var status = document.getElementById('nearStatus');
+        var results = document.getElementById('nearResults');
+        var list = document.getElementById('nearList');
+        var nearLayer = null;
+
+        function candidates(pos) {
+            var pad = 3; // degrees around each country's gyms
+            var chosen = page.countries.filter(function (c) {
+                return pos.lng >= c.bbox[0] - pad && pos.lng <= c.bbox[2] + pad && pos.lat >= c.bbox[1] - pad && pos.lat <= c.bbox[3] + pad;
+            });
+            if (!chosen.length) {
+                chosen = page.countries.slice().sort(function (a, b) { return distanceKm(pos, a) - distanceKm(pos, b); }).slice(0, 2);
+            }
+            return chosen;
+        }
+
+        function showNear(pos, gyms) {
+            var near = gyms.map(function (g) { return { g: g, d: distanceKm(pos, g) }; })
+                .filter(function (x) { return x.d <= page.nearKm; })
+                .sort(function (a, b) { return a.d - b.d; })
+                .slice(0, 10);
+            list.textContent = '';
+            if (!near.length) {
+                status.textContent = window.BL.format(words.nearMeNone, { km: page.nearKm });
+                results.hidden = true;
+                window.BL.track('NearMe', { result: 'none', lang: page.lang });
+                return;
+            }
+            var nf = new Intl.NumberFormat(page.lang, { maximumFractionDigits: 1 });
+            near.forEach(function (x) {
+                var li = el('li', 'gym-card');
+                var h = el('h3');
+                h.appendChild(link(x.g.website, x.g.name));
+                li.appendChild(h);
+                li.appendChild(el('p', 'muted small', [x.g.city, window.BL.format(words.km, { km: nf.format(x.d) })].filter(Boolean).join(' · ')));
+                var tags = el('p', 'gym-tags');
+                tags.appendChild(el('span', 'badge badge-' + x.g.type, page.labels[x.g.type]));
+                li.appendChild(tags);
+                var links = el('p', 'gym-links small');
+                links.appendChild(link(directionsUrl(x.g), words.directions));
+                links.appendChild(document.createTextNode(' '));
+                links.appendChild(link(reportUrl(x.g), words.reportError, 'noopener nofollow'));
+                li.appendChild(links);
+                list.appendChild(li);
+            });
+            status.textContent = '';
+            results.hidden = false;
+            if (map) {
+                if (nearLayer) map.removeLayer(nearLayer);
+                nearLayer = window.L.layerGroup(near.map(function (x) { return gymMarker(x.g); })).addTo(map);
+                map.fitBounds(near.map(function (x) { return [x.g.lat, x.g.lng]; }).concat([[pos.lat, pos.lng]]), { padding: [30, 30], maxZoom: 13 });
+            }
+            window.BL.track('NearMe', { result: 'found', lang: page.lang });
+        }
+
+        if (button) {
+            if (!('geolocation' in navigator)) button.hidden = true;
+            button.addEventListener('click', function () {
+                status.textContent = words.nearMeLoading;
+                navigator.geolocation.getCurrentPosition(function (p) {
+                    var pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+                    Promise.all(candidates(pos).map(function (c) {
+                        return fetch(c.geo).then(function (r) { return r.ok ? r.json() : { features: [] }; });
+                    })).then(function (files) {
+                        var gyms = [];
+                        files.forEach(function (f) { gyms = gyms.concat(f.features.map(featureToGym)); });
+                        showNear(pos, gyms);
+                    }).catch(function () {
+                        status.textContent = words.nearMeDenied;
+                    });
+                }, function () {
+                    status.textContent = words.nearMeDenied;
+                    window.BL.track('NearMe', { result: 'denied', lang: page.lang });
+                }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+            });
+        }
+
+        if (document.readyState === 'complete') startMap();
+        else window.addEventListener('load', startMap);
+    }
+
+    if (page.mode === 'world') initWorld();
+    else initGymList();
 })();

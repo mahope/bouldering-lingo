@@ -11,8 +11,10 @@ import es from './i18n/es.mjs';
 import it from './i18n/it.mjs';
 import nl from './i18n/nl.mjs';
 import sv from './i18n/sv.mjs';
+import world from './i18n/world.mjs';
 
 export const UI = { en, da, de, fr, es, it, nl, sv };
+for (const [lang, strings] of Object.entries(world)) UI[lang].world = strings;
 
 export function t(lang, key, vars = {}) {
     const value = key.split('.').reduce((obj, k) => (obj == null ? obj : obj[k]), UI[lang]);

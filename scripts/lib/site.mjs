@@ -63,6 +63,19 @@ export const TERM_DIR = {
     it: '/it/termini/', nl: '/nl/termen/', sv: '/sv/termer/'
 };
 
+// Directory for gym country pages (<dir><country>.html) and city pages (<dir><country>/<city>.html) per language.
+export const GYM_DIR = {
+    en: '/gyms/', da: '/da/haller/', de: '/de/kletterhallen/', fr: '/fr/salles-escalade/', es: '/es/rocodromos/',
+    it: '/it/palestre/', nl: '/nl/klimhallen/', sv: '/sv/klatterhallar/'
+};
+
+// Open data page (the gym dataset under ODbL) and the generated GeoJSON files.
+for (const lang of LANGS) {
+    PAGES.data = PAGES.data || {};
+    PAGES.data[lang] = LANG_META[lang].prefix + '/data/';
+}
+export const GEO_DIR = '/data/gyms/';
+
 // Old Danish URLs from before the site went bilingual. nginx redirects them (301) to the new Danish pages.
 export const LEGACY_REDIRECTS = {
     '/termer.html': '/da/termer.html',

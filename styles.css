@@ -663,6 +663,40 @@ a.badge:hover { text-decoration: underline; }
 .legend-boulder { background: #7c3aed; }
 .legend-rope { background: #1d4ed8; }
 .legend-both { background: #15803d; }
+.legend-unknown { background: #57534e; }
+/* Marker colours by class: the CSP allows no inline styles. */
+.gym-marker-boulder span { background: #7c3aed; }
+.gym-marker-rope span { background: #1d4ed8; }
+.gym-marker-both span { background: #15803d; }
+.gym-marker-unknown span { background: #57534e; }
+.gym-cluster {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #141814;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 3px solid #ffffff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+.map-world { height: min(55vh, 440px); }
+.near-me { margin: 0 0 1.25rem; }
+.near-me .btn { min-height: 44px; }
+.near-me p { margin: 0.4rem 0 0; }
+.near-list { padding: 0; margin-top: 0.5rem; }
+.crumbs { margin: 1rem 0 0; color: var(--muted); }
+.crumbs a { color: inherit; }
+.place-list { list-style: none; padding: 0; margin: 0.4rem 0 1rem; columns: 2 16rem; column-gap: 2rem; }
+.place-list > li { break-inside: avoid; margin: 0 0 0.55rem; }
+.place-list > li > a { font-weight: 600; }
+.city-list { list-style: none; padding: 0 0 0 0.9rem; margin: 0.2rem 0 0; border-left: 2px solid var(--border); }
+.city-list li { margin: 0.1rem 0; }
+.place-list-small > li > a { font-weight: 500; }
+.gym-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.gym-links a { display: inline-block; padding: 0.35rem 0; min-height: 44px; line-height: 2; }
+.popup-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin-top: 0.35rem; }
+.data-credit { margin-top: 1.25rem; }
 .gym-region h2 { margin-top: 1.6rem; }
 .gym-grid {
     list-style: none;
@@ -684,6 +718,7 @@ a.badge:hover { text-decoration: underline; }
 .badge-boulder { background: #efe7ff; color: #5b21b6; }
 .badge-rope { background: #e3ebff; color: #1e40af; }
 .badge-both { background: var(--accent-soft); color: var(--accent-text); }
+.badge-unknown { background: var(--surface-2); color: var(--text); }
 :root[data-theme="dark"] .badge-boulder { background: #2b1f47; color: #d8c6ff; }
 :root[data-theme="dark"] .badge-rope { background: #1b2647; color: #c3d3ff; }
 @media (prefers-color-scheme: dark) {

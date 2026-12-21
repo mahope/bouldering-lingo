@@ -126,10 +126,11 @@ export function sameGym(a, b) {
     return d <= 1 && ka.length > 2 && (ka === kb || ka.includes(kb) || kb.includes(ka));
 }
 
-// A gym is shown when it is indoors (or unknown, but clearly a sports centre is handled by indoor()), has a
-// name and a website, and is not disused. Everything else stays in the dataset but is not shown.
+// A gym is shown when it is known to be indoors, has a name and a website, and is not disused. Everything else
+// stays in the cache but is not published. Records where indoor is unknown are mostly outdoor crags, shops and
+// guides (checked by hand for AT and CH in December 2026), so they are left out rather than guessed.
 export function isShown(g) {
-    return g.indoor !== false && !g.flags.includes('disused') && !g.flags.includes('no-name') && !g.flags.includes('no-website');
+    return g.indoor === true && !g.flags.includes('disused') && !g.flags.includes('no-name') && !g.flags.includes('no-website');
 }
 
 // Merge: manual (checked) gyms first, then OSM records that are not duplicates of an earlier record.

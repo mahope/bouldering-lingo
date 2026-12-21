@@ -22,6 +22,10 @@ const THEME_ICONS = '<svg class="icon-moon" viewBox="0 0 24 24" width="20" heigh
  *   clientData (object embedded as JSON), noindex, active (nav id)
  * }
  */
+// JSON inside a <script> element: "<" could close the element (OSM names are user-edited), and U+2028/2029 are
+// line terminators in older JS parsers. Escaping keeps the JSON value identical.
+const scriptJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+
 export function renderPage(page) {
     const { lang } = page;
     const ui = UI[lang];
@@ -38,15 +42,15 @@ export function renderPage(page) {
     const ogAlternates = otherLangs(lang).map((l) => `<meta property="og:locale:alternate" content="${LANG_META[l].ogLocale}">`).join('\n    ');
 
     const jsonLd = (page.jsonLd || []).length
-        ? `<script type="application/ld+json">${JSON.stringify(page.jsonLd.length === 1 ? { '@context': 'https://schema.org', ...page.jsonLd[0] } : { '@context': 'https://schema.org', '@graph': page.jsonLd })}</script>`
+        ? `<script type="application/ld+json">${scriptJson(page.jsonLd.length === 1 ? { '@context': 'https://schema.org', ...page.jsonLd[0] } : { '@context': 'https://schema.org', '@graph': page.jsonLd })}</script>`
         : '';
 
     const clientData = page.clientData
-        ? `<script type="application/json" id="page-data">${JSON.stringify(page.clientData).replace(/</g, '\\u003c')}</script>`
+        ? `<script type="application/json" id="page-data">${scriptJson(page.clientData)}</script>`
         : '';
 
     // Strings for the language suggestion banner, each in its own language (small, one copy per page).
-    const langData = `<script type="application/json" id="lang-data">${JSON.stringify(Object.fromEntries(LANGS.map((l) => [l, UI[l].self]))).replace(/</g, '\\u003c')}</script>`;
+    const langData = `<script type="application/json" id="lang-data">${scriptJson(Object.fromEntries(LANGS.map((l) => [l, UI[l].self])))}</script>`;
 
     const navItems = NAV.map((id) => {
         const current = page.active === id ? ' aria-current="page"' : '';

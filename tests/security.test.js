@@ -65,3 +65,16 @@ test('security.txt has a contact on mahoje.dk and a future expiry date', () => {
     assert.ok(Date.parse(expires[1]) > Date.now(), 'security.txt er udløbet');
     assert.match(txt, /^Canonical: https:\/\/boulderlingo\.com\/\.well-known\/security\.txt$/m);
 });
+
+test('OpenStreetMap text in JSON-LD cannot close the script tag', async () => {
+    const { renderPage } = await import('../scripts/lib/layout.mjs');
+    const evil = '</script><img src=x id=pwn>';
+    const html = renderPage({
+        id: 'gyms', lang: 'en', path: '/gyms.html', alternates: Object.fromEntries(['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'].map((l) => [l, '/gyms.html'])),
+        title: 't', description: 'd', main: '<p>x</p>', jsonLd: [{ '@type': 'SportsActivityLocation', name: evil, url: 'https://example.org/\u2028' }]
+    });
+    assert.ok(!html.includes(evil), 'gym name broke out of the JSON-LD script');
+    const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+    assert.equal(JSON.parse(ld).name, evil, 'JSON-LD must still parse to the original text');
+    assert.ok(!/[\u2028\u2029]/.test(ld));
+});

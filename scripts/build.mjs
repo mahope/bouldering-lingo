@@ -565,7 +565,8 @@ function buildGymsWorld(lang) {
         const small = list.filter((c) => !c.hasPage).sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang)));
         const bigItems = big.map((c) => {
             const name = countryName(c.cc, lang);
-            const cities = c.bigCities.map((city) => city.name).join(' ');
+            // Every city, not only those with their own page, so a search for a town with one gym still finds the country.
+            const cities = c.cities.map((city) => city.name).filter(Boolean).join(' ');
             return `<li class="place-item" data-search="${esc(`${name} ${c.cc} ${cities}`.toLowerCase())}"><a href="${countryUrl(c, lang)}">${esc(name)}</a> <span class="muted small">${esc(t(lang, 'gyms.countLabel', { n: n(c.gyms.length) }))}</span>${c.bigCities.length ? `<ul class="city-list">${c.bigCities.map((city) => `<li data-search="${esc(`${city.name} ${name}`.toLowerCase())}"><a href="${cityUrl(c, city, lang)}">${esc(city.name)}</a> <span class="muted small">${n(city.gyms.length)}</span></li>`).join('')}</ul>` : ''}</li>`;
         }).join('\n');
         const smallItems = small.flatMap((c) => c.gyms.map((g) => ({ c, g }))).map(({ c, g }) => {

@@ -24,6 +24,8 @@ Tekniske og designmæssige valg truffet undervejs, med begrundelse. Nyeste neder
 ## Sikkerhed
 
 - **CSP uden `unsafe-inline`:** den eneste inline-style (kortmarkørens farve) er flyttet til CSS-klasser. Leaflet sætter styles via CSSOM (`el.style.x = …`), som CSP tillader. Det inline theme-script er fortsat tilladt via sin sha256.
+- **Al JSON i `<script>`-elementer escapes (`scriptJson` i `scripts/lib/layout.mjs`):** `<`, U+2028 og U+2029 skrives som `\u…`. Hal-navne fra OpenStreetMap kan redigeres af alle og havner i JSON-LD; et navn som `</script>…` kunne ellers lukke elementet og indsætte markup (fundet ved review før deploy). Test i `tests/security.test.js`.
+- **"Nær mig"-teksten fortæller, at kortet henter kortbilleder af området fra OpenStreetMap.** Koordinaterne sendes ikke, men fliserne for det viste område gør, som på ethvert kort; teksten sagde før "sendes ingen steder hen", hvilket var for bredt.
 - **`frame-ancestors 'none'` og `X-Frame-Options: DENY`:** sitet skal ikke kunne indlejres.
 - **HSTS sættes i nginx** (`max-age=31536000`, uden `includeSubDomains`, fordi vi ikke styrer DNS for alle underdomæner af de to værter). Browsere læser kun HSTS over HTTPS, hvilket svarene er, når Traefik terminerer TLS.
 - **`Permissions-Policy: geolocation=(self)`** til "nær mig"; kamera, mikrofon, betaling og USB er slået fra.

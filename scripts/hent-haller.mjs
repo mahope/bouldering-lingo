@@ -16,6 +16,7 @@
 // database under the same license (see /data/ on the site and docs/plan-haller-i-hele-verden.md).
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ALL_COUNTRIES, COUNTRY_TILES } from './lib/countries.mjs';
 import { normalizeElement, isPlace } from './lib/osm-gyms.mjs';
 import { ROOT } from './lib/site.mjs';
@@ -103,7 +104,9 @@ async function callOverpass(query) {
         let json;
         try {
             json = await res.json();
+            lastCallEnded = Date.now(); // the gap counts from when the whole answer has arrived, not the headers
         } catch {
+            lastCallEnded = Date.now();
             log(`  unreadable answer from ${endpoint()} (attempt ${attempt}/4)`);
             endpointIndex++;
             continue;
@@ -187,4 +190,4 @@ async function main() {
     log(`Done for now: ${done} countries in ${Math.round((Date.now() - started) / 1000)} s.`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

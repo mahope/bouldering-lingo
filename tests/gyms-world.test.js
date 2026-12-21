@@ -134,6 +134,18 @@ test('"near me" keeps the position in the browser: no storage, no position in re
     for (const m of js.matchAll(/BL\.track\('([^']+)', \{([^}]*)\}\)/g)) assert.ok(!/pos|coords|lat|lng|km/.test(m[2]), `${m[1]} sender position`);
 });
 
+test('the world page search knows every city of a country, also towns with a single gym', () => {
+    const world = read('gyms.html');
+    const item = world.match(/<li class="place-item" data-search="([^"]*)"><a href="\/gyms\/germany\.html"/);
+    assert.ok(item, 'Germany item missing on the world page');
+    const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    const search = unesc(item[1]);
+    const cities = new Set(JSON.parse(read('data/gyms/DE.geojson')).features.map((f) => f.properties.city).filter(Boolean));
+    assert.ok(cities.size > 100);
+    const missing = [...cities].filter((c) => !search.includes(c.toLowerCase()));
+    assert.deepEqual(missing, [], 'cities not searchable on the world page');
+});
+
 test('country pages read naturally: articles where the language needs them and no leftover placeholders', () => {
     const h1 = (file) => (read(file).match(/<h1>([^<]*)<\/h1>/) || [])[1];
     assert.equal(h1('gyms/united-states.html'), 'Climbing gyms in the United States');

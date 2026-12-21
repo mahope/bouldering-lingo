@@ -1,0 +1,25 @@
+{
+ "country": "NI",
+ "fetched": "2026-12-21T19:09:57.754Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n12793482809",
+   "osm": "node/12793482809",
+   "name": "Surf Ranch Resort",
+   "country": "NI",
+   "city": "San Juan Del Sur",
+   "lat": 11.250178,
+   "lng": -85.84314,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.surfranchnicaragua.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

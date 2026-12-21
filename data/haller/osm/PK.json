@@ -1,0 +1,46 @@
+{
+ "country": "PK",
+ "fetched": "2026-12-21T19:13:16.336Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n10773946155",
+   "osm": "node/10773946155",
+   "name": null,
+   "country": "PK",
+   "city": "بحریہ ٹاؤن",
+   "lat": 33.531914,
+   "lng": 73.150737,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w371638035",
+   "osm": "way/371638035",
+   "name": "Karachi Airport",
+   "country": "PK",
+   "city": "Karachi",
+   "lat": 24.901348,
+   "lng": 67.167723,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,16 +1,17 @@
 // The worldwide gym list the build publishes: the hand-checked gyms in gyms.js plus the OpenStreetMap cache in
-// data/haller/osm/<CC>.json (written by scripts/hent-haller.mjs), merged, de-duplicated and filtered with isShown().
+// data/haller/osm/<CC>.json (scripts/hent-haller.mjs), merged and de-duplicated, supplemented with Wikidata
+// (data/haller/wikidata.json, scripts/hent-wikidata.mjs) and filtered with isShown().
 // Grouped by country and city for the country and city pages, and turned into GeoJSON for the maps and /data/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { mergeGyms, isShown } from './osm-gyms.mjs';
+import { mergeGyms, supplementWithWikidata, isShown } from './osm-gyms.mjs';
 import { COUNTRY_CONTINENT, CONTINENTS } from './countries.mjs';
-import { slugify } from './site.mjs';
+import { citySlug } from './city-slug.mjs';
 
 export const OSM_DIR = path.join('data', 'haller', 'osm');
-// Countries and cities need at least this many gyms for their own page; smaller ones are listed on the
-// level above, so there are no thin pages.
-export const MIN_GYMS_FOR_PAGE = 3;
+// Cities need at least this many gyms for their own page; smaller ones are listed on the country page. Every country
+// with a gym has a page, but below this number it is thin: noindex and not in the sitemap.
+export const MIN_GYMS = 3;
 
 export function manualToRecord(g) {
     return {
@@ -37,21 +38,14 @@ export function readOsmCache(root) {
     return fs.readdirSync(dir).filter((f) => /^[A-Z]{2}\.json$/.test(f)).sort().map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 }
 
-const displayNames = new Map();
-export function countryName(cc, lang) {
-    if (!displayNames.has(lang)) displayNames.set(lang, new Intl.DisplayNames([lang], { type: 'region' }));
-    return displayNames.get(lang).of(cc);
+export function readWikidata(root) {
+    const file = path.join(root, 'data', 'haller', 'wikidata.json');
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).gyms : [];
 }
 
-// City slugs are the same in every language (city names are not translated). Names that slugify to nothing
-// (non-Latin scripts) get no city page; their gyms stay on the country page.
-export function citySlug(city) {
-    return city ? slugify(city, 'en') : '';
-}
-
-export function buildWorld(manualGyms, osmCaches) {
+export function buildWorld(manualGyms, osmCaches, wikidata = []) {
     const manual = manualGyms.map(manualToRecord);
-    const merged = mergeGyms(manual, osmCaches.map((c) => c.gyms));
+    const merged = supplementWithWikidata(mergeGyms(manual, osmCaches.map((c) => c.gyms)), wikidata);
     const shown = merged.filter(isShown).filter((g) => COUNTRY_CONTINENT[g.country]);
     const fetched = osmCaches.map((c) => c.fetched).filter(Boolean).sort();
     const updated = (fetched[fetched.length - 1] || '').slice(0, 10) || null;
@@ -76,10 +70,11 @@ export function buildWorld(manualGyms, osmCaches) {
         c.cities = [...byCity.values()].map((e) => ({
             slug: e.slug,
             name: [...e.names.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0],
+            spellings: [...e.names.keys()].sort(),
             gyms: e.gyms
         })).sort((a, b) => a.name.localeCompare(b.name, 'en'));
-        c.bigCities = c.cities.filter((x) => x.gyms.length >= MIN_GYMS_FOR_PAGE);
-        c.hasPage = c.gyms.length >= MIN_GYMS_FOR_PAGE;
+        c.bigCities = c.cities.filter((x) => x.gyms.length >= MIN_GYMS);
+        c.thin = c.gyms.length < MIN_GYMS;
         c.lastmod = (osmCaches.find((o) => o.country === c.cc)?.fetched || updated || '').slice(0, 10) || null;
         let [minLat, minLng, maxLat, maxLng] = [90, 180, -90, -180];
         for (const g of c.gyms) {
@@ -108,8 +103,10 @@ export function geoJson(gyms) {
                 type: g.type,
                 website: g.website,
                 source: g.source,
+                ...(g.websiteSource ? { websiteSource: g.websiteSource } : {}),
                 osm: g.osm || null,
-                license: 'ODbL-1.0',
+                ...(g.wikidata ? { wikidata: g.wikidata } : {}),
+                license: g.license,
                 lastSeen: g.lastSeen || null
             }
         }))

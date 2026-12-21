@@ -15,8 +15,8 @@ import {
     hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, slugify, localeCompare
 } from './lib/site.mjs';
 import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
-import { buildWorld, readOsmCache, countryName, geoJson, reportUrl, directionsUrl, MIN_GYMS_FOR_PAGE } from './lib/world-gyms.mjs';
-import { inCountry } from './lib/countries.mjs';
+import { buildWorld, readOsmCache, readWikidata, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
+import { inCountry, countryName } from './lib/countries.mjs';
 
 const data = loadData();
 const gymsData = loadGyms();
@@ -474,7 +474,7 @@ ${otherLangs(lang).map((l) => `                <li><span class="muted small">${e
 
 // ---------- climbing gyms worldwide ----------
 
-const world = buildWorld(gymsData.gyms, readOsmCache(ROOT));
+const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT));
 const sri = (urlPath) => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(ROOT, urlPath.slice(1)))).digest('base64');
 const MAP_ASSETS = {
     css: '/vendor/leaflet-1.9.4/leaflet.css',
@@ -495,6 +495,7 @@ function geoUrl(cc) {
     return GEO_DIR + cc + '.geojson';
 }
 const fmt = (lang) => (n) => new Intl.NumberFormat(lang).format(n);
+const countLabel = (n, lang) => t(lang, n === 1 ? 'world.countLabelOne' : 'gyms.countLabel', { n: fmt(lang)(n) });
 
 function gymTypeLabel(type, lang) {
     const g = UI[lang].gyms;
@@ -545,7 +546,7 @@ function gymClient(lang, extra) {
         ...clientBase(lang),
         map: mapClient,
         labels: { boulder: g.boulder, rope: g.rope, both: g.both, unknown: w.unknownType },
-        words: { directions: w.directions, reportError: w.reportError, website: g.website, km: w.km, countLabel: g.countLabel, nearMeLoading: w.nearMeLoading, nearMeDenied: w.nearMeDenied, nearMeNone: w.nearMeNone },
+        words: { directions: w.directions, reportError: w.reportError, website: g.website, km: w.km, countLabel: g.countLabel, countLabelOne: w.countLabelOne, nearMeLoading: w.nearMeLoading, nearMeDenied: w.nearMeDenied, nearMeFailed: w.nearMeFailed, nearMeNone: w.nearMeNone },
         ...extra
     };
 }
@@ -561,22 +562,16 @@ function buildGymsWorld(lang) {
     const continentSections = world.continents.map((cont) => {
         const list = world.countries.filter((c) => c.continent === cont);
         if (!list.length) return '';
-        const big = list.filter((c) => c.hasPage).sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang)));
-        const small = list.filter((c) => !c.hasPage).sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang)));
-        const bigItems = big.map((c) => {
+        const items = [...list].sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang))).map((c) => {
             const name = countryName(c.cc, lang);
-            // Every city, not only those with their own page, so a search for a town with one gym still finds the country.
-            const cities = c.cities.map((city) => city.name).filter(Boolean).join(' ');
-            return `<li class="place-item" data-search="${esc(`${name} ${c.cc} ${cities}`.toLowerCase())}"><a href="${countryUrl(c, lang)}">${esc(name)}</a> <span class="muted small">${esc(t(lang, 'gyms.countLabel', { n: n(c.gyms.length) }))}</span>${c.bigCities.length ? `<ul class="city-list">${c.bigCities.map((city) => `<li data-search="${esc(`${city.name} ${name}`.toLowerCase())}"><a href="${cityUrl(c, city, lang)}">${esc(city.name)}</a> <span class="muted small">${n(city.gyms.length)}</span></li>`).join('')}</ul>` : ''}</li>`;
-        }).join('\n');
-        const smallItems = small.flatMap((c) => c.gyms.map((g) => ({ c, g }))).map(({ c, g }) => {
-            const name = countryName(c.cc, lang);
-            return `<li class="place-item" data-search="${esc(`${name} ${c.cc} ${g.city || ''} ${g.name}`.toLowerCase())}"><a href="${esc(g.website)}" rel="noopener">${esc(g.name)}</a> <span class="muted small">${esc([g.city, name].filter(Boolean).join(', '))}</span></li>`;
+            // Every city in every spelling (Zürich, Zurich), so a search for a town with one gym still finds the country.
+            // The slug makes names in other scripts searchable in Latin letters (Москва, moskva).
+            const cities = c.cities.map((city) => [...city.spellings, ...(/^city-/.test(city.slug) ? [] : [city.slug.replace(/-/g, ' ')])].join(' ')).join(' ');
+            return `<li class="place-item" data-search="${esc(`${name} ${c.cc} ${cities}`.toLowerCase())}"><a href="${countryUrl(c, lang)}">${esc(name)}</a> <span class="muted small">${esc(countLabel(c.gyms.length, lang))}</span>${c.bigCities.length ? `<ul class="city-list">${c.bigCities.map((city) => `<li data-search="${esc(`${city.name} ${name}`.toLowerCase())}"><a href="${cityUrl(c, city, lang)}">${esc(city.name)}</a> <span class="muted small">${n(city.gyms.length)}</span></li>`).join('')}</ul>` : ''}</li>`;
         }).join('\n');
         return `<section class="gym-region" data-continent="${cont}">
             <h3>${esc(w.continents[cont])} <span class="muted small">(${n(list.reduce((s, c) => s + c.gyms.length, 0))})</span></h3>
-            ${bigItems ? `<ul class="place-list">${bigItems}</ul>` : ''}
-            ${smallItems ? `<h4 class="small">${esc(w.smallCountriesHeading)}</h4><ul class="place-list place-list-small">${smallItems}</ul>` : ''}
+            <ul class="place-list">${items}</ul>
         </section>`;
     }).filter(Boolean).join('\n');
 
@@ -608,7 +603,7 @@ ${continentSections}
         cc: c.cc, n: c.gyms.length, bbox: c.bbox,
         lat: c.gyms.reduce((s, g) => s + g.lat, 0) / c.gyms.length,
         lng: c.gyms.reduce((s, g) => s + g.lng, 0) / c.gyms.length,
-        name: countryName(c.cc, lang), url: c.hasPage ? countryUrl(c, lang) : null, geo: asset(geoUrl(c.cc))
+        name: countryName(c.cc, lang), url: countryUrl(c, lang), geo: asset(geoUrl(c.cc))
     }));
     out(url, renderPage({
         id: 'gyms', lang, path: url, alternates: alternates('gyms'),
@@ -635,7 +630,7 @@ function buildGymsCountry(c, lang) {
     const url = countryUrl(c, lang);
     const cmp = localeCompare(lang);
     const inBigCity = new Set(c.bigCities.flatMap((x) => x.gyms.map((g) => g.id)));
-    const groups = [...c.cities.filter((x) => x.gyms.length >= MIN_GYMS_FOR_PAGE)]
+    const groups = [...c.bigCities]
         .sort((a, b) => b.gyms.length - a.gyms.length || cmp(a.name, b.name))
         .map((city) => `<section class="gym-region">
             <h2><a href="${cityUrl(c, city, lang)}">${esc(city.name)}</a> <span class="muted small">(${n(city.gyms.length)})</span></h2>
@@ -653,11 +648,12 @@ ${rest.map((g) => gymCard(g, lang)).join('\n')}
         </section>`);
     }
     const vars = { country: name, inCountry: inCountry(c.cc, lang), count: n(c.gyms.length) };
+    const one = c.gyms.length === 1 ? 'One' : '';
     const main = `<div class="container">
     <nav class="crumbs small" aria-label="${esc(ui.term.breadcrumb)}"><a href="${pageUrl('gyms', lang)}">${esc(w.allCountries)}</a></nav>
     <section class="hero">
         <h1>${esc(t(lang, 'world.countryH1', vars))}</h1>
-        <p class="lead">${esc(t(lang, 'world.countryIntro', vars))}</p>
+        <p class="lead">${esc(t(lang, `world.countryIntro${one}`, vars))}</p>
     </section>
     <div class="map js-only" id="gymMap" role="region" aria-label="${esc(ui.gyms.mapLabel)}"><p class="map-loading">${esc(ui.gyms.mapLoading)}</p></div>
     ${mapLegend(lang)}
@@ -666,7 +662,7 @@ ${rest.map((g) => gymCard(g, lang)).join('\n')}
             <input type="search" id="gymSearch" placeholder="${esc(ui.gyms.searchPlaceholder)}" autocomplete="off" spellcheck="false">
         </label>
         ${disciplineFilters(lang)}
-        <p class="muted small" id="gymCount" aria-live="polite">${esc(t(lang, 'gyms.countLabel', { n: n(c.gyms.length) }))}</p>
+        <p class="muted small" id="gymCount" aria-live="polite">${esc(countLabel(c.gyms.length, lang))}</p>
     </div>
     <div id="gymList">
 ${groups.join('\n')}
@@ -676,7 +672,7 @@ ${groups.join('\n')}
 </div>`;
     out(url, renderPage({
         id: 'gymCountry', lang, path: url, alternates: countryAlternates(c),
-        title: t(lang, 'world.countryTitle', vars), description: t(lang, 'world.countryDescription', vars), active: 'gyms',
+        title: t(lang, 'world.countryTitle', vars), description: t(lang, `world.countryDescription${one}`, vars), active: 'gyms', noindex: c.thin,
         jsonLd: [
             { '@type': 'ItemList', name: t(lang, 'world.countryH1', vars), url: abs(url), numberOfItems: c.gyms.length, itemListElement: c.gyms.map((g, i) => ({ '@type': 'ListItem', position: i + 1, item: gymLd(g) })) },
             breadcrumbLd([{ name: SITE_NAME, url: pageUrl('home', lang) }, { name: ui.nav.gyms, url: pageUrl('gyms', lang) }, { name, url }])
@@ -704,7 +700,7 @@ function buildGymsCity(c, city, lang) {
     ${mapLegend(lang)}
     <div class="term-tools js-only">
         ${disciplineFilters(lang)}
-        <p class="muted small" id="gymCount" aria-live="polite">${esc(t(lang, 'gyms.countLabel', { n: n(city.gyms.length) }))}</p>
+        <p class="muted small" id="gymCount" aria-live="polite">${esc(countLabel(city.gyms.length, lang))}</p>
     </div>
     <div id="gymList">
         <section class="gym-region"><h2 class="visually-hidden">${esc(ui.gyms.h1)}</h2><ul class="gym-grid">
@@ -735,7 +731,7 @@ function buildDataPage(lang) {
     const cmp = localeCompare(lang);
     const vars = { count: n(world.gyms.length), countries: n(world.countries.length) };
     const files = [...world.countries].sort((a, b) => cmp(countryName(a.cc, lang), countryName(b.cc, lang)))
-        .map((c) => `<li><a href="${geoUrl(c.cc)}" download>${esc(countryName(c.cc, lang))}</a> <span class="muted small">${esc(t(lang, 'world.dataCount', { count: n(c.gyms.length) }))}</span></li>`).join('');
+        .map((c) => `<li><a href="${geoUrl(c.cc)}" download>${esc(countryName(c.cc, lang))}</a> <span class="muted small">${esc(countLabel(c.gyms.length, lang))}</span></li>`).join('');
     const date = world.updated ? new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(world.updated + 'T00:00:00Z')) : '';
     const main = `<div class="container narrow">
     <section class="hero">
@@ -746,7 +742,7 @@ function buildDataPage(lang) {
     <p>${w.dataLicenseHtml}</p>
     <h2>${esc(w.dataFilesHeading)}</h2>
     <p>${esc(w.dataFilesText)} ${esc(t(lang, 'world.dataUpdated', { date }))}</p>
-    <p><a class="btn btn-primary" href="${GEO_DIR}world.geojson" download>${esc(w.dataWorld)} (GeoJSON)</a> <span class="muted small">${esc(t(lang, 'world.dataCount', { count: vars.count }))}</span></p>
+    <p><a class="btn btn-primary" href="${GEO_DIR}world.geojson" download>${esc(w.dataWorld)} (GeoJSON)</a> <span class="muted small">${esc(countLabel(world.gyms.length, lang))}</span></p>
     <ul class="place-list place-list-small">${files}</ul>
     <h2>${esc(w.dataFieldsHeading)}</h2>
     <p>${esc(w.dataFields)}</p>
@@ -777,7 +773,6 @@ function buildGeoData() {
 function buildGyms(lang) {
     buildGymsWorld(lang);
     for (const c of world.countries) {
-        if (!c.hasPage) continue;
         buildGymsCountry(c, lang);
         for (const city of c.bigCities) buildGymsCity(c, city, lang);
     }
@@ -802,7 +797,7 @@ function buildSitemap() {
     const groups = {
         pages: indexable.map((id) => ({ urls: alternates(id) })),
         terms: cards.map((c) => ({ urls: byLang((l) => termUrl(c, l)) })),
-        gyms: world.countries.filter((c) => c.hasPage).flatMap((c) => [
+        gyms: world.countries.filter((c) => !c.thin).flatMap((c) => [
             { urls: countryAlternates(c), lastmod: c.lastmod },
             ...c.bigCities.map((city) => ({ urls: byLang((l) => cityUrl(c, city, l)), lastmod: c.lastmod }))
         ])

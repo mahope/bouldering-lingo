@@ -1,0 +1,46 @@
+{
+ "country": "AX",
+ "fetched": "2026-12-21T20:55:42.315Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n10807360780",
+   "osm": "node/10807360780",
+   "name": null,
+   "country": "AX",
+   "city": "Mariehamn",
+   "lat": 60.087913,
+   "lng": 19.93102,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w162379444",
+   "osm": "way/162379444",
+   "name": "Vikingahallen",
+   "country": "AX",
+   "city": "Jomala",
+   "lat": 60.145693,
+   "lng": 19.953001,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

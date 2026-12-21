@@ -17,6 +17,8 @@ function htmlFiles(dir = root, base = '') {
     });
 }
 
+// 404 pages and countries with one or two gyms (tests/gyms-world.test.js checks which) are not for search engines.
+const isNoindex = (html) => html.includes('<meta name="robots" content="noindex">');
 const read = (file, dir = root) => fs.readFileSync(path.join(dir, file), 'utf8');
 const urlToFile = (url) => {
     const p = url.replace(/^\//, '').split(/[?#]/)[0];
@@ -44,7 +46,9 @@ test('every canonical, og:url, og:image and hreflang uses SITE_URL', () => {
             if (!value) continue;
             assert.ok(value.startsWith(config.SITE_URL + '/'), `${file}: ${tag} bruger en anden vært end ${config.SITE_URL}`);
         }
-        if (!file.endsWith('404.html')) {
+        const ogImage = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
+        assert.ok(fs.existsSync(path.join(root, urlToFile(ogImage.slice(config.SITE_URL.length)))), `${file}: ${ogImage} findes ikke`);
+        if (!isNoindex(html)) {
             assert.match(html, new RegExp(`<link rel="canonical" href="${config.SITE_URL}/`), `${file}: canonical mangler`);
         }
     }
@@ -120,8 +124,8 @@ test('every page has the right lang attribute, one canonical to itself and recip
         const html = read(file);
         const lang = langOf(file);
         assert.match(html, new RegExp(`<html lang="${lang}">`), `${file}: forkert lang`);
-        if (file.endsWith('404.html')) {
-            assert.ok(!html.includes('rel="canonical"'), `${file}: 404 må ikke have canonical`);
+        if (isNoindex(html)) {
+            assert.ok(!html.includes('rel="canonical"'), `${file}: noindex må ikke have canonical`);
             continue;
         }
         const self = config.SITE_URL + '/' + file.replace(/(^|\/)index\.html$/, '$1');
@@ -171,7 +175,7 @@ test('the sitemap index lists one sitemap per language and type, which together 
         for (const m of xml.matchAll(/href="([^"]+)"/g)) assert.ok(m[1].startsWith(config.SITE_URL + '/'), m[1]);
         for (const m of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) assert.match(m[1], /^\d{4}-\d{2}-\d{2}$/);
     }
-    const pages = htmlFiles().filter((f) => !f.endsWith('404.html'));
+    const pages = htmlFiles().filter((f) => !isNoindex(read(f)));
     assert.equal(new Set(locs).size, locs.length, 'en side står i sitemappet to gange');
     assert.equal(locs.length, pages.length);
     for (const loc of locs) {

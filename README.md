@@ -116,7 +116,7 @@ same URL or if `related` points to a term that doesn't exist. Run `node scripts/
 
 ### Images
 
-Icons (favicon, apple-touch, PWA 192/512/maskable) and the Open Graph images (`images/og-en.png`, `images/og-da.png`)
+Icons (favicon, apple-touch, PWA 192/512/maskable) and the Open Graph images (`images/og-<lang>.png`, one per language)
 are made by `npm run images` (`scripts/build-images.mjs`, needs `npm install` for `sharp`). Only needed when the
 logo or the OG text changes; commit the PNG files.
 
@@ -152,15 +152,19 @@ on several different days. The quiz feeds the same boxes. Everything is stored u
 
 ## Gym data
 
-Gyms worldwide come from two sources, merged by `scripts/lib/world-gyms.mjs` at build time:
+Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` at build time:
 
 - `gyms.js`: hand-checked Danish gyms. They win over an OpenStreetMap duplicate (same place within 150 m, or the
   same simplified name within 1 km) and keep their own details.
 - `data/haller/osm/<CC>.json`: OpenStreetMap data (ODbL), one cached file per country, fetched by
-  `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, honours `Retry-After`, stops on
-  401/403/429, resumable; `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). It tries several public Overpass
-  instances in turn (override with `OVERPASS_URL=a,b`). The cache is committed and covers all 202 countries
-  (counts per country in `docs/haller-status.md`).
+  `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, stops on 401/403/429, resumable;
+  `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). Every call goes to the next public Overpass instance, also
+  after a success, and `Retry-After` (seconds or date) is honoured per instance (`scripts/lib/polite-fetch.mjs`;
+  override the list with `OVERPASS_URL=a,b`). The cache is committed and covers all of ISO 3166-1 plus Kosovo, except
+  seven territories without a permanent civilian population (counts per country in `docs/haller-status.md`).
+- `data/haller/wikidata.json`: climbing gyms from Wikidata (CC0), fetched in one query by
+  `node scripts/hent-wikidata.mjs`. It adds a missing website (`websiteSource: "wikidata"`) or a gym the others do not
+  have (`source: "wikidata"`), and never overrides them.
 
 Only gyms known to be indoors, with a name and a website, and not marked closed are published (`isShown` in
 `scripts/lib/osm-gyms.mjs`). The build writes:
@@ -168,14 +172,15 @@ Only gyms known to be indoors, with a name and a website, and not marked closed 
 | Output | What |
 |--------|------|
 | `/gyms.html` (and `/da/haller.html`, `/de/kletterhallen.html`, …) | World overview: map with one marker per country, country/city search, "near me" |
-| `/gyms/<country>.html` (`/da/haller/<land>.html`, …) | Country page, only for countries with at least 3 gyms |
-| `/gyms/<country>/<city>.html` | City page, only for cities with at least 3 gyms |
+| `/gyms/<country>.html` (`/da/haller/<land>.html`, …) | Country page for every country with a gym. With one or two gyms it is `noindex` and left out of the sitemap |
+| `/gyms/<country>/<city>.html` | City page, only for cities with at least 3 gyms. Names in other scripts are transliterated (`moskva`) or get `city-<hash>` (`scripts/lib/city-slug.mjs`) |
 | `/data/` (and `/<lang>/data/`) | Open data page: licence, fields, downloads |
 | `/data/gyms/<CC>.geojson`, `/data/gyms/world.geojson` | GeoJSON per country (what the maps load) and for the whole world, ODbL |
 
 Every gym links to its website, to directions (OpenStreetMap) and to "Report an error", which opens an anonymous
 OpenStreetMap note at the gym (no account, no backend). OpenStreetMap is credited on every gym page and the map.
-"Near me" uses the browser's geolocation only locally; the position is never stored or sent.
+"Near me" uses the browser's geolocation only locally; the position is never stored or sent, nor used to centre the map
+(`tests/near-me.test.js` runs it with a known position and checks every request, map call and event).
 
 The map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both vendored in `vendor/` and loaded with SRI hashes
 computed by the build, with OpenStreetMap tiles (no API key). `node scripts/haller-status.mjs` writes
@@ -215,7 +220,7 @@ carry values from fixed lists:
 | `Flashcard` | `action` (knew/again), `box` (1–5), `category`, `lang`, `mode` (review/practice) |
 | `Flashcards Done` | `category`, `lang`, `mode` |
 | `Quiz` | `action` (start/complete), `category`, `lang`, `score_band` (0-49/50-79/80-99/100, on complete) |
-| `NearMe` | `result` (found/none/denied), `lang` (never the position) |
+| `NearMe` | `result` (found/none/failed/denied), `lang` (never the position) |
 | `Grade` | `category` (boulder/route), `lang` (never the grade) |
 | `Category`, `Filter` | `category` (category id or gym discipline), `lang`, `page` |
 | `Search` | `page`, `lang`, `results` (some/none) – never the search text |

@@ -1,0 +1,82 @@
+{
+ "country": "GP",
+ "fetched": "2026-12-21T21:05:47.881Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 4,
+ "gyms": [
+  {
+   "id": "osm-n8444105117",
+   "osm": "node/8444105117",
+   "name": "Gwada Grimpe",
+   "country": "GP",
+   "city": "Le Gosier",
+   "lat": 16.217322,
+   "lng": -61.500449,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.gwadagrimpe.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9228308700",
+   "osm": "node/9228308700",
+   "name": null,
+   "country": "GP",
+   "city": "Sainte-Anne",
+   "lat": 16.246725,
+   "lng": -61.375702,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9812003975",
+   "osm": "node/9812003975",
+   "name": null,
+   "country": "GP",
+   "city": "Pointe-à-Pitre",
+   "lat": 16.251925,
+   "lng": -61.53757,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9876875235",
+   "osm": "node/9876875235",
+   "name": null,
+   "country": "GP",
+   "city": "Sainte-Anne",
+   "lat": 16.246723,
+   "lng": -61.375711,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

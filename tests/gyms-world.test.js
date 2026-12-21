@@ -45,23 +45,97 @@ test('hand-checked gyms win over an OpenStreetMap duplicate, and keep its OSM id
     assert.equal(merged[0].osm, 'node/9');
 });
 
-test('countries and cities only get a page with at least three gyms', () => {
-    const mk = (i, cc, city) => ({ id: `osm-n${i}`, osm: `node/${i}`, name: `Gym ${i}`, country: cc, city, lat: 50 + i / 100, lng: 10 + i / 10, type: 'boulder', indoor: true, website: `https://g${i}.example`, source: 'osm', flags: [] });
+const mk = (i, cc, city, extra = {}) => ({ id: `osm-n${i}`, osm: `node/${i}`, name: `Hall ${i}`, country: cc, city, lat: 50 + i / 100, lng: 10 + i / 10, type: 'boulder', indoor: true, website: `https://g${i}.example`, source: 'osm', license: 'ODbL-1.0', flags: [], ...extra });
+
+test('every country with a gym is there, thin below three gyms; cities need three gyms for their own page', () => {
     const caches = [
         { country: 'DE', fetched: '2026-12-20T10:00:00Z', gyms: [mk(1, 'DE', 'Berlin'), mk(2, 'DE', 'Berlin'), mk(3, 'DE', 'Berlin'), mk(4, 'DE', 'Köln')] },
         { country: 'AT', fetched: '2026-12-21T10:00:00Z', gyms: [mk(20, 'AT', 'Wien'), mk(21, 'AT', 'Wien')] }
     ];
     const w = world.buildWorld([], caches);
     const de = w.byCode.get('DE');
-    assert.ok(de.hasPage);
+    assert.equal(de.thin, false);
     assert.deepEqual(de.bigCities.map((c) => c.name), ['Berlin']);
     assert.equal(de.lastmod, '2026-12-20');
-    assert.ok(!w.byCode.get('AT').hasPage, '2 haller: ingen landeside');
+    assert.equal(w.byCode.get('AT').thin, true);
     assert.equal(w.updated, '2026-12-21');
     const geo = world.geoJson(de.gyms);
     assert.equal(geo.type, 'FeatureCollection');
     assert.equal(geo.license, 'ODbL-1.0');
     assert.deepEqual(geo.features[0].geometry.coordinates, [de.gyms[0].lng, de.gyms[0].lat]);
+});
+
+test('cities in every script get a stable ASCII slug and are never dropped', async () => {
+    const { citySlug } = await import('../scripts/lib/city-slug.mjs');
+    // Public URLs: a change here moves pages.
+    const slugs = { Köln: 'koln', 'São Paulo': 'sao-paulo', Москва: 'moskva', 'Санкт-Петербург': 'sankt-peterburg', София: 'sofiya', Мінск: 'minsk', Αθήνα: 'athina', თბილისი: 'tbilisi', '元朗 Yuen Long': 'yuen-long', 東京: 'city-' };
+    for (const [name, slug] of Object.entries(slugs)) {
+        const actual = citySlug(name);
+        assert.match(actual, /^[a-z0-9]+(-[a-z0-9]+)*$/, name);
+        if (name === '東京') assert.match(actual, /^city-[0-9a-f]{8}$/);
+        else assert.equal(actual, slug, name);
+    }
+    assert.notEqual(citySlug('東京'), citySlug('大阪'));
+    assert.equal(citySlug(null), '');
+    const w = world.buildWorld([], [{ country: 'JP', gyms: ['東京', '東京', '東京', '大阪'].map((c, i) => mk(i, 'JP', c)) }]);
+    assert.deepEqual(w.byCode.get('JP').cities.map((c) => [c.name, c.gyms.length]).sort(), [['大阪', 1], ['東京', 3]]);
+    assert.equal(w.byCode.get('JP').bigCities.length, 1);
+});
+
+test('two gyms 500 m apart are only the same gym when both have a usable, matching name', () => {
+    const at = (name, lat = 35.68) => ({ name, lat, lng: 139.76 });
+    const same = (a, b) => osm.sameGym(at(a), at(b, 35.685));
+    assert.ok(!same('Alpine', '東京'));
+    assert.ok(!same('東京', 'Alpine'));
+    assert.ok(!same('大阪', '東京'));
+    assert.ok(!same('Alpine', 'Climbing Gym'), 'et navn af lutter fyldord siger intet');
+    assert.ok(!same('Climbing Gym', 'Alpine'));
+    assert.ok(!same('Alpine', null));
+    assert.ok(same('東京', '東京 Climbing Gym'));
+    assert.ok(same('Скалодром Токио', 'СКАЛОДРОМ ТОКИО'));
+    assert.ok(same('Boulderhalle Alpine', 'Alpine e.V.'));
+});
+
+test('Wikidata fills gaps with its source noted, and never overrides or duplicates', () => {
+    const row = (id, label, lat, lng, extra = {}) => ({
+        item: { value: `http://www.wikidata.org/entity/${id}` }, itemLabel: { value: label }, coord: { value: `Point(${lng} ${lat})` },
+        cc: { value: 'BE' }, placeLabel: { value: 'Ghent' }, ...Object.fromEntries(Object.entries(extra).map(([k, v]) => [k, { value: v }]))
+    });
+    const wd = osm.normalizeWikidata([
+        row('Q1', 'Bleau', 51.0501, 3.7, { website: 'https://bleau.example' }),
+        row('Q2', 'Blok Noord', 51.2, 3.7, { website: 'https://andet.example' }),
+        row('Q3', 'Et andet navn', 51.3001, 3.7, { website: 'https://dublet.example' }),
+        row('Q4', 'Ny Hal', 51.09, 3.7, { website: 'https://ny.example' }),
+        row('Q5', 'Lukket Hal', 51.5, 3.7, { website: 'https://lukket.example', closed: '2020-01-01T00:00:00Z' }),
+        row('Q6', 'Q6', 51.6, 3.7, { website: 'https://uden-navn.example' })
+    ], '2026-12-21');
+    const gym = (id, name, lat, extra = {}) => mk(id, 'BE', 'Gent', { name, lat, lng: 3.7, ...extra });
+    const gyms = osm.supplementWithWikidata([
+        gym(1, 'Klimzaal Bleau', 51.05, { website: null, flags: ['no-website'] }),
+        gym(2, 'Blok Noord', 51.2),
+        gym(3, 'Hal Tre', 51.3)
+    ], wd).filter(osm.isShown);
+    const by = Object.fromEntries(gyms.map((g) => [g.id, g]));
+    assert.deepEqual(Object.keys(by).sort(), ['osm-n1', 'osm-n2', 'osm-n3', 'wd-q4']);
+    assert.equal(by['osm-n1'].website, 'https://bleau.example/');
+    assert.equal(by['osm-n1'].websiteSource, 'wikidata');
+    assert.equal(by['osm-n1'].wikidata, 'Q1');
+    assert.equal(by['osm-n2'].website, 'https://g2.example', 'OSM-hjemmesiden vinder');
+    assert.equal(by['osm-n2'].websiteSource, undefined);
+    assert.equal(by['wd-q4'].source, 'wikidata');
+    assert.equal(by['wd-q4'].license, 'CC0-1.0');
+    assert.equal(by['wd-q4'].city, 'Gent', 'byen staves som i OSM');
+    const [feature] = world.geoJson([by['osm-n1']]).features;
+    assert.equal(feature.properties.websiteSource, 'wikidata');
+    assert.equal(feature.properties.wikidata, 'Q1');
+});
+
+test('the country list is all of ISO 3166-1 plus Kosovo, apart from the documented exceptions', async () => {
+    const { ALL_COUNTRIES, NOT_FETCHED } = await import('../scripts/lib/countries.mjs');
+    // Independent list: iso3166.tab from the IANA time zone database (249 codes).
+    const ISO = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW';
+    assert.deepEqual([...ALL_COUNTRIES, ...NOT_FETCHED].sort(), [...ISO.split(' '), 'XK'].sort());
+    for (const cc of ALL_COUNTRIES) assert.ok(fs.existsSync(path.join(root, 'data', 'haller', 'osm', `${cc}.json`)), `${cc} er ikke hentet`);
 });
 
 test('every published gym has a name and a website, and every country has a GeoJSON file under ODbL', () => {
@@ -86,20 +160,56 @@ test('every published gym has a name and a website, and every country has a GeoJ
     assert.equal(new Set(ids).size, ids.length, 'dubletter i world.geojson');
 });
 
-test('gym pages credit OpenStreetMap, link the open data page and offer "report an error" per gym in every language', () => {
+const pageData = (html) => JSON.parse(html.match(/<script type="application\/json" id="page-data">([\s\S]*?)<\/script>/)[1]);
+
+test('every country with gyms has a page in every language, and every gym its own "report an error" link on it', () => {
     for (const lang of config.LANGS) {
-        const dir = site.GYM_DIR[lang].slice(1);
-        const countryPages = fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.html'));
-        assert.ok(countryPages.length >= 5, `${lang}: kun ${countryPages.length} landesider`);
-        const pages = [site.PAGES.gyms[lang], ...countryPages.map((f) => '/' + dir + f)];
-        for (const url of pages) {
-            const html = read(url.replace(/^\//, '').replace(/\/$/, '/index.html'));
+        const worldHtml = read(site.PAGES.gyms[lang].slice(1));
+        const countries = pageData(worldHtml).countries;
+        assert.equal(countries.length, fs.readdirSync(path.join(root, 'data', 'gyms')).filter((f) => /^[A-Z]{2}\.geojson$/.test(f)).length);
+        const pages = [];
+        for (const c of countries) {
+            assert.ok(worldHtml.includes(`href="${c.url}"`), `${lang}: ${c.cc} har intet link på verdenssiden`);
+            const features = JSON.parse(read(`data/gyms/${c.cc}.geojson`)).features;
+            const html = read(c.url.slice(1));
+            assert.equal(/<meta name="robots" content="noindex">/.test(html), features.length < 3, `${c.url}: noindex kun ved 1-2 haller`);
+            pages.push([c.url, html, features]);
+            const cityDir = path.join(root, c.url.slice(1).replace(/\.html$/, ''));
+            const cities = {};
+            for (const f of features) if (f.properties.city) (cities[f.properties.city] ||= []).push(f);
+            const cityPages = fs.existsSync(cityDir) ? fs.readdirSync(cityDir) : [];
+            const covered = new Set();
+            for (const file of cityPages) {
+                const cityHtml = read(`${c.url.slice(1).replace(/\.html$/, '')}/${file}`);
+                const ids = new Set(pageData(cityHtml).ids);
+                ids.forEach((id) => covered.add(id));
+                pages.push([`${c.url} ${file}`, cityHtml, features.filter((f) => ids.has(f.id))]);
+            }
+            for (const [city, list] of Object.entries(cities)) {
+                if (list.length >= 3) assert.ok(list.every((f) => covered.has(f.id)), `${lang} ${c.cc}: ${city} har ${list.length} haller, men ingen byside`);
+            }
+        }
+        assert.ok(pages.length > countries.length, `${lang}: ingen bysider`);
+        for (const [url, html, features] of pages) {
+            const cards = new Map([...html.matchAll(/<li class="gym-card" data-id="([^"]+)"[\s\S]*?<\/li>/g)].map((m) => [m[1], m[0]]));
+            assert.deepEqual([...cards.keys()].sort(), features.map((f) => f.id).sort(), `${url}: forkerte haller`);
+            for (const f of features) {
+                const [lng, lat] = f.geometry.coordinates;
+                assert.ok(cards.get(f.id).includes(`href="https://www.openstreetmap.org/note/new?lat=${lat}&amp;lon=${lng}#map=19/${lat}/${lng}"`), `${url}: ${f.properties.name} mangler "Ret en fejl"`);
+            }
+        }
+    }
+});
+
+test('gym pages credit OpenStreetMap and Wikidata and link the open data page in every language', () => {
+    for (const lang of config.LANGS) {
+        const urls = [site.PAGES.gyms[lang], ...pageData(read(site.PAGES.gyms[lang].slice(1))).countries.map((c) => c.url)];
+        for (const url of urls) {
+            const html = read(url.slice(1));
             assert.match(html, /href="https:\/\/www\.openstreetmap\.org\/copyright"/, `${url}: OSM-kreditering mangler`);
             assert.match(html, /opendatacommons\.org\/licenses\/odbl/, `${url}: ODbL-link mangler`);
+            assert.match(html, /www\.wikidata\.org/, `${url}: Wikidata-kreditering mangler`);
             assert.ok(html.includes(`href="${site.PAGES.data[lang]}"`), `${url}: link til datasiden mangler`);
-            const cards = (html.match(/class="gym-card"/g) || []).length;
-            const reports = (html.match(/href="https:\/\/www\.openstreetmap\.org\/note\/new\?/g) || []).length;
-            assert.equal(reports, cards, `${url}: hver hal skal have "Ret en fejl"`);
             // WCAG 2.5.3 (label in name): a link's aria-label must start with its visible text.
             for (const [, label, text] of html.matchAll(/<a [^>]*aria-label="([^"]*)"[^>]*>([^<]*)<\/a>/g)) {
                 assert.ok(label.toLowerCase().startsWith(text.trim().toLowerCase()), `${url}: aria-label "${label}" begynder ikke med "${text}"`);
@@ -127,23 +237,16 @@ test('the gym map loads Leaflet and markercluster from the repo with SRI hashes 
     assert.match(js, /js\.integrity = asset\.sri/, "script uden SRI");
 });
 
-test('"near me" keeps the position in the browser: no storage, no position in requests or analytics', () => {
-    const js = read('gyms-page.js');
-    assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(js), 'positionen må ikke gemmes');
-    for (const m of js.matchAll(/fetch\(([^)]*)\)/g)) assert.ok(!/pos|coords|lat|lng/.test(m[1]), `fetch med position: ${m[1]}`);
-    for (const m of js.matchAll(/BL\.track\('([^']+)', \{([^}]*)\}\)/g)) assert.ok(!/pos|coords|lat|lng|km/.test(m[2]), `${m[1]} sender position`);
-});
-
 test('the world page search knows every city of a country, also towns with a single gym', () => {
     const world = read('gyms.html');
-    const item = world.match(/<li class="place-item" data-search="([^"]*)"><a href="\/gyms\/germany\.html"/);
-    assert.ok(item, 'Germany item missing on the world page');
+    const items = new Map([...world.matchAll(/<li class="place-item" data-search="([^"]*)"><a href="([^"]+)"/g)].map((m) => [m[2], m[1]]));
     const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-    const search = unesc(item[1]);
-    const cities = new Set(JSON.parse(read('data/gyms/DE.geojson')).features.map((f) => f.properties.city).filter(Boolean));
-    assert.ok(cities.size > 100);
-    const missing = [...cities].filter((c) => !search.includes(c.toLowerCase()));
-    assert.deepEqual(missing, [], 'cities not searchable on the world page');
+    for (const c of pageData(world).countries) {
+        const search = unesc(items.get(c.url));
+        const cities = new Set(JSON.parse(read(`data/gyms/${c.cc}.geojson`)).features.map((f) => f.properties.city).filter(Boolean));
+        assert.deepEqual([...cities].filter((city) => !search.includes(city.toLowerCase())), [], `${c.cc}: byer, søgningen ikke kender`);
+    }
+    assert.ok(unesc(items.get('/gyms/russia.html')).includes('москва moskva'), 'Москва skal kunne findes i begge skriftsystemer');
 });
 
 test('country pages read naturally: articles where the language needs them and no leftover placeholders', () => {

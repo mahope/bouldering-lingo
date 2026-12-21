@@ -114,16 +114,24 @@ export function nameKey(name) {
         .replace(/[̀-ͯ]/g, '')
         .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss')
         .replace(/\b(the|climbing|gym|gmbh|ltd|inc|e\.?\s?v|club|centre|center|kletterhalle|boulderhalle|klatreklub|klatring|escalade|escalada|arrampicata)\b/g, ' ')
-        .replace(/[^a-z0-9]+/g, '');
+        .replace(/[^\p{L}\p{N}]+/gu, '')
+        .normalize('NFC');
+}
+
+// Too short a key says nothing: at least 3 Latin letters, or 2 characters in other scripts (東京 is a whole name).
+const usableKey = (key) => key.length > (/^[\x00-\x7f]*$/.test(key) ? 2 : 1);
+
+export function sameName(a, b) {
+    const ka = nameKey(a);
+    const kb = nameKey(b);
+    return usableKey(ka) && usableKey(kb) && (ka.includes(kb) || kb.includes(ka));
 }
 
 // Two records are the same gym if they are within 150 m, or within 1 km with the same (simplified) name.
 export function sameGym(a, b) {
     const d = distanceKm(a, b);
     if (d <= 0.15) return true;
-    const ka = nameKey(a.name);
-    const kb = nameKey(b.name);
-    return d <= 1 && ka.length > 2 && (ka === kb || ka.includes(kb) || kb.includes(ka));
+    return d <= 1 && sameName(a.name, b.name);
 }
 
 // A gym is shown when it is known to be indoors, has a name and a website, and is not disused. Everything else
@@ -156,4 +164,72 @@ export function mergeGyms(manual, osmLists) {
         }
     }
     return merged;
+}
+
+// ---------- Wikidata (CC0) ----------
+
+// SPARQL rows from scripts/hent-wikidata.mjs to gym records. An item can have several rows (two websites, two
+// municipalities); the first row wins, and a closing date on any row marks the gym as closed.
+export function normalizeWikidata(rows, today) {
+    const byId = new Map();
+    for (const row of rows) {
+        const id = row.item.value.split('/').pop();
+        const point = /^Point\((-?[\d.]+) (-?[\d.]+)\)$/.exec(row.coord?.value || '');
+        if (!point) continue;
+        if (!byId.has(id)) {
+            const label = row.itemLabel?.value;
+            const place = row.placeLabel?.value;
+            const isId = (v) => !v || /^Q\d+$/.test(v); // no label in any language we asked for
+            byId.set(id, {
+                id: `wd-${id.toLowerCase()}`,
+                wikidata: id,
+                name: isId(label) ? null : label,
+                country: row.cc.value,
+                city: isId(place) ? null : place,
+                lat: Math.round(Number(point[2]) * 1e6) / 1e6,
+                lng: Math.round(Number(point[1]) * 1e6) / 1e6,
+                type: 'unknown',
+                indoor: true,
+                website: cleanWebsite(row.website?.value),
+                source: 'wikidata',
+                license: 'CC0-1.0',
+                lastSeen: today,
+                closed: false
+            });
+        }
+        if (row.closed) byId.get(id).closed = true;
+    }
+    return [...byId.values()].map(({ closed, ...g }) => ({
+        ...g, flags: [...(closed ? ['disused'] : []), ...(g.name ? [] : ['no-name']), ...(g.website ? [] : ['no-website'])]
+    })).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+// Wikidata fills gaps after the manual and OpenStreetMap gyms are merged, and never overrides them:
+//   - same place and same name: the record remembers the Wikidata item, and gets the website if it had none
+//     (websiteSource: 'wikidata') and "indoors" if that was unknown (Wikidata's class is indoor climbing walls)
+//   - next to a gym that is already shown, or to one OpenStreetMap marks as closed: a duplicate, left out
+//   - otherwise: a new gym with source 'wikidata'
+export function supplementWithWikidata(gyms, wikidata) {
+    const out = [...gyms];
+    for (const w of wikidata) {
+        const near = out.filter((g) => Math.abs(g.lat - w.lat) < 0.02 && distanceKm(g, w) <= 1);
+        const same = near.find((g) => sameName(g.name, w.name));
+        if (same) {
+            same.wikidata = w.wikidata;
+            if (w.flags.includes('disused')) continue;
+            if (!same.website && w.website) {
+                same.website = w.website;
+                same.websiteSource = 'wikidata';
+                same.flags = same.flags.filter((f) => f !== 'no-website');
+            }
+            if (same.indoor === null) same.indoor = true;
+            continue;
+        }
+        if (near.some((g) => sameGym(g, w) && (isShown(g) || g.flags.includes('disused')))) continue;
+        // City names follow OpenStreetMap's spelling where we have it (Gent, not Ghent), so the gym lands in the same city.
+        const neighbour = out.filter((g) => g.city && g.country === w.country && distanceKm(g, w) <= 6)
+            .sort((a, b) => distanceKm(a, w) - distanceKm(b, w))[0];
+        out.push({ ...w, city: neighbour ? neighbour.city : w.city });
+    }
+    return out;
 }

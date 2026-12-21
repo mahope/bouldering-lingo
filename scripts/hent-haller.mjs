@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fetches climbing gyms from OpenStreetMap (Overpass API), one country at a time, politely:
-//   - one request at a time, at least 20 s between requests (MIN_GAP_MS)
-//   - honours Retry-After, stops the whole run on 401/403/429 and says so in the log
+//   - one request at a time, at least 20 s between requests, spread over several public instances
+//   - honours Retry-After (seconds or date), stops the whole run on 401/403/429 and says so in the log
 //   - every country is saved to data/haller/osm/<CC>.json as soon as it is done, so the run can be stopped and
 //     resumed at any time; countries fetched within --refresh-days are skipped
 //   - generic User-Agent, no personal data
@@ -19,15 +19,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ALL_COUNTRIES, COUNTRY_TILES } from './lib/countries.mjs';
 import { normalizeElement, isPlace } from './lib/osm-gyms.mjs';
+import { createClient, StopError, MIN_GAP_MS } from './lib/polite-fetch.mjs';
 import { ROOT } from './lib/site.mjs';
 
-// Several public Overpass instances, tried in turn: a 5xx or an unreadable answer moves the next attempt to the next
-// instance, so the load is spread instead of hammering one overloaded server. Still one request at a time.
+// Several public Overpass instances, used in turn (see scripts/lib/polite-fetch.mjs), so none of them carries the whole run.
 export const ENDPOINTS = (process.env.OVERPASS_URL || 'https://overpass.openstreetmap.fr/api/interpreter,https://maps.mail.ru/osm/tools/overpass/api/interpreter,https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter').split(',');
-let endpointIndex = 0;
-const endpoint = () => ENDPOINTS[endpointIndex % ENDPOINTS.length];
-export const USER_AGENT = 'bouldering-lingo-datahentning/1.0';
-export const MIN_GAP_MS = 20_000;
 const OUT_DIR = path.join(ROOT, 'data', 'haller', 'osm');
 const LOG_FILE = path.join(ROOT, 'data', 'haller', 'hent.log');
 
@@ -65,60 +61,13 @@ node["place"~"^(city|town)$"]["name"](area.a)${b};
 out qt;`;
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let lastCallEnded = 0;
+const request = createClient({ endpoints: ENDPOINTS, log });
 
-class StopError extends Error {}
-
-async function callOverpass(query) {
-    for (let attempt = 1; attempt <= 4; attempt++) {
-        const wait = lastCallEnded + MIN_GAP_MS - Date.now();
-        if (wait > 0) await sleep(wait);
-        let res;
-        try {
-            res = await fetch(endpoint(), {
-                method: 'POST',
-                headers: { 'User-Agent': USER_AGENT, 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-                body: 'data=' + encodeURIComponent(query),
-                signal: AbortSignal.timeout(300_000)
-            });
-        } catch (err) {
-            lastCallEnded = Date.now();
-            log(`  network error from ${endpoint()} (${err.name}: ${err.message}), attempt ${attempt}/4`);
-            endpointIndex++;
-            continue;
-        } finally {
-            lastCallEnded = Date.now();
-        }
-        if ([401, 403, 429].includes(res.status)) {
-            throw new StopError(`HTTP ${res.status} from Overpass (Retry-After: ${res.headers.get('retry-after') || '-'}). Stopping the whole run; try again later.`);
-        }
-        const retryAfter = Number(res.headers.get('retry-after'));
-        if (!res.ok) {
-            const pause = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 30_000;
-            endpointIndex++;
-            log(`  HTTP ${res.status}, waiting ${Math.round(pause / 1000)} s (attempt ${attempt}/4)`);
-            await sleep(pause);
-            continue;
-        }
-        let json;
-        try {
-            json = await res.json();
-            lastCallEnded = Date.now(); // the gap counts from when the whole answer has arrived, not the headers
-        } catch {
-            lastCallEnded = Date.now();
-            log(`  unreadable answer from ${endpoint()} (attempt ${attempt}/4)`);
-            endpointIndex++;
-            continue;
-        }
-        if (json.remark && /runtime error|timed out|out of memory/i.test(json.remark)) {
-            log(`  Overpass remark: ${json.remark.slice(0, 160)} (attempt ${attempt}/4)`);
-            await sleep(30_000 * attempt);
-            continue;
-        }
-        return json;
-    }
-    return null;
+function callOverpass(query) {
+    return request((url) => ({
+        url,
+        options: { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: 'data=' + encodeURIComponent(query) }
+    }), { check: (json) => (json.remark && /runtime error|timed out|out of memory/i.test(json.remark) ? `Overpass remark "${json.remark.slice(0, 160)}"` : null) });
 }
 
 function isFresh(cc) {

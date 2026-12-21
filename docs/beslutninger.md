@@ -4,19 +4,22 @@ Tekniske og designmæssige valg truffet undervejs, med begrundelse. Nyeste neder
 
 ## Haller i hele verden
 
-- **Kun OpenStreetMap (ODbL) som ekstern kilde.** Kommercielle kataloger hentes ikke (se planen). Wikidata er udskudt, til OSM-dækningen er målt.
+- **OpenStreetMap (ODbL) er hovedkilden, Wikidata (CC0) supplerer.** Kommercielle kataloger hentes ikke (se planen). Wikidata udfylder kun huller og overskriver aldrig en OSM- eller manuel hal: en manglende hjemmeside kræver samme navn inden for 1 km, og en ny hal må ikke ligge oven i en vist eller lukket hal. Kilden står på hver post (`source`, `websiteSource`, `wikidata`). Wikidata kender kun 37 klatrehaller med koordinater, så gevinsten er lille.
 - **Kun haller, der er kendt indendørs, vises.** Objekter med ukendt inde/ude var i stikprøver for AT og CH mest klipper, butikker og guider. Hellere færre haller end forkerte. Alt bliver i cachen.
 - **Det samlede datasæt udgives under ODbL**, også de manuelt tjekkede danske haller, fordi de flettes med OSM-data i én database (ODbL's share-alike).
 - **"Ret en fejl" = anonym OSM-note** på hallens position (`openstreetmap.org/note/new`). Virker uden konto og uden backend, og rettelsen lander dér, hvor dataene kommer fra. En `mailto:` blev fravalgt, fordi rettelser så skulle indarbejdes i hånden og ville blive overskrevet ved næste OSM-hentning.
 - **Rutevejledning via OpenStreetMap** (`openstreetmap.org/directions?to=…`) frem for Google Maps: ingen tredjepartssporing, og mobilen kan åbne sin egen kortapp derfra.
-- **Ingen tynde sider:** lande og byer får kun egen side med mindst 3 haller. Mindre lande vises direkte på verdensoversigten, mindre byer under "Andre steder" på landesiden. Derfor ingen noindex-sider.
+- **Alle lande med haller har en side, men ingen tynde sider i søgemaskinerne.** Lande med en eller to haller får en almindelig landeside med kort og "Ret en fejl", men den er `noindex` og ikke i sitemappet. Byer kræver stadig mindst 3 haller; mindre byer står under "Andre steder" på landesiden.
 - **Byers slug er ens på alle sprog** (bynavne oversættes ikke); landes slug følger sproget (`/de/kletterhallen/oesterreich.html`, `/fr/salles-escalade/autriche.html`). Landenavne kommer fra `Intl.DisplayNames`, så der vedligeholdes ingen oversættelser af ~200 lande.
 - **"I <land>" som én frase pr. sprog (`inCountry` i `scripts/lib/countries.mjs`)**, så lande med artikel læses rigtigt: "in the United States", "negli Stati Uniti", "in de Verenigde Staten", "en el Reino Unido". Kun lande, der skal have artikel, står i listen; resten får sprogets præposition foran navnet fra `Intl.DisplayNames`. Den tyske og franske indledning er skrevet om til "Deutschland: 438 Boulder- und Kletterhallen …" i stedet for "im Land (Deutschland)".
 - **Fransk og tysk landeside-overskrift uden præposition** ("Kletterhallen – Schweiz", "Salles d’escalade – Danemark"), fordi "in der Schweiz"/"au Danemark" kræver artikel og køn pr. land.
 - **Leaflet.markercluster 1.5.3**, ikke 2.0.0: 2.0.0 kom 25/11-26 (under en måned gammel) og er bygget om til ESM; 1.5.3 er stabil siden 2021, UMD, virker med Leaflet 1.9.4. Hentet med `npm pack` (ingen installationsscripts), integritet tjekket mod registret (`sha512-vPTw/Bnd…`), lagt i `vendor/` med MIT-licensen.
 - **SRI på dynamisk indlæste filer:** `gyms-page.js` sætter `integrity` på Leaflet/markercluster ud fra sha384, som bygget beregner af filerne.
-- **"Nær mig" henter kun de lande, hvis haller ligger inden for ca. 3 grader**, ellers de to nærmeste lande, og viser de 10 nærmeste inden for 300 km. Positionen bruges kun i browseren; analytics får kun `found`/`none`/`denied`.
+- **"Nær mig" henter de lande, hvis afgrænsning ligger inden for 300 km**, målt i kilometer (en fast margen i grader dækkede for lidt nordpå), og viser de 10 nærmeste haller. Positionen bruges kun i browseren, og kortet zoomer til hallerne, ikke til positionen. Analytics får kun `found`/`none`/`failed`/`denied`.
+- **Byer med ikke-latinske navne** får en slug ved translitteration (kyrillisk, græsk, georgisk: `moskva`, `athina`) og ellers `city-` plus en hash af navnet (`東京`). En fuld romanisering af japansk og kinesisk kræver en ordbog, og en forkert læsning er værre end en neutral URL. Søgningen kender både det oprindelige navn og den latinske form.
+- **Landelisten er hele ISO 3166-1 plus Kosovo**, kontrolleret mod IANA's `iso3166.tab` i en test. AQ, BV, GS, HM, IO, TF og UM er udeladt, fordi de ikke har en fast civil befolkning.
 - **OSM Frankrigs Overpass-instans (`overpass.openstreetmap.fr`) står først på listen** over instanser. Den 21/12 kl. 18 svarede overpass-api.de, mail.ru og private.coffee kun med 502/504/500, mens openstreetmap.fr havde ledige pladser og friske data. Droslingen er den samme (ét kald ad gangen, 20 s imellem), og netværksfejl flytter nu også næste forsøg til næste instans.
+- **Hvert kald går til næste Overpass-instans, også efter succes** (`scripts/lib/polite-fetch.mjs`). Før skiftede kun fejl instans, så den første hentning gik næsten kun til openstreetmap.fr. `Retry-After` gælder pr. instans, og er alle instanser på pause i over 20 minutter, stopper kørslen.
 - **Klyngeradius 70 px og `chunkedLoading` på lande- og bykort.** Med 50 px lå klynger omkring Paris oven i hinanden (axe `target-size`, WCAG 2.5.8). 70 px gav ingen fund på alle 196 engelske lande- og bysider i 390 og 1366 px. `chunkedLoading` deler indlæsningen af fx Tysklands 438 markører i små bidder, så siden ikke blokeres.
 - **"Ret en fejl"-linkets aria-label begynder med den synlige tekst** på alle sprog (WCAG 2.5.3, label in name), fx "Fehler melden: <hal> auf OpenStreetMap". En test i `tests/gyms-world.test.js` tjekker det på alle hal-sider.
 - **Kildedata (`data/haller/`) kommer ikke med i imaget** (`.dockerignore`); kun de genererede `data/gyms/*.geojson` serveres.
@@ -31,12 +34,16 @@ Tekniske og designmæssige valg truffet undervejs, med begrundelse. Nyeste neder
 - **`Permissions-Policy: geolocation=(self)`** til "nær mig"; kamera, mikrofon, betaling og USB er slået fra.
 - **`/.well-known/security.txt`** genereres med kontakt på mahoje.dk og udløb 360 dage efter seneste haldata, så hver dataopdatering fornyer den. En test fejler, når den er udløbet.
 
+- **Udgående klik sendes til statistikken uden query og hash.** OpenStreetMap-links har hallens koordinater dér, og analytics skal ikke have koordinater.
+
 ## SEO
 
 - **Sitemap-indeks** (`/sitemap.xml`) med én sitemap pr. sprog og type (`/sitemaps/<sprog>-pages|terms|gyms.xml`). `lastmod` sættes kun, hvor vi har en rigtig dato (hal-siderne: datoen landet blev hentet); termer og artikler får ingen opdigtet dato.
 - **Strukturerede data:** `SportsActivityLocation` i `ItemList` på lande- og bysider, `BreadcrumbList` på alle hal-sider, `Dataset` på `/data/`.
 
 ## Nye funktioner
+
+Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d75c12), før jobbet blev genoptaget med delmål 1 og 2. De er færdige, testede og live sammen med hallerne. Resten af delmål 3 er ikke bygget.
 
 - **Dagens term vælges i browseren** ud fra den lokale dato (`daily-term.js`), så den statiske forside ikke skal bygges om hver dag. Indekset er dag × skridt modulo antal termer, med et skridt der er indbyrdes primisk med antallet, så alle termer vises én gang, før nogen gentages. Termerne sorteres efter id, så nye oversættelser ikke flytter rækkefølgen.
 - **Graderingsomregneren har to adskilte tabeller** (boulder: Font/V; ruter: fransk/UIAA/YDS/britisk teknisk). Boulder- og rutegrader omregnes ikke til hinanden. Tabellerne står i HTML'en og virker uden JavaScript; vælgeren fremhæver rækkerne og skriver resultatet i en `role="status"`. Kilde: sammenligningstabellerne i Wikipedia-artiklen "Grade (climbing)". Britisk teknisk grad udelades over 9a, hvor den ikke bruges om hele ruter.

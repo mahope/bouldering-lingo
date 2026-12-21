@@ -2,7 +2,7 @@
 // Map: Leaflet + markercluster (vendored, loaded with SRI after the page), OpenStreetMap tiles, no API key.
 // The gym list itself is server-rendered; this script filters it, draws the map and finds gyms near you.
 // "Near me" uses the browser's geolocation and computes distances locally: the position is never stored or sent,
-// and analytics only get a fixed result value (found, none, denied).
+// and analytics only get a fixed result value (found, none, failed, denied).
 (function () {
     'use strict';
 
@@ -58,6 +58,10 @@
     function featureToGym(f) {
         var p = f.properties;
         return { id: f.id, name: p.name, city: p.city, type: p.type, website: p.website, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] };
+    }
+
+    function countText(n) {
+        return n === 1 ? window.BL.format(words.countLabelOne, { n: n }) : window.BL.format(words.countLabel, { n: n });
     }
 
     function matchesDiscipline(type, discipline) {
@@ -175,7 +179,7 @@
                 cluster.clearLayers();
                 cluster.addLayers(visible);
             }
-            if (countEl) countEl.textContent = window.BL.format(words.countLabel, { n: shown });
+            if (countEl) countEl.textContent = countText(shown);
             if (empty) empty.hidden = shown !== 0;
             return shown;
         }
@@ -245,10 +249,6 @@
             });
             each(sections, function (section) {
                 section.hidden = !section.querySelector('.place-item:not([hidden])');
-                each(section.querySelectorAll('h4'), function (h) {
-                    var list = h.nextElementSibling;
-                    h.hidden = !list || !list.querySelector('.place-item:not([hidden])');
-                });
             });
             empty.hidden = shown !== 0;
             return shown;
@@ -271,8 +271,8 @@
             var icon = window.L.divIcon({ className: 'gym-cluster', html: '<span>' + c.n + '</span>', iconSize: [size, size] });
             var box = el('div');
             box.appendChild(el('strong', null, c.name));
-            box.appendChild(el('div', null, window.BL.format(words.countLabel, { n: c.n })));
-            if (c.url) box.appendChild(link(c.url, c.name, 'noopener'));
+            box.appendChild(el('div', null, countText(c.n)));
+            box.appendChild(link(c.url, c.name, 'noopener'));
             return window.L.marker([c.lat, c.lng], { icon: icon, title: c.name, alt: c.name, keyboard: false, gyms: c.n }).bindPopup(box);
         }
 
@@ -299,15 +299,30 @@
         var list = document.getElementById('nearList');
         var nearLayer = null;
 
+        // Shortest distance from a position to a country's bounding box [west, south, east, north].
+        function distanceToBox(pos, box) {
+            var toRad = Math.PI / 180;
+            function clamp(lat) { return Math.min(box[3], Math.max(box[1], lat)); }
+            if (pos.lng >= box[0] && pos.lng <= box[2]) return distanceKm(pos, { lat: clamp(pos.lat), lng: pos.lng });
+            // Outside: the nearest point is on the west or east edge. On a meridian it lies at tan(lat) = tan(pos.lat) / cos(dLng),
+            // a little further from the equator than the position itself.
+            return Math.min.apply(null, [box[0], box[2]].map(function (lng) {
+                var cos = Math.cos((lng - pos.lng) * toRad);
+                var nearest = cos > 0 ? Math.atan(Math.tan(pos.lat * toRad) / cos) / toRad : (pos.lat < 0 ? -90 : 90);
+                return distanceKm(pos, { lat: clamp(nearest), lng: lng });
+            }));
+        }
+
+        // The countries that can have a gym within page.nearKm.
         function candidates(pos) {
-            var pad = 3; // degrees around each country's gyms
-            var chosen = page.countries.filter(function (c) {
-                return pos.lng >= c.bbox[0] - pad && pos.lng <= c.bbox[2] + pad && pos.lat >= c.bbox[1] - pad && pos.lat <= c.bbox[3] + pad;
-            });
-            if (!chosen.length) {
-                chosen = page.countries.slice().sort(function (a, b) { return distanceKm(pos, a) - distanceKm(pos, b); }).slice(0, 2);
-            }
-            return chosen;
+            return page.countries.filter(function (c) { return distanceToBox(pos, c.bbox) <= page.nearKm; });
+        }
+
+        function resetNear() {
+            list.textContent = '';
+            results.hidden = true;
+            if (nearLayer) map.removeLayer(nearLayer);
+            nearLayer = null;
         }
 
         function showNear(pos, gyms) {
@@ -315,10 +330,8 @@
                 .filter(function (x) { return x.d <= page.nearKm; })
                 .sort(function (a, b) { return a.d - b.d; })
                 .slice(0, 10);
-            list.textContent = '';
             if (!near.length) {
                 status.textContent = window.BL.format(words.nearMeNone, { km: page.nearKm });
-                results.hidden = true;
                 window.BL.track('NearMe', { result: 'none', lang: page.lang });
                 return;
             }
@@ -342,29 +355,40 @@
             status.textContent = '';
             results.hidden = false;
             if (map) {
-                if (nearLayer) map.removeLayer(nearLayer);
+                // Fits the gyms only, not the position: the tile requests must not be centred on where the visitor is.
                 nearLayer = window.L.layerGroup(near.map(function (x) { return gymMarker(x.g); })).addTo(map);
-                map.fitBounds(near.map(function (x) { return [x.g.lat, x.g.lng]; }).concat([[pos.lat, pos.lng]]), { padding: [30, 30], maxZoom: 13 });
+                map.fitBounds(near.map(function (x) { return [x.g.lat, x.g.lng]; }), { padding: [30, 30], maxZoom: 13 });
             }
             window.BL.track('NearMe', { result: 'found', lang: page.lang });
         }
 
         if (button) {
             if (!('geolocation' in navigator)) button.hidden = true;
+            var search = 0; // only the newest click may write to the page
             button.addEventListener('click', function () {
+                var current = ++search;
+                resetNear();
                 status.textContent = words.nearMeLoading;
                 navigator.geolocation.getCurrentPosition(function (p) {
                     var pos = { lat: p.coords.latitude, lng: p.coords.longitude };
                     Promise.all(candidates(pos).map(function (c) {
-                        return fetch(c.geo).then(function (r) { return r.ok ? r.json() : { features: [] }; });
+                        return fetch(c.geo).then(function (r) {
+                            if (!r.ok) throw new Error('geojson ' + r.status);
+                            return r.json();
+                        });
                     })).then(function (files) {
+                        if (current !== search) return;
                         var gyms = [];
                         files.forEach(function (f) { gyms = gyms.concat(f.features.map(featureToGym)); });
                         showNear(pos, gyms);
                     }).catch(function () {
-                        status.textContent = words.nearMeDenied;
+                        if (current !== search) return;
+                        resetNear();
+                        status.textContent = words.nearMeFailed;
+                        window.BL.track('NearMe', { result: 'failed', lang: page.lang });
                     });
                 }, function () {
+                    if (current !== search) return;
                     status.textContent = words.nearMeDenied;
                     window.BL.track('NearMe', { result: 'denied', lang: page.lang });
                 }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });

@@ -54,7 +54,8 @@ function trackEvent(name, props = {}) {
             var url = new URL(link.href, window.location.href);
             if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
             if (url.host !== window.location.host) {
-                trackEvent('Outbound Link: Click', { url: url.href });
+                // Uden query og hash: OpenStreetMap-links har hallens koordinater dér.
+                trackEvent('Outbound Link: Click', { url: url.origin + url.pathname });
             }
         } catch (e) {
             // Statistik må aldrig vælte siden

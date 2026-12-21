@@ -1,0 +1,293 @@
+{
+ "country": "EG",
+ "fetched": "2026-12-21T18:46:48.710Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 15,
+ "gyms": [
+  {
+   "id": "osm-n12435121813",
+   "osm": "node/12435121813",
+   "name": null,
+   "country": "EG",
+   "city": "دهب",
+   "lat": 28.438434,
+   "lng": 34.431528,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12438741349",
+   "osm": "node/12438741349",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.62166,
+   "lng": 34.427421,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12438748929",
+   "osm": "node/12438748929",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.621285,
+   "lng": 34.425762,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14115168064",
+   "osm": "node/14115168064",
+   "name": "Ascent Sheikh Zayed",
+   "country": "EG",
+   "city": "مدينة الشيخ زايد",
+   "lat": 30.025231,
+   "lng": 30.98997,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1617885236",
+   "osm": "node/1617885236",
+   "name": null,
+   "country": "EG",
+   "city": "دهب",
+   "lat": 28.437988,
+   "lng": 34.429245,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1617885252",
+   "osm": "node/1617885252",
+   "name": null,
+   "country": "EG",
+   "city": "دهب",
+   "lat": 28.43818,
+   "lng": 34.429319,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n26845906",
+   "osm": "node/26845906",
+   "name": null,
+   "country": "EG",
+   "city": "دهب",
+   "lat": 28.447989,
+   "lng": 34.447336,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8887150166",
+   "osm": "node/8887150166",
+   "name": "Sinai Rock Climbing Centre",
+   "country": "EG",
+   "city": "Dahab",
+   "lat": 28.501836,
+   "lng": 34.52031,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1235805783",
+   "osm": "way/1235805783",
+   "name": null,
+   "country": "EG",
+   "city": "القاهرة",
+   "lat": 30.010231,
+   "lng": 31.253966,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1354334404",
+   "osm": "way/1354334404",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.77218,
+   "lng": 34.43183,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1354334405",
+   "osm": "way/1354334405",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.774898,
+   "lng": 34.430839,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1354334406",
+   "osm": "way/1354334406",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.775651,
+   "lng": 34.434498,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w254766120",
+   "osm": "way/254766120",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.774755,
+   "lng": 34.43641,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w254766121",
+   "osm": "way/254766121",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.776367,
+   "lng": 34.432607,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w681855695",
+   "osm": "way/681855695",
+   "name": null,
+   "country": "EG",
+   "city": null,
+   "lat": 28.826944,
+   "lng": 34.36627,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

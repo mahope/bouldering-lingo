@@ -1,0 +1,46 @@
+{
+ "country": "GI",
+ "fetched": "2026-12-21T18:50:24.173Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n9458410460",
+   "osm": "node/9458410460",
+   "name": "Rock Boulder Park",
+   "country": "GI",
+   "city": "Gibraltar",
+   "lat": 36.139837,
+   "lng": -5.354963,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w703284268",
+   "osm": "way/703284268",
+   "name": null,
+   "country": "GI",
+   "city": "Gibraltar",
+   "lat": 36.149447,
+   "lng": -5.352185,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

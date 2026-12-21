@@ -1,0 +1,45 @@
+{
+ "country": "GT",
+ "fetched": "2026-12-21T18:51:59.635Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-w1291169293",
+   "osm": "way/1291169293",
+   "name": "Tacaná Climbing Gym",
+   "country": "GT",
+   "city": "Jocotenango",
+   "lat": 14.567157,
+   "lng": -90.741735,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w931884095",
+   "osm": "way/931884095",
+   "name": "Muro de escalada",
+   "country": "GT",
+   "city": "San Bartolomé Milpas Altas",
+   "lat": 14.595841,
+   "lng": -90.708072,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

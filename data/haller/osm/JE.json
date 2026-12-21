@@ -1,0 +1,25 @@
+{
+ "country": "JE",
+ "fetched": "2026-12-21T18:55:34.316Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-w215416565",
+   "osm": "way/215416565",
+   "name": "Creepy Valley Adventure Centre",
+   "country": "JE",
+   "city": "St. Brelade",
+   "lat": 49.199785,
+   "lng": -2.202687,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.valleyadventure.je/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

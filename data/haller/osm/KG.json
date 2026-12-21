@@ -1,0 +1,28 @@
+{
+ "country": "KG",
+ "fetched": "2026-12-21T18:57:12.867Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n7281483641",
+   "osm": "node/7281483641",
+   "name": null,
+   "country": "KG",
+   "city": null,
+   "lat": 42.535218,
+   "lng": 74.529107,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

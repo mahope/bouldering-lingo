@@ -1,0 +1,664 @@
+{
+ "country": "IR",
+ "fetched": "2026-12-21T18:55:14.255Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 37,
+ "gyms": [
+  {
+   "id": "osm-n10738223420",
+   "osm": "node/10738223420",
+   "name": "کالای ورزشی مقدم",
+   "country": "IR",
+   "city": "اسلامشهر",
+   "lat": 35.555221,
+   "lng": 51.245296,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10801012164",
+   "osm": "node/10801012164",
+   "name": "سایت صخره نوردی پابند",
+   "country": "IR",
+   "city": null,
+   "lat": 27.379235,
+   "lng": 56.152686,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10859187375",
+   "osm": "node/10859187375",
+   "name": "سایت سنگنوردی قلعه دختر",
+   "country": "IR",
+   "city": "میانه",
+   "lat": 37.332269,
+   "lng": 47.815605,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11368065037",
+   "osm": "node/11368065037",
+   "name": "هیات کوهنوردی و صعودهای ورزشی شمال غرب استان تهران",
+   "country": "IR",
+   "city": "تهران",
+   "lat": 35.6977,
+   "lng": 51.411499,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11522421720",
+   "osm": "node/11522421720",
+   "name": "منظقه سنگنوردی ورزشی پشت بُنگرو",
+   "country": "IR",
+   "city": null,
+   "lat": 27.379126,
+   "lng": 56.16803,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12278535908",
+   "osm": "node/12278535908",
+   "name": "دارکوب فوم (تولید لوازم ورزش فومی)",
+   "country": "IR",
+   "city": "لم آباد",
+   "lat": 35.636246,
+   "lng": 50.95597,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12278606224",
+   "osm": "node/12278606224",
+   "name": "زورخانه",
+   "country": "IR",
+   "city": "شهرقدس",
+   "lat": 35.719971,
+   "lng": 51.099791,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12343483921",
+   "osm": "node/12343483921",
+   "name": "فروشگاه کوهنوردی مارال تبریز (سنگ نوردی، کمپینگ، طبیعت گردی، شکار، ماهی گیری)",
+   "country": "IR",
+   "city": "تبریز",
+   "lat": 38.073156,
+   "lng": 46.301679,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.instagram.com/tbzmaral_shop",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12744615661",
+   "osm": "node/12744615661",
+   "name": "فروشگاه تخصصی ورزشی مازفیت",
+   "country": "IR",
+   "city": "مشهد",
+   "lat": 36.347903,
+   "lng": 59.492692,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://mazfit.ir/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13569284965",
+   "osm": "node/13569284965",
+   "name": "دفتر مرکزی واریان ورزش امیرکبیر",
+   "country": "IR",
+   "city": "کرج",
+   "lat": 35.833196,
+   "lng": 51.000345,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.varyansport.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n14380250012",
+   "osm": "node/14380250012",
+   "name": "باشگاه خشایار شعبه معالی آباد(آقایان و بانوان)",
+   "country": "IR",
+   "city": "شیراز",
+   "lat": 29.685104,
+   "lng": 52.472264,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://khashayargym.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n14389889087",
+   "osm": "node/14389889087",
+   "name": "فلای بای",
+   "country": "IR",
+   "city": "تهران",
+   "lat": 35.731688,
+   "lng": 51.46714,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://flyby.ir/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2283526361",
+   "osm": "node/2283526361",
+   "name": "جان پناه زنده یاد محمدباقر خورشیدی",
+   "country": "IR",
+   "city": null,
+   "lat": 36.623202,
+   "lng": 58.966806,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4795341041",
+   "osm": "node/4795341041",
+   "name": "باشگاه ورزشی نومرز",
+   "country": "IR",
+   "city": "اراک",
+   "lat": 34.082525,
+   "lng": 49.705621,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5115689244",
+   "osm": "node/5115689244",
+   "name": "مجموعه سنگ‌نوردی مگاپارس",
+   "country": "IR",
+   "city": "تهران",
+   "lat": 35.727249,
+   "lng": 51.451659,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7299134922",
+   "osm": "node/7299134922",
+   "name": "آکادمی پارکور",
+   "country": "IR",
+   "city": "بیرجند",
+   "lat": 32.873853,
+   "lng": 59.196902,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7448107417",
+   "osm": "node/7448107417",
+   "name": "دیواره یزدان مهر",
+   "country": "IR",
+   "city": null,
+   "lat": 31.554561,
+   "lng": 54.140786,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7800862638",
+   "osm": "node/7800862638",
+   "name": "دیواره سنگ نوردی تلکمر",
+   "country": "IR",
+   "city": "دماوند",
+   "lat": 35.722322,
+   "lng": 52.040829,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8120564748",
+   "osm": "node/8120564748",
+   "name": "فروشگاه ژست اسپرت",
+   "country": "IR",
+   "city": "اصفهان",
+   "lat": 32.661764,
+   "lng": 51.669594,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8259516112",
+   "osm": "node/8259516112",
+   "name": "شهر ورزش",
+   "country": "IR",
+   "city": "تهران",
+   "lat": 35.723573,
+   "lng": 51.416094,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8298180836",
+   "osm": "node/8298180836",
+   "name": "مجموعه ورزشی دارنا",
+   "country": "IR",
+   "city": "آمل",
+   "lat": 36.518587,
+   "lng": 52.353965,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8324514980",
+   "osm": "node/8324514980",
+   "name": "سالن ورزشی امام حسن مجتبی (ع)",
+   "country": "IR",
+   "city": "ده خیر حسینی",
+   "lat": 35.533531,
+   "lng": 51.467201,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8646034826",
+   "osm": "node/8646034826",
+   "name": "ورزشگاه المپیک",
+   "country": "IR",
+   "city": "دهگلان",
+   "lat": 35.278478,
+   "lng": 47.421039,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9880378453",
+   "osm": "node/9880378453",
+   "name": "تجهیزات کوهنوردی کاراکال",
+   "country": "IR",
+   "city": "اصفهان",
+   "lat": 32.659805,
+   "lng": 51.669782,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9880378489",
+   "osm": "node/9880378489",
+   "name": "باتیس شاپ کمپینگ و کوهنوردی",
+   "country": "IR",
+   "city": "اصفهان",
+   "lat": 32.661055,
+   "lng": 51.669915,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9891760481",
+   "osm": "node/9891760481",
+   "name": "تجهیزات کوهنوردی و اتیکت",
+   "country": "IR",
+   "city": "اصفهان",
+   "lat": 32.657596,
+   "lng": 51.666083,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1052390968",
+   "osm": "way/1052390968",
+   "name": "سایت سنگنوردی بند بریده",
+   "country": "IR",
+   "city": "آمل",
+   "lat": 35.947995,
+   "lng": 52.263906,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1561031168",
+   "osm": "way/1561031168",
+   "name": "سایت سنگ نوردی توچال",
+   "country": "IR",
+   "city": null,
+   "lat": 35.596902,
+   "lng": 51.681497,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w279969635",
+   "osm": "way/279969635",
+   "name": "ورزشگاه انقلاب",
+   "country": "IR",
+   "city": "اقلید",
+   "lat": 30.873908,
+   "lng": 52.682686,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w464198277",
+   "osm": "way/464198277",
+   "name": "سالن امین زاده",
+   "country": "IR",
+   "city": "قائن",
+   "lat": 33.72826,
+   "lng": 59.180893,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w499132300",
+   "osm": "way/499132300",
+   "name": "صخره نوردی",
+   "country": "IR",
+   "city": "ملایر",
+   "lat": 34.304789,
+   "lng": 48.842122,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w506455685",
+   "osm": "way/506455685",
+   "name": "آکادمی سنگ نوردی پیام",
+   "country": "IR",
+   "city": "تهران",
+   "lat": 35.737005,
+   "lng": 51.448158,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w548600906",
+   "osm": "way/548600906",
+   "name": "مجموعه ورزشی یادگار امام",
+   "country": "IR",
+   "city": "رشت",
+   "lat": 37.296171,
+   "lng": 49.592151,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w587436743",
+   "osm": "way/587436743",
+   "name": "باشگاه کوهنوردی آزادگان مشهد",
+   "country": "IR",
+   "city": "مشهد",
+   "lat": 36.336081,
+   "lng": 59.545355,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.azadeganclub.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w595606041",
+   "osm": "way/595606041",
+   "name": "خانه ژیمناستیک",
+   "country": "IR",
+   "city": "شهرقدس",
+   "lat": 35.713167,
+   "lng": 51.103006,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w758194357",
+   "osm": "way/758194357",
+   "name": "مجموعه ورزشی شهید قاسم سلیمانی",
+   "country": "IR",
+   "city": "بیرجند",
+   "lat": 32.861218,
+   "lng": 59.186305,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w898045196",
+   "osm": "way/898045196",
+   "name": "باشگاه تخصصی سنگنوردی ربیعی بندرانزلی",
+   "country": "IR",
+   "city": "بندر انزلی",
+   "lat": 37.464364,
+   "lng": 49.455331,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

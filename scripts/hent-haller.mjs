@@ -20,7 +20,11 @@ import { ALL_COUNTRIES, COUNTRY_TILES } from './lib/countries.mjs';
 import { normalizeElement, isPlace } from './lib/osm-gyms.mjs';
 import { ROOT } from './lib/site.mjs';
 
-export const ENDPOINT = process.env.OVERPASS_URL || 'https://overpass-api.de/api/interpreter';
+// Several public Overpass instances, tried in turn: a 5xx or an unreadable answer moves the next attempt to the next
+// instance, so the load is spread instead of hammering one overloaded server. Still one request at a time.
+export const ENDPOINTS = (process.env.OVERPASS_URL || 'https://maps.mail.ru/osm/tools/overpass/api/interpreter,https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter').split(',');
+let endpointIndex = 0;
+const endpoint = () => ENDPOINTS[endpointIndex % ENDPOINTS.length];
 export const USER_AGENT = 'bouldering-lingo-datahentning/1.0';
 export const MIN_GAP_MS = 20_000;
 const OUT_DIR = path.join(ROOT, 'data', 'haller', 'osm');
@@ -66,12 +70,12 @@ let lastCallEnded = 0;
 class StopError extends Error {}
 
 async function callOverpass(query) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    for (let attempt = 1; attempt <= 4; attempt++) {
         const wait = lastCallEnded + MIN_GAP_MS - Date.now();
         if (wait > 0) await sleep(wait);
         let res;
         try {
-            res = await fetch(ENDPOINT, {
+            res = await fetch(endpoint(), {
                 method: 'POST',
                 headers: { 'User-Agent': USER_AGENT, 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
                 body: 'data=' + encodeURIComponent(query),
@@ -89,14 +93,22 @@ async function callOverpass(query) {
         }
         const retryAfter = Number(res.headers.get('retry-after'));
         if (!res.ok) {
-            const pause = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 60_000 * attempt;
-            log(`  HTTP ${res.status}, waiting ${Math.round(pause / 1000)} s (attempt ${attempt}/3)`);
+            const pause = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 30_000;
+            endpointIndex++;
+            log(`  HTTP ${res.status}, waiting ${Math.round(pause / 1000)} s (attempt ${attempt}/4)`);
             await sleep(pause);
             continue;
         }
-        const json = await res.json();
+        let json;
+        try {
+            json = await res.json();
+        } catch {
+            log(`  unreadable answer from ${endpoint()} (attempt ${attempt}/4)`);
+            endpointIndex++;
+            continue;
+        }
         if (json.remark && /runtime error|timed out|out of memory/i.test(json.remark)) {
-            log(`  Overpass remark: ${json.remark.slice(0, 160)} (attempt ${attempt}/3)`);
+            log(`  Overpass remark: ${json.remark.slice(0, 160)} (attempt ${attempt}/4)`);
             await sleep(30_000 * attempt);
             continue;
         }
@@ -143,7 +155,7 @@ async function main() {
     const started = Date.now();
     const today = new Date().toISOString().slice(0, 10);
     const countries = (only || ALL_COUNTRIES).filter((cc) => only || !isFresh(cc));
-    log(`Start: ${countries.length} countries to fetch (${ENDPOINT}, gap ${MIN_GAP_MS / 1000} s)`);
+    log(`Start: ${countries.length} countries to fetch (${ENDPOINTS.length} Overpass instances, gap ${MIN_GAP_MS / 1000} s)`);
     fs.mkdirSync(OUT_DIR, { recursive: true });
     let done = 0;
     for (const cc of countries) {

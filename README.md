@@ -164,7 +164,8 @@ Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` a
   seven territories without a permanent civilian population (counts per country in `docs/haller-status.md`).
 - `data/haller/wikidata.json`: climbing gyms from Wikidata (CC0), fetched in one query by
   `node scripts/hent-wikidata.mjs`. It adds a missing website (`websiteSource: "wikidata"`) or a gym the others do not
-  have (`source: "wikidata"`), and never overrides them.
+  have (`source: "wikidata"`), and never overrides them. A new gym keeps the city Wikidata states; `scripts/lib/city-names.mjs`
+  holds the documented spelling variants (Bruges is Brugge) and the states and provinces that are not cities.
 
 Only gyms known to be indoors, with a name and a website, and not marked closed are published (`isShown` in
 `scripts/lib/osm-gyms.mjs`). The build writes:
@@ -180,7 +181,9 @@ Only gyms known to be indoors, with a name and a website, and not marked closed 
 Every gym links to its website, to directions (OpenStreetMap) and to "Report an error", which opens an anonymous
 OpenStreetMap note at the gym (no account, no backend). OpenStreetMap is credited on every gym page and the map.
 "Near me" uses the browser's geolocation only locally; the position is never stored or sent, nor used to centre the map
-(`tests/near-me.test.js` runs it with a known position and checks every request, map call and event).
+(`tests/near-me.test.js` runs it with a known position and checks every request, map call and event;
+`tests/map-privacy.test.js` does it with the real Leaflet and compares the tile requests with those of a map that never
+knew the position).
 
 The map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both vendored in `vendor/` and loaded with SRI hashes
 computed by the build, with OpenStreetMap tiles (no API key). `node scripts/haller-status.mjs` writes

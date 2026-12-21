@@ -130,6 +130,29 @@ test('Wikidata fills gaps with its source noted, and never overrides or duplicat
     assert.equal(feature.properties.wikidata, 'Q1');
 });
 
+test('a gym from Wikidata keeps its stated city, also when the nearest gym is in the neighbouring city', () => {
+    const wd = (id, country, city, lat, lng) => ({ id: `wd-q${id}`, wikidata: `Q${id}`, name: `Hal ${id}`, country, city, lat, lng, type: 'unknown', indoor: true, website: 'https://x.example/', source: 'wikidata', flags: [] });
+    const cities = (gyms, wikidata) => Object.fromEntries(osm.supplementWithWikidata(gyms, wikidata).filter((g) => g.wikidata).map((g) => [g.wikidata, g.city]));
+    const gent = mk(1, 'BE', 'Gent', { name: 'Klimzaal', lat: 51, lng: 3.7 });
+    assert.deepEqual(cities([gent], [
+        wd(1, 'BE', 'Andere', 51.04, 3.7), wd(2, 'BE', 'Merelbeke', 50.98, 3.72), // two different neighbours
+        wd(3, 'BE', 'Ghent', 51.02, 3.72), // a documented variant
+        wd(4, 'BE', null, 51.01, 3.69), // no city stated: the nearest gym's
+        wd(5, 'BE', null, 50.5, 4.7), wd(6, 'BE', 'Bruges', 51.33, 3.2)
+    ]), { Q1: 'Andere', Q2: 'Merelbeke', Q3: 'Gent', Q4: 'Gent', Q5: null, Q6: 'Brugge' });
+    // A state is not a city.
+    const framingham = mk(2, 'US', 'Framingham', { name: 'Klimzaal', lat: 42.3, lng: -71.4 });
+    assert.deepEqual(cities([framingham], [wd(1, 'US', 'Massachusetts', 42.32, -71.39), wd(2, 'US', 'Massachusetts', 42, -72)]), { Q1: 'Framingham', Q2: null });
+});
+
+test('every city variant points to a spelling OpenStreetMap uses in that country', async () => {
+    const { CITY_VARIANTS } = await import('../scripts/lib/city-names.mjs');
+    for (const [cc, names] of Object.entries(CITY_VARIANTS)) {
+        const cities = new Set(JSON.parse(read(`data/haller/osm/${cc}.json`)).gyms.map((g) => g.city));
+        for (const name of Object.values(names)) assert.ok(cities.has(name), `${cc}: ${name}`);
+    }
+});
+
 test('the country list is all of ISO 3166-1 plus Kosovo, apart from the documented exceptions', async () => {
     const { ALL_COUNTRIES, NOT_FETCHED } = await import('../scripts/lib/countries.mjs');
     // Independent list: iso3166.tab from the IANA time zone database (249 codes).

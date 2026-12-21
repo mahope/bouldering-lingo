@@ -1,5 +1,6 @@
 // Turns OpenStreetMap elements into gym records, and merges them with the hand-checked gyms in gyms.js.
 // Pure functions, tested in tests/gyms-world.test.js.
+import { cityFromWikidata } from './city-names.mjs';
 
 const LIFECYCLE = /^(disused|abandoned|was|demolished|removed|razed):/;
 
@@ -208,7 +209,8 @@ export function normalizeWikidata(rows, today) {
 //   - same place and same name: the record remembers the Wikidata item, and gets the website if it had none
 //     (websiteSource: 'wikidata') and "indoors" if that was unknown (Wikidata's class is indoor climbing walls)
 //   - next to a gym that is already shown, or to one OpenStreetMap marks as closed: a duplicate, left out
-//   - otherwise: a new gym with source 'wikidata'
+//   - otherwise: a new gym with source 'wikidata', in the city Wikidata states (see city-names.mjs). Only a gym without
+//     a stated city takes the city of the nearest gym within 6 km
 export function supplementWithWikidata(gyms, wikidata) {
     const out = [...gyms];
     for (const w of wikidata) {
@@ -226,10 +228,9 @@ export function supplementWithWikidata(gyms, wikidata) {
             continue;
         }
         if (near.some((g) => sameGym(g, w) && (isShown(g) || g.flags.includes('disused')))) continue;
-        // City names follow OpenStreetMap's spelling where we have it (Gent, not Ghent), so the gym lands in the same city.
-        const neighbour = out.filter((g) => g.city && g.country === w.country && distanceKm(g, w) <= 6)
-            .sort((a, b) => distanceKm(a, w) - distanceKm(b, w))[0];
-        out.push({ ...w, city: neighbour ? neighbour.city : w.city });
+        const neighbour = () => out.filter((g) => g.city && g.country === w.country && distanceKm(g, w) <= 6)
+            .sort((a, b) => distanceKm(a, w) - distanceKm(b, w))[0]?.city ?? null;
+        out.push({ ...w, city: cityFromWikidata(w.country, w.city) ?? neighbour() });
     }
     return out;
 }

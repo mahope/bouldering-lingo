@@ -75,7 +75,8 @@ function boot({ locate = (success) => success({ coords: OULU }), fetchImpl = fro
 }
 
 const words = pageData.words;
-const results = (calls) => calls.track.filter(([name]) => name === 'NearMe').map(([, props]) => props.result);
+// Every analytics call must be exactly this: a fixed name, a fixed result and the page's language.
+const tracked = (...results) => results.map((result) => ['NearMe', { result, lang: 'en' }]);
 
 test('near me finds gyms across the border: Luleå in Sweden from Oulu in Finland', async () => {
     const { calls, ids, click } = boot();
@@ -83,7 +84,7 @@ test('near me finds gyms across the border: Luleå in Sweden from Oulu in Finlan
     assert.equal(ids.nearResults.hidden, false);
     assert.ok(calls.fetch.some(([url]) => url.includes('/SE.geojson')), 'Sverige blev ikke hentet');
     assert.match(ids.nearList.textContent, /Luleå/);
-    assert.deepEqual(results(calls), ['found']);
+    assert.deepEqual(structuredClone(calls.track), tracked('found'));
 });
 
 test('near me loads every country with a gym within the radius, wherever you stand', async () => {
@@ -118,11 +119,9 @@ test('the position never leaves the browser: not in requests, map calls, storage
         assert.deepEqual(rest, []);
     }
     assert.deepEqual(calls.storage, []);
-    for (const [name, props] of calls.track) {
-        assert.equal(name, 'NearMe');
-        assert.deepEqual(Object.keys(props).sort(), ['lang', 'result']);
-    }
-    // Every number handed to the map (it asks OpenStreetMap for tiles) is a gym's, never the position's.
+    assert.deepEqual(structuredClone(calls.track), tracked('found'));
+    // Every number handed to the map is a gym's, never the position's. The tile requests themselves are checked with the
+    // real Leaflet in tests/map-privacy.test.js.
     const numbers = [];
     JSON.stringify(calls.map, (key, value) => { if (typeof value === 'number') numbers.push(value); return value; });
     assert.ok(numbers.length > 10);
@@ -163,5 +162,5 @@ test('a failed download, no gyms and a refused position each get their own messa
     locate = (success, failure) => failure({ code: 1 });
     await click();
     expectEmpty(words.nearMeDenied);
-    assert.deepEqual(results(calls), ['found', 'failed', 'found', 'failed', 'none', 'denied']);
+    assert.deepEqual(structuredClone(calls.track), tracked('found', 'failed', 'found', 'failed', 'none', 'denied'));
 });

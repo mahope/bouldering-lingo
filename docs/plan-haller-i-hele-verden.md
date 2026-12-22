@@ -6,7 +6,7 @@ Issue [#1](https://git.mahoje.dk/mahope/bouldering-lingo/issues/1). Tal og prøv
 
 1. **OpenStreetMap (OSM) som eneste massekilde**, hentet ét land ad gangen, højst én gang om måneden pr. land.
 2. **De manuelle haller beholdes** og vinder over OSM ved dubletter. OSM supplerer, men kan ikke erstatte dem:
-   i Danmark genfandt prøven kun 18 af 64 (28 %).
+   i Danmark genfandt prøven automatisk 18 af 64 (28 %), og med et manuelt blik på navnene ca. 23 (36 %).
 3. **Nye OSM-haller vises først efter et menneskeligt tjek** for de første lande. Rådata indeholder træklatreparker,
    legetårne og fyrtårne.
 4. **Hele haldatabasen udgives under ODbL.** Det er en beslutning for Mads (se "Åbne beslutninger").
@@ -17,7 +17,7 @@ Issue [#1](https://git.mahoje.dk/mahope/bouldering-lingo/issues/1). Tal og prøv
 
 | Kilde | Licens og vilkår | Estimeret antal haller | Brug |
 |-------|------------------|------------------------|------|
-| OpenStreetMap | ODbL 1.0: kreditering og share-alike | ca. 3.000–4.500 (skøn, se nedenfor) | Hovedkilde |
+| OpenStreetMap | ODbL 1.0: kreditering og share-alike | ca. 2.800–4.500 (skøn, se nedenfor) | Hovedkilde |
 | Wikidata | CC0 | ca. 60 (DE 22, US 13, CA 4, CH 4, resten 1–3, DK 0) | Kun supplement, fx officiel website |
 | Hallernes egne sider | Fakta (navn, adresse) må noteres. Respektér `robots.txt` og vilkår | 0 nye, bruges til verifikation | Tjek og rettelser, ikke opdagelse |
 | 27crags | Vilkårene forbyder automatiske forespørgsler og scraping af indhold | 0 | Bruges ikke uden skriftlig tilladelse |
@@ -31,21 +31,25 @@ Issue [#1](https://git.mahoje.dk/mahope/bouldering-lingo/issues/1). Tal og prøv
 - 5.140 objekter har både `sport=climbing` og `leisure=sports_centre`. Det er det bedste enkelttal for haller.
 - Et samlet verdensudtræk med vores filter blev ikke talt: forespørgslen løb tør for tid efter 5 minutter.
 - I Danmark gav filteret 50 "hal"-kandidater og 12 usikre. Et groft gennemsyn af navnene tyder på, at kun
-  omkring 55–65 % af de 50 er rigtige klatresteder. Skønnet på 3.000–4.500 er 5.140 ganget med den andel plus
-  lidt til. Det er et **skøn fra ét land**, ikke en optælling.
+  omkring 55–65 % af de 50 er rigtige klatresteder. Den nedre grænse på 2.800 er 5.140 ganget med 55 %
+  (65 % giver 3.300). Den øvre grænse på 4.500 er et løst gæt, der giver plads til haller, som ikke er tagget
+  `leisure=sports_centre`. Det er et **skøn fra ét land**, ikke en optælling.
 
 ### Forespørgslen
 
 ```
 nwr["sport"~"climbing|bouldering"](area.a);
 nwr["climbing:boulder"](area.a);
+nwr["disused:sport"~"climbing|bouldering"](area.a);
+nwr["abandoned:sport"~"climbing|bouldering"](area.a);
 nwr["leisure"~"^(sports_centre|fitness_centre|sports_hall)$"]["name"~"boulder|klatre|klatring|bloc",i](area.a);
 ```
 
 Navnefiltret skal oversættes pr. sprog (kletter, escalade, escalada, wspinacz, ボルダリング …). `club=sport`,
 `building=*` og `indoor=yes` bruges til at klassificere, ikke til at hente.
 
-Frasorteres: uden navn, `natural=*`, `climbing=crag|area|route|…`, `type=site`, legepladser, butikker og
+De to `disused:`/`abandoned:`-linjer henter lukkede haller, der er omtagget. Frasorteres (lukkede dog først efter
+opslag mod kendte OSM-id'er, se "Kvalitet"): uden navn, `natural=*`, `climbing=crag|area|route|…`, `type=site`, legepladser, butikker og
 `disused:*`/`abandoned:*`. Uden tegn på indendørs brug bliver objektet "usikker" og vises ikke uden tjek.
 
 ## Prøvehentning: Danmark
@@ -60,9 +64,17 @@ Script: [`scripts/research/osm-trial.mjs`](../scripts/research/osm-trial.mjs). R
 | Heraf "hal" / "usikker" | 50 / 12 |
 | Uden navn / udendørs / lukket / legeplads | 28 / 10 / 2 / 1 |
 | Manuelt verificerede haller | 64 |
-| Matchet automatisk | 18 (5 af dem skal tjekkes manuelt) |
+| Matchet automatisk | 18 (4 af dem skal tjekkes manuelt) |
 | Kun hos os | 46, mest små klubvægge |
 | Kun i OSM | 44 |
+
+**De 18 er et lavt tal.** Mindst 5 af vores haller står i "kun i OSM", fordi vores koordinater er forkerte eller
+navnet i OSM er generisk: Boulders Amager, Hvidovre, Valby (i OSM blot "Boulders"), Aarhus Nord og Blocs & Walls.
+Korrigeret genfinder OSM ca. 23 af 64 (36 %), har højst 39 nye kandidater, og 41 haller findes kun hos os.
+Korrektionen er lavet i hånden ud fra navnene og ikke verificeret hal for hal.
+
+Match prioriterer navn før afstand (eksakt navn, derefter fælles særord, derefter nærmeste). Importøren skal
+følge samme regel, ellers tager en nabo (fx en løs "Klatrevæg") klubbens plads.
 
 **Det OSM har, som vi mangler** (kandidater, ikke verificeret): Beta Boulders (Østerbro, Sydhavn, Vanløse),
 Bison Boulders (to steder), Aalborg Klatreklub (to steder), GAME Streetmekka Aalborg og Sydfyns Forening for
@@ -75,7 +87,7 @@ Junglefun) og fx Skjoldnæs Fyr. Ingen enkelt tag skiller dem sikkert fra.
 
 ### Fejl i de nuværende data
 
-[boulders.dk/gyms](https://boulders.dk/gyms) angiver andre adresser end `gyms.js` for 7 af 11 Boulders-haller:
+[boulders.dk/gyms](https://boulders.dk/gyms) angiver andre adresser end `gyms.js` for 6 af 11 Boulders-haller:
 
 | Hal | I `gyms.js` | Hallens egen side |
 |-----|-------------|-------------------|
@@ -85,10 +97,13 @@ Junglefun) og fx Skjoldnæs Fyr. Ingen enkelt tag skiller dem sikkert fra.
 | Vanløse | Vanløse Allé 100 | Vanløse Torv 1, 2720 Vanløse |
 | Sydhavn | Sjællandsbroen 2 | Bådehavnsgade 38, 2450 København |
 | Aarhus Nord | Katrinebjergvej 105 | Graham Bells Vej 18A, 8200 Aarhus N |
-| Odense | Wichmannsgade 11 | Ørbækvej 75, 5220 Odense SØ |
 
-For Amager ligger markøren 5,6 km fra OSM's placering, for Aarhus Nord 3,5 km. Blocs & Walls (2,8 km) og
-Esbjerg (2,9 km, muligvis to forskellige steder) afviger også fra OSM og bør tjekkes. Stikprøven dækker kun
+Odense City stemmer (Wichmandsgade 11; `gyms.js` staver den "Wichmannsgade"). Siden viser desuden en anden
+Odense-hal, Rosengårdcentret (Ørbækvej 75), som "Åbner 2027". Den skal først på kortet, når den er åbnet.
+
+Målt mod koordinaterne på hallens egen side ligger markøren forkert for Amager (5,6 km), Aarhus Nord (3,5 km),
+Hvidovre (2,3 km), Sydhavn og Valby (ca. 400 m). Blocs & Walls (2,8 km) og Esbjerg (2,9 km, muligvis to
+forskellige steder) afviger fra OSM og bør også tjekkes. Stikprøven dækker kun
 Boulders-adresserne, så resten af de 64 bør gennemgås. Det hører i sit eget issue før verdensudrulningen.
 
 ## Drosling
@@ -135,7 +150,7 @@ landerotation, 20 %-vagten) hører til importøren, som ikke er bygget.
 | Regel | Handling |
 |-------|----------|
 | Samme OSM-id | Samme hal |
-| Fælles særord i navnet og under 2 km | Saml |
+| Fælles særord i navnet og under 2 km | Saml. Navnematch går forud for en nærmere nabo uden fælles navn |
 | Under 250 m, men forskellige navne | `review` (i prøven: Søborg Klatreklub og Bison Boulders, 1 m) |
 | Samme navn, 2–10 km | `review` (fanger forkerte koordinater) |
 
@@ -151,7 +166,10 @@ for haldata (koden forbliver MIT) og downloadlink til landefilerne.
 
 **Lukkede haller**
 
-- `disused:*`/`abandoned:*` i OSM sætter `closed`.
+- `disused:*`/`abandoned:*` i OSM sætter `closed`. Omtaggede haller hentes med de to ekstra linjer i
+  forespørgslen, og kendte OSM-id'er (`externalIds.osm`), der mangler i svaret, slås op direkte (samlet i ét kald
+  pr. land), så en omtagning uden `disused:sport` også fanges. En manuel post sættes ikke automatisk til `closed`,
+  men kommer på `review`-listen.
 - Er en hal væk fra to hentninger i træk, bliver den `missing` og skjules efter den tredje. Manuelle poster
   skjules aldrig automatisk.
 - Månedligt tjek af websites (ét kald pr. domæne). DNS-fejl eller 404 to gange giver `review`, ikke sletning.
@@ -203,7 +221,7 @@ til deploy-hub skal derfor bekræftes, før trin 5.
 
 | Trin | Indhold | Færdig når |
 |------|---------|------------|
-| 0 | Ret de danske data og tilføj de manglende haller efter tjek | Alle poster tjekket mod hallens egen side |
+| 0 | Ret de danske data og tilføj manglende, åbne haller efter tjek | Alle poster tjekket mod hallens egen side |
 | 1 | Datamodel: `data/gyms/dk.json`, licensfil, kreditering | Siden ser ud som i dag, tests grønne |
 | 2 | Importør med drosling, dubletregler og `review`-liste, tests på gemte svar | Tør kørsel for DK, SE, NO |
 | 3 | Visning: landesider, bysider, klynger, søgning, fejlmelding | Lighthouse på mobil ikke dårligere end i dag |

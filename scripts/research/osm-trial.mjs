@@ -3,7 +3,7 @@
 // Research tool, not the production importer. One Overpass query per run, at most MAX_ATTEMPTS requests,
 // never retries 401/403/429, and re-uses the cached answer if it exists.
 //
-//   node scripts/research/osm-trial.mjs DK --cache /tmp/osm-dk.json --out docs/haller-proevehentning [--backend postpass]
+//   node scripts/research/osm-trial.mjs DK --cache /tmp/osm-dk-postpass.json --out docs/haller-proevehentning [--backend postpass]
 //
 // Backends: "overpass" (default) and "postpass" (Geofabrik's public OSM query service, SQL over the same data).
 //
@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { matchGyms } from './match.mjs';
 
 const gymsData = createRequire(import.meta.url)('../../gyms.js');
 
@@ -27,9 +28,9 @@ const arg = (name, fallback) => {
     const i = process.argv.indexOf(name);
     return i > -1 ? process.argv[i + 1] : fallback;
 };
-const cacheFile = arg('--cache', `/tmp/osm-${country}.json`);
-const outDir = arg('--out', 'docs/haller-proevehentning');
 const backend = arg('--backend', 'overpass');
+const cacheFile = arg('--cache', `/tmp/osm-${country}-${backend}.json`);
+const outDir = arg('--out', 'docs/haller-proevehentning');
 if (!ENDPOINTS[backend]) throw new Error(`Unknown backend: ${backend}`);
 if (!/^[A-Z]{2}$/.test(country)) throw new Error(`Not an ISO 3166-1 alpha-2 code: ${country}`);
 
@@ -38,6 +39,8 @@ area["ISO3166-1"="${country}"][admin_level=2]->.a;
 (
   nwr["sport"~"climbing|bouldering"](area.a);
   nwr["climbing:boulder"](area.a);
+  nwr["disused:sport"~"climbing|bouldering"](area.a);
+  nwr["abandoned:sport"~"climbing|bouldering"](area.a);
   nwr["leisure"~"^(sports_centre|fitness_centre|sports_hall)$"]["name"~"boulder|klatre|klatring|bloc",i](area.a);
 );
 out tags center;`;
@@ -48,6 +51,7 @@ FROM postpass_pointpolygon p, postpass_polygon c
 WHERE c.tags->>'boundary' = 'administrative' AND c.tags->>'admin_level' = '2' AND c.tags->>'ISO3166-1' = '${country}'
   AND p.geom && c.geom AND ST_Intersects(p.geom, c.geom)
   AND (p.tags->>'sport' ~ 'climbing|bouldering' OR p.tags ? 'climbing:boulder'
+    OR p.tags->>'disused:sport' ~ 'climbing|bouldering' OR p.tags->>'abandoned:sport' ~ 'climbing|bouldering'
     OR (p.tags->>'leisure' ~ '^(sports_centre|fitness_centre|sports_hall)$' AND p.tags->>'name' ~* 'boulder|klatre|klatring|bloc'))`;
 
 // Both backends end up as { timestamp, elements: [{ type, id, tags, lat, lon }] }.
@@ -113,26 +117,6 @@ function disciplines(tags) {
     return [...set].sort();
 }
 
-const metres = (a, b) => {
-    const rad = Math.PI / 180;
-    const x = (b.lng - a.lng) * rad * Math.cos(((a.lat + b.lat) / 2) * rad);
-    const y = (b.lat - a.lat) * rad;
-    return Math.round(Math.hypot(x, y) * 6_371_000);
-};
-
-const GENERIC = new Set(['klatreklub', 'klatreklubben', 'klub', 'klatring', 'klatrecenter', 'klatrehal', 'boulders', 'boulder', 'climbing', 'if']);
-const words = (name, city) => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1 && !GENERIC.has(w) && w !== city.toLowerCase());
-
-// Same place: within 250 m, or within 2 km and sharing a distinctive word in the name.
-const sharesName = (manual, osm) => manual.name.toLowerCase() === osm.name.toLowerCase()
-    || words(manual.name, manual.city).some((w) => words(osm.name, manual.city).includes(w));
-
-function score(manual, osm) {
-    const d = metres(manual, osm);
-    if (d <= 250) return d;
-    return sharesName(manual, osm) && d <= 2000 ? d : null;
-}
-
 const raw = await fetchOsm();
 const all = raw.elements.map((e) => ({
     osm: `${e.type}/${e.id}`,
@@ -146,24 +130,8 @@ const all = raw.elements.map((e) => ({
 }));
 
 const candidates = all.filter((x) => x.class === 'gym' || x.class === 'uncertain');
-const pairs = [];
-for (const m of gymsData.gyms.filter((g) => g.country === country)) {
-    for (const o of candidates) {
-        const d = score(m, o);
-        if (d !== null) pairs.push({ m, o, d });
-    }
-}
-pairs.sort((a, b) => a.d - b.d);
-const matchedManual = new Map();
-const usedOsm = new Set();
-for (const { m, o, d } of pairs) {
-    if (matchedManual.has(m.id) || usedOsm.has(o.osm)) continue;
-    // Distance alone is weak: two different venues can share an address. Those pairs need a person.
-    matchedManual.set(m.id, { manual: m.name, osm: o.osm, osmName: o.name, metres: d, check: !sharesName(m, o) });
-    usedOsm.add(o.osm);
-}
-
 const manual = gymsData.gyms.filter((g) => g.country === country);
+const { matched: matchedManual, usedOsm } = matchGyms(manual, candidates);
 const counts = {};
 for (const x of all) counts[x.class] = (counts[x.class] || 0) + 1;
 const result = {

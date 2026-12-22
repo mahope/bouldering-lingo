@@ -135,6 +135,10 @@ add a new `sources` entry and its license (for example OpenStreetMap data is ODb
 Only add gyms you can verify. The map uses Leaflet 1.9.4 (vendored in `vendor/`, BSD-2) with OpenStreetMap tiles,
 which need no API key.
 
+The plan for gyms worldwide (sources, licences, throttling, data model, pages and operations) is in
+[`docs/plan-haller-i-hele-verden.md`](docs/plan-haller-i-hele-verden.md) (Danish). Nothing from it is implemented
+yet apart from the research script `scripts/research/osm-trial.mjs`.
+
 ## Analytics
 
 Self-hosted, cookie-free Umami at `stats.mahoje.dk` (`page-extras.js` cleans query strings and reports outbound

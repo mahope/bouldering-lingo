@@ -31,9 +31,11 @@ Wikidata hentes i ét kald af `scripts/hent-wikidata.mjs` (klassen Q109882149, c
 
 ## Datamodel
 
-Pr. hal: `id`, `osm` (fx `node/123`), `name`, `country` (ISO 3166-1 alpha-2), `city`, `lat`/`lng`, `type` (`boulder`, `rope`, `both`, `unknown`), `indoor` (true/false/null), `website`, `source` (`osm`, `manual` eller `wikidata`), `license`, `lastSeen` og `flags` (`disused`, `no-name`, `no-website`).
+Pr. hal: `id`, `osm` (fx `node/123`), `name`, `country` (ISO 3166-1 alpha-2), `city`, `cityId` (stedets Wikidata-id, kun i `data/haller/wikidata.json`), `lat`/`lng`, `type` (`boulder`, `rope`, `both`, `unknown`), `indoor` (true/false/null), `website`, `source` (`osm`, `manual` eller `wikidata`), `license`, `lastSeen` og `flags` (`disused`, `no-name`, `no-website`).
 
 Dubletter samles i `mergeGyms`: samme hal, hvis to punkter ligger under 150 m fra hinanden, eller under 1 km med samme forenklede navn. Den manuelle hal vinder og husker OSM-id'et.
+
+Wikidata lægges på bagefter i `supplementWithWikidata`. Dér gælder op til 2 km, når både navn og hjemmeside er ens, fordi Wikidata ofte afrunder koordinaten til to decimaler (Central Rock Gym Framingham lå 1,13 km fra OSM's punkt og stod to gange).
 
 Telefonnumre og e-mailadresser gemmes ikke, heller ikke når OSM har dem.
 
@@ -99,7 +101,7 @@ Et OSM-objekt, der blot linker til et af de lukkede kataloger som website, er i 
 
 ### Grundlaget for OSM-skønnet
 
-Skønnet er fra før verdenshentningen. Den gav 12.722 objekter i cachen, og 2.722 haller i 81 lande opfylder
+Skønnet er fra før verdenshentningen. Den gav 12.722 objekter i cachen, og 2.721 haller i 81 lande opfylder
 visningsreglen, altså lige under skønnets nedre grænse.
 
 - [taginfo](https://taginfo.openstreetmap.org/tags/sport=climbing): 96.299 objekter har `sport=climbing`, men

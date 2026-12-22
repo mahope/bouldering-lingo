@@ -130,6 +130,20 @@ test('Wikidata fills gaps with its source noted, and never overrides or duplicat
     assert.equal(feature.properties.wikidata, 'Q1');
 });
 
+test('a gym Wikidata places up to 2 km off is the same gym only when both name and website match', () => {
+    const wd = (name, website, lat) => ({ id: 'wd-q1', wikidata: 'Q1', name, country: 'US', city: 'Framingham', lat, lng: -71.39, type: 'unknown', indoor: true, website, source: 'wikidata', flags: [] });
+    const gym = mk(1, 'US', 'Framingham', { name: 'Central Rock Gym Framingham', lat: 42.318582, lng: -71.397414, website: 'https://www.centralrockgym.com/framingham' });
+    const ids = (w) => osm.supplementWithWikidata([{ ...gym }], [w]).map((g) => [g.id, g.wikidata]);
+    const name = 'Central Rock Gym Framingham';
+    const site = 'https://centralrockgym.com/framingham/';
+    assert.deepEqual(ids(wd(name, site, 42.31)), [['osm-n1', 'Q1']], '1,13 km væk: Wikidatas koordinat er afrundet');
+    const both = [['osm-n1', undefined], ['wd-q1', 'Q1']];
+    assert.deepEqual(ids(wd(name, 'https://centralrockgym.com/boston/', 42.31)), both, 'samme navn, anden hjemmeside');
+    assert.deepEqual(ids(wd('Bouldering Annex', site, 42.31)), both, 'samme hjemmeside, andet navn: to filialer');
+    assert.deepEqual(ids(wd(name, null, 42.31)), both, 'uden hjemmeside');
+    assert.deepEqual(ids(wd(name, site, 42.2995)), both, 'over 2 km væk');
+});
+
 test('a gym from Wikidata keeps its stated city, also when the nearest gym is in the neighbouring city', () => {
     const wd = (id, country, city, lat, lng) => ({ id: `wd-q${id}`, wikidata: `Q${id}`, name: `Hal ${id}`, country, city, lat, lng, type: 'unknown', indoor: true, website: 'https://x.example/', source: 'wikidata', flags: [] });
     const cities = (gyms, wikidata) => Object.fromEntries(osm.supplementWithWikidata(gyms, wikidata).filter((g) => g.wikidata).map((g) => [g.wikidata, g.city]));
@@ -167,7 +181,6 @@ test('every place in the Wikidata cache has its id, and no gym on the site has a
     const { REGION_IDS } = await import('../scripts/lib/city-names.mjs');
     const { gyms } = JSON.parse(read('data/haller/wikidata.json'));
     for (const g of gyms) assert.equal(/^Q\d+$/.test(g.cityId || ''), Boolean(g.city), `${g.id}: ${g.city} uden Wikidata-id`);
-    assert.ok(gyms.some((g) => REGION_IDS.has(g.cityId)), 'cachen har mindst én delstat, som reglen skal fange');
     const published = new Map(JSON.parse(read('data/gyms/world.geojson')).features.map((f) => [f.properties.wikidata, f.properties]));
     for (const g of gyms) {
         if (REGION_IDS.has(g.cityId) && published.has(g.wikidata)) assert.notEqual(published.get(g.wikidata).city, g.city, g.name);

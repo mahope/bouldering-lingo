@@ -2,11 +2,11 @@
 
 Genereres af `node scripts/haller-status.mjs` ud fra `data/haller/` og `gyms.js`. Ret ikke i hånden.
 
-Senest hentet: 2026-12-21. Lande hentet: 243 af 243. Objekter i cachen: 12722. Haller vist på sitet: 2722 i 81 lande.
+Senest hentet: 2026-12-21. Lande hentet: 243 af 243. Objekter i cachen: 12722. Haller vist på sitet: 2721 i 81 lande.
 
 "Vist" er indendørs haller med navn og hjemmeside, som ikke er markeret lukket (se `isShown` i `scripts/lib/osm-gyms.mjs`).
 
-Wikidata: 3 viste haller findes kun i Wikidata, 0 har fået deres hjemmeside derfra, og 26 haller fra de andre kilder er genkendt i Wikidata.
+Wikidata: 2 viste haller findes kun i Wikidata, 0 har fået deres hjemmeside derfra, og 27 haller fra de andre kilder er genkendt i Wikidata.
 
 Landelisten er ISO 3166-1 plus Kosovo. Udeladt med vilje, fordi de ikke har en fast civil befolkning: AQ, BV, GS, HM, IO, TF, UM.
 
@@ -17,7 +17,7 @@ Landelisten er ISO 3166-1 plus Kosovo. Udeladt med vilje, fordi de ikke har en f
 | europe | 52 af 52 | 1989 |
 | asia | 53 af 53 | 170 |
 | africa | 58 af 58 | 9 |
-| northAmerica | 41 af 41 | 444 |
+| northAmerica | 41 af 41 | 443 |
 | southAmerica | 14 af 14 | 35 |
 | oceania | 25 af 25 | 75 |
 
@@ -26,7 +26,7 @@ Landelisten er ISO 3166-1 plus Kosovo. Udeladt med vilje, fordi de ikke har en f
 | Land | Kode | I cachen | Vist | Egen side | Bysider | Hentet |
 |---|---|---:|---:|---|---:|---|
 | Tyskland | DE | 1326 | 438 | ja | 30 | 2026-12-21 |
-| USA | US | 1108 | 347 | ja | 19 | 2026-12-21 |
+| USA | US | 1108 | 346 | ja | 19 | 2026-12-21 |
 | Frankrig | FR | 2261 | 330 | ja | 14 | 2026-12-21 |
 | Storbritannien | GB | 520 | 184 | ja | 11 | 2026-12-21 |
 | Italien | IT | 1240 | 109 | ja | 3 | 2026-12-21 |

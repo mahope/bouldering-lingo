@@ -211,9 +211,17 @@ export function normalizeWikidata(rows, today) {
     })).sort((a, b) => a.id.localeCompare(b.id));
 }
 
+// Address without protocol, "www." and trailing slash, for comparing only.
+const siteKey = (url) => String(url || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+
+// Wikidata often rounds coordinates to two decimals, so a gym can be more than 1 km off. Up to 2 km counts as the same
+// gym, but only when the website matches too: a chain can have two branches that close.
+const sameGymRounded = (g, w) => distanceKm(g, w) <= 2 && siteKey(w.website) !== '' && siteKey(g.website) === siteKey(w.website) && sameName(g.name, w.name);
+
 // Wikidata fills gaps after the manual and OpenStreetMap gyms are merged, and never overrides them:
 //   - same place and same name: the record remembers the Wikidata item, and gets the website if it had none
-//     (websiteSource: 'wikidata') and "indoors" if that was unknown (Wikidata's class is indoor climbing walls)
+//     (websiteSource: 'wikidata') and "indoors" if that was unknown (Wikidata's class is indoor climbing walls).
+//     "Same place" is within 1 km, or 2 km when the website is the same too
 //   - next to a gym that is already shown, or to one OpenStreetMap marks as closed: a duplicate, left out
 //   - otherwise: a new gym with source 'wikidata', in the city Wikidata states (see city-names.mjs). Only a gym without
 //     a stated city takes the city of the nearest gym within 6 km
@@ -221,7 +229,7 @@ export function supplementWithWikidata(gyms, wikidata) {
     const out = [...gyms];
     for (const w of wikidata) {
         const near = out.filter((g) => Math.abs(g.lat - w.lat) < 0.02 && distanceKm(g, w) <= 1);
-        const same = near.find((g) => sameName(g.name, w.name));
+        const same = near.find((g) => sameName(g.name, w.name)) ?? out.find((g) => sameGymRounded(g, w));
         if (same) {
             same.wikidata = w.wikidata;
             if (w.flags.includes('disused')) continue;

@@ -1,6 +1,6 @@
 // Turns OpenStreetMap elements into gym records, and merges them with the hand-checked gyms in gyms.js.
 // Pure functions, tested in tests/gyms-world.test.js.
-import { cityFromWikidata } from './city-names.mjs';
+import { cityFromWikidata, REGION_IDS } from './city-names.mjs';
 
 const LIFECYCLE = /^(disused|abandoned|was|demolished|removed|razed):/;
 
@@ -171,23 +171,26 @@ export function mergeGyms(manual, osmLists) {
 // ---------- Wikidata (CC0) ----------
 
 // SPARQL rows from scripts/hent-wikidata.mjs to gym records. An item can have several rows (two websites, two
-// municipalities); the first row wins, and a closing date on any row marks the gym as closed.
+// municipalities); the first row wins, except that a city beats a state or province, and a closing date on any row marks
+// the gym as closed.
 export function normalizeWikidata(rows, today) {
     const byId = new Map();
     for (const row of rows) {
         const id = row.item.value.split('/').pop();
         const point = /^Point\((-?[\d.]+) (-?[\d.]+)\)$/.exec(row.coord?.value || '');
         if (!point) continue;
+        const isId = (v) => !v || /^Q\d+$/.test(v); // no label in any language we asked for
+        const city = isId(row.placeLabel?.value) ? null : row.placeLabel.value;
+        const cityId = city && row.place ? row.place.value.split('/').pop() : null;
         if (!byId.has(id)) {
             const label = row.itemLabel?.value;
-            const place = row.placeLabel?.value;
-            const isId = (v) => !v || /^Q\d+$/.test(v); // no label in any language we asked for
             byId.set(id, {
                 id: `wd-${id.toLowerCase()}`,
                 wikidata: id,
                 name: isId(label) ? null : label,
                 country: row.cc.value,
-                city: isId(place) ? null : place,
+                city,
+                cityId,
                 lat: Math.round(Number(point[2]) * 1e6) / 1e6,
                 lng: Math.round(Number(point[1]) * 1e6) / 1e6,
                 type: 'unknown',
@@ -199,7 +202,9 @@ export function normalizeWikidata(rows, today) {
                 closed: false
             });
         }
-        if (row.closed) byId.get(id).closed = true;
+        const gym = byId.get(id);
+        if (city && (!gym.city || (REGION_IDS.has(gym.cityId) && !REGION_IDS.has(cityId)))) Object.assign(gym, { city, cityId });
+        if (row.closed) gym.closed = true;
     }
     return [...byId.values()].map(({ closed, ...g }) => ({
         ...g, flags: [...(closed ? ['disused'] : []), ...(g.name ? [] : ['no-name']), ...(g.website ? [] : ['no-website'])]
@@ -231,7 +236,7 @@ export function supplementWithWikidata(gyms, wikidata) {
         if (near.some((g) => sameGym(g, w) && (isShown(g) || g.flags.includes('disused')))) continue;
         const neighbour = () => out.filter((g) => g.city && g.country === w.country && distanceKm(g, w) <= 6)
             .sort((a, b) => distanceKm(a, w) - distanceKm(b, w))[0]?.city ?? null;
-        out.push({ ...w, city: cityFromWikidata(w.country, w.city) ?? neighbour() });
+        out.push({ ...w, city: cityFromWikidata(w.country, w.city, w.cityId) ?? neighbour() });
     }
     return out;
 }

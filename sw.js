@@ -6,7 +6,7 @@
 // Assets (with ?v=<hash>): cache first, because a new file always gets a new URL.
 'use strict';
 
-const CACHE = 'bouldering-lingo-5f383876fac1';
+const CACHE = 'bouldering-lingo-4982f54892ff';
 const CORE = [
     "/",
     "/quiz.html",

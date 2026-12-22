@@ -16,8 +16,9 @@ const ENDPOINT = 'https://query.wikidata.org/sparql';
 const OUT_FILE = path.join(ROOT, 'data', 'haller', 'wikidata.json');
 
 // Q109882149 = climbing gym ("sports venue for sport climbing on artificial climbing walls"). P576 (dissolved) and
-// P3999 (closed) mark gyms that are gone.
-export const QUERY = `SELECT ?item ?itemLabel ?coord ?website ?cc ?placeLabel ?closed WHERE {
+// P3999 (closed) mark gyms that are gone. ?place is fetched with its label, because the id tells a state from a city of
+// the same name.
+export const QUERY = `SELECT ?item ?itemLabel ?coord ?website ?cc ?place ?placeLabel ?closed WHERE {
   ?item wdt:P31/wdt:P279* wd:Q109882149 ; wdt:P625 ?coord ; wdt:P17/wdt:P297 ?cc .
   OPTIONAL { ?item wdt:P856 ?website }
   OPTIONAL { ?item wdt:P131 ?place }

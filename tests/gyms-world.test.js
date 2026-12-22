@@ -140,9 +140,38 @@ test('a gym from Wikidata keeps its stated city, also when the nearest gym is in
         wd(4, 'BE', null, 51.01, 3.69), // no city stated: the nearest gym's
         wd(5, 'BE', null, 50.5, 4.7), wd(6, 'BE', 'Bruges', 51.33, 3.2)
     ]), { Q1: 'Andere', Q2: 'Merelbeke', Q3: 'Gent', Q4: 'Gent', Q5: null, Q6: 'Brugge' });
-    // A state is not a city.
-    const framingham = mk(2, 'US', 'Framingham', { name: 'Klimzaal', lat: 42.3, lng: -71.4 });
-    assert.deepEqual(cities([framingham], [wd(1, 'US', 'Massachusetts', 42.32, -71.39), wd(2, 'US', 'Massachusetts', 42, -72)]), { Q1: 'Framingham', Q2: null });
+});
+
+test('a state is told from a city of the same name by its Wikidata id, with and without a gym nearby', () => {
+    const uri = (id) => ({ value: `http://www.wikidata.org/entity/${id}` });
+    const row = (id, lat, lng, places) => places.map(([place, label]) => ({
+        item: uri(id), itemLabel: { value: `Hal ${id}` }, coord: { value: `Point(${lng} ${lat})` }, cc: { value: 'US' },
+        website: { value: 'https://x.example' }, place: uri(place), placeLabel: { value: label }
+    }));
+    const city = (gyms, rows) => osm.supplementWithWikidata(gyms, osm.normalizeWikidata(rows, '2026-12-22')).find((g) => g.wikidata).city;
+    const town = ['Q594697', 'Washington']; // Washington, Pennsylvania
+    const state = ['Q1223', 'Washington'];
+    const neighbour = mk(1, 'US', 'East Washington', { name: 'Klimzaal', lat: 40.175, lng: -80.23 });
+    assert.equal(city([neighbour], row('Q1', 40.17, -80.246, [town])), 'Washington', 'byen, med en nabohal i en anden by');
+    assert.equal(city([], row('Q1', 40.17, -80.246, [town])), 'Washington', 'byen, uden nabohal');
+    const spokane = mk(2, 'US', 'Spokane', { name: 'Klimzaal', lat: 47.66, lng: -117.42 });
+    assert.equal(city([spokane], row('Q1', 47.65, -117.4, [state])), 'Spokane', 'delstaten, med nabohal');
+    assert.equal(city([], row('Q1', 47.65, -117.4, [state])), null, 'delstaten, uden nabohal');
+    // An item can state both, and Wikidata does not promise an order.
+    assert.equal(city([], row('Q1', 40.17, -80.246, [state, town])), 'Washington');
+    assert.equal(city([], row('Q1', 40.17, -80.246, [town, state])), 'Washington');
+    assert.equal(city([], row('Q1', 42.28, -71.42, [['Q771', 'Massachusetts'], ['Q3', 'Framingham']])), 'Framingham');
+});
+
+test('every place in the Wikidata cache has its id, and no gym on the site has a state as its city', async () => {
+    const { REGION_IDS } = await import('../scripts/lib/city-names.mjs');
+    const { gyms } = JSON.parse(read('data/haller/wikidata.json'));
+    for (const g of gyms) assert.equal(/^Q\d+$/.test(g.cityId || ''), Boolean(g.city), `${g.id}: ${g.city} uden Wikidata-id`);
+    assert.ok(gyms.some((g) => REGION_IDS.has(g.cityId)), 'cachen har mindst én delstat, som reglen skal fange');
+    const published = new Map(JSON.parse(read('data/gyms/world.geojson')).features.map((f) => [f.properties.wikidata, f.properties]));
+    for (const g of gyms) {
+        if (REGION_IDS.has(g.cityId) && published.has(g.wikidata)) assert.notEqual(published.get(g.wikidata).city, g.city, g.name);
+    }
 });
 
 test('every city variant points to a spelling OpenStreetMap uses in that country', async () => {

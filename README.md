@@ -165,7 +165,8 @@ Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` a
 - `data/haller/wikidata.json`: climbing gyms from Wikidata (CC0), fetched in one query by
   `node scripts/hent-wikidata.mjs`. It adds a missing website (`websiteSource: "wikidata"`) or a gym the others do not
   have (`source: "wikidata"`), and never overrides them. A new gym keeps the city Wikidata states; `scripts/lib/city-names.mjs`
-  holds the documented spelling variants (Bruges is Brugge) and the states and provinces that are not cities.
+  holds the documented spelling variants (Bruges is Brugge) and the Wikidata ids of the states and provinces that are
+  not cities (by id, because Washington is both a state and a city).
 
 Only gyms known to be indoors, with a name and a website, and not marked closed are published (`isShown` in
 `scripts/lib/osm-gyms.mjs`). The build writes:

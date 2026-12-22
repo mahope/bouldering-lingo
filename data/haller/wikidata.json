@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T20:51:36.083Z",
+ "fetched": "2026-12-22T19:51:38.143Z",
  "source": "wikidata",
  "license": "CC0-1.0",
  "count": 37,
@@ -10,6 +10,7 @@
    "name": "Roccadion",
    "country": "DE",
    "city": "Böblingen",
+   "cityId": "Q6931",
    "lat": 48.69555,
    "lng": 9.022956,
    "type": "unknown",
@@ -17,7 +18,7 @@
    "website": "https://roccadion.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -26,6 +27,7 @@
    "name": "Climbing Gym Bleau",
    "country": "BE",
    "city": "Gent",
+   "cityId": "Q1296",
    "lat": 51.0494,
    "lng": 3.6813,
    "type": "unknown",
@@ -33,7 +35,7 @@
    "website": "https://www.klimzaalbleau.be/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -42,6 +44,7 @@
    "name": "Kletterzentrum rocks",
    "country": "DE",
    "city": "Jena",
+   "cityId": "Q3150",
    "lat": 50.94009,
    "lng": 11.59949,
    "type": "unknown",
@@ -49,7 +52,7 @@
    "website": "https://www.rocks-jena.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -58,6 +61,7 @@
    "name": "DAV Kletterzentrum Buchen",
    "country": "DE",
    "city": "Buchen",
+   "cityId": "Q179252",
    "lat": 49.521627,
    "lng": 9.332231,
    "type": "unknown",
@@ -65,7 +69,7 @@
    "website": "http://www.dav-buchen.de/klettern-ist-kein-sport-kein-wettkampf-sondern-eine-philosophie-eine-lebensform/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -74,6 +78,7 @@
    "name": "Kletterzentrum Gaswerk Wädenswil",
    "country": "CH",
    "city": "Wädenswil",
+   "cityId": "Q69718",
    "lat": 47.236925,
    "lng": 8.635288,
    "type": "unknown",
@@ -81,7 +86,7 @@
    "website": "https://www.kletterzentrum.com/standorte/waedenswil/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -90,6 +95,7 @@
    "name": "Kletterzentrum Gaswerk Schlieren",
    "country": "CH",
    "city": "Schlieren",
+   "cityId": "Q69148",
    "lat": 47.401927,
    "lng": 8.461341,
    "type": "unknown",
@@ -97,7 +103,7 @@
    "website": "https://www.kletterzentrum.com/standorte/schlieren/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -106,6 +112,7 @@
    "name": "BLOCKHELDEN climbing gym Frankenjura",
    "country": "DE",
    "city": "Bubenreuth",
+   "cityId": "Q503669",
    "lat": 49.630294,
    "lng": 11.011314,
    "type": "unknown",
@@ -113,7 +120,7 @@
    "website": "https://blockhelden.de/boulderhalle-erlangen/boulderhallefrankenjura/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -122,6 +129,7 @@
    "name": "escaladrome bloc:werk Hannover",
    "country": "DE",
    "city": "Döhren-Wülfel",
+   "cityId": "Q1271022",
    "lat": 52.328938,
    "lng": 9.783732,
    "type": "unknown",
@@ -129,7 +137,7 @@
    "website": "https://escaladrome.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -138,6 +146,7 @@
    "name": "Boulderhalle Beta",
    "country": "DE",
    "city": "Hannover",
+   "cityId": "Q1715",
    "lat": 52.38515,
    "lng": 9.73194,
    "type": "unknown",
@@ -145,7 +154,7 @@
    "website": "https://boulderhalle-beta.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -154,6 +163,7 @@
    "name": "KletterBar Hannover",
    "country": "DE",
    "city": "Hannover",
+   "cityId": "Q1715",
    "lat": 52.421668,
    "lng": 9.725501,
    "type": "unknown",
@@ -161,7 +171,7 @@
    "website": null,
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": [
     "no-website"
    ]
@@ -172,6 +182,7 @@
    "name": "GriffReich DAV - Kletterzentrum Hannover",
    "country": "DE",
    "city": "Hannover",
+   "cityId": "Q1715",
    "lat": 52.338816,
    "lng": 9.773705,
    "type": "unknown",
@@ -179,7 +190,7 @@
    "website": "https://griffreich.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -188,6 +199,7 @@
    "name": "Greifhaus - Bouldern in Braunschweig",
    "country": "DE",
    "city": "Braunschweig",
+   "cityId": "Q2773",
    "lat": 52.279353,
    "lng": 10.520833,
    "type": "unknown",
@@ -195,7 +207,7 @@
    "website": null,
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": [
     "no-website"
    ]
@@ -206,6 +218,7 @@
    "name": "RoXx – Kletterzentrum",
    "country": "DE",
    "city": "Göttingen",
+   "cityId": "Q3033",
    "lat": 51.550231,
    "lng": 9.952578,
    "type": "unknown",
@@ -213,7 +226,7 @@
    "website": "https://my.sport.uni-goettingen.de/roxx",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -222,6 +235,7 @@
    "name": "Fliegerhalle",
    "country": "DE",
    "city": "Braunschweig",
+   "cityId": "Q2773",
    "lat": 52.251499,
    "lng": 10.50301,
    "type": "unknown",
@@ -229,7 +243,7 @@
    "website": "https://www.fliegerhalle-bs.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -238,6 +252,7 @@
    "name": "hiclimb DAV Kletterzentrum Hildesheim",
    "country": "DE",
    "city": "Hildesheim",
+   "cityId": "Q3185",
    "lat": 52.17246,
    "lng": 9.94347,
    "type": "unknown",
@@ -245,7 +260,7 @@
    "website": "http://dav-hildesheim.de/kletterzentrum/willkommen/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -254,6 +269,7 @@
    "name": "BiG Bouldern in Göttingen",
    "country": "DE",
    "city": "Göttingen",
+   "cityId": "Q3033",
    "lat": 51.546902,
    "lng": 9.90849,
    "type": "unknown",
@@ -261,7 +277,7 @@
    "website": "https://boulderningoettingen.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -270,6 +286,7 @@
    "name": "Boulder Base Bremen",
    "country": "DE",
    "city": "Bremen",
+   "cityId": "Q24879",
    "lat": 53.106183,
    "lng": 8.797654,
    "type": "unknown",
@@ -277,7 +294,7 @@
    "website": "https://www.boulderbasebremen.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -286,6 +303,7 @@
    "name": "Kletterzentrum Gaswerk Greifensee",
    "country": "CH",
    "city": "Greifensee",
+   "cityId": "Q64882",
    "lat": 47.376587,
    "lng": 8.672403,
    "type": "unknown",
@@ -293,7 +311,7 @@
    "website": "https://www.kletterzentrum.com/standorte/greifensee/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -302,6 +320,7 @@
    "name": "DAV - Kletter- & Boulderzentrum Schwaben - rockerei",
    "country": "DE",
    "city": "Stuttgart",
+   "cityId": "Q1022",
    "lat": 48.83483,
    "lng": 9.16333,
    "type": "unknown",
@@ -309,7 +328,7 @@
    "website": "https://rockerei-stuttgart.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -318,6 +337,7 @@
    "name": "Vertical Adventures",
    "country": "NZ",
    "city": "Auckland",
+   "cityId": "Q726917",
    "lat": -36.908008,
    "lng": 174.637376,
    "type": "unknown",
@@ -325,7 +345,7 @@
    "website": "https://verticaladventures.co.nz/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -334,6 +354,7 @@
    "name": "Nordwandhalle",
    "country": "DE",
    "city": "Hamburg",
+   "cityId": "Q1055",
    "lat": 53.494541,
    "lng": 10.00308,
    "type": "unknown",
@@ -341,7 +362,7 @@
    "website": "https://nordwandhalle.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -350,6 +371,7 @@
    "name": "DAV Kletterzentrum Hamburg",
    "country": "DE",
    "city": "Hamburg",
+   "cityId": "Q1055",
    "lat": 53.5976,
    "lng": 9.95343,
    "type": "unknown",
@@ -357,7 +379,7 @@
    "website": "https://www.dav-hamburg.de/kletterzentrum",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -366,6 +388,7 @@
    "name": "Central Rock Gym Framingham",
    "country": "US",
    "city": "Massachusetts",
+   "cityId": "Q771",
    "lat": 42.31,
    "lng": -71.39,
    "type": "unknown",
@@ -373,7 +396,7 @@
    "website": "https://centralrockgym.com/framingham/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -382,6 +405,7 @@
    "name": "Osnabloc",
    "country": "DE",
    "city": "Osnabrück",
+   "cityId": "Q2916",
    "lat": 52.264221,
    "lng": 8.07228,
    "type": "unknown",
@@ -389,7 +413,7 @@
    "website": "https://osnabloc.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -398,6 +422,7 @@
    "name": "Kletterzentrum Dresden",
    "country": "DE",
    "city": "Dresden",
+   "cityId": "Q1731",
    "lat": 51.04781,
    "lng": 13.71916,
    "type": "unknown",
@@ -405,7 +430,7 @@
    "website": "https://bergsteigerbund.de/kletterhalle/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -414,6 +439,7 @@
    "name": "Riesige Rosi",
    "country": "DE",
    "city": "Munich",
+   "cityId": "Q1726",
    "lat": 48.115237,
    "lng": 11.61343,
    "type": "unknown",
@@ -421,7 +447,7 @@
    "website": "https://www.alpenverein-muenchen-oberland.de/dav-kletterhallen-in-muenchen/boulderwand-riesige-rosi",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -430,6 +456,7 @@
    "name": "Seafront Boulder",
    "country": "BE",
    "city": "Bruges",
+   "cityId": "Q12994",
    "lat": 51.33247,
    "lng": 3.202549,
    "type": "unknown",
@@ -437,7 +464,7 @@
    "website": "https://www.seafrontboulder.be/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -446,6 +473,7 @@
    "name": "Boulderzentrum",
    "country": "DE",
    "city": "Tübingen",
+   "cityId": "Q3806",
    "lat": 48.522005,
    "lng": 9.083719,
    "type": "unknown",
@@ -453,7 +481,7 @@
    "website": null,
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": [
     "no-website"
    ]
@@ -464,6 +492,7 @@
    "name": null,
    "country": "GB",
    "city": null,
+   "cityId": null,
    "lat": 51.589582,
    "lng": -0.040772,
    "type": "unknown",
@@ -471,7 +500,7 @@
    "website": "https://www.thisisyonder.com/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": [
     "no-name"
    ]
@@ -482,6 +511,7 @@
    "name": null,
    "country": "JP",
    "city": "Hikone",
+   "cityId": "Q386635",
    "lat": 35.245308,
    "lng": 136.251365,
    "type": "unknown",
@@ -489,7 +519,7 @@
    "website": "https://goodbouldering.com/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": [
     "no-name"
    ]
@@ -500,6 +530,7 @@
    "name": "Seven Bays Dartmouth",
    "country": "CA",
    "city": "Nova Scotia",
+   "cityId": "Q1952",
    "lat": 44.699,
    "lng": -63.5802,
    "type": "unknown",
@@ -507,7 +538,7 @@
    "website": "https://sevenbaysbouldering.com/dartmouth/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -516,6 +547,7 @@
    "name": "Castle Climbing Centre",
    "country": "GB",
    "city": "London Borough of Hackney",
+   "cityId": "Q205679",
    "lat": 51.5653,
    "lng": -0.0925,
    "type": "unknown",
@@ -523,7 +555,7 @@
    "website": "https://www.castle-climbing.co.uk/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -532,6 +564,7 @@
    "name": "Toca Escalada Indoor",
    "country": "BR",
    "city": "Vitória",
+   "cityId": "Q168376",
    "lat": -20.311881,
    "lng": -40.303543,
    "type": "unknown",
@@ -539,7 +572,7 @@
    "website": "https://tocaescalada.com.br/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -548,6 +581,7 @@
    "name": "The Hold Bendigo",
    "country": "AU",
    "city": "Bendigo",
+   "cityId": "Q497793",
    "lat": -36.782515,
    "lng": 144.26331,
    "type": "unknown",
@@ -555,7 +589,7 @@
    "website": "https://thehold.studio/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -564,6 +598,7 @@
    "name": "The Crux",
    "country": "AU",
    "city": "Coburg North",
+   "cityId": "Q1104802",
    "lat": -37.731094,
    "lng": 144.953064,
    "type": "unknown",
@@ -571,7 +606,7 @@
    "website": "https://www.thecruxbouldering.com.au/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -580,6 +615,7 @@
    "name": "Kletterhalle Wien",
    "country": "AT",
    "city": "Vienna",
+   "cityId": "Q1741",
    "lat": 48.229542,
    "lng": 16.45088,
    "type": "unknown",
@@ -587,7 +623,7 @@
    "website": "https://www.kletterhallewien.at/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   },
   {
@@ -596,6 +632,7 @@
    "name": "DAV Kletter- und Boulderzentrum München-Süd",
    "country": "DE",
    "city": "Sendling",
+   "cityId": "Q262879",
    "lat": 48.1069,
    "lng": 11.54597,
    "type": "unknown",
@@ -603,7 +640,7 @@
    "website": "https://www.kbthalkirchen.de/",
    "source": "wikidata",
    "license": "CC0-1.0",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-22",
    "flags": []
   }
  ]

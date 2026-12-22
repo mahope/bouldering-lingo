@@ -28,3 +28,5 @@ Efter reviewet: `en-usa-1366-light` og `da-usa-390-dark` viser, at Central Rock 
 ## oevelse/
 
 Taget 22/12-2026 med Playwright (Chromium) mod Docker-imaget på en, da og de. Alle tilstande i 390 px lyst; `omvendt` og `daglig-start` også i 1366 px mørkt. Filnavne: `<sprog>-<tilstand>-<bredde>-<tema>.png`, hvor tilstanden er `oev` (fri øvelse), `omvendt`, `omvendt-svar`, `daglig-start`, `daglig-kort`, `daglig-faerdig` eller `nulstillet`. Samme kørsel kørte axe (WCAG 2.2 AA) på alle syv tilstande på en, da, de og fr i 390 og 1366 px, lyst og mørkt: 112 målinger uden fund.
+
+Efter reviewet: `fr-daglig-i-gang-390-light` og `it-daglig-i-gang-390-light` viser panelet, når runden genoptages efter ét kort. Taget mod en statisk kopi, ikke Docker-imaget.

@@ -171,6 +171,27 @@ test('reset clears round and streak; broken, invalid or blocked storage starts f
     assert.equal(s.daily.status().streak, 1, 'virker i hukommelsen under besøget');
 });
 
+test('a full storage keeps an older saved state readable, but the round goes on in memory', () => {
+    const storage = fakeStorage();
+    const { daily, play, at } = setup('2026-12-21T10:00:00', storage);
+    play();
+    const write = storage.setItem;
+    storage.setItem = () => { throw new Error('QuotaExceededError'); };
+    at('2026-12-22T10:00:00');
+    assert.equal(play(6).state, 'done', 'runden kan spilles til ende');
+    assert.deepEqual([daily.status().state, daily.status().knew, daily.status().streak], ['done', 6, 2]);
+    daily.reset();
+    assert.deepEqual([daily.status().state, daily.status().streak], ['new', 0], 'nulstilling virker under besøget');
+
+    // Once writing works again, storage is the source: a change from another tab is seen.
+    storage.setItem = write;
+    play();
+    assert.equal(practice.createDaily(storage, () => new Date('2026-12-22T10:00:00')).status().streak, 1);
+    storage.map.delete(practice.KEY);
+    practice.createDaily(storage, () => new Date('2026-12-22T10:00:00')).start(() => IDS.slice());
+    assert.equal(daily.status().state, 'started');
+});
+
 test('a clock that was once far ahead cannot lock the daily round', () => {
     const { daily, play, at } = setup('2030-01-01T10:00:00');
     play();

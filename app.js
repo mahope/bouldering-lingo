@@ -158,9 +158,12 @@
         }
         var name = round ? 'daily' : practiceAnyway ? 'practice' : 'review';
         var direction = meaningFirst ? 'meaning' : 'term';
-        window.BL.track('Flashcard', { action: knew ? 'knew' : 'again', box: String(box), category: category, level: level, direction: direction, lang: lang, mode: name });
+        // A daily round is never filtered; the filters chosen for free practice are kept.
+        var cat = round ? 'all' : category;
+        var lvl = round ? 'all' : level;
+        window.BL.track('Flashcard', { action: knew ? 'knew' : 'again', box: String(box), category: cat, level: lvl, direction: direction, lang: lang, mode: name });
         if (!session.length) {
-            window.BL.track('Flashcards Done', { category: category, level: level, direction: direction, lang: lang, mode: name });
+            window.BL.track('Flashcards Done', { category: cat, level: lvl, direction: direction, lang: lang, mode: name });
         }
         renderProgress();
         if (result && result.state === 'done') {
@@ -185,23 +188,21 @@
         round = null;
         session = [];
         var isDone = !!finished || st.state === 'done';
+        var underway = st.state === 'started' && st.answered > 0; // opened without an answer reads as not started
         var score = finished || st;
         el('roundTitle').textContent = isDone ? s.dailyDone : s.dailyTitle;
         el('roundText').textContent = isDone
             ? fmt(s.dailyScore, { knew: score.knew, total: score.total }) + (st.state === 'new' ? '' : ' ' + s.dailyTomorrow)
-            : fmt(st.state === 'started' ? s.dailyContinueText : s.dailyIntro, { answered: st.answered, total: st.total });
+            : fmt(underway ? s.dailyContinueText : s.dailyIntro, { answered: st.answered, total: st.total });
         el('roundStreak').textContent = streakText(st.streak);
         el('roundBest').textContent = st.best > 1 && st.best > st.streak ? fmt(s.streakBest, { n: st.best }) : '';
         el('roundPanel').classList.toggle('is-done', isDone);
         // A round finished after midnight leaves today's round open.
-        el('roundBtn').textContent = st.state === 'done' ? s.dailyKeepGoing : st.state === 'started' ? s.dailyContinue : s.dailyStart;
+        el('roundBtn').textContent = st.state === 'done' ? s.dailyKeepGoing : underway ? s.dailyContinue : s.dailyStart;
         showView('round');
     }
 
     function playDaily() {
-        // Values for analytics: a daily round is never filtered.
-        category = 'all';
-        level = 'all';
         var r = daily.start(function (size) { return practice.pickRound(data.cards, store, size); }, function (id) { return !!byId[id]; });
         session = r.ids.slice(r.answers.length);
         if (!session.length) return openDaily(); // finished in another tab

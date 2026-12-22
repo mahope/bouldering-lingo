@@ -18,3 +18,7 @@ Filnavne: `<sprog>-<side>-<bredde>-<tema>.png`.
 ## efter-verden/
 
 Taget 21/12-2026 med Playwright (Chrome) mod Docker-imaget, efter at alle 202 lande var hentet: verdensoversigt (en, da, de), landesider for Tyskland (de, også mørkt tema), Frankrig (fr), USA (en), Spanien (es) og Italien (it), forsider på sv og it, datasiden på nl, en termside og "nær mig" med en position i Innsbruck. Kortfliser og analytics var blokeret, så kortbaggrunden er grå. Samme kørsel kørte axe (WCAG 2.2 AA) på hver side uden fund.
+
+## afslut/
+
+Taget 22/12-2026 mod Docker-imaget efter de låste lande-URL’er og de fjernede blanktegn: Danmark (da), Østrig (de) og Wien (en) i 390 og 1366 px, lyst og mørkt. Siderne skal se ud som før, og det gør de: 14 sider i 4 varianter har samme højde som i cb6feb4, og de pixelforskelle, der blev undersøgt, optræder også, når cb6feb4 måles mod sig selv. axe (WCAG 2.2 AA) gav ét ustabilt fund på Danmark-siden (`target-size` på et "Ret en fejl"-link), som også er set i cb6feb4: 4 af 4 gange i én kørsel, 0 af 12 i den næste. Linket er 44 px højt, og hele fladen kan rammes. Årsagen er ikke fundet.

@@ -22,3 +22,5 @@ Taget 21/12-2026 med Playwright (Chrome) mod Docker-imaget, efter at alle 202 la
 ## afslut/
 
 Taget 22/12-2026 mod Docker-imaget efter de låste lande-URL’er og de fjernede blanktegn: Danmark (da), Østrig (de) og Wien (en) i 390 og 1366 px, lyst og mørkt. Siderne skal se ud som før, og det gør de: 14 sider i 4 varianter har samme højde som i cb6feb4, og de pixelforskelle, der blev undersøgt, optræder også, når cb6feb4 måles mod sig selv. axe (WCAG 2.2 AA) gav ét ustabilt fund på Danmark-siden (`target-size` på et "Ret en fejl"-link), som også er set i cb6feb4: 4 af 4 gange i én kørsel, 0 af 12 i den næste. Linket er 44 px højt, og hele fladen kan rammes. Årsagen er ikke fundet.
+
+Efter reviewet: `en-usa-1366-light` og `da-usa-390-dark` viser, at Central Rock Gym Framingham kun står én gang på USA-siden. axe gav 0 fund på USA-siden på en, da og de i 390 og 1366 px, lyst og mørkt.

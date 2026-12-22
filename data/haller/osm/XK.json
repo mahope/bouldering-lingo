@@ -1,0 +1,45 @@
+{
+ "country": "XK",
+ "fetched": "2026-12-21T19:27:48.152Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n14017326828",
+   "osm": "node/14017326828",
+   "name": "Sport Vision Prizren",
+   "country": "XK",
+   "city": "Prizren",
+   "lat": 42.197869,
+   "lng": 20.671969,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14017396359",
+   "osm": "node/14017396359",
+   "name": "Sport Vision Royal Mall",
+   "country": "XK",
+   "city": "Prishtinë",
+   "lat": 42.653825,
+   "lng": 21.177631,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

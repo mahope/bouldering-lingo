@@ -1,0 +1,46 @@
+{
+ "country": "HN",
+ "fetched": "2026-12-21T18:53:02.946Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n6665878090",
+   "osm": "node/6665878090",
+   "name": "Telos Deportes Sin Limite",
+   "country": "HN",
+   "city": "Guaimaca",
+   "lat": 14.560114,
+   "lng": -86.868195,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1332894866",
+   "osm": "way/1332894866",
+   "name": "Gimnasio de Juegos",
+   "country": "HN",
+   "city": "Tegucigalpa",
+   "lat": 14.086428,
+   "lng": -87.167339,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "country": "SJ",
+ "fetched": "2026-12-21T21:16:16.689Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-w387676162",
+   "osm": "way/387676162",
+   "name": "Svalbardhallen",
+   "country": "SJ",
+   "city": "Longyearbyen",
+   "lat": 78.210989,
+   "lng": 15.614987,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://svalbardturn.no/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

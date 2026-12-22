@@ -1,0 +1,849 @@
+{
+  "categories": {
+    "grip": {
+      "name": "Grepp",
+      "description": "Formerna du håller i och står på, och sätten att greppa dem: crimps, slopers, nyp, hål och mycket mer."
+    },
+    "move": {
+      "name": "Rörelser och teknik",
+      "description": "Fotteknik, hälkrokar, dynos och de andra rörelserna som tar dig upp för ett problem."
+    },
+    "body": {
+      "name": "Kroppsposition",
+      "description": "Hur du håller kroppen på väggen: kroppsspänning, höfter, raka armar och lock-offs."
+    },
+    "wall": {
+      "name": "Väggar och boards",
+      "description": "Plattor, överhäng, tak, kanter och de träningsboards du möter i klätterhallar."
+    },
+    "grade": {
+      "name": "Gradering",
+      "description": "Hur svårighet beskrivs: V-skalan, Font-skalan, färggradering och orden runt omkring."
+    },
+    "gear": {
+      "name": "Utrustning",
+      "description": "Skor, krita, borstar, crashpads och träningsredskap."
+    },
+    "general": {
+      "name": "Klätterspråk och kultur",
+      "description": "Skicka, beta, krux, flash och resten av vardagsspråket i klätterhallen."
+    }
+  },
+  "terms": {
+    "hold": {
+      "term": "Grepp",
+      "definition": "Allt på väggen som du kan hålla i eller stå på, alltså plast- och träformerna som skruvas fast på väggarna i hallen. Ute på klippan gör naturliga former samma jobb.",
+      "example": "Det är bara de blå greppen som gäller på den här."
+    },
+    "foothold": {
+      "term": "Fotgrepp",
+      "definition": "Ett grepp eller ställe där du sätter fötterna. I hallen har fotgreppen oftast samma färg som handgreppen, om inte problemet säger att fötterna är fria. Kallas också steg eller fotsteg.",
+      "example": "Leta upp fotgreppet innan du flyttar handen."
+    },
+    "start-hold": {
+      "term": "Startgrepp",
+      "definition": "Det eller de markerade grepp som ett problem i hallen startar på, oftast med en lapp eller tejp bredvid.",
+      "example": "Båda händerna på startgreppet, och sen sätter du dig ner."
+    },
+    "top-hold": {
+      "term": "Toppgrepp",
+      "definition": "Det sista markerade greppet på ett problem i hallen. Oftast måste du matcha det med båda händerna och hålla det kontrollerat innan toppen räknas.",
+      "example": "Matcha toppgreppet en sekund innan du hoppar ner."
+    },
+    "jug": {
+      "term": "Jugg",
+      "definition": "Ett stort, djupt grepp som du kan sluta hela handen runt, den lättaste sortens grepp och perfekt att vila på. Ordet kommer från engelskans ”jug” (kanna), och vissa säger balja eller hink.",
+      "example": "Det finns en jättejugg halvvägs upp. Skaka ur där."
+    },
+    "crimp": {
+      "term": "Crimp",
+      "definition": "En liten list som du håller med fingrarna kraftigt böjda i mellanleden, ofta med tummen låst över pekfingret (full crimp). Väldigt starkt, men tufft för fingrarnas senor och ringband.",
+      "example": "Kruxet är två pyttesmå crimps. Halvcrimpa dem om du kan."
+    },
+    "half-crimp": {
+      "term": "Halvcrimp",
+      "definition": "En crimp där fingrarna är böjda ungefär 90° i mellanleden och tummen inte används. Snällare än full crimp och standardgreppet på de flesta lister.",
+      "example": "Ta den i halvcrimp, dina fingrar kommer att tacka dig."
+    },
+    "open-hand": {
+      "term": "Öppen hand",
+      "definition": "Att hålla med fingrarna bara lite böjda och låta friktion och en avslappnad hand göra jobbet. Det snällaste greppet för fingrarna och det naturliga valet på slopers och rundade lister.",
+      "example": "Ta railen med öppen hand och håll armen rak."
+    },
+    "sloper": {
+      "term": "Sloper",
+      "definition": "Ett rundat grepp utan någon riktig kant. Du håller det med friktion från hela handen, så kroppsposition och att hålla tyngden under greppet betyder mer än styrka.",
+      "example": "Håll dig låg och få in höften när du håller slopers."
+    },
+    "pinch": {
+      "term": "Nyp",
+      "definition": "Ett grepp som du klämmer mellan tummen och fingrarna, ungefär som när du håller en tjock bok i ryggen. Många säger också pinch.",
+      "example": "Volymen i mitten är ett stort nyp. Kläm åt."
+    },
+    "pocket": {
+      "term": "Hål",
+      "definition": "Ett hål som du sticker in ett eller flera fingrar i. Två- och trefingerhål är vanliga, och små hål är tuffa för senorna. Kallas också pocket.",
+      "example": "Långfinger och ringfinger i tvåfingerhålet."
+    },
+    "mono": {
+      "term": "Mono",
+      "definition": "Ett hål där bara ett finger får plats. Väldigt krävande och ett av de grepp som oftast ger fingerskador, så vänta med dem tills du har klättrat ett tag.",
+      "example": "Dra inte hårt i den monon utan att ha värmt upp."
+    },
+    "undercling": {
+      "term": "Undercling",
+      "definition": "Ett grepp som vetter nedåt och som du håller underifrån med handflatan uppåt. Funkar bäst med fötterna högt och kroppen lutad bakåt. Kallas också undertag.",
+      "example": "Få upp fötterna och res dig sen på underclingen."
+    },
+    "sidepull": {
+      "term": "Sidogrepp",
+      "definition": "Ett lodrätt grepp som du drar i åt sidan och håller dig kvar på genom mottryck från kroppen och fötterna. Kallas ofta sidepull.",
+      "example": "Luta dig ut från sidogreppet för att nå nästa grepp."
+    },
+    "gaston": {
+      "term": "Gaston",
+      "definition": "Ett grepp som du trycker utåt på, med tummen nedåt och armbågen ut, som när du bänder isär hissdörrar. Uppkallat efter den franske klättraren Gaston Rébuffat.",
+      "example": "Gastona listen och tryck ut med axeln."
+    },
+    "edge": {
+      "term": "List",
+      "definition": "En plan avsats på ett grepp eller på klippan som du kan hålla i eller stå på. Bra lister kallas positiva, och väldigt små kallas ofta bara crimps.",
+      "example": "Det finns bara en pytteliten list för höger fot."
+    },
+    "rail": {
+      "term": "Rail",
+      "definition": "En lång, vågrät list som du kan flytta händerna längs med. Ofta incut och skön att hålla i.",
+      "example": "Flytta händerna längs railen bort till hörnet."
+    },
+    "incut": {
+      "term": "Incut",
+      "definition": "Ett grepp eller en list som lutar inåt så att fingrarna låser sig bakom kanten. Motsatsen till en sloper.",
+      "example": "Den ser liten ut, men den är incut. Lita på den."
+    },
+    "positive": {
+      "term": "Positiv",
+      "definition": "Beskriver ett grepp som är lätt att hålla eftersom kanten är plan eller lutar inåt. Motsatsen är ett dåligt eller slopigt grepp.",
+      "example": "Greppen blir mer positiva efter kruxet."
+    },
+    "wrap": {
+      "term": "Wrap",
+      "definition": "Att greppa genom att linda handen runt ett grepp eller en form, till exempel en kant eller ett stort rundat grepp. Klättrare säger gärna att man wrappar.",
+      "example": "Du kan wrappa hela kanten med vänster hand."
+    },
+    "horn": {
+      "term": "Horn",
+      "definition": "Ett grepp eller en form som sticker ut som ett horn, så att du kan sluta handen runt det eller kroka det med en fot.",
+      "example": "Tåkroka hornet och låt fötterna svinga."
+    },
+    "volume": {
+      "term": "Volym",
+      "definition": "En stor ihålig form som skruvas fast på väggen, till exempel en triangel, en låda eller en kupol. Du kan använda den som grepp eller fotgrepp, och andra grepp kan skruvas fast på den.",
+      "example": "Hela problemet är skruvat på volymer."
+    },
+    "macro": {
+      "term": "Makro",
+      "definition": "Ett väldigt stort grepp, större än ett vanligt grepp men mindre än en volym. Motsatsen till en chip.",
+      "example": "Starten är två stora makron. Nyp dem bara."
+    },
+    "chip": {
+      "term": "Chip",
+      "definition": "Ett pyttelitet grepp, oftast för fötterna, som ofta är fastskruvat med skruvar i stället för med en bult. Vanligt på plattor och tekniska problem.",
+      "example": "Bara chips till fötterna på plattan, så det krävs exakt fotarbete."
+    },
+    "feature": {
+      "term": "Feature",
+      "definition": "En form som är byggd in i själva väggen, som en ås, en buckla eller ett hörn, till skillnad från ett fastskruvat grepp. Hallen anger om features får användas på ett problem.",
+      "example": "Features är tillåtna här, så du kan använda kanten på panelen."
+    },
+    "dyno": {
+      "term": "Dyno",
+      "definition": "Ett dynamiskt hopp där du släpper väggen helt, båda händerna och ofta fötterna också, för att fånga ett grepp som är utom räckhåll.",
+      "example": "Avslutningen är en stor dyno till juggen."
+    },
+    "double-dyno": {
+      "term": "Dubbeldyno",
+      "definition": "En dyno där båda händerna släpper och fångar samtidigt, ofta på två olika grepp.",
+      "example": "I finalen var det en vild dubbeldyno mellan två volymer."
+    },
+    "deadpoint": {
+      "term": "Deadpoint",
+      "definition": "En kontrollerad dynamisk rörelse där du tar nästa grepp högst upp i rörelsen, i den ”döda punkten” där du är viktlös ett ögonblick. Till skillnad från en dyno har du kvar minst en hand eller fot på väggen.",
+      "example": "Tajma deadpointen: ta greppet när du slutar röra dig uppåt."
+    },
+    "paddle-dyno": {
+      "term": "Paddle dyno",
+      "definition": "En rörelse från tävlingsklättring där du hoppar och nuddar flera grepp i rad, hand efter hand, innan du fångar det sista.",
+      "example": "Semifinalen hade en paddle dyno över tre grepp."
+    },
+    "run-and-jump": {
+      "term": "Run and jump",
+      "definition": "En start från tävlingsklättring där du springer längs golvet eller en volym och hoppar upp på väggen.",
+      "example": "Det nya tävlingsproblemet startar med en run and jump."
+    },
+    "static": {
+      "term": "Statisk",
+      "definition": "Att röra sig långsamt och kontrollerat med tre kontaktpunkter på väggen, motsatsen till dynamiskt. Bra statisk klättring sparar energi.",
+      "example": "Klarar du den statiskt, eller måste du hoppa?"
+    },
+    "mantle": {
+      "term": "Mantla",
+      "definition": "Att trycka ner på en avsats eller toppen av ett block för att få upp kroppen och över, ungefär som när du tar dig upp ur en pool. Kallas också mantle.",
+      "example": "Toppen är en läskig mantling."
+    },
+    "heel-hook": {
+      "term": "Hälkrok",
+      "definition": "Att placera hälen på ett grepp och dra med baksidan av låret, så att armarna avlastas. Starkt på överhäng och kanter. Många säger heel hook.",
+      "example": "Lägg en hälkrok på volymen och dra in dig."
+    },
+    "toe-hook": {
+      "term": "Tåkrok",
+      "definition": "Att kroka ovansidan av tårna bakom ett grepp eller en list och dra, ofta för att kroppen inte ska svinga ut på branta väggar. Kallas också toe hook.",
+      "example": "Det finns en lömsk tåkrok som gör kruxet mycket lättare."
+    },
+    "bicycle": {
+      "term": "Bicycle",
+      "definition": "Att trycka med ena foten ovanpå ett grepp medan den andra foten tåkrokar under det, så att greppet kläms mellan fötterna. Vissa säger cykel.",
+      "example": "Kör en bicycle på volymen, så blir nästa drag mycket lättare."
+    },
+    "drop-knee": {
+      "term": "Drop knee",
+      "definition": "Att vrida ena knät inåt och nedåt så att höften vrids in mot väggen. Det ger räckvidd och avlastar armarna.",
+      "example": "Gör en drop knee på höger, så når du den lätt."
+    },
+    "flag": {
+      "term": "Flagga",
+      "definition": "Att sträcka ut ett ben åt sidan utan att stå på något, som motvikt så att kroppen inte svingar ut.",
+      "example": "Flagga med vänster ben så att du inte svingar ut som en dörr."
+    },
+    "backstep": {
+      "term": "Backstep",
+      "definition": "Att stå på skons utsida med höften vriden in mot väggen. Det ger extra räckvidd på branta väggar.",
+      "example": "Backsteppa på det fotgreppet, så når du slopern."
+    },
+    "barn-door": {
+      "term": "Barn door",
+      "definition": "När kroppen svänger ut från väggen som en dörr som öppnas, oftast för att händer och fötter står på en rak linje. Vissa säger bara att man dörrar.",
+      "example": "Jag fick en barn door på kruxet tre gånger."
+    },
+    "campus": {
+      "term": "Campus",
+      "definition": "Att klättra bara med händerna, utan fötterna på väggen. Verbet är campusa.",
+      "example": "Han campusade hela problemet för att visa sig på styva linan."
+    },
+    "smear": {
+      "term": "Smeta",
+      "definition": "Att trycka skosulan platt mot väggen där det inte finns något riktigt fotgrepp och lita på friktionen. Kallas också smear.",
+      "example": "Det finns inga fotgrepp här, du måste bara smeta."
+    },
+    "edging": {
+      "term": "Kanta",
+      "definition": "Att stå exakt på en liten list med skons innerkant eller ytterkant. Kallas också edging.",
+      "example": "Kanta på chipen med stortån."
+    },
+    "match": {
+      "term": "Matcha",
+      "definition": "Att sätta båda händerna, eller båda fötterna, på samma grepp.",
+      "example": "Matcha juggen och vila innan kruxet."
+    },
+    "hand-foot-match": {
+      "term": "Hand-fot-match",
+      "definition": "Att sätta foten på samma grepp som handen håller i, oftast för att kunna trycka upp sig när det inte finns något annat fotgrepp.",
+      "example": "Gör en hand-fot-match på juggen och rocka över."
+    },
+    "foot-swap": {
+      "term": "Fotbyte",
+      "definition": "Att byta vilken fot som står på ett fotgrepp utan att kliva av, till exempel genom att dra ut ena foten samtidigt som den andra kommer in.",
+      "example": "Byt fot på listen och flagga sen."
+    },
+    "high-step": {
+      "term": "Högt steg",
+      "definition": "Att lyfta en fot väldigt högt, ofta ungefär till höfthöjd, så att nästa drag blir kortare. Kallas också high step.",
+      "example": "Ta ett högt steg upp på volymen och res dig sen."
+    },
+    "rockover": {
+      "term": "Rockover",
+      "definition": "Att flytta all tyngd över en hög fot och trycka upp på den, så att höften rullar över foten.",
+      "example": "Rocka över höger fot och tryck upp till listen."
+    },
+    "cross-through": {
+      "term": "Korsa",
+      "definition": "Att sträcka dig över kroppen så att ena handen passerar den andra på väg till nästa grepp, i stället för att matcha. Kallas också cross-through.",
+      "example": "Korsa till sidogreppet i stället för att matcha."
+    },
+    "rose-move": {
+      "term": "Rose move",
+      "definition": "En svår korsning där ena handen går in under den andra armen till ett grepp långt ut på andra sidan, så att kroppen vrids runt.",
+      "example": "Enda vägen förbi är en rose move till vänstra sidogreppet."
+    },
+    "bump": {
+      "term": "Bump",
+      "definition": "Att flytta samma hand två gånger i rad, först till ett mellangrepp och sedan upp till nästa.",
+      "example": "Bumpa höger hand upp till den bättre listen."
+    },
+    "palming": {
+      "term": "Palming",
+      "definition": "Att trycka mot väggen eller en form med öppen handflata i stället för att greppa. Vanligt på plattor och i hörn. Verbet är palma.",
+      "example": "Det finns inga grepp kvar, palma volymen och kliv upp."
+    },
+    "stemming": {
+      "term": "Stämma",
+      "definition": "Att trycka utåt med fötterna, och ibland händerna, mot två väggar som står mot varandra, till exempel i ett hörn. Kallas också stemming.",
+      "example": "Stäm mellan de två volymerna och vila armarna."
+    },
+    "layback": {
+      "term": "Layback",
+      "definition": "Att dra åt sidan i en list eller spricka samtidigt som du trycker fötterna mot väggen åt andra hållet och lutar dig ut från greppet. Verbet är laybacka.",
+      "example": "Laybacka uppför kanten, luta dig ut och gå med fötterna."
+    },
+    "cut-loose": {
+      "term": "Cut loose",
+      "definition": "När fötterna släpper väggen och du svingar i armarna, antingen av misstag eller med flit i branta drag. Man säger också att fötterna släpper.",
+      "example": "Håll bålen spänd så att fötterna inte släpper."
+    },
+    "figure-four": {
+      "term": "Figure four",
+      "definition": "Ett ovanligt drag där du hänger i ena armen och krokar motsatt ben över den armen för att nå högre. Sällsynt på moderna problem.",
+      "example": "Hon drog en figure four i finalen."
+    },
+    "bat-hang": {
+      "term": "Bat hang",
+      "definition": "Att hänga upp och ner i båda fötterna med tåkrokar och släppa händerna, som en fladdermus. Mest en vila eller ett partytrick i tak.",
+      "example": "Det finns en bat hang-vila halvvägs genom taket."
+    },
+    "kneebar": {
+      "term": "Kneebar",
+      "definition": "Att kila in knät och foten mellan två former, eller mellan ett grepp och väggen, så att benet låser sig. Ofta en vila där du kan släppa händerna.",
+      "example": "Precis innan toppen finns en kneebar där du kan släppa båda händerna."
+    },
+    "jam": {
+      "term": "Jam",
+      "definition": "Att kila in en hand, en näve eller en fot i en spricka så att den sitter fast genom att du spänner ut eller vrider den. Grundtekniken i sprickklättring. Verbet är jamma.",
+      "example": "Låt handen glida in i sprickan och kupa den för att jamma."
+    },
+    "spotting": {
+      "term": "Spotta",
+      "definition": "Att stå bakom en klättrare med händerna uppe, redo att styra fallet ner på mattan. Du skyddar huvudet och ryggen, du fångar inte personen.",
+      "example": "Kan du spotta mig på highballen?"
+    },
+    "sit-start": {
+      "term": "Sittstart",
+      "definition": "Att starta ett problem sittande på mattan, vilket lägger till drag i början. Skrivs också SDS (sit-down start), eller ”assis” på franska.",
+      "example": "Det är sittstart, så rumpan lämnar mattan sist."
+    },
+    "stand-start": {
+      "term": "Ståstart",
+      "definition": "Att starta ett problem stående, det vanliga sättet att starta de flesta problem i hallen.",
+      "example": "Ståstarten är 6A, sittstarten är 6C."
+    },
+    "tension": {
+      "term": "Kroppsspänning",
+      "definition": "Att hålla hela kroppen spänd från fingrarna till tårna så att fötterna sitter kvar, särskilt på överhäng. Många säger tension.",
+      "example": "Håll kroppsspänningen, annars släpper fötterna."
+    },
+    "compression": {
+      "term": "Kompression",
+      "definition": "Att klämma inåt mellan två grepp eller former på var sin sida, med armar, axlar och bål.",
+      "example": "Den kanten är ren kompression. Kläm med allt du har."
+    },
+    "body-position": {
+      "term": "Kroppsposition",
+      "definition": "Var kroppen befinner sig i förhållande till greppen och väggen. Små ändringar, som höften in, en vriden höft eller en lägre position, betyder ofta mer än styrka.",
+      "example": "Det är din kroppsposition som gör att du inte kan hålla slopern."
+    },
+    "hips-in": {
+      "term": "Höften in",
+      "definition": "Att hålla höften nära väggen så att tyngden ligger över fötterna och armarna får jobba mindre.",
+      "example": "Få in höften, du hänger för långt ut."
+    },
+    "straight-arms": {
+      "term": "Raka armar",
+      "definition": "Att hänga på raka armar så att skelettet tar belastningen och du sparar kraft till de drag som kräver böjda armar.",
+      "example": "Vila på raka armar mellan de svåra dragen."
+    },
+    "lock-off": {
+      "term": "Lock-off",
+      "definition": "Att hålla kroppen still med ena armen böjd och låst medan andra handen sträcker sig mot nästa grepp. Man säger också att man låser.",
+      "example": "Kruxet kräver en hård lock-off på högerarmen."
+    },
+    "twist-lock": {
+      "term": "Twist lock",
+      "definition": "En lock-off där du vrider in sidan mot väggen, så att axeln på den låsta armen är nära väggen och andra armen når längre.",
+      "example": "Kör en twist lock för att nå den avlägsna crimpen."
+    },
+    "core": {
+      "term": "Bål",
+      "definition": "Musklerna runt magen, ryggen och höfterna som håller kroppen spänd och fötterna kvar, särskilt på branta väggar. I hallen säger många core.",
+      "example": "Träna bål om du vill klättra brantare."
+    },
+    "center-of-gravity": {
+      "term": "Tyngdpunkt",
+      "definition": "Punkten där kroppens tyngd är samlad, ungefär vid höfterna. Håll den över fötterna, så känner du dig lättare på väggen.",
+      "example": "Flytta tyngdpunkten över vänster fot innan du sträcker dig."
+    },
+    "opposition": {
+      "term": "Mottryck",
+      "definition": "Att trycka eller dra åt motsatta håll, med två händer eller en hand och en fot, så att krafterna håller dig kvar på väggen.",
+      "example": "Dra i sidogreppet och tryck ut med foten, allt handlar om mottryck."
+    },
+    "three-points": {
+      "term": "Tre kontaktpunkter",
+      "definition": "Att ha tre av dina fyra armar och ben på väggen medan den fjärde rör sig. Grunden i lugn, statisk klättring.",
+      "example": "Ha tre kontaktpunkter och flytta en arm eller ett ben i taget."
+    },
+    "silent-feet": {
+      "term": "Tysta fötter",
+      "definition": "En övning där du sätter fötterna så exakt att de inte låter något. Perfekt för fotarbetet. Kallas också silent feet.",
+      "example": "Värm upp med tysta fötter, inget stampande."
+    },
+    "reading": {
+      "term": "Läsa problemet",
+      "definition": "Att studera ett problem från marken och planera din sekvens innan du försöker.",
+      "example": "Lägg en minut på att läsa problemet, det sparar försök."
+    },
+    "ape-index": {
+      "term": "Ape index",
+      "definition": "Ditt armspann minus din längd. Ett positivt ape index betyder att armspannet är längre än du är lång.",
+      "example": "Med plus fem centimeter i ape index passar de långa dragen honom."
+    },
+    "slab": {
+      "term": "Platta",
+      "definition": "En vägg som lutar bakåt, alltså mindre brant än lodrät. Plattor handlar om balans, exakta fötter och att lita på friktionen i skorna mer än om styrka. Kallas också slab.",
+      "example": "Platta sitter i huvudet. Lita på fötterna."
+    },
+    "vertical": {
+      "term": "Lodrät",
+      "definition": "En vägg i 90 grader, rakt upp och ner. Fotarbetet gör fortfarande det mesta av jobbet.",
+      "example": "På den lodräta väggen kan du inte bara dra, stå på fötterna."
+    },
+    "overhang": {
+      "term": "Överhäng",
+      "definition": "En vägg som är brantare än lodrät och lutar ut över dig. Ju brantare den är, desto mer styrka, kroppsspänning och bra fötter behöver du.",
+      "example": "Det där 45-graders överhänget knäckte mig."
+    },
+    "roof": {
+      "term": "Tak",
+      "definition": "En del av väggen som är vågrät eller nästan vågrät och som du klättrar på undersidan av. Tufft för bålen och armarna.",
+      "example": "Taket är brutalt, det finns inga vilor."
+    },
+    "lip": {
+      "term": "Lip",
+      "definition": "Kanten där ett tak eller ett överhäng slutar och väggen ovanför börjar. Att ta sig över lippen är ofta kruxet.",
+      "example": "Ta dig över lippen och mantla upp."
+    },
+    "bulge": {
+      "term": "Mage",
+      "definition": "Ett rundat parti där väggen byter vinkel, ofta från lodrät till överhängande. Att ta sig över magen är oftast det svåra. Vissa säger bula.",
+      "example": "Håll fötterna högt för att komma över magen."
+    },
+    "arete": {
+      "term": "Kant",
+      "definition": "Ett utåtgående hörn eller en kant på väggen som sticker ut och som du kan hålla i, wrappa eller klättra uppför. Kallas också arête. Kolla i hallen om kanten är tillåten på problemet.",
+      "example": "Du får använda kanten, men inte greppen på andra sidan."
+    },
+    "dihedral": {
+      "term": "Dieder",
+      "definition": "Ett inåtgående hörn där två väggar möts, som en uppslagen bok. Perfekt för att stämma. Kallas också hörna, eller dièdre på franska.",
+      "example": "Stäm uppför diedern och skaka ur."
+    },
+    "prow": {
+      "term": "Prow",
+      "definition": "En del av väggen som sticker ut i en spets som fören på ett skepp, så att du kan klättra på ena sidan, andra sidan eller båda samtidigt. Vissa säger stäv.",
+      "example": "De har skruvat nya problem på den stora prowen."
+    },
+    "cave": {
+      "term": "Grotta",
+      "definition": "En väldigt brant, urgröpt del av väggen, ofta med tak. Kräver styrka och kroppsspänning.",
+      "example": "Grottan är brant hela vägen, ta med dig bålen."
+    },
+    "crack": {
+      "term": "Spricka",
+      "definition": "En spricka i klippan eller väggen som du klättrar genom att kila in händer, fingrar och fötter i den.",
+      "example": "Sprickan är för bred för handjam, testa med näven."
+    },
+    "spray-wall": {
+      "term": "Spray wall",
+      "definition": "En träningsvägg full av grepp i alla vinklar, där klättrarna hittar på sina egna problem.",
+      "example": "Spray wallen är perfekt för att träna specifika drag."
+    },
+    "moonboard": {
+      "term": "MoonBoard",
+      "definition": "En standardiserad träningsboard med samma grepp på samma platser i hela världen, oftast inställd på 40 grader. Problemen delas i en app och visas med LED-lampor.",
+      "example": "Jag använder MoonBoard-benchmarks för att följa min utveckling."
+    },
+    "kilter-board": {
+      "term": "Kilter Board",
+      "definition": "En justerbar LED-träningsboard med en standardiserad greppuppsättning och problem i en app. Vinkeln går att ändra, oftast från lodrät upp till 70 grader.",
+      "example": "Ställ Kiltern på 40, jag vill träna power i dag."
+    },
+    "tension-board": {
+      "term": "Tension Board",
+      "definition": "En LED-träningsboard med trägrepp och en standardiserad uppsättning, känd för att belöna kroppsspänning och exakt fotarbete.",
+      "example": "Pass på Tension Boarden är brutala för bålen."
+    },
+    "system-board": {
+      "term": "Systemboard",
+      "definition": "En symmetrisk träningsvägg med likadana grepp på båda sidor, som används för att träna specifika grepptyper och drag lika mycket på båda armarna.",
+      "example": "Använd systemboarden för att jobba med dina svaga crimps."
+    },
+    "woodie": {
+      "term": "Woodie",
+      "definition": "En hemmabyggd klättervägg i trä, ofta i ett garage eller ett förråd, oftast brant och full av grepp.",
+      "example": "Jag byggde en woodie i garaget under pandemin."
+    },
+    "kickboard": {
+      "term": "Kickboard",
+      "definition": "Remsan längst ner på en träningsboard eller vägg med små fotgrepp, som används till startfötterna.",
+      "example": "Starta med fötterna på kickboarden."
+    },
+    "competition-wall": {
+      "term": "Tävlingsvägg",
+      "definition": "En vägg byggd för bouldertävlingar, oftast med stora volymer, varierade vinklar och plats för hopp och koordinationsdrag.",
+      "example": "Tävlingsväggen har enorma 3D-volymer."
+    },
+    "grade": {
+      "term": "Grad",
+      "definition": "En siffra eller bokstav som beskriver hur svårt ett problem eller en led är. Grader är bedömningar som bygger på konsensus, så de varierar mellan hallar och områden.",
+      "example": "Vilken grad är den blå?"
+    },
+    "v-scale": {
+      "term": "V-skalan",
+      "definition": "Boulderskalan från Hueco Tanks i Texas, uppkallad efter John ”Vermin” Sherman. Den går från VB (basic) och V0 upp till V17 och används mest i Nordamerika.",
+      "example": "Jag projektar min första V6."
+    },
+    "font-scale": {
+      "term": "Font-skalan",
+      "definition": "Boulderskalan från Fontainebleau i Frankrike, skriven med siffror, bokstäver och plustecken (6A, 6B+, 7C). Standard i Europa och stora delar av världen, och de svåraste blocken är 9A.",
+      "example": "Den är 7A på Font-skalan."
+    },
+    "color-grade": {
+      "term": "Färggradering",
+      "definition": "Ett system i hallen där färgen på greppen eller lappen visar ett svårighetsspann i stället för en exakt grad. Varje hall har sin egen färgskala.",
+      "example": "Kolla hallens färgskala, gult här kan vara blått någon annanstans."
+    },
+    "french-grade": {
+      "term": "Fransk gradering",
+      "definition": "Skalan för sportklätterleder med rep i Europa, skriven med gemener (6a, 7b+). Blanda inte ihop den med Font-skalan för boulder, som använder versaler.",
+      "example": "Leden är 6b, men blocket bredvid är 6B."
+    },
+    "yds": {
+      "term": "YDS",
+      "definition": "Yosemite Decimal System, skalan för repklättring i Nordamerika, skriven 5.10a, 5.12c och så vidare. Boulder använder V-skalan i stället.",
+      "example": "5.12a är ungefär franska 7a+."
+    },
+    "soft": {
+      "term": "Soft",
+      "definition": "När ett problem känns lättare än sin grad. Man säger också att det är snällt graderat.",
+      "example": "Den där 6B:n är soft, den känns mer som 6A."
+    },
+    "sandbagged": {
+      "term": "Sandbaggad",
+      "definition": "När ett problem är svårare än graden antyder, motsatsen till soft. Gamla klassiska områden har rykte om sig att vara det.",
+      "example": "Den där V4:an är sandbaggad. Den är en klar V5."
+    },
+    "stiff": {
+      "term": "Hårdgraderad",
+      "definition": "Strängt graderad, alltså svårare än du skulle vänta dig för graden. Nära sandbaggad, men oftast mildare. Kallas också stiff.",
+      "example": "Graderna på de gamla klassikerna i Font är ökänt hårdgraderade."
+    },
+    "benchmark": {
+      "term": "Benchmark",
+      "definition": "Ett problem vars grad de flesta är överens om och som används som referens för ett område, en board eller din egen nivå.",
+      "example": "Kör MoonBoard-benchmarks för att kolla din nivå."
+    },
+    "downgrade": {
+      "term": "Nedgradering",
+      "definition": "När någon tycker att ett problem förtjänar en lägre grad, eller när graden sänks efter att fler har klättrat det. Kallas också downgrade.",
+      "example": "Folk nedgraderar den hela tiden, men jag tyckte den var svår."
+    },
+    "upgrade": {
+      "term": "Uppgradering",
+      "definition": "När någon tycker att ett problem förtjänar en högre grad, till exempel efter att ett grepp har gått sönder. Kallas också upgrade.",
+      "example": "Ett grepp gick sönder, så den fick en uppgradering."
+    },
+    "chalk": {
+      "term": "Krita",
+      "definition": "Pulver av magnesiumkarbonat som torkar svetten på händerna så att du får bättre grepp. Finns löst, i en boll eller som flytande krita. Många säger bara chalk.",
+      "example": "Jag behöver mer krita, mina händer svettas."
+    },
+    "chalk-bag": {
+      "term": "Kritpåse",
+      "definition": "En liten påse för krita som du bär i ett bälte eller ställer vid väggen. En större version som står på golvet kallas kritbag eller chalk bucket.",
+      "example": "Kan du skicka kritpåsen?"
+    },
+    "liquid-chalk": {
+      "term": "Flytande krita",
+      "definition": "Krita blandad med alkohol som du gnider in och låter torka. Den håller längre, och många hallar föredrar den eftersom den dammar mindre.",
+      "example": "Flytande krita först, sen lite lös krita ovanpå."
+    },
+    "chalk-ball": {
+      "term": "Kritboll",
+      "definition": "Krita i en boll av poröst tyg, vilket minskar dammet. Vissa hallar tillåter bara kritbollar eller flytande krita.",
+      "example": "Den här hallen tillåter bara kritbollar."
+    },
+    "brush": {
+      "term": "Borste",
+      "definition": "En hård borste för att rengöra greppen från krita och fett så att de håller bättre. Att borsta greppen efter ditt försök är god sed.",
+      "example": "Borsta crimpsen, de är helt fettiga."
+    },
+    "climbing-shoes": {
+      "term": "Klätterskor",
+      "definition": "Tajta skor med klibbiga gummisulor. Platta, bekväma skor passar nybörjare, och nedåtböjda, aggressiva skor passar branta väggar.",
+      "example": "Mina aggressiva skor är bäst på överhäng."
+    },
+    "downturned": {
+      "term": "Downturned",
+      "definition": "Beskriver en klättersko där tån är böjd nedåt som en klo. Den hjälper på överhäng och tåkrokar men är mindre bekväm för nybörjare. Kallas också nedåtböjd.",
+      "example": "Med downturned skor går de pyttesmå fotgreppen på överhänget att använda."
+    },
+    "resole": {
+      "term": "Omsulning",
+      "definition": "Att byta ut det slitna gummit på klätterskorna i stället för att köpa nya. Gör det innan gummit är slitet ända in till randen.",
+      "example": "Lämna in dem på omsulning innan hålet blir större."
+    },
+    "crash-pad": {
+      "term": "Crashpad",
+      "definition": "En tjock hopfällbar skumgummimatta som du bär som en ryggsäck och lägger under block utomhus för att landa på. Oftast bara pad.",
+      "example": "Vi behöver minst tre pads till den där highballen."
+    },
+    "mats": {
+      "term": "Mattor",
+      "definition": "Det tjocka stoppade golvet i en boulderhall som du landar på. Sitt eller gå aldrig under någon som klättrar.",
+      "example": "Sitt inte på mattan under någon som klättrar."
+    },
+    "tape": {
+      "term": "Tejp",
+      "definition": "Fingertejp som används för att skydda huden, stötta ömma fingrar eller täcka sår. I hallen markerar tejp bredvid greppen också starter och problem.",
+      "example": "Tejpa den spruckna fingertoppen innan du försöker igen."
+    },
+    "knee-pad": {
+      "term": "Knäpad",
+      "definition": "Ett skydd med klibbigt gummi som sitter på låret precis ovanför knät och gör kneebars starkare och mindre smärtsamma.",
+      "example": "Ta på dig knäpaden inför kneebar-vilan."
+    },
+    "hangboard": {
+      "term": "Hangboard",
+      "definition": "En bräda med lister och hål som du hänger i för att träna fingerstyrka. Kallas också fingerboard. Vänta med den tills du har klättrat ett tag.",
+      "example": "Tiosekundershäng på hangboarden, två gånger i veckan."
+    },
+    "campus-board": {
+      "term": "Campusboard",
+      "definition": "En överhängande bräda med trälister som du klättrar på utan fötter för att träna power. Tufft för fingrarna och tänkt för erfarna klättrare.",
+      "example": "Campuslister sliter hårt på fingrarna, värm upp ordentligt."
+    },
+    "bouldering": {
+      "term": "Bouldering",
+      "definition": "Klättring på korta problem nära marken utan rep och sele, med mattor eller crashpads att landa på. Verbet är bouldra.",
+      "example": "Bouldering är det enklaste sättet att börja klättra."
+    },
+    "problem": {
+      "term": "Problem",
+      "definition": "En ”led” i bouldering, som kallas problem eftersom du löser det som ett pussel. Kallas också bara boulder.",
+      "example": "De har skruvat nya problem i överhänget."
+    },
+    "send": {
+      "term": "Skicka",
+      "definition": "Att klara ett problem eller en led från start till topp utan att falla eller kliva av. En direkt översättning av engelskans ”send”, och många säger också toppa.",
+      "example": "Äntligen skickade jag mitt projekt i dag!"
+    },
+    "flash": {
+      "term": "Flash",
+      "definition": "Att klara ett problem på första försöket med beta, du kan ha sett andra klättra det eller fått höra hur. Verbet är flasha.",
+      "example": "Snygg flash, den är svår."
+    },
+    "onsight": {
+      "term": "Onsight",
+      "definition": "Att klara något på första försöket helt utan beta, du har inte sett någon klättra det och inte fått höra hur. Används mest i ledklättring.",
+      "example": "En onsight är svårare än en flash, ingen beta tillåten."
+    },
+    "redpoint": {
+      "term": "Rödpunkt",
+      "definition": "Att klara en led eller ett problem efter att ha övat på det under tidigare försök. De flesta svåra bestigningar är rödpunkter. Kallas också redpoint.",
+      "example": "Jag rödpunktade den efter tjugo försök."
+    },
+    "beta": {
+      "term": "Beta",
+      "definition": "Information om hur man klättrar ett problem: sekvensen, vilka grepp man ska använda och hur.",
+      "example": "Kan du ge mig betan för kruxet?"
+    },
+    "beta-spray": {
+      "term": "Betaspray",
+      "definition": "Att ge beta som ingen har bett om. Fråga först, vissa klättrare vill lösa det själva.",
+      "example": "Ingen betaspray, tack. Jag vill lösa den själv."
+    },
+    "spray": {
+      "term": "Spray",
+      "definition": "Att skryta eller prata mycket om sin egen klättring. Verbet är spraya.",
+      "example": "Han sprayar alltid om allt han har skickat."
+    },
+    "project": {
+      "term": "Projekt",
+      "definition": "Ett problem som du jobbar på under flera pass innan du klarar det. Verbet är projekta.",
+      "example": "Den där 7B:n har varit mitt projekt i tre månader."
+    },
+    "crux": {
+      "term": "Krux",
+      "definition": "Det svåraste draget eller partiet på ett problem eller en led. Skrivs ibland crux som på engelska.",
+      "example": "Kruxet är det stora draget till slopern."
+    },
+    "top-out": {
+      "term": "Toppa ut",
+      "definition": "Att klättra hela vägen upp på toppen av ett block i stället för att bara nudda eller matcha det sista greppet. Kallas också top out.",
+      "example": "Kom ihåg att toppa ut, den är inte klar förrän du står på toppen."
+    },
+    "highball": {
+      "term": "Highball",
+      "definition": "Ett högt boulderproblem där ett fall från toppen är allvarligt, så du behöver flera pads och spottare.",
+      "example": "Den highballen kräver minst fyra pads."
+    },
+    "lowball": {
+      "term": "Lowball",
+      "definition": "Ett problem väldigt nära marken, ofta en sittstart under ett lågt tak.",
+      "example": "Det är en lowball, rumpan skrapar nästan i padden."
+    },
+    "traverse": {
+      "term": "Travers",
+      "definition": "Att klättra i sidled längs väggen i stället för uppåt. Bra för uppvärmning och uthållighet. Verbet är traversera.",
+      "example": "Traversera hela väggen för att värma upp."
+    },
+    "eliminate": {
+      "term": "Eliminate",
+      "definition": "Ett problem med regler som utesluter vissa grepp, till exempel ingen kant eller bara markerade grepp.",
+      "example": "Det är en eliminate, ingen kant och inga vänstra fotgrepp."
+    },
+    "link-up": {
+      "term": "Link-up",
+      "definition": "Att kombinera delar av två eller flera problem till ett längre problem.",
+      "example": "Testa link-upen: starta på det blå, avsluta på det röda."
+    },
+    "route-setter": {
+      "term": "Routesetter",
+      "definition": "Personen som designar och skruvar problemen i en hall. Kallas också skruvare eller ledbyggare.",
+      "example": "Routesettarna har gjort några riktigt kreativa drag."
+    },
+    "reset": {
+      "term": "Omskruvning",
+      "definition": "När hallen plockar ner allt på en vägg och skruvar nya problem på den.",
+      "example": "Sektion B skruvas om på måndag."
+    },
+    "session": {
+      "term": "Session",
+      "definition": "Ett klätterpass eller ett träningsblock, eller som verb (sessiona) att jobba på ett problem tillsammans med andra.",
+      "example": "Bra session i dag, vi jobbade alla med våra projekt."
+    },
+    "send-train": {
+      "term": "Send train",
+      "definition": "När flera klättrare skickar samma problem efter varandra och var och en inspirerar nästa.",
+      "example": "Vi fick igång ett send train, alla toppade den."
+    },
+    "burn": {
+      "term": "Försök",
+      "definition": "Ett försök på ett problem eller en led. Engelskans ”burn” eller ”go” hörs också.",
+      "example": "Ett försök till, sen är jag klar."
+    },
+    "rest": {
+      "term": "Vila",
+      "definition": "Ett ställe på ett problem där du kan avlasta armarna och återhämta dig, eller tiden du tar mellan försöken.",
+      "example": "Vila tre minuter mellan försöken på ditt projekt."
+    },
+    "pump": {
+      "term": "Pump",
+      "definition": "När underarmarna svullnar, blir hårda och tappar greppet eftersom blodet inte cirkulerar tillräckligt snabbt vid lång ansträngning. Vanligt på långa problem och leder. Man blir pumpad.",
+      "example": "Jag var så pumpad att jag inte kunde hålla juggarna."
+    },
+    "power-endurance": {
+      "term": "Styrkeuthållighet",
+      "definition": "Förmågan att göra många svåra drag i rad utan att bli pumpad. Avgörande på långa problem och leder. Kallas också power endurance.",
+      "example": "Långa problem i grottan bygger styrkeuthållighet."
+    },
+    "dab": {
+      "term": "Dab",
+      "definition": "Att av misstag nudda marken, en pad eller en spottare under ett försök. Strikt taget räknas försöket inte då. Verbet är dabba.",
+      "example": "Den räknas inte, du dabbade padden."
+    },
+    "downclimb": {
+      "term": "Klättra ner",
+      "definition": "Att klättra ner igen i stället för att hoppa, vilket är snällare mot knän och fotleder.",
+      "example": "Klättra ner från de höga problemen i stället för att hoppa."
+    },
+    "warm-up": {
+      "term": "Uppvärmning",
+      "definition": "Lätt klättring och rörelse innan du försöker något svårt, för att förebygga skador, särskilt i fingrarna.",
+      "example": "Hoppa aldrig över uppvärmningen, dina fingrar kommer att tacka dig."
+    },
+    "burly": {
+      "term": "Fysisk",
+      "definition": "Beskriver ett problem som kräver rå styrka, ofta brant med stora drag. Kallas också burly.",
+      "example": "Den är riktigt fysisk, ren power."
+    },
+    "techy": {
+      "term": "Teknisk",
+      "definition": "Beskriver ett problem som kräver exakt teknik och balans snarare än styrka.",
+      "example": "Plattorna här är supertekniska."
+    },
+    "reachy": {
+      "term": "Reachy",
+      "definition": "Beskriver drag som ligger långt ifrån varandra och gynnar långa klättrare eller lång räckvidd. Man säger också att den är lång.",
+      "example": "Den är reachy, jag måste hoppa till den."
+    },
+    "morpho": {
+      "term": "Morpho",
+      "definition": "Kort för morfologisk: ett problem som är mycket lättare eller svårare beroende på hur lång du är eller hur du är byggd.",
+      "example": "Den är rätt morpho, svår om du är kort."
+    },
+    "conditions": {
+      "term": "Förhållanden",
+      "definition": "Väder, temperatur och luftfuktighet som påverkar friktionen. Kallt och torrt är oftast bäst. Klättrare säger ofta conds.",
+      "example": "Vi väntar på bättre förhållanden, det är för fuktigt."
+    },
+    "skin": {
+      "term": "Hud",
+      "definition": "Hur huden på fingertopparna mår. Bra hud ger bättre friktion, och sliten eller sprucken hud kan avsluta ett pass.",
+      "example": "Jag måste sluta, min hud är slut."
+    },
+    "flapper": {
+      "term": "Flapper",
+      "definition": "En lös hudflik på ett finger eller i handflatan, oftast från ett vasst eller strävt grepp.",
+      "example": "Jag fick en flapper på den crimpen."
+    },
+    "zone": {
+      "term": "Zon",
+      "definition": "Ett markerat grepp halvvägs upp på ett tävlingsproblem. Når du det får du poäng även om du inte toppar.",
+      "example": "Jag tog zonen på tre av de fyra problemen."
+    },
+    "first-ascent": {
+      "term": "Förstabestigning",
+      "definition": "Första gången någon klättrar ett problem eller en led, förkortat FA. Den som gör förstabestigningen brukar namnge och gradera det.",
+      "example": "Vem gjorde förstabestigningen av den linjen?"
+    },
+    "repeat": {
+      "term": "Repeat",
+      "definition": "Att klättra ett problem som någon redan har klättrat, särskilt kort efter förstabestigningen. Kallas också upprepning.",
+      "example": "Den har bara fått två repeats sedan förstabestigningen."
+    },
+    "topo": {
+      "term": "Topo",
+      "definition": "En teckning eller ett foto i en klätterförare som visar var problemen och lederna går, med namn och grader.",
+      "example": "Kolla topon, problemet startar till vänster."
+    },
+    "tick-list": {
+      "term": "Ticklista",
+      "definition": "En lista över problem eller leder som du vill klättra eller har klättrat. Att ticka ett problem betyder att logga att du har klarat det.",
+      "example": "Tre problem till på min ticklista den här månaden."
+    },
+    "allez": {
+      "term": "Allez!",
+      "definition": "Franska för ”kör!”, som klättrare över hela världen ropar för att heja fram någon genom ett svårt drag.",
+      "example": "Allez, allez, du fixar det!"
+    },
+    "psyched": {
+      "term": "Peppad",
+      "definition": "Taggad och motiverad att klättra. Man säger också psyched eller stoked.",
+      "example": "Jag är så peppad på de nya problemen."
+    },
+    "gumby": {
+      "term": "Gumby",
+      "definition": "Vänlig slang för en nybörjare som inte har koll på allt än. Alla har varit gumbys någon gång.",
+      "example": "Jag var en sån gumby mitt första år."
+    }
+  }
+}

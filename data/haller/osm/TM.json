@@ -1,0 +1,26 @@
+{
+ "country": "TM",
+ "fetched": "2026-12-21T19:22:42.364Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n5456098739",
+   "osm": "node/5456098739",
+   "name": "Agama Mountaineering Club",
+   "country": "TM",
+   "city": "Ashgabat",
+   "lat": 37.941342,
+   "lng": 58.395216,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://alpagama.org/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

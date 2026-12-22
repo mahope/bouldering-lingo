@@ -1,0 +1,2634 @@
+{
+ "country": "ZA",
+ "fetched": "2026-12-21T18:25:54.821Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 146,
+ "gyms": [
+  {
+   "id": "osm-n10687990097",
+   "osm": "node/10687990097",
+   "name": "Bouldering Wall",
+   "country": "ZA",
+   "city": "Pinetown",
+   "lat": -29.791099,
+   "lng": 30.852593,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10845681958",
+   "osm": "node/10845681958",
+   "name": null,
+   "country": "ZA",
+   "city": "Pretoria",
+   "lat": -25.73835,
+   "lng": 28.253519,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1601477712",
+   "osm": "node/1601477712",
+   "name": "Sassies Bouldering",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.057754,
+   "lng": 19.024673,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700963032",
+   "osm": "node/1700963032",
+   "name": "Creche",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.675109,
+   "lng": 30.36884,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700963868",
+   "osm": "node/1700963868",
+   "name": "Tranquilitas Crag",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.674845,
+   "lng": 30.366665,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700964644",
+   "osm": "node/1700964644",
+   "name": "Baboon Butress",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.672864,
+   "lng": 30.364901,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700965089",
+   "osm": "node/1700965089",
+   "name": "God No! Wall",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.671702,
+   "lng": 30.365208,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700969482",
+   "osm": "node/1700969482",
+   "name": "Disciple Wall",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.670901,
+   "lng": 30.365604,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700969492",
+   "osm": "node/1700969492",
+   "name": "Hallucinogen Wall",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.669459,
+   "lng": 30.36586,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700969496",
+   "osm": "node/1700969496",
+   "name": "Left Wing",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.665405,
+   "lng": 30.363979,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700969500",
+   "osm": "node/1700969500",
+   "name": "Superbowl",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.666884,
+   "lng": 30.36444,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700969508",
+   "osm": "node/1700969508",
+   "name": "Right Wing",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.66356,
+   "lng": 30.363833,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700969515",
+   "osm": "node/1700969515",
+   "name": "Theatre",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.664401,
+   "lng": 30.363875,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700969520",
+   "osm": "node/1700969520",
+   "name": "Stone Philosopher Area",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.662504,
+   "lng": 30.364012,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700970636",
+   "osm": "node/1700970636",
+   "name": "Reunion Wall",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.667965,
+   "lng": 30.365324,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700970639",
+   "osm": "node/1700970639",
+   "name": "Breakfast Crag",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.668444,
+   "lng": 30.365981,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700972134",
+   "osm": "node/1700972134",
+   "name": "Acid House",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.653444,
+   "lng": 30.352192,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700972137",
+   "osm": "node/1700972137",
+   "name": "School Crag",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.653249,
+   "lng": 30.347325,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700972139",
+   "osm": "node/1700972139",
+   "name": "Far Side Crag",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.653461,
+   "lng": 30.352992,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700972148",
+   "osm": "node/1700972148",
+   "name": "Foundry",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.652917,
+   "lng": 30.350838,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700979215",
+   "osm": "node/1700979215",
+   "name": "Pasture",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.649234,
+   "lng": 30.344302,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700979315",
+   "osm": "node/1700979315",
+   "name": "Restaurant Crag",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.652799,
+   "lng": 30.347006,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1700981370",
+   "osm": "node/1700981370",
+   "name": "The Gym",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.654333,
+   "lng": 30.348079,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701022727",
+   "osm": "node/1701022727",
+   "name": "He-Man Area",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.652859,
+   "lng": 30.348817,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027113",
+   "osm": "node/1701027113",
+   "name": "Gaper Butress",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.651837,
+   "lng": 30.347977,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027122",
+   "osm": "node/1701027122",
+   "name": "Monsoon Wall",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.649129,
+   "lng": 30.349074,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027127",
+   "osm": "node/1701027127",
+   "name": "Easter Face",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.651203,
+   "lng": 30.348514,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027130",
+   "osm": "node/1701027130",
+   "name": "Flying is Fun",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.64761,
+   "lng": 30.346009,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027154",
+   "osm": "node/1701027154",
+   "name": "Other Side",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.647121,
+   "lng": 30.34685,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027155",
+   "osm": "node/1701027155",
+   "name": "Coven",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.64702,
+   "lng": 30.345053,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027156",
+   "osm": "node/1701027156",
+   "name": "Ivory Towers",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.646014,
+   "lng": 30.345289,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027160",
+   "osm": "node/1701027160",
+   "name": "Gaper Face",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.65145,
+   "lng": 30.348181,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701027166",
+   "osm": "node/1701027166",
+   "name": "Never Never Land",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.645467,
+   "lng": 30.348501,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701033558",
+   "osm": "node/1701033558",
+   "name": "Beach",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.645984,
+   "lng": 30.349216,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701033562",
+   "osm": "node/1701033562",
+   "name": "The Boulevard",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.646541,
+   "lng": 30.350053,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1701033566",
+   "osm": "node/1701033566",
+   "name": "The Gully",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.64632,
+   "lng": 30.349403,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1702181773",
+   "osm": "node/1702181773",
+   "name": "Bonar 20",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.653132,
+   "lng": 30.346695,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1702182381",
+   "osm": "node/1702182381",
+   "name": "Abattoir 22",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.649682,
+   "lng": 30.343755,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1746888019",
+   "osm": "node/1746888019",
+   "name": "Scoop",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.783411,
+   "lng": 20.099197,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1746888020",
+   "osm": "node/1746888020",
+   "name": "Cauldron",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.780208,
+   "lng": 20.103556,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1746888026",
+   "osm": "node/1746888026",
+   "name": "Heaven",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.813919,
+   "lng": 20.114594,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1936277071",
+   "osm": "node/1936277071",
+   "name": "The Steeple",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.797929,
+   "lng": 20.101379,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1936277076",
+   "osm": "node/1936277076",
+   "name": "The Alley",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.793365,
+   "lng": 20.101419,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1936277077",
+   "osm": "node/1936277077",
+   "name": "Shooting Gallery",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.80643,
+   "lng": 20.106529,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1936277078",
+   "osm": "node/1936277078",
+   "name": "Rose Bowl",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.812475,
+   "lng": 20.105141,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1936277079",
+   "osm": "node/1936277079",
+   "name": "Joe's Garage",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.811806,
+   "lng": 20.107941,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1936277080",
+   "osm": "node/1936277080",
+   "name": "Vision",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.813339,
+   "lng": 20.111374,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1947429992",
+   "osm": "node/1947429992",
+   "name": "Lineup",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.811927,
+   "lng": 20.106413,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1960528622",
+   "osm": "node/1960528622",
+   "name": "Oorlogs Kloof",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.717845,
+   "lng": 19.983919,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1969847841",
+   "osm": "node/1969847841",
+   "name": "Lost World Crag",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.821832,
+   "lng": 20.149092,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2248778988",
+   "osm": "node/2248778988",
+   "name": "CityROCK",
+   "country": "ZA",
+   "city": "Milnerton",
+   "lat": -33.898851,
+   "lng": 18.481524,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://cityrock.co.za/capetown/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2794123827",
+   "osm": "node/2794123827",
+   "name": "Supertubes Crag",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.77455,
+   "lng": 20.118194,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2837675278",
+   "osm": "node/2837675278",
+   "name": "Last Crag of the Century",
+   "country": "ZA",
+   "city": "Waterval Boven",
+   "lat": -25.634621,
+   "lng": 30.346704,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n298125179",
+   "osm": "node/298125179",
+   "name": "CityROCK",
+   "country": "ZA",
+   "city": "Randburg",
+   "lat": -26.106451,
+   "lng": 27.975854,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://cityrock.co.za/johannesburg/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3523973545",
+   "osm": "node/3523973545",
+   "name": "FTL Boulder",
+   "country": "ZA",
+   "city": "Kleinmond",
+   "lat": -34.333729,
+   "lng": 18.998235,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3523980104",
+   "osm": "node/3523980104",
+   "name": "Kleinmond Crag",
+   "country": "ZA",
+   "city": "Kleinmond",
+   "lat": -34.332852,
+   "lng": 18.996879,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3523980105",
+   "osm": "node/3523980105",
+   "name": "Talon Boulder",
+   "country": "ZA",
+   "city": "Kleinmond",
+   "lat": -34.333237,
+   "lng": 18.997531,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3523980106",
+   "osm": "node/3523980106",
+   "name": "Bastion Boulder",
+   "country": "ZA",
+   "city": "Kleinmond",
+   "lat": -34.332894,
+   "lng": 18.99789,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3523980107",
+   "osm": "node/3523980107",
+   "name": "Pienk Boulder",
+   "country": "ZA",
+   "city": "Kleinmond",
+   "lat": -34.333476,
+   "lng": 18.998312,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3772815977",
+   "osm": "node/3772815977",
+   "name": "Waterworld Crag",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.776231,
+   "lng": 20.11617,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3772815978",
+   "osm": "node/3772815978",
+   "name": "Palace Crag",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.772981,
+   "lng": 20.120866,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3772815979",
+   "osm": "node/3772815979",
+   "name": "Uriah Crag",
+   "country": "ZA",
+   "city": "Montagu",
+   "lat": -33.771505,
+   "lng": 20.116245,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3797239955",
+   "osm": "node/3797239955",
+   "name": "Windmill Hole",
+   "country": "ZA",
+   "city": "KuGompo City",
+   "lat": -32.953194,
+   "lng": 27.897342,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3912943214",
+   "osm": "node/3912943214",
+   "name": "Best Western Boulder",
+   "country": "ZA",
+   "city": null,
+   "lat": -34.122604,
+   "lng": 18.43999,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3943991283",
+   "osm": "node/3943991283",
+   "name": "Mayhem",
+   "country": "ZA",
+   "city": null,
+   "lat": -25.682501,
+   "lng": 30.369898,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586859191",
+   "osm": "node/4586859191",
+   "name": "Grips | Baviaanskloof",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.724868,
+   "lng": 24.618924,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586859192",
+   "osm": "node/4586859192",
+   "name": "Kudu Kaya | Baviaanskloof",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.652602,
+   "lng": 24.582704,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586859193",
+   "osm": "node/4586859193",
+   "name": "Howieson's Poort | Grahamstown",
+   "country": "ZA",
+   "city": "Makhanda",
+   "lat": -33.370012,
+   "lng": 26.476392,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586859194",
+   "osm": "node/4586859194",
+   "name": "Kouga Wildernis | Joubertina",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.727288,
+   "lng": 23.850904,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586859196",
+   "osm": "node/4586859196",
+   "name": "Lalapanzi",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.646176,
+   "lng": 28.254151,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586859197",
+   "osm": "node/4586859197",
+   "name": "Compassberg",
+   "country": "ZA",
+   "city": null,
+   "lat": -31.75804,
+   "lng": 24.538748,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883390",
+   "osm": "node/4586883390",
+   "name": "Van Stadens Gorge | Port Elizabeth",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.889387,
+   "lng": 25.212764,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883391",
+   "osm": "node/4586883391",
+   "name": "Towerkop",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.421184,
+   "lng": 21.204726,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883392",
+   "osm": "node/4586883392",
+   "name": "Fort Fordyce",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.687213,
+   "lng": 26.492871,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883393",
+   "osm": "node/4586883393",
+   "name": "Pompie's Pillar | East London",
+   "country": "ZA",
+   "city": "KuGompo City",
+   "lat": -33.031568,
+   "lng": 27.855285,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883394",
+   "osm": "node/4586883394",
+   "name": "Grots | Bouldering | Grahamstown",
+   "country": "ZA",
+   "city": "Makhanda",
+   "lat": -33.351805,
+   "lng": 26.498936,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883395",
+   "osm": "node/4586883395",
+   "name": "Newekloof | Baviaanskloof",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.509613,
+   "lng": 23.63939,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883396",
+   "osm": "node/4586883396",
+   "name": "Balk River Dam",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.80049,
+   "lng": 25.17634,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883397",
+   "osm": "node/4586883397",
+   "name": "Langklip - Jourbertina",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.815262,
+   "lng": 23.92194,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883691",
+   "osm": "node/4586883691",
+   "name": "Thornkloof | Grahamstown",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.248556,
+   "lng": 26.316387,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883692",
+   "osm": "node/4586883692",
+   "name": "Sapkamma Poort",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.352096,
+   "lng": 25.053314,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883694",
+   "osm": "node/4586883694",
+   "name": "Garage Wall | Indoor Bouldering | Port Elizabeth",
+   "country": "ZA",
+   "city": "Gqeberha",
+   "lat": -33.95276,
+   "lng": 25.577162,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586883695",
+   "osm": "node/4586883695",
+   "name": "Grootbos Riviers Kloof | Kleinbos Riviers Kloof",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.528018,
+   "lng": 24.762095,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892490",
+   "osm": "node/4586892490",
+   "name": "Momentum Gorge",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.414853,
+   "lng": 24.757072,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892491",
+   "osm": "node/4586892491",
+   "name": "Hogsback",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.616134,
+   "lng": 26.991098,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892492",
+   "osm": "node/4586892492",
+   "name": "Pinnacle Gorge",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.437478,
+   "lng": 24.800385,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892493",
+   "osm": "node/4586892493",
+   "name": "Buffalo River | KuGompo City",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.002582,
+   "lng": 27.744708,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892494",
+   "osm": "node/4586892494",
+   "name": "Happy Valley | Bouldering",
+   "country": "ZA",
+   "city": "Gqeberha",
+   "lat": -33.978403,
+   "lng": 25.652624,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892496",
+   "osm": "node/4586892496",
+   "name": "Hole in the Wall | Wild Coast",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.041113,
+   "lng": 29.109241,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892497",
+   "osm": "node/4586892497",
+   "name": "Kirkwood",
+   "country": "ZA",
+   "city": "Nqweba",
+   "lat": -33.379118,
+   "lng": 25.459373,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892498",
+   "osm": "node/4586892498",
+   "name": "Bellow Falls| East London",
+   "country": "ZA",
+   "city": "KuGompo City",
+   "lat": -32.938323,
+   "lng": 27.873647,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892499",
+   "osm": "node/4586892499",
+   "name": "Waterkloof | Baviaanskloof | Rock Climbing",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.519092,
+   "lng": 23.912239,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892500",
+   "osm": "node/4586892500",
+   "name": "Horseshoe Bend | Port Elizabeth",
+   "country": "ZA",
+   "city": "Bethelsdorp",
+   "lat": -33.873833,
+   "lng": 25.451762,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892501",
+   "osm": "node/4586892501",
+   "name": "Eagle Gorge",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.414957,
+   "lng": 24.758431,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892502",
+   "osm": "node/4586892502",
+   "name": "Tafelberg | Middelberg",
+   "country": "ZA",
+   "city": null,
+   "lat": -31.647531,
+   "lng": 25.168031,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586892503",
+   "osm": "node/4586892503",
+   "name": "The Shire | Tarkastad",
+   "country": "ZA",
+   "city": null,
+   "lat": -31.757663,
+   "lng": 26.023073,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893790",
+   "osm": "node/4586893790",
+   "name": "Nagas Kloof",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.417902,
+   "lng": 24.819337,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893791",
+   "osm": "node/4586893791",
+   "name": "Oudtshoorn",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.37098,
+   "lng": 22.176592,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893792",
+   "osm": "node/4586893792",
+   "name": "De Bos | Elands River",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.746046,
+   "lng": 25.16451,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893793",
+   "osm": "node/4586893793",
+   "name": null,
+   "country": "ZA",
+   "city": null,
+   "lat": -34.210763,
+   "lng": 24.830984,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893794",
+   "osm": "node/4586893794",
+   "name": "Storms River Mouth",
+   "country": "ZA",
+   "city": null,
+   "lat": -34.020216,
+   "lng": 23.86714,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893795",
+   "osm": "node/4586893795",
+   "name": "Hope Crag | Port Elizabeth",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.866243,
+   "lng": 25.388508,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893796",
+   "osm": "node/4586893796",
+   "name": "Swartberg Pass",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.299699,
+   "lng": 22.051458,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586893797",
+   "osm": "node/4586893797",
+   "name": "Sleepy Hollow",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.964583,
+   "lng": 25.286966,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586897890",
+   "osm": "node/4586897890",
+   "name": "Elandsbos Rivier",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.976971,
+   "lng": 23.768509,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586897989",
+   "osm": "node/4586897989",
+   "name": "Windmill Hole | East London",
+   "country": "ZA",
+   "city": "KuGompo City",
+   "lat": -32.952929,
+   "lng": 27.897171,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898089",
+   "osm": "node/4586898089",
+   "name": "Morgan Bay",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.71504,
+   "lng": 28.329646,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898189",
+   "osm": "node/4586898189",
+   "name": "Alicedale | Bouldering",
+   "country": "ZA",
+   "city": "Alicedale",
+   "lat": -33.316746,
+   "lng": 26.08789,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898190",
+   "osm": "node/4586898190",
+   "name": "Titsikamma Adventure Falls",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.982934,
+   "lng": 24.022329,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898191",
+   "osm": "node/4586898191",
+   "name": "Piesang Valley | Plettenberg Bay",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.938693,
+   "lng": 23.557284,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898192",
+   "osm": "node/4586898192",
+   "name": "Rhodes University | Indoor climbing wall | Grahamstown",
+   "country": "ZA",
+   "city": "Makhanda",
+   "lat": -33.312863,
+   "lng": 26.512589,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898289",
+   "osm": "node/4586898289",
+   "name": "NSA | East London",
+   "country": "ZA",
+   "city": "KuGompo City",
+   "lat": -32.95682,
+   "lng": 27.871929,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898290",
+   "osm": "node/4586898290",
+   "name": "Nguniland |Kareedow",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.934813,
+   "lng": 24.263541,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898389",
+   "osm": "node/4586898389",
+   "name": "Abbot’s Buttress | East London",
+   "country": "ZA",
+   "city": "KuGompo City",
+   "lat": -32.964554,
+   "lng": 27.912981,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898489",
+   "osm": "node/4586898489",
+   "name": "Beacon Bay Cave Trail",
+   "country": "ZA",
+   "city": "KuGompo City",
+   "lat": -32.976123,
+   "lng": 27.933491,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898689",
+   "osm": "node/4586898689",
+   "name": "Inkwenkwezi | East London",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.871508,
+   "lng": 28.032508,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898690",
+   "osm": "node/4586898690",
+   "name": "Yellowsands | East London",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.90671,
+   "lng": 28.069122,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898691",
+   "osm": "node/4586898691",
+   "name": "Masekane | Sunridge",
+   "country": "ZA",
+   "city": "Gqeberha",
+   "lat": -33.956721,
+   "lng": 25.53361,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898692",
+   "osm": "node/4586898692",
+   "name": "Cockscoomb",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.437611,
+   "lng": 24.795925,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898693",
+   "osm": "node/4586898693",
+   "name": "Groot Rivier | Plettenberg Bay",
+   "country": "ZA",
+   "city": null,
+   "lat": -33.938691,
+   "lng": 23.557288,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4586898694",
+   "osm": "node/4586898694",
+   "name": "Madelaine | Tarkastad",
+   "country": "ZA",
+   "city": null,
+   "lat": -31.785839,
+   "lng": 26.321362,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5316157423",
+   "osm": "node/5316157423",
+   "name": "cooling looking Climbing location",
+   "country": "ZA",
+   "city": "Dysselsdorp",
+   "lat": -33.526332,
+   "lng": 22.454835,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5325139914",
+   "osm": "node/5325139914",
+   "name": "Orange River Abseiling",
+   "country": "ZA",
+   "city": null,
+   "lat": -28.703537,
+   "lng": 17.542983,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5709045025",
+   "osm": "node/5709045025",
+   "name": "Derailed",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.083131,
+   "lng": 19.055023,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5731766589",
+   "osm": "node/5731766589",
+   "name": "Maniac",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.120445,
+   "lng": 19.071111,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5760275095",
+   "osm": "node/5760275095",
+   "name": "Paddington Bear",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.100857,
+   "lng": 19.064366,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5760275930",
+   "osm": "node/5760275930",
+   "name": "South African Railways",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.101039,
+   "lng": 19.064503,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5760275931",
+   "osm": "node/5760275931",
+   "name": "Finnish Line",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.100648,
+   "lng": 19.063916,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5760276172",
+   "osm": "node/5760276172",
+   "name": "Distance",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.100936,
+   "lng": 19.064506,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6020342256",
+   "osm": "node/6020342256",
+   "name": null,
+   "country": "ZA",
+   "city": "Clarens",
+   "lat": -28.512625,
+   "lng": 28.42648,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6579974268",
+   "osm": "node/6579974268",
+   "name": "Bloc 11",
+   "country": "ZA",
+   "city": "Cape Town",
+   "lat": -33.91035,
+   "lng": 18.472623,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://bloc11.co.za/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6886196326",
+   "osm": "node/6886196326",
+   "name": "Chain Ladder Part Mt. Sentinel",
+   "country": "ZA",
+   "city": null,
+   "lat": -28.746837,
+   "lng": 28.880128,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6892100114",
+   "osm": "node/6892100114",
+   "name": "Chain Ladder at the Crack",
+   "country": "ZA",
+   "city": null,
+   "lat": -28.683656,
+   "lng": 28.92218,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7057005505",
+   "osm": "node/7057005505",
+   "name": null,
+   "country": "ZA",
+   "city": "Soweto",
+   "lat": -26.254528,
+   "lng": 27.926231,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://sowetotowers.co.za/climb/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-n7823289322",
+   "osm": "node/7823289322",
+   "name": "Danger Zone Bouldering",
+   "country": "ZA",
+   "city": null,
+   "lat": -32.079936,
+   "lng": 19.098732,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7951405627",
+   "osm": "node/7951405627",
+   "name": "The Climbing Barn",
+   "country": "ZA",
+   "city": "Pretoria",
+   "lat": -25.799799,
+   "lng": 28.410866,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8081998986",
+   "osm": "node/8081998986",
+   "name": "Sport Climbing",
+   "country": "ZA",
+   "city": null,
+   "lat": -29.860535,
+   "lng": 30.721335,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8081998987",
+   "osm": "node/8081998987",
+   "name": "Sport Climbing",
+   "country": "ZA",
+   "city": null,
+   "lat": -29.863119,
+   "lng": 30.723501,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8082040859",
+   "osm": "node/8082040859",
+   "name": "Sport Climbing",
+   "country": "ZA",
+   "city": null,
+   "lat": -29.864889,
+   "lng": 30.719021,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8082057669",
+   "osm": "node/8082057669",
+   "name": "Galaxy wall",
+   "country": "ZA",
+   "city": null,
+   "lat": -29.834566,
+   "lng": 30.722713,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8701356378",
+   "osm": "node/8701356378",
+   "name": "Valley Crag",
+   "country": "ZA",
+   "city": "Gqeberha",
+   "lat": -33.968305,
+   "lng": 25.620177,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://valleycrag.co.za/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9073904507",
+   "osm": "node/9073904507",
+   "name": null,
+   "country": "ZA",
+   "city": "Pretoria",
+   "lat": -25.753605,
+   "lng": 28.249811,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1010266422",
+   "osm": "way/1010266422",
+   "name": "Rock Room",
+   "country": "ZA",
+   "city": "Mbombela",
+   "lat": -25.408839,
+   "lng": 30.972462,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1219521046",
+   "osm": "way/1219521046",
+   "name": "SAC Climbing gym",
+   "country": "ZA",
+   "city": "Makhanda",
+   "lat": -33.305452,
+   "lng": 26.520298,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w244124456",
+   "osm": "way/244124456",
+   "name": "Boulder Hop",
+   "country": "ZA",
+   "city": null,
+   "lat": -28.742137,
+   "lng": 28.914354,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w487449969",
+   "osm": "way/487449969",
+   "name": null,
+   "country": "ZA",
+   "city": null,
+   "lat": -28.164759,
+   "lng": 29.178292,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

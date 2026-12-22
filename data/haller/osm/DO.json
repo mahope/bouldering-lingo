@@ -1,0 +1,46 @@
+{
+ "country": "DO",
+ "fetched": "2026-12-21T18:45:37.945Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n7132194584",
+   "osm": "node/7132194584",
+   "name": null,
+   "country": "DO",
+   "city": "Friusa",
+   "lat": 18.71125,
+   "lng": -68.442596,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1026797039",
+   "osm": "way/1026797039",
+   "name": "Body Shop Athletic Club PUCMM",
+   "country": "DO",
+   "city": "Santiago de los Caballeros",
+   "lat": 19.446897,
+   "lng": -70.681887,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

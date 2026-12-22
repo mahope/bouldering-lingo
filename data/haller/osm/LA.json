@@ -1,0 +1,134 @@
+{
+ "country": "LA",
+ "fetched": "2026-12-21T18:59:30.611Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 7,
+ "gyms": [
+  {
+   "id": "osm-n2264649951",
+   "osm": "node/2264649951",
+   "name": "Adam's Climbing School",
+   "country": "LA",
+   "city": "ວັງວຽງ",
+   "lat": 18.922575,
+   "lng": 102.446393,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.laos-climbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3891565251",
+   "osm": "node/3891565251",
+   "name": "Rocky Gym",
+   "country": "LA",
+   "city": "ວຽງຈັນ",
+   "lat": 17.966545,
+   "lng": 102.593631,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5209357568",
+   "osm": "node/5209357568",
+   "name": "Central Climbers School",
+   "country": "LA",
+   "city": "ວັງວຽງ",
+   "lat": 18.925345,
+   "lng": 102.448745,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5219052331",
+   "osm": "node/5219052331",
+   "name": "Pha Tam Kam",
+   "country": "LA",
+   "city": null,
+   "lat": 17.455424,
+   "lng": 104.913184,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6034504633",
+   "osm": "node/6034504633",
+   "name": null,
+   "country": "LA",
+   "city": "ວຽງຈັນ",
+   "lat": 17.941539,
+   "lng": 102.64768,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6904578386",
+   "osm": "node/6904578386",
+   "name": "Open All Hours",
+   "country": "LA",
+   "city": null,
+   "lat": 17.454794,
+   "lng": 104.917923,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7213347654",
+   "osm": "node/7213347654",
+   "name": "LAYBACK Bar Climbing GuestHousse",
+   "country": "LA",
+   "city": null,
+   "lat": 17.455819,
+   "lng": 104.915516,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

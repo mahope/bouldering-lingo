@@ -1,7 +1,7 @@
 // Shared page shell: <head> with meta/hreflang/OG/JSON-LD, header with navigation and language switch, footer.
-import { SITE_NAME, UMAMI, THEME_COLORS, LANG_META, DEFAULT_LANG, AUTHOR } from '../config.mjs';
+import { SITE_NAME, UMAMI, THEME_COLORS, LANG_META, LANGS, DEFAULT_LANG, AUTHOR } from '../config.mjs';
 import { UI, t } from './i18n.mjs';
-import { PAGES, pageUrl, abs, esc, asset, otherLang } from './site.mjs';
+import { PAGES, pageUrl, abs, esc, asset, otherLangs } from './site.mjs';
 
 const NAV = ['home', 'quiz', 'terms', 'gyms', 'grades', 'guide'];
 const FOOTER = ['home', 'quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'what', 'guide', 'about'];
@@ -17,15 +17,18 @@ const THEME_ICONS = '<svg class="icon-moon" viewBox="0 0 24 24" width="20" heigh
 
 /**
  * page: {
- *   id, lang, path (url path), alternates: { en, da } (url paths), title, description,
+ *   id, lang, path (url path), alternates: { <lang>: url path } for every language in LANGS, title, description,
  *   main (html), ogType, jsonLd (array of objects), scripts (array of url paths), styles (array of url paths),
  *   clientData (object embedded as JSON), noindex, active (nav id)
  * }
  */
+// JSON inside a <script> element: "<" could close the element (OSM names are user-edited), and U+2028/2029 are
+// line terminators in older JS parsers. Escaping keeps the JSON value identical.
+const scriptJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+
 export function renderPage(page) {
     const { lang } = page;
     const ui = UI[lang];
-    const other = otherLang(lang);
     const canonical = abs(page.path);
     const alt = page.alternates;
     const ogImage = abs(`/images/og-${lang}.png`);
@@ -33,18 +36,21 @@ export function renderPage(page) {
     const hreflang = page.noindex
         ? ''
         : [
-            `<link rel="alternate" hreflang="en" href="${abs(alt.en)}">`,
-            `<link rel="alternate" hreflang="da" href="${abs(alt.da)}">`,
+            ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(alt[l])}">`),
             `<link rel="alternate" hreflang="x-default" href="${abs(alt[DEFAULT_LANG])}">`
         ].join('\n    ');
+    const ogAlternates = otherLangs(lang).map((l) => `<meta property="og:locale:alternate" content="${LANG_META[l].ogLocale}">`).join('\n    ');
 
     const jsonLd = (page.jsonLd || []).length
-        ? `<script type="application/ld+json">${JSON.stringify(page.jsonLd.length === 1 ? { '@context': 'https://schema.org', ...page.jsonLd[0] } : { '@context': 'https://schema.org', '@graph': page.jsonLd })}</script>`
+        ? `<script type="application/ld+json">${scriptJson(page.jsonLd.length === 1 ? { '@context': 'https://schema.org', ...page.jsonLd[0] } : { '@context': 'https://schema.org', '@graph': page.jsonLd })}</script>`
         : '';
 
     const clientData = page.clientData
-        ? `<script type="application/json" id="page-data">${JSON.stringify(page.clientData).replace(/</g, '\\u003c')}</script>`
+        ? `<script type="application/json" id="page-data">${scriptJson(page.clientData)}</script>`
         : '';
+
+    // Strings for the language suggestion banner, each in its own language (small, one copy per page).
+    const langData = `<script type="application/json" id="lang-data">${scriptJson(Object.fromEntries(LANGS.map((l) => [l, UI[l].self])))}</script>`;
 
     const navItems = NAV.map((id) => {
         const current = page.active === id ? ' aria-current="page"' : '';
@@ -66,15 +72,14 @@ export function renderPage(page) {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${esc(page.title)}</title>
     <meta name="description" content="${esc(page.description)}">
-    ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-    ${hreflang}
+    ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}${hreflang && `\n    ${hreflang}`}
     <meta property="og:type" content="${page.ogType || 'website'}">
     <meta property="og:site_name" content="${SITE_NAME}">
     <meta property="og:title" content="${esc(page.ogTitle || page.title)}">
     <meta property="og:description" content="${esc(page.description)}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:locale" content="${LANG_META[lang].ogLocale}">
-    <meta property="og:locale:alternate" content="${LANG_META[other].ogLocale}">
+    ${ogAlternates}
     <meta property="og:image" content="${ogImage}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -86,10 +91,9 @@ export function renderPage(page) {
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <link rel="manifest" href="${lang === 'da' ? '/da/manifest.webmanifest' : '/manifest.webmanifest'}">
+    <link rel="manifest" href="${manifestUrl(lang)}">
     <script>${THEME_BOOT}</script>
-    ${styles}
-    ${jsonLd}
+    ${styles}${jsonLd && `\n    ${jsonLd}`}
     <script defer src="${asset('/page-extras.js')}"></script>
     <script defer src="${UMAMI.src}" data-website-id="${UMAMI.websiteId}" data-domains="${UMAMI.domains.join(',')}" data-before-send="umamiBeforeSend"></script>
 </head>
@@ -103,7 +107,7 @@ export function renderPage(page) {
             <ul class="nav-links" id="nav-links">${navItems}</ul>
         </nav>
         <div class="header-tools">
-            <a class="lang-switch" href="${alt[other]}" hreflang="${other}" lang="${other}" title="${esc(ui.langSwitchLabel)}">${esc(ui.langSwitch)}</a>
+            ${langMenu(lang, alt, 'header')}
             <button class="theme-toggle" type="button" aria-pressed="false" hidden>${THEME_ICONS}<span class="visually-hidden">${esc(ui.darkTheme)}</span></button>
         </div>
     </div>
@@ -114,15 +118,36 @@ ${page.main}
 <footer class="site-footer">
     <div class="footer-inner">
         <p class="footer-brand">${LOGO}<span><strong>${SITE_NAME}</strong><br>${esc(ui.tagline)}</span></p>
-        <nav aria-label="${esc(ui.footerNav)}"><ul class="footer-links">${footerItems}<li><a href="${alt[other]}" hreflang="${other}" lang="${other}">${esc(ui.langSwitch)}</a></li></ul></nav>
+        <nav aria-label="${esc(ui.footerNav)}"><ul class="footer-links">${footerItems}</ul></nav>
+        <nav class="footer-langs" aria-label="${esc(ui.langMenu)}"><ul>${langLinks(lang, alt)}</ul></nav>
         <p class="footer-credit">${esc(ui.madeBy)} <a href="${AUTHOR.url}">Mahope</a></p>
     </div>
 </footer>
+${langData}
 ${clientData}
 ${scripts}
 </body>
 </html>
 `;
+}
+
+export function manifestUrl(lang) {
+    return lang === DEFAULT_LANG ? '/manifest.webmanifest' : `${LANG_META[lang].prefix}/manifest.webmanifest`;
+}
+
+const GLOBE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></g></svg>';
+
+// Links to this page in every language. The current language is marked, the others carry hreflang + lang.
+function langLinks(lang, alt) {
+    return LANGS.map((l) => l === lang
+        ? `<li><a href="${alt[l]}" lang="${l}" aria-current="true">${esc(LANG_META[l].name)}</a></li>`
+        : `<li><a href="${alt[l]}" hreflang="${l}" lang="${l}">${esc(LANG_META[l].name)}</a></li>`).join('');
+}
+
+// Language picker: a <details> disclosure, so it works without JavaScript and without inline script or style.
+function langMenu(lang, alt) {
+    const ui = UI[lang];
+    return `<details class="lang-menu"><summary class="lang-switch">${GLOBE}<span aria-hidden="true">${LANG_META[lang].short}</span><span class="visually-hidden">${esc(ui.langMenu)}: ${esc(LANG_META[lang].name)}</span></summary><ul class="lang-menu-list">${langLinks(lang, alt)}</ul></details>`;
 }
 
 export { PAGES };

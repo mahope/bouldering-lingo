@@ -77,40 +77,56 @@
         });
     }
 
-    // ===== Language: remember an explicit choice, suggest the other language once =====
+    // ===== Language: remember an explicit choice, suggest a better language once =====
+    // Norwegian readers get Danish (closest of the site's languages). Pure function, tested in tests/page-extras.test.js.
+    var LANG_ALIASES = { nb: 'da', nn: 'da', no: 'da' };
+    window.BL.pickLanguage = function (preferences, pageLang, available) {
+        for (var i = 0; i < preferences.length; i++) {
+            var base = String(preferences[i] || '').toLowerCase().split('-')[0];
+            if (!base) continue;
+            base = LANG_ALIASES[base] || base;
+            if (base === pageLang) return null; // the visitor already reads a language they prefer
+            if (available.indexOf(base) > -1) return base;
+        }
+        return null;
+    };
+
     function initLanguage() {
         var lang = html.getAttribute('lang');
-        var switches = document.querySelectorAll('a[hreflang]');
-        Array.prototype.forEach.call(switches, function (a) {
-            if (a.getAttribute('hreflang') !== lang) {
-                a.addEventListener('click', function () { store(LANG_KEY, a.getAttribute('hreflang')); });
-            }
+        Array.prototype.forEach.call(document.querySelectorAll('a[hreflang]'), function (a) {
+            a.addEventListener('click', function () { store(LANG_KEY, a.getAttribute('hreflang')); });
         });
-        var page = window.BL.page;
-        var chosen = read(LANG_KEY);
-        var switchLink = document.querySelector('.lang-switch');
-        if (!page || !switchLink || chosen) return;
-        var preferred = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-        var wantsDanish = /^(da|nb|nn|no)\b/i.test(preferred);
-        var suggest = (lang === 'en' && wantsDanish) || (lang === 'da' && !wantsDanish && preferred !== '');
-        if (!suggest) {
+        if (read(LANG_KEY)) return;
+        var dataEl = document.getElementById('lang-data');
+        var strings;
+        try { strings = dataEl ? JSON.parse(dataEl.textContent) : null; } catch (e) { strings = null; }
+        if (!strings) return;
+        var links = {};
+        Array.prototype.forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'), function (l) {
+            var code = l.getAttribute('hreflang');
+            if (code !== 'x-default' && strings[code]) links[code] = new URL(l.getAttribute('href'), location.href).pathname;
+        });
+        var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        var target = window.BL.pickLanguage(prefs, lang, Object.keys(links));
+        if (!target) {
             store(LANG_KEY, lang);
             return;
         }
-        var s = page.strings;
+        var s = strings[target];
         var banner = document.createElement('div');
         banner.className = 'lang-banner';
         banner.setAttribute('role', 'region');
-        banner.setAttribute('aria-label', s.langBannerText);
-        banner.lang = switchLink.getAttribute('hreflang');
+        banner.setAttribute('aria-label', s.suggest);
+        banner.lang = target;
         banner.innerHTML = '<p></p><a class="btn btn-primary btn-small"></a><button type="button" class="btn btn-secondary btn-small"></button>';
-        banner.querySelector('p').textContent = s.langBannerText;
+        banner.querySelector('p').textContent = s.suggest;
         var go = banner.querySelector('a');
-        go.textContent = s.langBannerSwitch;
-        go.href = switchLink.getAttribute('href');
-        go.addEventListener('click', function () { store(LANG_KEY, banner.lang); });
+        go.textContent = s.switchTo;
+        go.href = links[target];
+        go.hreflang = target;
+        go.addEventListener('click', function () { store(LANG_KEY, target); });
         var no = banner.querySelector('button');
-        no.textContent = s.langBannerDismiss;
+        no.textContent = s.dismiss;
         no.addEventListener('click', function () {
             store(LANG_KEY, lang);
             banner.remove();

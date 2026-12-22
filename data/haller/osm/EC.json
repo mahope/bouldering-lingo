@@ -1,0 +1,259 @@
+{
+ "country": "EC",
+ "fetched": "2026-12-21T18:46:25.318Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 14,
+ "gyms": [
+  {
+   "id": "osm-n3404064767",
+   "osm": "node/3404064767",
+   "name": "Ctres",
+   "country": "EC",
+   "city": "Cuenca",
+   "lat": -2.900615,
+   "lng": -79.017036,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4149927161",
+   "osm": "node/4149927161",
+   "name": "MURO DE ESCALADA FDM",
+   "country": "EC",
+   "city": "Portoviejo",
+   "lat": -1.060568,
+   "lng": -80.472782,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5215347526",
+   "osm": "node/5215347526",
+   "name": "Diente del Inca",
+   "country": "EC",
+   "city": null,
+   "lat": -1.367072,
+   "lng": -79.010624,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5625572321",
+   "osm": "node/5625572321",
+   "name": "Rocódromo",
+   "country": "EC",
+   "city": "Guayaquil",
+   "lat": -2.1067,
+   "lng": -79.912298,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6817659861",
+   "osm": "node/6817659861",
+   "name": "Complejo Montañoso Tzirimatzi",
+   "country": "EC",
+   "city": null,
+   "lat": -0.925711,
+   "lng": -78.969431,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7184900073",
+   "osm": "node/7184900073",
+   "name": "Vértigo Escalada",
+   "country": "EC",
+   "city": "Cumbaya",
+   "lat": -0.205443,
+   "lng": -78.428232,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1306258697",
+   "osm": "way/1306258697",
+   "name": "Rocódromo La Rotonda",
+   "country": "EC",
+   "city": "Portoviejo",
+   "lat": -1.04796,
+   "lng": -80.46053,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1379211217",
+   "osm": "way/1379211217",
+   "name": "Pared de Escalado - Estadio Modelo",
+   "country": "EC",
+   "city": "Guayaquil",
+   "lat": -2.17995,
+   "lng": -79.893905,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1419276079",
+   "osm": "way/1419276079",
+   "name": null,
+   "country": "EC",
+   "city": "Latacunga",
+   "lat": -0.934946,
+   "lng": -78.605198,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1445989380",
+   "osm": "way/1445989380",
+   "name": "Huasteca Climbing Gym",
+   "country": "EC",
+   "city": "Quito",
+   "lat": -0.278085,
+   "lng": -78.465896,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1525218382",
+   "osm": "way/1525218382",
+   "name": null,
+   "country": "EC",
+   "city": "Guayaquil",
+   "lat": -2.138537,
+   "lng": -79.882201,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w426425681",
+   "osm": "way/426425681",
+   "name": "Complejo de Escalada",
+   "country": "EC",
+   "city": "Quito",
+   "lat": -0.214172,
+   "lng": -78.489023,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w562075638",
+   "osm": "way/562075638",
+   "name": "Monodedo",
+   "country": "EC",
+   "city": "Quito",
+   "lat": -0.209996,
+   "lng": -78.481978,
+   "type": "boulder",
+   "indoor": true,
+   "website": "http://monodedoecuador.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w567531016",
+   "osm": "way/567531016",
+   "name": "Centro de Escalada",
+   "country": "EC",
+   "city": "Ibarra",
+   "lat": 0.339488,
+   "lng": -78.124413,
+   "type": "both",
+   "indoor": true,
+   "website": "https://www.facebook.com/ESCALADA-DEPORTIVA-IMBABURA-212713005406596/timeline/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "country": "SA",
+ "fetched": "2026-12-21T19:16:03.904Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n4373827884",
+   "osm": "node/4373827884",
+   "name": "IRC Climbing wall",
+   "country": "SA",
+   "city": "ثول",
+   "lat": 22.317189,
+   "lng": 39.092076,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

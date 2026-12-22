@@ -1,0 +1,4133 @@
+{
+ "country": "CN",
+ "fetched": "2026-12-21T18:29:17.864Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 227,
+ "gyms": [
+  {
+   "id": "osm-n10022434993",
+   "osm": "node/10022434993",
+   "name": null,
+   "country": "CN",
+   "city": "龙泉驿区",
+   "lat": 30.585387,
+   "lng": 104.277691,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10732753571",
+   "osm": "node/10732753571",
+   "name": "干娘山攀岩场",
+   "country": "CN",
+   "city": "古零镇",
+   "lat": 23.656353,
+   "lng": 108.265828,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10732757749",
+   "osm": "node/10732757749",
+   "name": "三甲飞拉达攀岩",
+   "country": "CN",
+   "city": "古零镇",
+   "lat": 23.6614,
+   "lng": 108.266683,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10732774361",
+   "osm": "node/10732774361",
+   "name": "金刚山攀岩场",
+   "country": "CN",
+   "city": "古零镇",
+   "lat": 23.655905,
+   "lng": 108.270883,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11121831487",
+   "osm": "node/11121831487",
+   "name": "香港攀爬樂園 Hong Kong Climbing Park",
+   "country": "CN",
+   "city": "元朗 Yuen Long",
+   "lat": 22.451036,
+   "lng": 114.029299,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.hkclimbingpark.com/prices/#YL",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11175850875",
+   "osm": "node/11175850875",
+   "name": "天水岩D区",
+   "country": "CN",
+   "city": null,
+   "lat": 33.940965,
+   "lng": 109.128429,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11175850876",
+   "osm": "node/11175850876",
+   "name": "天水岩C区",
+   "country": "CN",
+   "city": null,
+   "lat": 33.939636,
+   "lng": 109.126087,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11175850877",
+   "osm": "node/11175850877",
+   "name": "天水岩A区",
+   "country": "CN",
+   "city": null,
+   "lat": 33.94191,
+   "lng": 109.122338,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11175850878",
+   "osm": "node/11175850878",
+   "name": "天水岩E区",
+   "country": "CN",
+   "city": null,
+   "lat": 33.938075,
+   "lng": 109.125953,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11175877738",
+   "osm": "node/11175877738",
+   "name": "九仙阁岩场",
+   "country": "CN",
+   "city": null,
+   "lat": 33.944761,
+   "lng": 109.120966,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11212274624",
+   "osm": "node/11212274624",
+   "name": "尖叫山龟山",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.739678,
+   "lng": 110.491831,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11212351048",
+   "osm": "node/11212351048",
+   "name": "三只小猪",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.754423,
+   "lng": 110.47597,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11453004465",
+   "osm": "node/11453004465",
+   "name": "龙村岩壁",
+   "country": "CN",
+   "city": "高田镇",
+   "lat": 24.738998,
+   "lng": 110.426236,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11453004466",
+   "osm": "node/11453004466",
+   "name": "金水岸岩壁",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.750278,
+   "lng": 110.463727,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11828113683",
+   "osm": "node/11828113683",
+   "name": "Decathlon",
+   "country": "CN",
+   "city": "西安",
+   "lat": 34.174071,
+   "lng": 108.898783,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.decathlon.com.cn/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11841864843",
+   "osm": "node/11841864843",
+   "name": "BLACKBOOM黑爆攀岩",
+   "country": "CN",
+   "city": "成都市",
+   "lat": 30.649181,
+   "lng": 104.09654,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12163720818",
+   "osm": "node/12163720818",
+   "name": "石门关",
+   "country": "CN",
+   "city": "漾濞县",
+   "lat": 25.649339,
+   "lng": 100.053184,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12164151872",
+   "osm": "node/12164151872",
+   "name": "富民谷",
+   "country": "CN",
+   "city": "富民县",
+   "lat": 25.193948,
+   "lng": 102.464851,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12164202975",
+   "osm": "node/12164202975",
+   "name": "奶爸墙",
+   "country": "CN",
+   "city": "西山区",
+   "lat": 25.090162,
+   "lng": 102.594175,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12164202976",
+   "osm": "node/12164202976",
+   "name": "孕期墙",
+   "country": "CN",
+   "city": "团结街道",
+   "lat": 25.090396,
+   "lng": 102.589476,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12164202977",
+   "osm": "node/12164202977",
+   "name": "甜蜜墙",
+   "country": "CN",
+   "city": "团结街道",
+   "lat": 25.090769,
+   "lng": 102.590472,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12164202978",
+   "osm": "node/12164202978",
+   "name": "墓地",
+   "country": "CN",
+   "city": "西山区",
+   "lat": 25.099415,
+   "lng": 102.604498,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12441680707",
+   "osm": "node/12441680707",
+   "name": null,
+   "country": "CN",
+   "city": "东升镇",
+   "lat": 39.993838,
+   "lng": 116.317613,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12513736287",
+   "osm": "node/12513736287",
+   "name": "Just Climb",
+   "country": "CN",
+   "city": "馬鞍山 Ma On Shan",
+   "lat": 22.427423,
+   "lng": 114.264814,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://justclimb.hk/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12727191869",
+   "osm": "node/12727191869",
+   "name": null,
+   "country": "CN",
+   "city": "孝丰镇",
+   "lat": 30.60549,
+   "lng": 119.570386,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12961598957",
+   "osm": "node/12961598957",
+   "name": "大松果攀岩馆",
+   "country": "CN",
+   "city": "锦江区",
+   "lat": 30.592282,
+   "lng": 104.085253,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12964721867",
+   "osm": "node/12964721867",
+   "name": "Climb On Gym攀岩馆",
+   "country": "CN",
+   "city": "来广营乡",
+   "lat": 40.015292,
+   "lng": 116.459806,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12979842810",
+   "osm": "node/12979842810",
+   "name": "奥攀攀岩(角门店)",
+   "country": "CN",
+   "city": "北京市",
+   "lat": 39.842492,
+   "lng": 116.380846,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13208353737",
+   "osm": "node/13208353737",
+   "name": "沐风山石攀岩基地",
+   "country": "CN",
+   "city": "鹤鸣镇",
+   "lat": 30.650873,
+   "lng": 103.382046,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14040771840",
+   "osm": "node/14040771840",
+   "name": "CLIFFS颗粒攀岩",
+   "country": "CN",
+   "city": "萧山区",
+   "lat": 30.180384,
+   "lng": 120.258393,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14055656902",
+   "osm": "node/14055656902",
+   "name": "那岩0871攀岩俱乐部",
+   "country": "CN",
+   "city": "盘龙区",
+   "lat": 25.13703,
+   "lng": 102.735329,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14069705245",
+   "osm": "node/14069705245",
+   "name": "Central Crag - Soho",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.278858,
+   "lng": 114.147869,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14069705246",
+   "osm": "node/14069705246",
+   "name": "Central Crag - Entrance Wall",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.279,
+   "lng": 114.148043,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14069705247",
+   "osm": "node/14069705247",
+   "name": "Central Crag - Lost Crag",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.279109,
+   "lng": 114.147373,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14219545129",
+   "osm": "node/14219545129",
+   "name": null,
+   "country": "CN",
+   "city": "万柏林区",
+   "lat": 37.834087,
+   "lng": 112.509887,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3415413572",
+   "osm": "node/3415413572",
+   "name": "NB峡谷",
+   "country": "CN",
+   "city": null,
+   "lat": 40.614109,
+   "lng": 116.762264,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3415415147",
+   "osm": "node/3415415147",
+   "name": "纪念碑谷",
+   "country": "CN",
+   "city": null,
+   "lat": 40.61596,
+   "lng": 116.769077,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3415415176",
+   "osm": "node/3415415176",
+   "name": "老岩场",
+   "country": "CN",
+   "city": null,
+   "lat": 40.620831,
+   "lng": 116.762498,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3478596798",
+   "osm": "node/3478596798",
+   "name": "Central Crag - Soho",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.278913,
+   "lng": 114.147832,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3653901000",
+   "osm": "node/3653901000",
+   "name": "长治市体育中心攀岩馆",
+   "country": "CN",
+   "city": "潞州区",
+   "lat": 36.219386,
+   "lng": 113.076066,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3773023281",
+   "osm": "node/3773023281",
+   "name": "瑞士奶酪",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.759247,
+   "lng": 110.473532,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3773023282",
+   "osm": "node/3773023282",
+   "name": "鸡鸡山",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.756623,
+   "lng": 110.477207,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4327690850",
+   "osm": "node/4327690850",
+   "name": null,
+   "country": "CN",
+   "city": "三官寺乡",
+   "lat": 29.399645,
+   "lng": 110.700245,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4327690856",
+   "osm": "node/4327690856",
+   "name": null,
+   "country": "CN",
+   "city": "三官寺乡",
+   "lat": 29.400028,
+   "lng": 110.700016,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4583627411",
+   "osm": "node/4583627411",
+   "name": "Attic V",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.249465,
+   "lng": 114.167718,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4583629247",
+   "osm": "node/4583629247",
+   "name": "GoNature Climbing Gym",
+   "country": "CN",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.308956,
+   "lng": 114.224694,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4595551418",
+   "osm": "node/4595551418",
+   "name": "上海体育场攀岩运动中心",
+   "country": "CN",
+   "city": "徐汇区",
+   "lat": 31.182942,
+   "lng": 121.436073,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4603359646",
+   "osm": "node/4603359646",
+   "name": "Pongo",
+   "country": "CN",
+   "city": "黄浦区",
+   "lat": 31.201846,
+   "lng": 121.483335,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4607327691",
+   "osm": "node/4607327691",
+   "name": null,
+   "country": "CN",
+   "city": "徐汇区",
+   "lat": 31.183756,
+   "lng": 121.459827,
+   "type": "boulder",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4825447984",
+   "osm": "node/4825447984",
+   "name": "Sea Gully",
+   "country": "CN",
+   "city": null,
+   "lat": 22.253904,
+   "lng": 114.295538,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4825447986",
+   "osm": "node/4825447986",
+   "name": "Technical Wall",
+   "country": "CN",
+   "city": null,
+   "lat": 22.254554,
+   "lng": 114.297299,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4874451886",
+   "osm": "node/4874451886",
+   "name": "蜘蛛侠攀岩馆",
+   "country": "CN",
+   "city": "颛桥镇",
+   "lat": 31.064239,
+   "lng": 121.397324,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4878216357",
+   "osm": "node/4878216357",
+   "name": null,
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.307431,
+   "lng": 114.175196,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915768599",
+   "osm": "node/4915768599",
+   "name": "风雨雪日坛公园攀岩墙",
+   "country": "CN",
+   "city": "朝阳区",
+   "lat": 39.914735,
+   "lng": 116.439419,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915804267",
+   "osm": "node/4915804267",
+   "name": "蜜蜂峡谷",
+   "country": "CN",
+   "city": "石城镇",
+   "lat": 40.568292,
+   "lng": 116.790512,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915804269",
+   "osm": "node/4915804269",
+   "name": "桃谷",
+   "country": "CN",
+   "city": "石城镇",
+   "lat": 40.581652,
+   "lng": 116.789824,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915804274",
+   "osm": "node/4915804274",
+   "name": "二道河",
+   "country": "CN",
+   "city": "石城镇",
+   "lat": 40.585352,
+   "lng": 116.791648,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915811082",
+   "osm": "node/4915811082",
+   "name": "半岛",
+   "country": "CN",
+   "city": "冯家峪镇",
+   "lat": 40.616925,
+   "lng": 116.800664,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915811085",
+   "osm": "node/4915811085",
+   "name": "Steve & John",
+   "country": "CN",
+   "city": "琉璃庙镇",
+   "lat": 40.622365,
+   "lng": 116.709201,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915811087",
+   "osm": "node/4915811087",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 40.62861,
+   "lng": 116.755037,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915812569",
+   "osm": "node/4915812569",
+   "name": "小柏树",
+   "country": "CN",
+   "city": null,
+   "lat": 40.637665,
+   "lng": 116.735465,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915819838",
+   "osm": "node/4915819838",
+   "name": "Good Morning",
+   "country": "CN",
+   "city": null,
+   "lat": 40.594798,
+   "lng": 116.800415,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915826309",
+   "osm": "node/4915826309",
+   "name": "纪念王茁",
+   "country": "CN",
+   "city": null,
+   "lat": 40.611786,
+   "lng": 116.76892,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915830101",
+   "osm": "node/4915830101",
+   "name": "天仙瀑",
+   "country": "CN",
+   "city": null,
+   "lat": 40.614717,
+   "lng": 116.733493,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915830859",
+   "osm": "node/4915830859",
+   "name": "龙潭湖公园攀岩场",
+   "country": "CN",
+   "city": "南磨房乡",
+   "lat": 39.878414,
+   "lng": 116.434105,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4915834033",
+   "osm": "node/4915834033",
+   "name": "首体首攀壁虎王攀岩俱乐部",
+   "country": "CN",
+   "city": "海淀区",
+   "lat": 39.93874,
+   "lng": 116.320511,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4922300044",
+   "osm": "node/4922300044",
+   "name": "仙居",
+   "country": "CN",
+   "city": "淡竹乡",
+   "lat": 28.704708,
+   "lng": 120.567349,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923200098",
+   "osm": "node/4923200098",
+   "name": "上老红岩",
+   "country": "CN",
+   "city": "富民县",
+   "lat": 25.191147,
+   "lng": 102.467296,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923200112",
+   "osm": "node/4923200112",
+   "name": "哭墙",
+   "country": "CN",
+   "city": "富民县",
+   "lat": 25.194313,
+   "lng": 102.464987,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923213784",
+   "osm": "node/4923213784",
+   "name": "下老红岩",
+   "country": "CN",
+   "city": "富民县",
+   "lat": 25.194546,
+   "lng": 102.466137,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923509913",
+   "osm": "node/4923509913",
+   "name": "日坛墙",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.868105,
+   "lng": 99.899756,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923511922",
+   "osm": "node/4923511922",
+   "name": "水岩",
+   "country": "CN",
+   "city": null,
+   "lat": 26.863195,
+   "lng": 99.892063,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923511934",
+   "osm": "node/4923511934",
+   "name": "骗子墙",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.869138,
+   "lng": 99.91616,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923511954",
+   "osm": "node/4923511954",
+   "name": "袜子墙",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.872447,
+   "lng": 99.91326,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923512013",
+   "osm": "node/4923512013",
+   "name": "朝阳坡",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.866133,
+   "lng": 99.917823,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923512186",
+   "osm": "node/4923512186",
+   "name": "院子墙",
+   "country": "CN",
+   "city": null,
+   "lat": 26.863979,
+   "lng": 99.893662,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923512190",
+   "osm": "node/4923512190",
+   "name": "Stephen Wall",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.870344,
+   "lng": 99.896891,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923512211",
+   "osm": "node/4923512211",
+   "name": "晨光墙",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.865971,
+   "lng": 99.902084,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923512338",
+   "osm": "node/4923512338",
+   "name": "大洞",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.861386,
+   "lng": 99.900367,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923512362",
+   "osm": "node/4923512362",
+   "name": "Cave Right Side",
+   "country": "CN",
+   "city": "石鼓镇",
+   "lat": 26.861041,
+   "lng": 99.898972,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923550137",
+   "osm": "node/4923550137",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.032407,
+   "lng": 99.676113,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923550143",
+   "osm": "node/4923550143",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.029922,
+   "lng": 99.686017,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923550159",
+   "osm": "node/4923550159",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.035561,
+   "lng": 99.696026,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923550160",
+   "osm": "node/4923550160",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.022678,
+   "lng": 99.673109,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923550182",
+   "osm": "node/4923550182",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.024189,
+   "lng": 99.698835,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923550193",
+   "osm": "node/4923550193",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.040721,
+   "lng": 99.690566,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4923571944",
+   "osm": "node/4923571944",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.025603,
+   "lng": 99.713579,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4930237711",
+   "osm": "node/4930237711",
+   "name": "Dyno Climbing",
+   "country": "CN",
+   "city": "鼓楼区",
+   "lat": 32.054468,
+   "lng": 118.760014,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5023761143",
+   "osm": "node/5023761143",
+   "name": "Verm City Climbing Club",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.292532,
+   "lng": 114.20711,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460722",
+   "osm": "node/5093460722",
+   "name": "Chung Hom Kok - Beach Boulders",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.213006,
+   "lng": 114.202519,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460723",
+   "osm": "node/5093460723",
+   "name": "Chung Hom Kok - Beach Boulders",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.212811,
+   "lng": 114.205593,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460724",
+   "osm": "node/5093460724",
+   "name": "Chung Hom Kok Hillside Boulders",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.214999,
+   "lng": 114.201381,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093460725",
+   "osm": "node/5093460725",
+   "name": "Chung Hom Kok Coastline Boulders",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.210403,
+   "lng": 114.198955,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093471729",
+   "osm": "node/5093471729",
+   "name": "Shek O - Rubble Zawn",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.229621,
+   "lng": 114.257944,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093471730",
+   "osm": "node/5093471730",
+   "name": "Shek O - Gaping Zawn",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.229499,
+   "lng": 114.258907,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093471731",
+   "osm": "node/5093471731",
+   "name": "Shek O - Main Wall",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.229901,
+   "lng": 114.259652,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093472849",
+   "osm": "node/5093472849",
+   "name": "Shek O - Village Boulders",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.228377,
+   "lng": 114.256004,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5093473557",
+   "osm": "node/5093473557",
+   "name": "Tai Koo Boulders",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.274378,
+   "lng": 114.213746,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104339112",
+   "osm": "node/5104339112",
+   "name": "Mount Stenhouse",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.193051,
+   "lng": 114.125481,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104347068",
+   "osm": "node/5104347068",
+   "name": "The School Yard",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.283091,
+   "lng": 114.196924,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363287",
+   "osm": "node/5104363287",
+   "name": "Central Crag - Bird Nest",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.27884,
+   "lng": 114.146944,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363288",
+   "osm": "node/5104363288",
+   "name": "Central Crag - Cave",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.279185,
+   "lng": 114.147329,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363289",
+   "osm": "node/5104363289",
+   "name": "Central Crag - Austin Powers",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.279103,
+   "lng": 114.147622,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104363290",
+   "osm": "node/5104363290",
+   "name": "Central Crag - Mid Levels",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.278788,
+   "lng": 114.147511,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104368776",
+   "osm": "node/5104368776",
+   "name": "Lion Rock - West Face",
+   "country": "CN",
+   "city": "沙田 Sha Tin",
+   "lat": 22.352108,
+   "lng": 114.184631,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104394137",
+   "osm": "node/5104394137",
+   "name": "擎天攀岩俱乐部",
+   "country": "CN",
+   "city": "天河区",
+   "lat": 23.15077,
+   "lng": 113.343569,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104403876",
+   "osm": "node/5104403876",
+   "name": "仙桐体育公园攀岩区",
+   "country": "CN",
+   "city": "罗湖区",
+   "lat": 22.571764,
+   "lng": 114.175174,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104508293",
+   "osm": "node/5104508293",
+   "name": "凯乐石攀岩馆",
+   "country": "CN",
+   "city": "天河区",
+   "lat": 23.154851,
+   "lng": 113.328478,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104528930",
+   "osm": "node/5104528930",
+   "name": "奥林匹克体育中心攀岩俱乐部",
+   "country": "CN",
+   "city": "天河区",
+   "lat": 23.137894,
+   "lng": 113.405172,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104552398",
+   "osm": "node/5104552398",
+   "name": "博昇攀岩馆",
+   "country": "CN",
+   "city": "南山区",
+   "lat": 22.503985,
+   "lng": 113.918371,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5104714628",
+   "osm": "node/5104714628",
+   "name": "Survivor Indoor Rock Climbing",
+   "country": "CN",
+   "city": "成都市",
+   "lat": 30.618195,
+   "lng": 104.052377,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123173940",
+   "osm": "node/5123173940",
+   "name": "Eagle Crag",
+   "country": "CN",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.228486,
+   "lng": 113.977793,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123173942",
+   "osm": "node/5123173942",
+   "name": "Temple Crag",
+   "country": "CN",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.230401,
+   "lng": 113.983855,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123173943",
+   "osm": "node/5123173943",
+   "name": "Temple Crag",
+   "country": "CN",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.229739,
+   "lng": 113.983656,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123190833",
+   "osm": "node/5123190833",
+   "name": "Black Kite Crag",
+   "country": "CN",
+   "city": "愉景灣 Discovery Bay",
+   "lat": 22.290717,
+   "lng": 114.020319,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5123196274",
+   "osm": "node/5123196274",
+   "name": "Shek Lung Kung",
+   "country": "CN",
+   "city": "荃灣 Tsuen Wan",
+   "lat": 22.378678,
+   "lng": 114.083368,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5127418140",
+   "osm": "node/5127418140",
+   "name": "Lion Rock - East Face",
+   "country": "CN",
+   "city": "沙田 Sha Tin",
+   "lat": 22.352116,
+   "lng": 114.184874,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5127419421",
+   "osm": "node/5127419421",
+   "name": "Lion Rock - Hind Paw Buttress",
+   "country": "CN",
+   "city": "沙田 Sha Tin",
+   "lat": 22.351729,
+   "lng": 114.185542,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5127840750",
+   "osm": "node/5127840750",
+   "name": "Tai Hang Tun",
+   "country": "CN",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.291444,
+   "lng": 114.305524,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5129808143",
+   "osm": "node/5129808143",
+   "name": "Promontory Point",
+   "country": "CN",
+   "city": null,
+   "lat": 22.265532,
+   "lng": 114.305126,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5129808144",
+   "osm": "node/5129808144",
+   "name": "Clubhouse Cliffs",
+   "country": "CN",
+   "city": null,
+   "lat": 22.262376,
+   "lng": 114.300492,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5132063921",
+   "osm": "node/5132063921",
+   "name": "YMCA Climbing Wall",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.295015,
+   "lng": 114.171168,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5141205381",
+   "osm": "node/5141205381",
+   "name": null,
+   "country": "CN",
+   "city": "锣鼓塔街道",
+   "lat": 29.319691,
+   "lng": 110.423821,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146278192",
+   "osm": "node/5146278192",
+   "name": "大庙岩场",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.23202,
+   "lng": 112.891006,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146278193",
+   "osm": "node/5146278193",
+   "name": "Camel Tower",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.233951,
+   "lng": 112.877169,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146278194",
+   "osm": "node/5146278194",
+   "name": "The Jungle Book",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.223914,
+   "lng": 112.885903,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146278195",
+   "osm": "node/5146278195",
+   "name": "Wizard of Oz Wall",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.22995,
+   "lng": 112.892979,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146278196",
+   "osm": "node/5146278196",
+   "name": null,
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.237923,
+   "lng": 112.87837,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146278197",
+   "osm": "node/5146278197",
+   "name": null,
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.23761,
+   "lng": 112.876055,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146278198",
+   "osm": "node/5146278198",
+   "name": null,
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.229648,
+   "lng": 112.887318,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146302712",
+   "osm": "node/5146302712",
+   "name": "双廊软岩壁",
+   "country": "CN",
+   "city": "双廊镇",
+   "lat": 25.908881,
+   "lng": 100.206116,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146303055",
+   "osm": "node/5146303055",
+   "name": "双廊硬岩壁",
+   "country": "CN",
+   "city": "双廊镇",
+   "lat": 25.90845,
+   "lng": 100.218467,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146337769",
+   "osm": "node/5146337769",
+   "name": "The Wind Tunnel",
+   "country": "CN",
+   "city": "西山区",
+   "lat": 25.078013,
+   "lng": 102.597039,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146337948",
+   "osm": "node/5146337948",
+   "name": "TNT Wall",
+   "country": "CN",
+   "city": "西山区",
+   "lat": 25.091036,
+   "lng": 102.600845,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146356939",
+   "osm": "node/5146356939",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 27.021256,
+   "lng": 99.714208,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146373487",
+   "osm": "node/5146373487",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 35.702815,
+   "lng": 113.597645,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146373491",
+   "osm": "node/5146373491",
+   "name": null,
+   "country": "CN",
+   "city": "沙窑乡",
+   "lat": 35.720717,
+   "lng": 113.606195,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146373503",
+   "osm": "node/5146373503",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 35.713399,
+   "lng": 113.592131,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146398411",
+   "osm": "node/5146398411",
+   "name": null,
+   "country": "CN",
+   "city": "沙窑乡",
+   "lat": 35.710559,
+   "lng": 113.599331,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5146398435",
+   "osm": "node/5146398435",
+   "name": null,
+   "country": "CN",
+   "city": "沙窑乡",
+   "lat": 35.725929,
+   "lng": 113.605371,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162048437",
+   "osm": "node/5162048437",
+   "name": "Park Climbing Gym",
+   "country": "CN",
+   "city": "长宁区",
+   "lat": 31.205444,
+   "lng": 121.413136,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162207543",
+   "osm": "node/5162207543",
+   "name": "Just Climb",
+   "country": "CN",
+   "city": "沙田 Sha Tin",
+   "lat": 22.334238,
+   "lng": 114.199088,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162245472",
+   "osm": "node/5162245472",
+   "name": "魔岩攀岩馆",
+   "country": "CN",
+   "city": "黄浦区",
+   "lat": 31.2379,
+   "lng": 121.479209,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5162305923",
+   "osm": "node/5162305923",
+   "name": "Xincheng",
+   "country": "CN",
+   "city": "东茗乡",
+   "lat": 29.419872,
+   "lng": 120.872076,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5163255332",
+   "osm": "node/5163255332",
+   "name": "Ribbon Climbing",
+   "country": "CN",
+   "city": "虹口区",
+   "lat": 31.295744,
+   "lng": 121.520079,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5172165421",
+   "osm": "node/5172165421",
+   "name": "岩舞空间攀岩",
+   "country": "CN",
+   "city": "虹口区",
+   "lat": 31.272983,
+   "lng": 121.468383,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5192820049",
+   "osm": "node/5192820049",
+   "name": "攀岩场",
+   "country": "CN",
+   "city": "安靖街道",
+   "lat": 30.766318,
+   "lng": 103.980992,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5197339679",
+   "osm": "node/5197339679",
+   "name": "Salong Crag",
+   "country": "CN",
+   "city": "屯門 Tuen Mun",
+   "lat": 22.380816,
+   "lng": 114.005537,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5216221430",
+   "osm": "node/5216221430",
+   "name": "Big Wall",
+   "country": "CN",
+   "city": null,
+   "lat": 22.253035,
+   "lng": 114.295717,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217199746",
+   "osm": "node/5217199746",
+   "name": "中指峰",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.740837,
+   "lng": 110.496489,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217247178",
+   "osm": "node/5217247178",
+   "name": "蝌蚪山",
+   "country": "CN",
+   "city": "白沙镇",
+   "lat": 24.779788,
+   "lng": 110.433981,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217247182",
+   "osm": "node/5217247182",
+   "name": "龙牙齿",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.764904,
+   "lng": 110.436793,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217247184",
+   "osm": "node/5217247184",
+   "name": "流浪谷",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.773555,
+   "lng": 110.470073,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217247190",
+   "osm": "node/5217247190",
+   "name": "达格岩",
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.776223,
+   "lng": 110.434753,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217252547",
+   "osm": "node/5217252547",
+   "name": "Riverside",
+   "country": "CN",
+   "city": "福利镇",
+   "lat": 24.77218,
+   "lng": 110.530702,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217253977",
+   "osm": "node/5217253977",
+   "name": "竹林岩",
+   "country": "CN",
+   "city": "高田镇",
+   "lat": 24.737331,
+   "lng": 110.477447,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5217274925",
+   "osm": "node/5217274925",
+   "name": "紫金山",
+   "country": "CN",
+   "city": "玄武区",
+   "lat": 32.071307,
+   "lng": 118.833736,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5279495888",
+   "osm": "node/5279495888",
+   "name": "Central Crag - Forgotten Buttress",
+   "country": "CN",
+   "city": "香港 Hong Kong",
+   "lat": 22.278835,
+   "lng": 114.147665,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5451363821",
+   "osm": "node/5451363821",
+   "name": null,
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.212698,
+   "lng": 112.917358,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5999321059",
+   "osm": "node/5999321059",
+   "name": "Old Goat Mountain",
+   "country": "CN",
+   "city": "福利镇",
+   "lat": 24.756363,
+   "lng": 110.535536,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6031062117",
+   "osm": "node/6031062117",
+   "name": "Festival",
+   "country": "CN",
+   "city": "福利镇",
+   "lat": 24.756072,
+   "lng": 110.592008,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6031086685",
+   "osm": "node/6031086685",
+   "name": "Pocket Crag",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.231161,
+   "lng": 112.87401,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6031086695",
+   "osm": "node/6031086695",
+   "name": "Little Temple Crag",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.217985,
+   "lng": 112.926359,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6031086700",
+   "osm": "node/6031086700",
+   "name": "Camel Mountain",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.230722,
+   "lng": 112.879688,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6031086703",
+   "osm": "node/6031086703",
+   "name": "The Afternoon Crag",
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.215814,
+   "lng": 112.903867,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6032090272",
+   "osm": "node/6032090272",
+   "name": "小马岩",
+   "country": "CN",
+   "city": "高田镇",
+   "lat": 24.739656,
+   "lng": 110.468264,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6147650331",
+   "osm": "node/6147650331",
+   "name": null,
+   "country": "CN",
+   "city": "黄花镇",
+   "lat": 24.213295,
+   "lng": 112.914268,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6215827072",
+   "osm": "node/6215827072",
+   "name": null,
+   "country": "CN",
+   "city": "西湖区",
+   "lat": 30.224007,
+   "lng": 120.117423,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n625655040",
+   "osm": "node/625655040",
+   "name": "ET攀岩俱乐部",
+   "country": "CN",
+   "city": "孙河乡",
+   "lat": 40.039666,
+   "lng": 116.503492,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6371612485",
+   "osm": "node/6371612485",
+   "name": null,
+   "country": "CN",
+   "city": "阳朔镇",
+   "lat": 24.744469,
+   "lng": 110.489461,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6587772963",
+   "osm": "node/6587772963",
+   "name": "精灵谷",
+   "country": "CN",
+   "city": null,
+   "lat": 40.596723,
+   "lng": 116.777954,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6587773047",
+   "osm": "node/6587773047",
+   "name": "Gebi",
+   "country": "CN",
+   "city": null,
+   "lat": 40.603996,
+   "lng": 116.781099,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6587785500",
+   "osm": "node/6587785500",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 40.600905,
+   "lng": 116.780664,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6781842595",
+   "osm": "node/6781842595",
+   "name": "O’le 798 Climbing Gym",
+   "country": "CN",
+   "city": "崔各庄乡",
+   "lat": 39.991172,
+   "lng": 116.498279,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6784060606",
+   "osm": "node/6784060606",
+   "name": "Grand Rock",
+   "country": "CN",
+   "city": "将台乡",
+   "lat": 39.980313,
+   "lng": 116.487426,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6784065056",
+   "osm": "node/6784065056",
+   "name": "Rock Hour",
+   "country": "CN",
+   "city": "南磨房乡",
+   "lat": 39.885842,
+   "lng": 116.475935,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6784095879",
+   "osm": "node/6784095879",
+   "name": "人人攀岩",
+   "country": "CN",
+   "city": "王四营乡",
+   "lat": 39.857161,
+   "lng": 116.516474,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6792923508",
+   "osm": "node/6792923508",
+   "name": null,
+   "country": "CN",
+   "city": "喀什市 قەشقەر",
+   "lat": 39.46593,
+   "lng": 75.976238,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7030903682",
+   "osm": "node/7030903682",
+   "name": "攀岩墙",
+   "country": "CN",
+   "city": "石景山区",
+   "lat": 39.899479,
+   "lng": 116.249445,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7618109552",
+   "osm": "node/7618109552",
+   "name": null,
+   "country": "CN",
+   "city": "澳門 Macau",
+   "lat": 22.213716,
+   "lng": 113.554053,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7681371312",
+   "osm": "node/7681371312",
+   "name": "香港攀爬樂園 Hong Kong Climbing Park (沙田店 Sha Tin)",
+   "country": "CN",
+   "city": "沙田 Sha Tin",
+   "lat": 22.385649,
+   "lng": 114.19938,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7984107038",
+   "osm": "node/7984107038",
+   "name": "中国石油大学攀岩场",
+   "country": "CN",
+   "city": "黄岛区",
+   "lat": 35.948553,
+   "lng": 120.176627,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8018831382",
+   "osm": "node/8018831382",
+   "name": "攀岩工厂",
+   "country": "CN",
+   "city": "上海",
+   "lat": 31.34745,
+   "lng": 121.465935,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8173511764",
+   "osm": "node/8173511764",
+   "name": "Lingnan Slabs",
+   "country": "CN",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.294726,
+   "lng": 114.243502,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8196216732",
+   "osm": "node/8196216732",
+   "name": "Temple South",
+   "country": "CN",
+   "city": "梅窩 Mui Wo",
+   "lat": 22.228141,
+   "lng": 113.984311,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8891776133",
+   "osm": "node/8891776133",
+   "name": "Decathlon",
+   "country": "CN",
+   "city": null,
+   "lat": 30.311323,
+   "lng": 120.331833,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.decathlon.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8992328896",
+   "osm": "node/8992328896",
+   "name": null,
+   "country": "CN",
+   "city": "惠山区",
+   "lat": 31.672167,
+   "lng": 120.308607,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9285535807",
+   "osm": "node/9285535807",
+   "name": "攀达攀岩运动公园",
+   "country": "CN",
+   "city": "青秀区",
+   "lat": 22.801688,
+   "lng": 108.408885,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9594057843",
+   "osm": "node/9594057843",
+   "name": "Dot Lot",
+   "country": "CN",
+   "city": "梁溪区",
+   "lat": 31.563034,
+   "lng": 120.258741,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9757757639",
+   "osm": "node/9757757639",
+   "name": "飞拉达",
+   "country": "CN",
+   "city": null,
+   "lat": 40.103749,
+   "lng": 116.077545,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9883215571",
+   "osm": "node/9883215571",
+   "name": "尚山岩舘",
+   "country": "CN",
+   "city": "葵涌 Kwai Chung",
+   "lat": 22.327824,
+   "lng": 114.162621,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.sheungshan.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-r16734233",
+   "osm": "relation/16734233",
+   "name": "格凸河攀岩基地",
+   "country": "CN",
+   "city": null,
+   "lat": 25.657493,
+   "lng": 106.248931,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1018506067",
+   "osm": "way/1018506067",
+   "name": null,
+   "country": "CN",
+   "city": "双福街道",
+   "lat": 29.412736,
+   "lng": 106.292634,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1038062261",
+   "osm": "way/1038062261",
+   "name": "運動攀登牆 Sport Climbing Wall",
+   "country": "CN",
+   "city": "將軍澳 Tseung Kwan O",
+   "lat": 22.314267,
+   "lng": 114.260093,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1040465163",
+   "osm": "way/1040465163",
+   "name": null,
+   "country": "CN",
+   "city": "崂山区",
+   "lat": 36.111193,
+   "lng": 120.480491,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1066713606",
+   "osm": "way/1066713606",
+   "name": "攀岩墙",
+   "country": "CN",
+   "city": "七星区",
+   "lat": 25.25503,
+   "lng": 110.303634,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1072323058",
+   "osm": "way/1072323058",
+   "name": null,
+   "country": "CN",
+   "city": "同乐镇",
+   "lat": 24.775531,
+   "lng": 106.549167,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1083393079",
+   "osm": "way/1083393079",
+   "name": null,
+   "country": "CN",
+   "city": "单县",
+   "lat": 34.798974,
+   "lng": 116.097969,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1083393080",
+   "osm": "way/1083393080",
+   "name": null,
+   "country": "CN",
+   "city": "单县",
+   "lat": 34.798172,
+   "lng": 116.097698,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1194050479",
+   "osm": "way/1194050479",
+   "name": "攀岩场地",
+   "country": "CN",
+   "city": "未央区",
+   "lat": 34.374161,
+   "lng": 108.907956,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1250826464",
+   "osm": "way/1250826464",
+   "name": "八井村抱石",
+   "country": "CN",
+   "city": "松山镇",
+   "lat": 26.442224,
+   "lng": 119.55021,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1288054437",
+   "osm": "way/1288054437",
+   "name": "鄞江攀岩公园",
+   "country": "CN",
+   "city": "鄞江镇",
+   "lat": 29.781037,
+   "lng": 121.338376,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1342679423",
+   "osm": "way/1342679423",
+   "name": null,
+   "country": "CN",
+   "city": "湖边镇",
+   "lat": 25.854203,
+   "lng": 114.917666,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1365962521",
+   "osm": "way/1365962521",
+   "name": "素质拓展中心",
+   "country": "CN",
+   "city": "大塘镇",
+   "lat": 24.774653,
+   "lng": 113.660307,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1418248807",
+   "osm": "way/1418248807",
+   "name": "长春理工大学攀岩馆",
+   "country": "CN",
+   "city": "朝阳区",
+   "lat": 43.832468,
+   "lng": 125.299298,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1467213404",
+   "osm": "way/1467213404",
+   "name": null,
+   "country": "CN",
+   "city": "包河区",
+   "lat": 31.772671,
+   "lng": 117.306498,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1469747804",
+   "osm": "way/1469747804",
+   "name": null,
+   "country": "CN",
+   "city": "良丰街道",
+   "lat": 25.126338,
+   "lng": 110.300588,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1472902944",
+   "osm": "way/1472902944",
+   "name": null,
+   "country": "CN",
+   "city": "良丰街道",
+   "lat": 25.126301,
+   "lng": 110.300867,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1486264338",
+   "osm": "way/1486264338",
+   "name": "攀岩墙",
+   "country": "CN",
+   "city": "涂山镇",
+   "lat": 29.601155,
+   "lng": 106.563185,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1498950402",
+   "osm": "way/1498950402",
+   "name": "攀岩墙",
+   "country": "CN",
+   "city": "安溪县",
+   "lat": 25.068356,
+   "lng": 118.187683,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1531824617",
+   "osm": "way/1531824617",
+   "name": "攀岩墙",
+   "country": "CN",
+   "city": null,
+   "lat": 31.985613,
+   "lng": 117.020239,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1587258022",
+   "osm": "way/1587258022",
+   "name": "攀岩馆",
+   "country": "CN",
+   "city": "三岔街道",
+   "lat": 30.314763,
+   "lng": 104.289066,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w252088095",
+   "osm": "way/252088095",
+   "name": null,
+   "country": "CN",
+   "city": "三墩镇",
+   "lat": 30.308425,
+   "lng": 120.076752,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w30125898",
+   "osm": "way/30125898",
+   "name": "浙体·杭州攀岩馆",
+   "country": "CN",
+   "city": "西湖区",
+   "lat": 30.280118,
+   "lng": 120.130594,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w320679832",
+   "osm": "way/320679832",
+   "name": "一体岩壁",
+   "country": "CN",
+   "city": "海淀镇",
+   "lat": 39.994574,
+   "lng": 116.305249,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w472348489",
+   "osm": "way/472348489",
+   "name": "川西竹海景区",
+   "country": "CN",
+   "city": "平乐镇",
+   "lat": 30.347563,
+   "lng": 103.299059,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w492782296",
+   "osm": "way/492782296",
+   "name": "荃灣體育館 Tsuen Wan Sports Centre",
+   "country": "CN",
+   "city": "荃灣 Tsuen Wan",
+   "lat": 22.366005,
+   "lng": 114.112586,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w607421941",
+   "osm": "way/607421941",
+   "name": "攀岩训练设施",
+   "country": "CN",
+   "city": "沙河镇",
+   "lat": 40.15048,
+   "lng": 116.270706,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w632881772",
+   "osm": "way/632881772",
+   "name": "荃灣體育館 Tsuen Wan Sports Centre",
+   "country": "CN",
+   "city": "荃灣 Tsuen Wan",
+   "lat": 22.365929,
+   "lng": 114.112688,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w672433176",
+   "osm": "way/672433176",
+   "name": "首都经济贸易大学 - 操场",
+   "country": "CN",
+   "city": "丰台区",
+   "lat": 39.841482,
+   "lng": 116.313207,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w743595618",
+   "osm": "way/743595618",
+   "name": "东操小岩壁",
+   "country": "CN",
+   "city": "东升镇",
+   "lat": 40.005245,
+   "lng": 116.32523,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w774616639",
+   "osm": "way/774616639",
+   "name": "Mountain Top Climbing (MTC)",
+   "country": "CN",
+   "city": "青山区",
+   "lat": 30.606652,
+   "lng": 114.429193,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w788595982",
+   "osm": "way/788595982",
+   "name": null,
+   "country": "CN",
+   "city": null,
+   "lat": 30.376673,
+   "lng": 119.647498,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w802195873",
+   "osm": "way/802195873",
+   "name": null,
+   "country": "CN",
+   "city": "東涌 Tung Chung",
+   "lat": 22.29212,
+   "lng": 113.947544,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w864484813",
+   "osm": "way/864484813",
+   "name": null,
+   "country": "CN",
+   "city": "虹口区",
+   "lat": 31.273035,
+   "lng": 121.468526,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w924350776",
+   "osm": "way/924350776",
+   "name": "中国石油大学攀岩场",
+   "country": "CN",
+   "city": "黄岛区",
+   "lat": 35.948469,
+   "lng": 120.176734,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w925898535",
+   "osm": "way/925898535",
+   "name": null,
+   "country": "CN",
+   "city": "黄岛区",
+   "lat": 35.948512,
+   "lng": 120.176666,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

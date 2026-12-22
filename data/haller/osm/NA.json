@@ -1,0 +1,187 @@
+{
+ "country": "NA",
+ "fetched": "2026-12-21T19:08:19.212Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 10,
+ "gyms": [
+  {
+   "id": "osm-n11813541992",
+   "osm": "node/11813541992",
+   "name": "Urban Friction",
+   "country": "NA",
+   "city": "Windhoek",
+   "lat": -22.583261,
+   "lng": 17.095362,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.climbnamibia.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3661704725",
+   "osm": "node/3661704725",
+   "name": "Harmony Crag",
+   "country": "NA",
+   "city": null,
+   "lat": -22.684177,
+   "lng": 17.11536,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3861980182",
+   "osm": "node/3861980182",
+   "name": "Dinosaur Rock",
+   "country": "NA",
+   "city": null,
+   "lat": -21.834783,
+   "lng": 15.166056,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3861980191",
+   "osm": "node/3861980191",
+   "name": "Rhino Rock",
+   "country": "NA",
+   "city": null,
+   "lat": -21.830951,
+   "lng": 15.164074,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3861980192",
+   "osm": "node/3861980192",
+   "name": "Lion Rock",
+   "country": "NA",
+   "city": null,
+   "lat": -21.830829,
+   "lng": 15.163676,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5909381082",
+   "osm": "node/5909381082",
+   "name": "Chain climb",
+   "country": "NA",
+   "city": null,
+   "lat": -24.229015,
+   "lng": 16.273766,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5909381083",
+   "osm": "node/5909381083",
+   "name": "Chain route",
+   "country": "NA",
+   "city": null,
+   "lat": -21.825029,
+   "lng": 15.165707,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5909381084",
+   "osm": "node/5909381084",
+   "name": "Chain",
+   "country": "NA",
+   "city": null,
+   "lat": -21.826354,
+   "lng": 15.168811,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5909381246",
+   "osm": "node/5909381246",
+   "name": "Rope on a tree",
+   "country": "NA",
+   "city": null,
+   "lat": -21.82713,
+   "lng": 15.168756,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w303978820",
+   "osm": "way/303978820",
+   "name": "Elephant Head (Via Ferrata)",
+   "country": "NA",
+   "city": null,
+   "lat": -21.786604,
+   "lng": 15.663212,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

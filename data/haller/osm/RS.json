@@ -1,0 +1,440 @@
+{
+ "country": "RS",
+ "fetched": "2026-12-21T19:15:17.623Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 24,
+ "gyms": [
+  {
+   "id": "osm-n10296001988",
+   "osm": "node/10296001988",
+   "name": "PAEK „Niš”",
+   "country": "RS",
+   "city": "Ниш",
+   "lat": 43.317023,
+   "lng": 21.913781,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://paek-nis.org.rs/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11185318601",
+   "osm": "node/11185318601",
+   "name": null,
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.776051,
+   "lng": 20.4322,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11185318609",
+   "osm": "node/11185318609",
+   "name": "V1",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.761969,
+   "lng": 20.443049,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12194255602",
+   "osm": "node/12194255602",
+   "name": "Utopia Silosi Beograd",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.82831,
+   "lng": 20.47265,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://utopiaclimbcommunity.com/utopia-silosi-beograd/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12260603395",
+   "osm": "node/12260603395",
+   "name": "Sektor44",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.801051,
+   "lng": 20.383971,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.sektor44.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12452603200",
+   "osm": "node/12452603200",
+   "name": "Adrenalin",
+   "country": "RS",
+   "city": "Нови Сад",
+   "lat": 45.247921,
+   "lng": 19.843908,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13240501758",
+   "osm": "node/13240501758",
+   "name": "SKC Baza",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.81802,
+   "lng": 20.465398,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13240506497",
+   "osm": "node/13240506497",
+   "name": "Pulse Climbing Hub",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.793875,
+   "lng": 20.43476,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14017326828",
+   "osm": "node/14017326828",
+   "name": "Sport Vision Prizren",
+   "country": "RS",
+   "city": "Prizren",
+   "lat": 42.197869,
+   "lng": 20.671969,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14017396359",
+   "osm": "node/14017396359",
+   "name": "Sport Vision Royal Mall",
+   "country": "RS",
+   "city": "Prishtinë",
+   "lat": 42.653825,
+   "lng": 21.177631,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4242481797",
+   "osm": "node/4242481797",
+   "name": "ПСД „Железничар”",
+   "country": "RS",
+   "city": "Нови Сад",
+   "lat": 45.252736,
+   "lng": 19.844553,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://psdzeleznicar.org.rs/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7775308787",
+   "osm": "node/7775308787",
+   "name": "Грдоба",
+   "country": "RS",
+   "city": null,
+   "lat": 44.207875,
+   "lng": 19.712977,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7928483920",
+   "osm": "node/7928483920",
+   "name": null,
+   "country": "RS",
+   "city": null,
+   "lat": 44.17342,
+   "lng": 20.207519,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8665736672",
+   "osm": "node/8665736672",
+   "name": "Сектор Велика брана",
+   "country": "RS",
+   "city": "Ужице",
+   "lat": 43.851937,
+   "lng": 19.815235,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8665736673",
+   "osm": "node/8665736673",
+   "name": "Сектор Стари град - блок Б",
+   "country": "RS",
+   "city": "Ужице",
+   "lat": 43.85214,
+   "lng": 19.828223,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8665736674",
+   "osm": "node/8665736674",
+   "name": "Сектор Стари град - блок А",
+   "country": "RS",
+   "city": "Ужице",
+   "lat": 43.851793,
+   "lng": 19.828122,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8872057767",
+   "osm": "node/8872057767",
+   "name": "Нафташ",
+   "country": "RS",
+   "city": "Нови Сад",
+   "lat": 45.25275,
+   "lng": 19.844535,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.pdnaftas.org.rs/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1055722833",
+   "osm": "way/1055722833",
+   "name": null,
+   "country": "RS",
+   "city": "Ниш",
+   "lat": 43.317143,
+   "lng": 21.913912,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w208491262",
+   "osm": "way/208491262",
+   "name": "Мултифункционална дворана Кошутњак",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.765632,
+   "lng": 20.427128,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w729356516",
+   "osm": "way/729356516",
+   "name": "Вертикал",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.787764,
+   "lng": 20.399822,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w769684309",
+   "osm": "way/769684309",
+   "name": null,
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.836574,
+   "lng": 20.418558,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w770850533",
+   "osm": "way/770850533",
+   "name": null,
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.767176,
+   "lng": 20.427388,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w770850534",
+   "osm": "way/770850534",
+   "name": null,
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.767445,
+   "lng": 20.427452,
+   "type": "boulder",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w838811226",
+   "osm": "way/838811226",
+   "name": "Авантура парк",
+   "country": "RS",
+   "city": "Београд",
+   "lat": 44.786968,
+   "lng": 20.396619,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "country": "NC",
+ "fetched": "2026-12-21T19:08:39.617Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 4,
+ "gyms": [
+  {
+   "id": "osm-n10108029319",
+   "osm": "node/10108029319",
+   "name": "Roches Notre Dame",
+   "country": "NC",
+   "city": null,
+   "lat": -20.490147,
+   "lng": 164.307933,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10108030452",
+   "osm": "node/10108030452",
+   "name": "Grottes de Koumac",
+   "country": "NC",
+   "city": null,
+   "lat": -20.535326,
+   "lng": 164.339731,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w226683997",
+   "osm": "way/226683997",
+   "name": "Structure artificielle d'escalade Bob Daly",
+   "country": "NC",
+   "city": "Nouméa",
+   "lat": -22.269746,
+   "lng": 166.468336,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w502192040",
+   "osm": "way/502192040",
+   "name": "Mur d'Escalade de Dumbéa",
+   "country": "NC",
+   "city": "Dumbéa",
+   "lat": -22.217074,
+   "lng": 166.469855,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

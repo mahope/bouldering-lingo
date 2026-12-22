@@ -1,0 +1,100 @@
+{
+ "country": "ME",
+ "fetched": "2026-12-21T19:03:14.648Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 5,
+ "gyms": [
+  {
+   "id": "osm-n10874009989",
+   "osm": "node/10874009989",
+   "name": "Labud's Cave",
+   "country": "ME",
+   "city": "Kotor",
+   "lat": 42.419185,
+   "lng": 18.774482,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12899381804",
+   "osm": "node/12899381804",
+   "name": null,
+   "country": "ME",
+   "city": "Budva",
+   "lat": 42.280994,
+   "lng": 18.862132,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3812239146",
+   "osm": "node/3812239146",
+   "name": "Mujova pećina",
+   "country": "ME",
+   "city": "Berane",
+   "lat": 42.829531,
+   "lng": 19.826235,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4043750477",
+   "osm": "node/4043750477",
+   "name": "Ali Pašinih Izvori",
+   "country": "ME",
+   "city": "Gusinje",
+   "lat": 42.545182,
+   "lng": 19.824529,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4196800091",
+   "osm": "node/4196800091",
+   "name": "Sjelača",
+   "country": "ME",
+   "city": "Berane",
+   "lat": 42.833831,
+   "lng": 19.823757,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

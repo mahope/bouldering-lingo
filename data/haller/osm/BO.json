@@ -1,0 +1,169 @@
+{
+ "country": "BO",
+ "fetched": "2026-12-21T11:53:33.094Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 9,
+ "gyms": [
+  {
+   "id": "osm-n12001495208",
+   "osm": "node/12001495208",
+   "name": "XTREME FUN",
+   "country": "BO",
+   "city": "Ciudad Satélite",
+   "lat": -16.527058,
+   "lng": -68.148188,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4511222994",
+   "osm": "node/4511222994",
+   "name": "El Edén de la Escalada",
+   "country": "BO",
+   "city": "Estancia Churata",
+   "lat": -19.801872,
+   "lng": -66.07048,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4940674922",
+   "osm": "node/4940674922",
+   "name": "La Cueva",
+   "country": "BO",
+   "city": "La Paz",
+   "lat": -16.515802,
+   "lng": -68.130352,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4977769383",
+   "osm": "node/4977769383",
+   "name": "El Muro Climbing Center",
+   "country": "BO",
+   "city": "La Paz",
+   "lat": -16.496729,
+   "lng": -68.12709,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5002536986",
+   "osm": "node/5002536986",
+   "name": "El Muro Escalada Deportiva",
+   "country": "BO",
+   "city": "Cochabamba",
+   "lat": -17.38305,
+   "lng": -66.161997,
+   "type": "both",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6852913746",
+   "osm": "node/6852913746",
+   "name": "Gecko Boulders & Adventure",
+   "country": "BO",
+   "city": "Cochabamba",
+   "lat": -17.370415,
+   "lng": -66.161315,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7267485585",
+   "osm": "node/7267485585",
+   "name": "Mutantes Centro de Escalada",
+   "country": "BO",
+   "city": "Santa Cruz de la Sierra",
+   "lat": -17.7571,
+   "lng": -63.186979,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://m.facebook.com/mutantesced/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w263816106",
+   "osm": "way/263816106",
+   "name": "Club Olympic",
+   "country": "BO",
+   "city": "Cochabamba",
+   "lat": -17.383698,
+   "lng": -66.162462,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w507389315",
+   "osm": "way/507389315",
+   "name": "Escalada",
+   "country": "BO",
+   "city": null,
+   "lat": -16.238545,
+   "lng": -68.500143,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

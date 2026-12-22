@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { ROOT, loadData } from './lib/site.mjs';
+import { SITE_NAME, LANGS } from './config.mjs';
+import { ROOT } from './lib/site.mjs';
 
 const img = (name) => path.join(ROOT, 'images', name);
 const GREEN = '#15803d';
@@ -27,10 +28,16 @@ function iconSvg({ size = 512, padding = 0, background = GREEN, rounded = true }
 </svg>`;
 }
 
-function ogSvg(lang, count) {
+function ogSvg(lang) {
     const text = {
-        en: { title: 'Bouldering Lingo', line: 'Learn climbing terms with flashcards', badge: 'Free · English &amp; Danish · works offline' },
-        da: { title: 'Bouldering Lingo', line: 'Lær klatretermer med flashcards', badge: 'Gratis · dansk og engelsk · virker offline' }
+        en: { line: 'Learn climbing terms with flashcards', badge: 'Free · 8 languages · works offline' },
+        da: { line: 'Lær klatretermer med flashcards', badge: 'Gratis · 8 sprog · virker offline' },
+        de: { line: 'Kletterbegriffe mit Lernkarten lernen', badge: 'Kostenlos · 8 Sprachen · auch offline' },
+        fr: { line: 'Apprends les termes d’escalade avec des cartes', badge: 'Gratuit · 8 langues · marche hors ligne' },
+        es: { line: 'Aprende términos de escalada con tarjetas', badge: 'Gratis · 8 idiomas · funciona sin conexión' },
+        it: { line: 'Impara i termini dell’arrampicata', badge: 'Gratis · 8 lingue · funziona offline' },
+        nl: { line: 'Leer klimtermen met flashcards', badge: 'Gratis · 8 talen · werkt offline' },
+        sv: { line: 'Lär dig klättertermer med flashcards', badge: 'Gratis · 8 språk · funkar offline' }
     }[lang];
     const holds = [[980, 120, 34], [1080, 230, 24], [1160, 320, 16], [1120, 420, 30], [1010, 520, 20]]
         .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#4ade80" opacity="0.85"/>`).join('');
@@ -39,9 +46,9 @@ function ogSvg(lang, count) {
   <rect x="0" y="0" width="14" height="630" fill="#4ade80"/>
   ${holds}
   <g transform="translate(90 150)">${iconSvg({ size: 120 }).replace(/<\/?svg[^>]*>/g, '')}</g>
-  <text x="90" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="84" fill="#eef2ee">${text.title}</text>
+  <text x="90" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="84" fill="#eef2ee">${SITE_NAME}</text>
   <text x="90" y="425" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" fill="#a9b3ab">${text.line}</text>
-  <rect x="90" y="470" width="${text.badge.replace("&amp;", "&").length * 15.5 + 48}" height="56" rx="28" fill="#4ade80"/>
+  <rect x="90" y="470" width="${text.badge.length * 15.5 + 48}" height="56" rx="28" fill="#4ade80"/>
   <text x="114" y="507" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="26" fill="#062a13">${text.badge}</text>
 </svg>`;
 }
@@ -53,7 +60,6 @@ async function png(svg, file, size) {
     console.log('wrote images/' + file);
 }
 
-const count = loadData().cards.length;
 fs.writeFileSync(img('favicon.svg'), iconSvg({ size: 32 }) + '\n');
 console.log('wrote images/favicon.svg');
 await png(iconSvg({ size: 512 }), 'favicon-32x32.png', 32);
@@ -62,5 +68,4 @@ await png(iconSvg({ size: 180, rounded: false }), 'apple-touch-icon.png', 180);
 await png(iconSvg({ size: 512 }), 'icon-192.png', 192);
 await png(iconSvg({ size: 512 }), 'icon-512.png', 512);
 await png(iconSvg({ size: 512, padding: 64, rounded: false }), 'icon-maskable-512.png', 512);
-await png(ogSvg('en', count), 'og-en.png');
-await png(ogSvg('da', count), 'og-da.png');
+for (const lang of LANGS) await png(ogSvg(lang), `og-${lang}.png`);

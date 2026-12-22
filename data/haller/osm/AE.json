@@ -1,0 +1,167 @@
+{
+ "country": "AE",
+ "fetched": "2026-12-21T10:26:20.783Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 9,
+ "gyms": [
+  {
+   "id": "osm-n1003618399",
+   "osm": "node/1003618399",
+   "name": "NPZ",
+   "country": "AE",
+   "city": null,
+   "lat": 24.104246,
+   "lng": 55.770854,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10106998677",
+   "osm": "node/10106998677",
+   "name": "NYUAD Climbing Wall",
+   "country": "AE",
+   "city": "أبو ظبي",
+   "lat": 24.524577,
+   "lng": 54.434437,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13122870756",
+   "osm": "node/13122870756",
+   "name": "Mountain Extreme",
+   "country": "AE",
+   "city": null,
+   "lat": 25.162995,
+   "lng": 55.238684,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.mtnextreme.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4531632551",
+   "osm": "node/4531632551",
+   "name": "Stardust",
+   "country": "AE",
+   "city": "ضاية",
+   "lat": 25.925704,
+   "lng": 56.08998,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://theuaeboltfund.com/topos/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4624816989",
+   "osm": "node/4624816989",
+   "name": "Rock Republic",
+   "country": "AE",
+   "city": null,
+   "lat": 24.980075,
+   "lng": 55.174147,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.rockrepublicdubai.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5599960240",
+   "osm": "node/5599960240",
+   "name": null,
+   "country": "AE",
+   "city": "العقة",
+   "lat": 25.5057,
+   "lng": 56.363459,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6216720237",
+   "osm": "node/6216720237",
+   "name": null,
+   "country": "AE",
+   "city": "حتا",
+   "lat": 24.813801,
+   "lng": 56.159981,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n916305761",
+   "osm": "node/916305761",
+   "name": "The Wall",
+   "country": "AE",
+   "city": "دبي",
+   "lat": 25.221676,
+   "lng": 55.283781,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1511815020",
+   "osm": "way/1511815020",
+   "name": "HIgh Ropes",
+   "country": "AE",
+   "city": null,
+   "lat": 25.474686,
+   "lng": 56.02907,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

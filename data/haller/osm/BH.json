@@ -1,0 +1,27 @@
+{
+ "country": "BH",
+ "fetched": "2026-12-21T11:43:17.880Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-w827620388",
+   "osm": "way/827620388",
+   "name": "Almehza GYM",
+   "country": "BH",
+   "city": "الرفاع",
+   "lat": 26.134547,
+   "lng": 50.568437,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

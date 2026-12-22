@@ -1,0 +1,44 @@
+{
+ "country": "PR",
+ "fetched": "2026-12-21T19:13:37.726Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-n12230373508",
+   "osm": "node/12230373508",
+   "name": null,
+   "country": "PR",
+   "city": "Guaynabo",
+   "lat": 18.365711,
+   "lng": -66.132838,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9659742884",
+   "osm": "node/9659742884",
+   "name": "El Bloque Bouldering Gym",
+   "country": "PR",
+   "city": "Río Piedras",
+   "lat": 18.428399,
+   "lng": -66.056172,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.elbloquepr.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

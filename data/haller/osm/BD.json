@@ -1,0 +1,63 @@
+{
+ "country": "BD",
+ "fetched": "2026-12-21T11:40:35.803Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 3,
+ "gyms": [
+  {
+   "id": "osm-n11721747895",
+   "osm": "node/11721747895",
+   "name": "Padma Bridge River Training Site, Zazira point, Zazira",
+   "country": "BD",
+   "city": null,
+   "lat": 23.419337,
+   "lng": 90.255013,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12548621394",
+   "osm": "node/12548621394",
+   "name": "BNCC Building",
+   "country": "BD",
+   "city": "নোয়াখালী",
+   "lat": 22.793446,
+   "lng": 91.102981,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13954381976",
+   "osm": "node/13954381976",
+   "name": "Kyokushin Karate School",
+   "country": "BD",
+   "city": "ঢাকা",
+   "lat": 23.749917,
+   "lng": 90.382877,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

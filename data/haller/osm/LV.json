@@ -1,0 +1,356 @@
+{
+ "country": "LV",
+ "fetched": "2026-12-21T18:42:38.642Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 19,
+ "gyms": [
+  {
+   "id": "osm-n10098011980",
+   "osm": "node/10098011980",
+   "name": "Kalnu grupas siena",
+   "country": "LV",
+   "city": "Rīga",
+   "lat": 56.942593,
+   "lng": 24.048064,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11056983107",
+   "osm": "node/11056983107",
+   "name": "Mastu klints",
+   "country": "LV",
+   "city": "Ozolnieki",
+   "lat": 56.687199,
+   "lng": 23.796862,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11240920902",
+   "osm": "node/11240920902",
+   "name": null,
+   "country": "LV",
+   "city": "Ogre",
+   "lat": 56.820708,
+   "lng": 24.607277,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1140812312",
+   "osm": "node/1140812312",
+   "name": "Braku Takas",
+   "country": "LV",
+   "city": null,
+   "lat": 56.899444,
+   "lng": 25.696391,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11554104150",
+   "osm": "node/11554104150",
+   "name": "Vagonu Wall",
+   "country": "LV",
+   "city": "Rīga",
+   "lat": 56.950323,
+   "lng": 24.149755,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://vagonuwall.lv/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12844159336",
+   "osm": "node/12844159336",
+   "name": "Virsotne",
+   "country": "LV",
+   "city": "Rīga",
+   "lat": 56.986388,
+   "lng": 24.13225,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1991326846",
+   "osm": "node/1991326846",
+   "name": "Gandrs kāpšanas tornis",
+   "country": "LV",
+   "city": "Rīga",
+   "lat": 56.94362,
+   "lng": 24.070246,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5470445190",
+   "osm": "node/5470445190",
+   "name": null,
+   "country": "LV",
+   "city": "Jūrmala",
+   "lat": 56.934321,
+   "lng": 23.605519,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8108087758",
+   "osm": "node/8108087758",
+   "name": null,
+   "country": "LV",
+   "city": "Baloži",
+   "lat": 56.879245,
+   "lng": 24.120063,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8108091618",
+   "osm": "node/8108091618",
+   "name": "Traverss",
+   "country": "LV",
+   "city": "Rīga",
+   "lat": 56.939028,
+   "lng": 24.156555,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://traverss.lv/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8108093078",
+   "osm": "node/8108093078",
+   "name": null,
+   "country": "LV",
+   "city": "Baloži",
+   "lat": 56.877586,
+   "lng": 24.116499,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8313050542",
+   "osm": "node/8313050542",
+   "name": null,
+   "country": "LV",
+   "city": null,
+   "lat": 57.277424,
+   "lng": 26.569302,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8904078764",
+   "osm": "node/8904078764",
+   "name": "Kāpšanas Tornis",
+   "country": "LV",
+   "city": "Olaine",
+   "lat": 56.79875,
+   "lng": 23.931012,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9422731943",
+   "osm": "node/9422731943",
+   "name": "Ķestermeža virvju trase",
+   "country": "LV",
+   "city": "Dobele",
+   "lat": 56.606952,
+   "lng": 23.284951,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1308479616",
+   "osm": "way/1308479616",
+   "name": null,
+   "country": "LV",
+   "city": "Ogre",
+   "lat": 56.81938,
+   "lng": 24.595579,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1308479618",
+   "osm": "way/1308479618",
+   "name": null,
+   "country": "LV",
+   "city": "Ogre",
+   "lat": 56.819248,
+   "lng": 24.596125,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w727689385",
+   "osm": "way/727689385",
+   "name": "Ice Ice Baby",
+   "country": "LV",
+   "city": null,
+   "lat": 56.942145,
+   "lng": 23.475083,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w815709119",
+   "osm": "way/815709119",
+   "name": null,
+   "country": "LV",
+   "city": "Rīga",
+   "lat": 57.004834,
+   "lng": 24.122588,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w962885122",
+   "osm": "way/962885122",
+   "name": null,
+   "country": "LV",
+   "city": "Ķekava",
+   "lat": 56.867868,
+   "lng": 24.254421,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

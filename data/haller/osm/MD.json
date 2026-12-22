@@ -1,0 +1,80 @@
+{
+ "country": "MD",
+ "fetched": "2026-12-21T19:02:53.222Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 4,
+ "gyms": [
+  {
+   "id": "osm-n11411700949",
+   "osm": "node/11411700949",
+   "name": "Parcul de Frânghii „Family Park”",
+   "country": "MD",
+   "city": "Chișinău",
+   "lat": 47.04888,
+   "lng": 28.787246,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2338429749",
+   "osm": "node/2338429749",
+   "name": null,
+   "country": "MD",
+   "city": "Vatra",
+   "lat": 47.058361,
+   "lng": 28.771168,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4498646171",
+   "osm": "node/4498646171",
+   "name": "Panoul de Escaladă „Everest”",
+   "country": "MD",
+   "city": "Chișinău",
+   "lat": 46.995364,
+   "lng": 28.856181,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7248569104",
+   "osm": "node/7248569104",
+   "name": "Chisinau Bouldering Project",
+   "country": "MD",
+   "city": "Chișinău",
+   "lat": 46.976512,
+   "lng": 28.860005,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://bouldering.md/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

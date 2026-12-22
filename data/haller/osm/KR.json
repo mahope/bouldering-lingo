@@ -1,0 +1,753 @@
+{
+ "country": "KR",
+ "fetched": "2026-12-21T18:19:25.884Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 41,
+ "gyms": [
+  {
+   "id": "osm-n10928060128",
+   "osm": "node/10928060128",
+   "name": "온플릭클라이밍",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.540811,
+   "lng": 127.124625,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1097718118",
+   "osm": "node/1097718118",
+   "name": "Daejeon Climbing Wall",
+   "country": "KR",
+   "city": "대전광역시",
+   "lat": 36.361975,
+   "lng": 127.323595,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10996278359",
+   "osm": "node/10996278359",
+   "name": "온사이트 클라이밍 onsight climbing",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.507589,
+   "lng": 127.057429,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11058074941",
+   "osm": "node/11058074941",
+   "name": "인공암벽장",
+   "country": "KR",
+   "city": null,
+   "lat": 35.185875,
+   "lng": 128.547908,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11298807553",
+   "osm": "node/11298807553",
+   "name": null,
+   "country": "KR",
+   "city": "전동면",
+   "lat": 36.680253,
+   "lng": 127.287637,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11633847471",
+   "osm": "node/11633847471",
+   "name": "더클라임 연남점",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.557679,
+   "lng": 126.925842,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://theclimb.co.kr/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11881265132",
+   "osm": "node/11881265132",
+   "name": "허브클라이밍 HUBclimbing Nonhyeon",
+   "country": "KR",
+   "city": "인천광역시",
+   "lat": 37.401634,
+   "lng": 126.722758,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12159143791",
+   "osm": "node/12159143791",
+   "name": "아띠클라이밍",
+   "country": "KR",
+   "city": "포항시",
+   "lat": 36.057099,
+   "lng": 129.36604,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12319877217",
+   "osm": "node/12319877217",
+   "name": "클라임투더문",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.503003,
+   "lng": 127.091359,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12338803692",
+   "osm": "node/12338803692",
+   "name": "One Climb",
+   "country": "KR",
+   "city": "해룡면",
+   "lat": 34.91053,
+   "lng": 127.529494,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12411474568",
+   "osm": "node/12411474568",
+   "name": "락 클라이밍 산본점",
+   "country": "KR",
+   "city": "군포시",
+   "lat": 37.358635,
+   "lng": 126.930635,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12470768294",
+   "osm": "node/12470768294",
+   "name": "온플릭클라이밍 삼성점",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.507384,
+   "lng": 127.057523,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12517543442",
+   "osm": "node/12517543442",
+   "name": "온플릭클라이밍삼성점",
+   "country": "KR",
+   "city": "진주시",
+   "lat": 35.175154,
+   "lng": 128.147985,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12914253459",
+   "osm": "node/12914253459",
+   "name": "볼더서퍼 클라이밍",
+   "country": "KR",
+   "city": "물금읍",
+   "lat": 35.30924,
+   "lng": 128.98568,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13115754789",
+   "osm": "node/13115754789",
+   "name": "레드원클라이밍 첨단 -RedOne Climbing Cheomdan",
+   "country": "KR",
+   "city": "광주광역시",
+   "lat": 35.214814,
+   "lng": 126.851329,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13300912714",
+   "osm": "node/13300912714",
+   "name": "더렛지클라이밍 - theledge climbing gym",
+   "country": "KR",
+   "city": "안양시",
+   "lat": 37.387329,
+   "lng": 126.945299,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13439654594",
+   "osm": "node/13439654594",
+   "name": "쿠키즈 클라이밍",
+   "country": "KR",
+   "city": "구리시",
+   "lat": 37.550032,
+   "lng": 127.144093,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14264946807",
+   "osm": "node/14264946807",
+   "name": "와클라이밍",
+   "country": "KR",
+   "city": "아산시",
+   "lat": 36.775607,
+   "lng": 126.981638,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://waclimbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6397396285",
+   "osm": "node/6397396285",
+   "name": "더 패스 클라이밍",
+   "country": "KR",
+   "city": "제주시",
+   "lat": 33.499775,
+   "lng": 126.524759,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6744979733",
+   "osm": "node/6744979733",
+   "name": "클라임패밀리 상무점",
+   "country": "KR",
+   "city": "광주",
+   "lat": 35.149151,
+   "lng": 126.847658,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9878859472",
+   "osm": "node/9878859472",
+   "name": "Climbing Wall",
+   "country": "KR",
+   "city": "광명시",
+   "lat": 37.490466,
+   "lng": 126.921369,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1018714443",
+   "osm": "way/1018714443",
+   "name": "을지대학교 인공 암벽장",
+   "country": "KR",
+   "city": "성남시",
+   "lat": 37.461405,
+   "lng": 127.16495,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1097487914",
+   "osm": "way/1097487914",
+   "name": "수상레저관",
+   "country": "KR",
+   "city": "부산광역시",
+   "lat": 35.132698,
+   "lng": 129.104907,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1149899515",
+   "osm": "way/1149899515",
+   "name": "오름마당",
+   "country": "KR",
+   "city": "제주시",
+   "lat": 33.495652,
+   "lng": 126.518933,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1185886582",
+   "osm": "way/1185886582",
+   "name": null,
+   "country": "KR",
+   "city": "김천시",
+   "lat": 36.143888,
+   "lng": 128.086145,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1315315471",
+   "osm": "way/1315315471",
+   "name": "은평인공암벽장",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.638776,
+   "lng": 126.917175,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1324922781",
+   "osm": "way/1324922781",
+   "name": "용마폭포공원중랑스포트클라이밍경기장",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.573393,
+   "lng": 127.091198,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1388160782",
+   "osm": "way/1388160782",
+   "name": "연경도약대",
+   "country": "KR",
+   "city": "대구광역시",
+   "lat": 35.944045,
+   "lng": 128.626913,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1396738365",
+   "osm": "way/1396738365",
+   "name": null,
+   "country": "KR",
+   "city": "춘포면",
+   "lat": 35.969092,
+   "lng": 127.006364,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1442257000",
+   "osm": "way/1442257000",
+   "name": null,
+   "country": "KR",
+   "city": "진주시",
+   "lat": 35.185723,
+   "lng": 128.105059,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1442257001",
+   "osm": "way/1442257001",
+   "name": null,
+   "country": "KR",
+   "city": "진주시",
+   "lat": 35.186094,
+   "lng": 128.105135,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1577308531",
+   "osm": "way/1577308531",
+   "name": "야현체육센터",
+   "country": "KR",
+   "city": "충주시",
+   "lat": 36.980234,
+   "lng": 127.937408,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1582969173",
+   "osm": "way/1582969173",
+   "name": "고창인공암벽장",
+   "country": "KR",
+   "city": "고창군",
+   "lat": 35.442831,
+   "lng": 126.698053,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w174866926",
+   "osm": "way/174866926",
+   "name": "스포츠클라이밍",
+   "country": "KR",
+   "city": "서울특별시",
+   "lat": 37.532191,
+   "lng": 127.062457,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w472507172",
+   "osm": "way/472507172",
+   "name": "인공암벽장",
+   "country": "KR",
+   "city": "구이면",
+   "lat": 35.766657,
+   "lng": 127.103818,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w543289779",
+   "osm": "way/543289779",
+   "name": null,
+   "country": "KR",
+   "city": "삼천포",
+   "lat": 34.942901,
+   "lng": 128.089879,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w589165187",
+   "osm": "way/589165187",
+   "name": null,
+   "country": "KR",
+   "city": "수원시",
+   "lat": 37.285414,
+   "lng": 127.069585,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w658847280",
+   "osm": "way/658847280",
+   "name": null,
+   "country": "KR",
+   "city": "부산광역시",
+   "lat": 35.154679,
+   "lng": 129.102204,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w891852342",
+   "osm": "way/891852342",
+   "name": "인공암벽장",
+   "country": "KR",
+   "city": "남원시",
+   "lat": 35.429704,
+   "lng": 127.402121,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w900018878",
+   "osm": "way/900018878",
+   "name": null,
+   "country": "KR",
+   "city": "산동읍",
+   "lat": 36.140384,
+   "lng": 128.426348,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w997690256",
+   "osm": "way/997690256",
+   "name": null,
+   "country": "KR",
+   "city": "수원시",
+   "lat": 37.285159,
+   "lng": 127.069533,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

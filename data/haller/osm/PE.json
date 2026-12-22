@@ -1,0 +1,310 @@
+{
+ "country": "PE",
+ "fetched": "2026-12-21T19:11:34.158Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 17,
+ "gyms": [
+  {
+   "id": "osm-n12077134102",
+   "osm": "node/12077134102",
+   "name": null,
+   "country": "PE",
+   "city": "Urubamba",
+   "lat": -13.295837,
+   "lng": -72.134305,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12324849511",
+   "osm": "node/12324849511",
+   "name": null,
+   "country": "PE",
+   "city": "Urubamba",
+   "lat": -13.304669,
+   "lng": -72.113726,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12904766170",
+   "osm": "node/12904766170",
+   "name": "Rocódromo de Pavas",
+   "country": "PE",
+   "city": "Caraz",
+   "lat": -9.050403,
+   "lng": -77.824837,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12908474758",
+   "osm": "node/12908474758",
+   "name": "Rocódromo Santa Rosa",
+   "country": "PE",
+   "city": "Caraz",
+   "lat": -9.047116,
+   "lng": -77.813631,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12941718377",
+   "osm": "node/12941718377",
+   "name": "Templos de los Monos",
+   "country": "PE",
+   "city": "Cuzco",
+   "lat": -13.531536,
+   "lng": -71.955669,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12968459606",
+   "osm": "node/12968459606",
+   "name": "Rooftop Climbing",
+   "country": "PE",
+   "city": "Arequipa",
+   "lat": -16.386313,
+   "lng": -71.527592,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14020596756",
+   "osm": "node/14020596756",
+   "name": "Rocódromo Big Wall",
+   "country": "PE",
+   "city": "Caraz",
+   "lat": -9.044595,
+   "lng": -77.796591,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3679073126",
+   "osm": "node/3679073126",
+   "name": "Climbing Chancos",
+   "country": "PE",
+   "city": null,
+   "lat": -9.32054,
+   "lng": -77.582568,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3679086193",
+   "osm": "node/3679086193",
+   "name": "Shupluy Climbing Crag",
+   "country": "PE",
+   "city": null,
+   "lat": -9.219821,
+   "lng": -77.701918,
+   "type": "rope",
+   "indoor": false,
+   "website": "https://toposperu.com/huaraz/shupluy/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3680709725",
+   "osm": "node/3680709725",
+   "name": "Los Olivos Climbing Sector 1",
+   "country": "PE",
+   "city": "Huaraz",
+   "lat": -9.528152,
+   "lng": -77.541841,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3680709726",
+   "osm": "node/3680709726",
+   "name": "Los Olivos Climbing Sector 1.2 New",
+   "country": "PE",
+   "city": "Huaraz",
+   "lat": -9.528055,
+   "lng": -77.542078,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3682417078",
+   "osm": "node/3682417078",
+   "name": "Campamento base Hatun Machay",
+   "country": "PE",
+   "city": null,
+   "lat": -10.083177,
+   "lng": -77.348394,
+   "type": "both",
+   "indoor": false,
+   "website": "https://toposperu.com/huaraz/hatun-machay/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3761931456",
+   "osm": "node/3761931456",
+   "name": "Mono Blanco",
+   "country": "PE",
+   "city": "Arequipa",
+   "lat": -16.397603,
+   "lng": -71.541103,
+   "type": "both",
+   "indoor": true,
+   "website": "https://www.monoblancoaventura.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3782764881",
+   "osm": "node/3782764881",
+   "name": "Escalada Las Quenas",
+   "country": "PE",
+   "city": "Cuzco",
+   "lat": -13.48908,
+   "lng": -71.982881,
+   "type": "both",
+   "indoor": false,
+   "website": "https://toposperu.com/cuzco/las-queunas/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7076527363",
+   "osm": "node/7076527363",
+   "name": "Vias",
+   "country": "PE",
+   "city": "Huaraz",
+   "lat": -9.472364,
+   "lng": -77.467017,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9870584776",
+   "osm": "node/9870584776",
+   "name": null,
+   "country": "PE",
+   "city": "Lima",
+   "lat": -12.080613,
+   "lng": -76.945214,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1564187740",
+   "osm": "way/1564187740",
+   "name": "Gimnasio del Sophianum",
+   "country": "PE",
+   "city": "Lima",
+   "lat": -12.087096,
+   "lng": -77.048593,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

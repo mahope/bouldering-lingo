@@ -1,0 +1,101 @@
+{
+ "country": "CY",
+ "fetched": "2026-12-21T18:44:35.715Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 5,
+ "gyms": [
+  {
+   "id": "osm-n11832593283",
+   "osm": "node/11832593283",
+   "name": null,
+   "country": "CY",
+   "city": "Πάφος",
+   "lat": 34.782409,
+   "lng": 32.424048,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11865634071",
+   "osm": "node/11865634071",
+   "name": "Gerakopetra",
+   "country": "CY",
+   "city": null,
+   "lat": 34.965817,
+   "lng": 32.370271,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9741623020",
+   "osm": "node/9741623020",
+   "name": "Redpoint bouldering/parkour gym",
+   "country": "CY",
+   "city": "Λευκωσία - Lefkoşa",
+   "lat": 35.180547,
+   "lng": 33.393955,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w202966634",
+   "osm": "way/202966634",
+   "name": "Ungravity Climbing",
+   "country": "CY",
+   "city": "Στρόβολος",
+   "lat": 35.152619,
+   "lng": 33.314852,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w857485561",
+   "osm": "way/857485561",
+   "name": null,
+   "country": "CY",
+   "city": null,
+   "lat": 35.246682,
+   "lng": 33.028006,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "country": "JM",
+ "fetched": "2026-12-21T18:55:55.844Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n10944707895",
+   "osm": "node/10944707895",
+   "name": "Garden of Eden",
+   "country": "JM",
+   "city": "Discovery Bay",
+   "lat": 18.471661,
+   "lng": -77.424339,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

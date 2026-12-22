@@ -1,0 +1,1414 @@
+{
+ "country": "HR",
+ "fetched": "2026-12-21T18:27:11.995Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 79,
+ "gyms": [
+  {
+   "id": "osm-n10043442072",
+   "osm": "node/10043442072",
+   "name": "Izletište Hrid",
+   "country": "HR",
+   "city": "Korčula",
+   "lat": 42.981572,
+   "lng": 17.158963,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10175878456",
+   "osm": "node/10175878456",
+   "name": "Filipov kuk",
+   "country": "HR",
+   "city": null,
+   "lat": 44.53028,
+   "lng": 15.199687,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10199320099",
+   "osm": "node/10199320099",
+   "name": "Bonsai",
+   "country": "HR",
+   "city": null,
+   "lat": 44.133303,
+   "lng": 15.647072,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11076055924",
+   "osm": "node/11076055924",
+   "name": "Kapa",
+   "country": "HR",
+   "city": "Korčula",
+   "lat": 42.991432,
+   "lng": 17.108553,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11196530402",
+   "osm": "node/11196530402",
+   "name": "Balvanida",
+   "country": "HR",
+   "city": "Mali Lošinj",
+   "lat": 44.495163,
+   "lng": 14.510382,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11834703273",
+   "osm": "node/11834703273",
+   "name": null,
+   "country": "HR",
+   "city": "Rijeka",
+   "lat": 45.36216,
+   "lng": 14.438977,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11890814613",
+   "osm": "node/11890814613",
+   "name": "Belićev Stĳena",
+   "country": "HR",
+   "city": null,
+   "lat": 45.176497,
+   "lng": 14.236347,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://brsec.mur.at/brsec.de.pdf",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11891912319",
+   "osm": "node/11891912319",
+   "name": "Belićev Stup",
+   "country": "HR",
+   "city": null,
+   "lat": 45.176463,
+   "lng": 14.237062,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://brsec.mur.at/brsec.de.pdf",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12285142110",
+   "osm": "node/12285142110",
+   "name": "Momentum boulder",
+   "country": "HR",
+   "city": "Osijek",
+   "lat": 45.551007,
+   "lng": 18.67591,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12553708933",
+   "osm": "node/12553708933",
+   "name": "Mali Kamenjak",
+   "country": "HR",
+   "city": "Rijeka",
+   "lat": 45.373795,
+   "lng": 14.558188,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1298890186",
+   "osm": "node/1298890186",
+   "name": null,
+   "country": "HR",
+   "city": "Mali Lošinj",
+   "lat": 44.518363,
+   "lng": 14.479109,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13313311965",
+   "osm": "node/13313311965",
+   "name": null,
+   "country": "HR",
+   "city": "Vukovar",
+   "lat": 45.351378,
+   "lng": 18.970953,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13598050632",
+   "osm": "node/13598050632",
+   "name": "SPK Bastion Osijek",
+   "country": "HR",
+   "city": "Osijek",
+   "lat": 45.543822,
+   "lng": 18.69399,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14145258988",
+   "osm": "node/14145258988",
+   "name": "TopOut",
+   "country": "HR",
+   "city": "Varaždin",
+   "lat": 46.283625,
+   "lng": 16.390155,
+   "type": "rope",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14145309133",
+   "osm": "node/14145309133",
+   "name": "Vertikal",
+   "country": "HR",
+   "city": "Varaždin",
+   "lat": 46.29539,
+   "lng": 16.332846,
+   "type": "both",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1607319418",
+   "osm": "node/1607319418",
+   "name": null,
+   "country": "HR",
+   "city": null,
+   "lat": 42.835197,
+   "lng": 17.650288,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906033878",
+   "osm": "node/1906033878",
+   "name": "Kuk od Buzeline strane",
+   "country": "HR",
+   "city": null,
+   "lat": 44.29936,
+   "lng": 15.471409,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906036665",
+   "osm": "node/1906036665",
+   "name": "Mali Ćuk",
+   "country": "HR",
+   "city": null,
+   "lat": 44.305078,
+   "lng": 15.474031,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906036666",
+   "osm": "node/1906036666",
+   "name": "Veliki Ćuk",
+   "country": "HR",
+   "city": null,
+   "lat": 44.305845,
+   "lng": 15.475123,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906038518",
+   "osm": "node/1906038518",
+   "name": "Kuk od Skradelin",
+   "country": "HR",
+   "city": null,
+   "lat": 44.303202,
+   "lng": 15.474239,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906038519",
+   "osm": "node/1906038519",
+   "name": "Ovčji kuk",
+   "country": "HR",
+   "city": null,
+   "lat": 44.301385,
+   "lng": 15.472116,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906041312",
+   "osm": "node/1906041312",
+   "name": "Kuk Nozicar",
+   "country": "HR",
+   "city": null,
+   "lat": 44.297692,
+   "lng": 15.468121,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906041316",
+   "osm": "node/1906041316",
+   "name": "Kuk Tisa",
+   "country": "HR",
+   "city": null,
+   "lat": 44.29656,
+   "lng": 15.462377,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906041319",
+   "osm": "node/1906041319",
+   "name": "Kuk od Pasćetnice",
+   "country": "HR",
+   "city": null,
+   "lat": 44.297275,
+   "lng": 15.464916,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1906041323",
+   "osm": "node/1906041323",
+   "name": "Pasjanice",
+   "country": "HR",
+   "city": null,
+   "lat": 44.299985,
+   "lng": 15.466456,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2016371535",
+   "osm": "node/2016371535",
+   "name": "Vihor",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.810322,
+   "lng": 15.964849,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2293057501",
+   "osm": "node/2293057501",
+   "name": "Ponte Porton",
+   "country": "HR",
+   "city": null,
+   "lat": 45.355576,
+   "lng": 13.750732,
+   "type": "rope",
+   "indoor": null,
+   "website": "http://www.climbistria.com/climbing-locations/croatia/ponte-porton/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2761533033",
+   "osm": "node/2761533033",
+   "name": "Mošćenička Draga - Potoki",
+   "country": "HR",
+   "city": null,
+   "lat": 45.247576,
+   "lng": 14.232254,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3073524950",
+   "osm": "node/3073524950",
+   "name": "Climbing center Marulianus",
+   "country": "HR",
+   "city": "Split",
+   "lat": 43.51854,
+   "lng": 16.431782,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://marulianus.hr/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3377658515",
+   "osm": "node/3377658515",
+   "name": "Žljeb",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.902852,
+   "lng": 16.008438,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4074780079",
+   "osm": "node/4074780079",
+   "name": "Obrš",
+   "country": "HR",
+   "city": null,
+   "lat": 45.252816,
+   "lng": 14.242064,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4265578232",
+   "osm": "node/4265578232",
+   "name": "Planovo",
+   "country": "HR",
+   "city": "Omiš",
+   "lat": 43.448156,
+   "lng": 16.694433,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://www.climbingomis.com/guide.pdf",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4307959566",
+   "osm": "node/4307959566",
+   "name": "Belove stene",
+   "country": "HR",
+   "city": null,
+   "lat": 45.001369,
+   "lng": 14.695202,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4625583009",
+   "osm": "node/4625583009",
+   "name": null,
+   "country": "HR",
+   "city": null,
+   "lat": 43.350267,
+   "lng": 16.479702,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4625583022",
+   "osm": "node/4625583022",
+   "name": "Kurba",
+   "country": "HR",
+   "city": null,
+   "lat": 43.351118,
+   "lng": 16.469679,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4809136396",
+   "osm": "node/4809136396",
+   "name": "Istarske toplice Sector B",
+   "country": "HR",
+   "city": null,
+   "lat": 45.380659,
+   "lng": 13.881172,
+   "type": "rope",
+   "indoor": false,
+   "website": "http://www.climbistria.com/climbing-locations/croatia/istarske-toplice/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4809136397",
+   "osm": "node/4809136397",
+   "name": "Istarske toplice - Hallelujah cave",
+   "country": "HR",
+   "city": null,
+   "lat": 45.38046,
+   "lng": 13.879251,
+   "type": "rope",
+   "indoor": null,
+   "website": "http://www.climbistria.com/climbing-locations/croatia/istarske-toplice/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4809165381",
+   "osm": "node/4809165381",
+   "name": "Raspadalica Sektor A",
+   "country": "HR",
+   "city": "Buzet",
+   "lat": 45.424765,
+   "lng": 13.992853,
+   "type": "rope",
+   "indoor": false,
+   "website": "http://www.climbistria.com/climbing-locations/croatia/raspadalica/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4904136979",
+   "osm": "node/4904136979",
+   "name": null,
+   "country": "HR",
+   "city": null,
+   "lat": 44.855236,
+   "lng": 15.462571,
+   "type": "rope",
+   "indoor": false,
+   "website": "http://ziplineplitvice.com/climbing/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-n4913715113",
+   "osm": "node/4913715113",
+   "name": "topo climbing sector A,B,C",
+   "country": "HR",
+   "city": null,
+   "lat": 43.83999,
+   "lng": 16.052001,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5207188006",
+   "osm": "node/5207188006",
+   "name": "Babjaca",
+   "country": "HR",
+   "city": "Omiš",
+   "lat": 43.447449,
+   "lng": 16.687836,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5573237309",
+   "osm": "node/5573237309",
+   "name": "Zarečki Krov B",
+   "country": "HR",
+   "city": "Pazin",
+   "lat": 45.249,
+   "lng": 13.961369,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5642429692",
+   "osm": "node/5642429692",
+   "name": "Veliki Vitrenik B2",
+   "country": "HR",
+   "city": null,
+   "lat": 44.298347,
+   "lng": 15.457957,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5642429702",
+   "osm": "node/5642429702",
+   "name": "Crljenica C1",
+   "country": "HR",
+   "city": null,
+   "lat": 44.299898,
+   "lng": 15.458801,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5642429720",
+   "osm": "node/5642429720",
+   "name": "Veliki Vitrenik B1",
+   "country": "HR",
+   "city": null,
+   "lat": 44.296912,
+   "lng": 15.459842,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5707663204",
+   "osm": "node/5707663204",
+   "name": "RockNRoč",
+   "country": "HR",
+   "city": "Buzet",
+   "lat": 45.397633,
+   "lng": 14.036016,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5708632941",
+   "osm": "node/5708632941",
+   "name": "Kompanj \"Klobasi\"",
+   "country": "HR",
+   "city": null,
+   "lat": 45.397569,
+   "lng": 14.066545,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5708632942",
+   "osm": "node/5708632942",
+   "name": "Kompanj \"Beastiequeen\" (Hauptsektor)",
+   "country": "HR",
+   "city": null,
+   "lat": 45.397171,
+   "lng": 14.068275,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5708632943",
+   "osm": "node/5708632943",
+   "name": "Kompanj \"Katz\" (Sektor B\")",
+   "country": "HR",
+   "city": null,
+   "lat": 45.39693,
+   "lng": 14.069026,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5708632945",
+   "osm": "node/5708632945",
+   "name": "Kompanj \"Olymp\"",
+   "country": "HR",
+   "city": null,
+   "lat": 45.395629,
+   "lng": 14.071459,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6433213906",
+   "osm": "node/6433213906",
+   "name": "Sustipan",
+   "country": "HR",
+   "city": "Split",
+   "lat": 43.50095,
+   "lng": 16.424477,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n708032192",
+   "osm": "node/708032192",
+   "name": "Marjan",
+   "country": "HR",
+   "city": "Split",
+   "lat": 43.509111,
+   "lng": 16.397829,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7208931777",
+   "osm": "node/7208931777",
+   "name": null,
+   "country": "HR",
+   "city": null,
+   "lat": 44.820424,
+   "lng": 15.070891,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8324438087",
+   "osm": "node/8324438087",
+   "name": "Planinarsko društvo Paklenica",
+   "country": "HR",
+   "city": "Zadar",
+   "lat": 44.114073,
+   "lng": 15.226714,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.pdpaklenica.hr/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8971658757",
+   "osm": "node/8971658757",
+   "name": "Antovo",
+   "country": "HR",
+   "city": "Crikvenica",
+   "lat": 45.219585,
+   "lng": 14.70847,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.thecrag.com/en/climbing/croatia/area/3216383016",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9287235385",
+   "osm": "node/9287235385",
+   "name": "Zub od Manite peći",
+   "country": "HR",
+   "city": null,
+   "lat": 44.313156,
+   "lng": 15.47561,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9725385135",
+   "osm": "node/9725385135",
+   "name": "Ljubimer",
+   "country": "HR",
+   "city": null,
+   "lat": 44.954078,
+   "lng": 14.748075,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9789209730",
+   "osm": "node/9789209730",
+   "name": "Obli kuk",
+   "country": "HR",
+   "city": null,
+   "lat": 44.244925,
+   "lng": 15.804388,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9789216109",
+   "osm": "node/9789216109",
+   "name": "Sfinga",
+   "country": "HR",
+   "city": null,
+   "lat": 44.247062,
+   "lng": 15.806912,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9793812644",
+   "osm": "node/9793812644",
+   "name": "Tocila",
+   "country": "HR",
+   "city": null,
+   "lat": 44.703972,
+   "lng": 14.937842,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9870538945",
+   "osm": "node/9870538945",
+   "name": "Oslobađanje od noćne more",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.902825,
+   "lng": 16.008402,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9870538946",
+   "osm": "node/9870538946",
+   "name": "Hostoblaster",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.902797,
+   "lng": 16.008355,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9870538947",
+   "osm": "node/9870538947",
+   "name": "Centrala",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.902732,
+   "lng": 16.008251,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9870538948",
+   "osm": "node/9870538948",
+   "name": "Desni rub",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.902695,
+   "lng": 16.00818,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9870538949",
+   "osm": "node/9870538949",
+   "name": "Ulaz u vitrinu s pricama iz svijeta mašte",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.902662,
+   "lng": 16.008127,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9870538950",
+   "osm": "node/9870538950",
+   "name": "Masterblaster",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.902784,
+   "lng": 16.008336,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1221118221",
+   "osm": "way/1221118221",
+   "name": "The Hive",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.795971,
+   "lng": 16.023592,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://hivebouldering.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w127190453",
+   "osm": "way/127190453",
+   "name": "Sportska dvorana Bibinje",
+   "country": "HR",
+   "city": "Bibinje",
+   "lat": 44.065845,
+   "lng": 15.284283,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w154210445",
+   "osm": "way/154210445",
+   "name": "MoFit fitness studio",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.801908,
+   "lng": 15.94484,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w237011161",
+   "osm": "way/237011161",
+   "name": "Fothia Velesajam",
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.780172,
+   "lng": 15.968528,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.fothia.hr/velesajam/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w338046296",
+   "osm": "way/338046296",
+   "name": null,
+   "country": "HR",
+   "city": "Zagreb",
+   "lat": 45.862313,
+   "lng": 15.982702,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w361260538",
+   "osm": "way/361260538",
+   "name": null,
+   "country": "HR",
+   "city": "Omiš",
+   "lat": 43.438065,
+   "lng": 16.739558,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://zipline-croatia.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-w370439071",
+   "osm": "way/370439071",
+   "name": "Cliffbase",
+   "country": "HR",
+   "city": "Stari Grad",
+   "lat": 43.134641,
+   "lng": 16.596389,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.cliffbase.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w585629530",
+   "osm": "way/585629530",
+   "name": "Via ferrata \"Fortica\"",
+   "country": "HR",
+   "city": "Omiš",
+   "lat": 43.445528,
+   "lng": 16.696727,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w633008135",
+   "osm": "way/633008135",
+   "name": "Via ferrata \"Fortica\"",
+   "country": "HR",
+   "city": "Omiš",
+   "lat": 43.446288,
+   "lng": 16.694,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w633008136",
+   "osm": "way/633008136",
+   "name": "Via ferrata \"Fortica\"",
+   "country": "HR",
+   "city": "Omiš",
+   "lat": 43.445671,
+   "lng": 16.693836,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w633008137",
+   "osm": "way/633008137",
+   "name": "Via ferrata \"Fortica\"",
+   "country": "HR",
+   "city": "Omiš",
+   "lat": 43.44657,
+   "lng": 16.694471,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w77047653",
+   "osm": "way/77047653",
+   "name": null,
+   "country": "HR",
+   "city": "Pula",
+   "lat": 44.839273,
+   "lng": 13.8594,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w969486853",
+   "osm": "way/969486853",
+   "name": null,
+   "country": "HR",
+   "city": "Crikvenica",
+   "lat": 45.219639,
+   "lng": 14.708682,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

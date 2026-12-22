@@ -1,0 +1,2317 @@
+{
+ "country": "JP",
+ "fetched": "2026-12-21T18:19:00.326Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 130,
+ "gyms": [
+  {
+   "id": "osm-n10132683338",
+   "osm": "node/10132683338",
+   "name": null,
+   "country": "JP",
+   "city": "松戸市",
+   "lat": 35.782792,
+   "lng": 139.885157,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10132685623",
+   "osm": "node/10132685623",
+   "name": "Field Athletics",
+   "country": "JP",
+   "city": "野田市",
+   "lat": 35.959585,
+   "lng": 139.85082,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.shimizu-kouen.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10139340028",
+   "osm": "node/10139340028",
+   "name": "好日山荘",
+   "country": "JP",
+   "city": "長野市",
+   "lat": 36.63841,
+   "lng": 138.211568,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10196360442",
+   "osm": "node/10196360442",
+   "name": "石井スポーツ",
+   "country": "JP",
+   "city": "長野市",
+   "lat": 36.643942,
+   "lng": 138.186769,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.ici-sports.com/shop/nagano/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10246254778",
+   "osm": "node/10246254778",
+   "name": "Zu.THoNES",
+   "country": "JP",
+   "city": "名古屋市",
+   "lat": 35.186163,
+   "lng": 136.890897,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10311044918",
+   "osm": "node/10311044918",
+   "name": "Quail Climbing Gym",
+   "country": "JP",
+   "city": "練馬区",
+   "lat": 35.756243,
+   "lng": 139.649674,
+   "type": "boulder",
+   "indoor": true,
+   "website": "http://quail-climbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10869787298",
+   "osm": "node/10869787298",
+   "name": "ロックガーデン神戸",
+   "country": "JP",
+   "city": "神戸市",
+   "lat": 34.683541,
+   "lng": 135.183612,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.rockgarden.jp/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11124625989",
+   "osm": "node/11124625989",
+   "name": "クライミングパーク東広島",
+   "country": "JP",
+   "city": "東広島市",
+   "lat": 34.417642,
+   "lng": 132.753954,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11235541177",
+   "osm": "node/11235541177",
+   "name": "暮らしの杜登山gym",
+   "country": "JP",
+   "city": "岡崎市",
+   "lat": 34.926318,
+   "lng": 137.16134,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11700123282",
+   "osm": "node/11700123282",
+   "name": "CLARICA",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.707888,
+   "lng": 135.520238,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11866436473",
+   "osm": "node/11866436473",
+   "name": "アーチェリー・クライミングセンター",
+   "country": "JP",
+   "city": "福井市",
+   "lat": 36.024917,
+   "lng": 136.180725,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12051351455",
+   "osm": "node/12051351455",
+   "name": null,
+   "country": "JP",
+   "city": "京都市",
+   "lat": 35.000247,
+   "lng": 135.751604,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12054424137",
+   "osm": "node/12054424137",
+   "name": null,
+   "country": "JP",
+   "city": "つくば市",
+   "lat": 36.049417,
+   "lng": 140.133049,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12105668785",
+   "osm": "node/12105668785",
+   "name": "ROCK SCAPE",
+   "country": "JP",
+   "city": "福井市",
+   "lat": 36.087038,
+   "lng": 136.232088,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12180393771",
+   "osm": "node/12180393771",
+   "name": "Speedy",
+   "country": "JP",
+   "city": "横浜市",
+   "lat": 35.431385,
+   "lng": 139.563023,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12249474101",
+   "osm": "node/12249474101",
+   "name": "style",
+   "country": "JP",
+   "city": "尼崎市",
+   "lat": 34.729623,
+   "lng": 135.428184,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://boulderingstyle.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12629755433",
+   "osm": "node/12629755433",
+   "name": "Favour",
+   "country": "JP",
+   "city": "福岡市",
+   "lat": 33.581117,
+   "lng": 130.351166,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12718482331",
+   "osm": "node/12718482331",
+   "name": "Rocky climbing&fitness gym",
+   "country": "JP",
+   "city": "印西市",
+   "lat": 35.803197,
+   "lng": 140.163384,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12759315719",
+   "osm": "node/12759315719",
+   "name": "Urban Base Camp Shinbashi",
+   "country": "JP",
+   "city": "港区",
+   "lat": 35.664734,
+   "lng": 139.752946,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://b-camp.jp/shinbashi/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12767893095",
+   "osm": "node/12767893095",
+   "name": "ヨシカワボルダー",
+   "country": "JP",
+   "city": "東広島市",
+   "lat": 34.39057,
+   "lng": 132.670542,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12791085631",
+   "osm": "node/12791085631",
+   "name": null,
+   "country": "JP",
+   "city": "彦根市",
+   "lat": 35.276134,
+   "lng": 136.241388,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12797408673",
+   "osm": "node/12797408673",
+   "name": "Hoa Hoa",
+   "country": "JP",
+   "city": "福岡市",
+   "lat": 33.5912,
+   "lng": 130.430746,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://hoa-hoa.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12809256392",
+   "osm": "node/12809256392",
+   "name": "ドーンクライミングジム",
+   "country": "JP",
+   "city": "尼崎市",
+   "lat": 34.758744,
+   "lng": 135.422805,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13136140094",
+   "osm": "node/13136140094",
+   "name": null,
+   "country": "JP",
+   "city": "江東区",
+   "lat": 35.688435,
+   "lng": 139.803115,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13299014163",
+   "osm": "node/13299014163",
+   "name": null,
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.704958,
+   "lng": 135.509834,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13299014164",
+   "osm": "node/13299014164",
+   "name": null,
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.704998,
+   "lng": 135.509834,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13299014165",
+   "osm": "node/13299014165",
+   "name": null,
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.704718,
+   "lng": 135.509836,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13299014166",
+   "osm": "node/13299014166",
+   "name": null,
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.704776,
+   "lng": 135.509833,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13299014167",
+   "osm": "node/13299014167",
+   "name": null,
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.704835,
+   "lng": 135.50983,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13441440260",
+   "osm": "node/13441440260",
+   "name": "Bare Hands Climbing Gym",
+   "country": "JP",
+   "city": "福岡市",
+   "lat": 33.551941,
+   "lng": 130.365052,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://barehands.biz/english/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13687817586",
+   "osm": "node/13687817586",
+   "name": "のぼり棒",
+   "country": "JP",
+   "city": "長浜市",
+   "lat": 35.375648,
+   "lng": 136.28326,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14429804527",
+   "osm": "node/14429804527",
+   "name": null,
+   "country": "JP",
+   "city": "八千代町",
+   "lat": 36.149837,
+   "lng": 139.894903,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14488855550",
+   "osm": "node/14488855550",
+   "name": "Pinnacle 2 Sakae",
+   "country": "JP",
+   "city": "名古屋市",
+   "lat": 35.162186,
+   "lng": 136.914385,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14503494015",
+   "osm": "node/14503494015",
+   "name": "はっとりボルダージム",
+   "country": "JP",
+   "city": "延岡市",
+   "lat": 32.585284,
+   "lng": 131.666534,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1945975160",
+   "osm": "node/1945975160",
+   "name": "NAC ニセコクライミングジム",
+   "country": "JP",
+   "city": null,
+   "lat": 42.862309,
+   "lng": 140.708248,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://nacadventures.jp/climbing/niseko/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n1996826202",
+   "osm": "node/1996826202",
+   "name": "pump",
+   "country": "JP",
+   "city": "尼崎市",
+   "lat": 34.70427,
+   "lng": 135.428758,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://www.pump-climbing.com/gym/osaka/index.html",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2000796576",
+   "osm": "node/2000796576",
+   "name": "ロッキー (Rocky)",
+   "country": "JP",
+   "city": "船橋市",
+   "lat": 35.699957,
+   "lng": 139.975132,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2052831415",
+   "osm": "node/2052831415",
+   "name": "フィッツ クライミングジム",
+   "country": "JP",
+   "city": "町田市",
+   "lat": 35.584096,
+   "lng": 139.471878,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2509362986",
+   "osm": "node/2509362986",
+   "name": "クライミング",
+   "country": "JP",
+   "city": "福島市",
+   "lat": 37.722293,
+   "lng": 140.365017,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3625270494",
+   "osm": "node/3625270494",
+   "name": "Gozaisho sector one (ーの壁)",
+   "country": "JP",
+   "city": null,
+   "lat": 35.022308,
+   "lng": 136.428257,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3698318926",
+   "osm": "node/3698318926",
+   "name": "Climbing Bum",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.680968,
+   "lng": 135.531231,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3719816886",
+   "osm": "node/3719816886",
+   "name": "APEX Climbing Gym",
+   "country": "JP",
+   "city": "新宿区",
+   "lat": 35.687489,
+   "lng": 139.718799,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3761595513",
+   "osm": "node/3761595513",
+   "name": "Boulder Park Base Camp",
+   "country": "JP",
+   "city": "飯能市",
+   "lat": 35.851735,
+   "lng": 139.329906,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3783519675",
+   "osm": "node/3783519675",
+   "name": "Base Camp Tokyo - Kinshicho",
+   "country": "JP",
+   "city": "江東区",
+   "lat": 35.692955,
+   "lng": 139.817093,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3812143561",
+   "osm": "node/3812143561",
+   "name": null,
+   "country": "JP",
+   "city": "狛江市",
+   "lat": 35.625249,
+   "lng": 139.549492,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3812143562",
+   "osm": "node/3812143562",
+   "name": "Hangout (climbing gym)",
+   "country": "JP",
+   "city": "調布市",
+   "lat": 35.656694,
+   "lng": 139.56555,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://climbing-hangout.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3812145792",
+   "osm": "node/3812145792",
+   "name": null,
+   "country": "JP",
+   "city": "世田谷区",
+   "lat": 35.649727,
+   "lng": 139.636185,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3812145793",
+   "osm": "node/3812145793",
+   "name": "West Rock",
+   "country": "JP",
+   "city": "調布市",
+   "lat": 35.661175,
+   "lng": 139.532562,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://westrock-climbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3812145794",
+   "osm": "node/3812145794",
+   "name": "エナジークライミングジム 浦和店",
+   "country": "JP",
+   "city": "さいたま市",
+   "lat": 35.849548,
+   "lng": 139.639572,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www7a.biglobe.ne.jp/~energy/gym/urawa.html",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4035985267",
+   "osm": "node/4035985267",
+   "name": "Rockmate Bouldering Gym",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.696788,
+   "lng": 135.484477,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4247776191",
+   "osm": "node/4247776191",
+   "name": "QRimo",
+   "country": "JP",
+   "city": "御前崎市",
+   "lat": 34.635096,
+   "lng": 138.131318,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4348061789",
+   "osm": "node/4348061789",
+   "name": "レクリエーションセンター",
+   "country": "JP",
+   "city": null,
+   "lat": 34.059219,
+   "lng": 139.546681,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4416143903",
+   "osm": "node/4416143903",
+   "name": "High-Mount",
+   "country": "JP",
+   "city": "高山市",
+   "lat": 36.146831,
+   "lng": 137.24943,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4877141244",
+   "osm": "node/4877141244",
+   "name": "Rocky",
+   "country": "JP",
+   "city": "品川区",
+   "lat": 35.627476,
+   "lng": 139.756447,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4917102005",
+   "osm": "node/4917102005",
+   "name": "ボラーレ・エスカラーダ",
+   "country": "JP",
+   "city": "豊中市",
+   "lat": 34.753839,
+   "lng": 135.44497,
+   "type": "boulder",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4924043712",
+   "osm": "node/4924043712",
+   "name": "Mammut",
+   "country": "JP",
+   "city": "横浜市",
+   "lat": 35.446987,
+   "lng": 139.644559,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4938218910",
+   "osm": "node/4938218910",
+   "name": "Bravo Climbing",
+   "country": "JP",
+   "city": "福岡市",
+   "lat": 33.585963,
+   "lng": 130.391965,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4999139710",
+   "osm": "node/4999139710",
+   "name": "B-PUMP",
+   "country": "JP",
+   "city": "千代田区",
+   "lat": 35.699909,
+   "lng": 139.768037,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5226429664",
+   "osm": "node/5226429664",
+   "name": "Mt.石井スポーツ",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.699033,
+   "lng": 135.497533,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5301584005",
+   "osm": "node/5301584005",
+   "name": "チロル",
+   "country": "JP",
+   "city": "富山市",
+   "lat": 36.698469,
+   "lng": 137.213441,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5402622224",
+   "osm": "node/5402622224",
+   "name": "Clarica",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.707667,
+   "lng": 135.520201,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5647703849",
+   "osm": "node/5647703849",
+   "name": "Mont-bell",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.703798,
+   "lng": 135.494853,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5762666957",
+   "osm": "node/5762666957",
+   "name": "ボルダリングジム　クレイガーズ",
+   "country": "JP",
+   "city": "一関市",
+   "lat": 39.141254,
+   "lng": 141.140345,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5887957881",
+   "osm": "node/5887957881",
+   "name": "ESCALADE Climbing Gym",
+   "country": "JP",
+   "city": "新宿区",
+   "lat": 35.697882,
+   "lng": 139.698192,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.escalade-climbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5915951815",
+   "osm": "node/5915951815",
+   "name": "Columbia",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.704175,
+   "lng": 135.494737,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5965739275",
+   "osm": "node/5965739275",
+   "name": null,
+   "country": "JP",
+   "city": "交野市",
+   "lat": 34.752555,
+   "lng": 135.687993,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6418697815",
+   "osm": "node/6418697815",
+   "name": "Boulbaka",
+   "country": "JP",
+   "city": "那覇市",
+   "lat": 26.236762,
+   "lng": 127.684059,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.boulbaka.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6431919691",
+   "osm": "node/6431919691",
+   "name": "池田町立クライミングウォール",
+   "country": "JP",
+   "city": "池田町",
+   "lat": 35.85812,
+   "lng": 136.304023,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://ikeda-climbing.jp/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6637052839",
+   "osm": "node/6637052839",
+   "name": "IMAICHI",
+   "country": "JP",
+   "city": "鎌倉市",
+   "lat": 35.304474,
+   "lng": 139.521899,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6991766403",
+   "osm": "node/6991766403",
+   "name": "ボルダリング・クライミングジム ノースロック",
+   "country": "JP",
+   "city": "階上町",
+   "lat": 40.472042,
+   "lng": 141.586521,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7023077370",
+   "osm": "node/7023077370",
+   "name": "ボルダリングジムキイストーン三川",
+   "country": "JP",
+   "city": "三川町",
+   "lat": 38.816449,
+   "lng": 139.836835,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7056286952",
+   "osm": "node/7056286952",
+   "name": "のっと",
+   "country": "JP",
+   "city": "名古屋市",
+   "lat": 35.1761,
+   "lng": 136.892097,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7165568237",
+   "osm": "node/7165568237",
+   "name": "ベータクライミングジム",
+   "country": "JP",
+   "city": "新宿区",
+   "lat": 35.692195,
+   "lng": 139.722231,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7235445788",
+   "osm": "node/7235445788",
+   "name": "Spider Climbing Gym",
+   "country": "JP",
+   "city": "港区",
+   "lat": 35.651699,
+   "lng": 139.733603,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7293614746",
+   "osm": "node/7293614746",
+   "name": null,
+   "country": "JP",
+   "city": null,
+   "lat": 26.641096,
+   "lng": 128.160925,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7545037283",
+   "osm": "node/7545037283",
+   "name": "Ruka Ra Ghaam",
+   "country": "JP",
+   "city": "長岡京市",
+   "lat": 34.915268,
+   "lng": 135.688701,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7658440392",
+   "osm": "node/7658440392",
+   "name": "大坂ボルダリング施設",
+   "country": "JP",
+   "city": "南さつま市",
+   "lat": 31.47426,
+   "lng": 130.403759,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7742295486",
+   "osm": "node/7742295486",
+   "name": "クライミングウォール",
+   "country": "JP",
+   "city": "昭島市",
+   "lat": 35.716988,
+   "lng": 139.361962,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n823341045",
+   "osm": "node/823341045",
+   "name": null,
+   "country": "JP",
+   "city": "小樽市",
+   "lat": 43.178312,
+   "lng": 140.92222,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8336739757",
+   "osm": "node/8336739757",
+   "name": "ボルダリングジムエクストリーム",
+   "country": "JP",
+   "city": "函館市",
+   "lat": 41.79234,
+   "lng": 140.732358,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8530699195",
+   "osm": "node/8530699195",
+   "name": "T-Wall 江戸川橋店",
+   "country": "JP",
+   "city": "文京区",
+   "lat": 35.709653,
+   "lng": 139.737363,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://twall.jp/gym/edo/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8559453895",
+   "osm": "node/8559453895",
+   "name": "Dogwood",
+   "country": "JP",
+   "city": "調布市",
+   "lat": 35.651444,
+   "lng": 139.529874,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8659333618",
+   "osm": "node/8659333618",
+   "name": null,
+   "country": "JP",
+   "city": "芦屋市",
+   "lat": 34.685194,
+   "lng": 135.263967,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9288289792",
+   "osm": "node/9288289792",
+   "name": "Granny",
+   "country": "JP",
+   "city": "台東区",
+   "lat": 35.712286,
+   "lng": 139.784039,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9385478873",
+   "osm": "node/9385478873",
+   "name": "モンベル",
+   "country": "JP",
+   "city": "姫路市",
+   "lat": 34.827287,
+   "lng": 134.691032,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9496129972",
+   "osm": "node/9496129972",
+   "name": "Urban Base Camp 新宿",
+   "country": "JP",
+   "city": "新宿区",
+   "lat": 35.695989,
+   "lng": 139.698839,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://b-camp.jp/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9497028265",
+   "osm": "node/9497028265",
+   "name": "ウィルダカイサ Rock-Climbing Hokkaido",
+   "country": "JP",
+   "city": "岩内町",
+   "lat": 42.981437,
+   "lng": 140.516316,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.jprockclimbing.org/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9504263656",
+   "osm": "node/9504263656",
+   "name": "にしきたクライミングウォール",
+   "country": "JP",
+   "city": "西宮市",
+   "lat": 34.742627,
+   "lng": 135.352996,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9810393209",
+   "osm": "node/9810393209",
+   "name": "travis",
+   "country": "JP",
+   "city": "摂津市",
+   "lat": 34.783221,
+   "lng": 135.538399,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://travisbouldering.com/suita/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9848555614",
+   "osm": "node/9848555614",
+   "name": "糠塚山片縄山登山口",
+   "country": "JP",
+   "city": "那珂川市",
+   "lat": 33.507256,
+   "lng": 130.384938,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9981127521",
+   "osm": "node/9981127521",
+   "name": "カルチェロッシュ",
+   "country": "JP",
+   "city": "松戸市",
+   "lat": 35.816884,
+   "lng": 139.925235,
+   "type": "unknown",
+   "indoor": false,
+   "website": "https://www.q-roche.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-r13470814",
+   "osm": "relation/13470814",
+   "name": "カサメリ沢",
+   "country": "JP",
+   "city": null,
+   "lat": 35.906793,
+   "lng": 138.579674,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1013232675",
+   "osm": "way/1013232675",
+   "name": null,
+   "country": "JP",
+   "city": "長崎市",
+   "lat": 32.747966,
+   "lng": 129.905252,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1074513111",
+   "osm": "way/1074513111",
+   "name": null,
+   "country": "JP",
+   "city": "渋谷区",
+   "lat": 35.661099,
+   "lng": 139.701719,
+   "type": "boulder",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1082326241",
+   "osm": "way/1082326241",
+   "name": "Kクライム",
+   "country": "JP",
+   "city": "松江市",
+   "lat": 35.469531,
+   "lng": 133.06336,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1104194409",
+   "osm": "way/1104194409",
+   "name": "M-WALL",
+   "country": "JP",
+   "city": "松江市",
+   "lat": 35.510861,
+   "lng": 133.12506,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w115115841",
+   "osm": "way/115115841",
+   "name": "Rainbow Cliff",
+   "country": "JP",
+   "city": "札幌市",
+   "lat": 43.05107,
+   "lng": 141.384371,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1171501626",
+   "osm": "way/1171501626",
+   "name": null,
+   "country": "JP",
+   "city": "昭和町",
+   "lat": 35.618107,
+   "lng": 138.586966,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1292571358",
+   "osm": "way/1292571358",
+   "name": "はだの丹沢クライミングパーク",
+   "country": "JP",
+   "city": "秦野市",
+   "lat": 35.405262,
+   "lng": 139.17491,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.kanagawa-park.or.jp/tanzawacp/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1325631323",
+   "osm": "way/1325631323",
+   "name": null,
+   "country": "JP",
+   "city": "港区",
+   "lat": 35.638667,
+   "lng": 139.784894,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1343705964",
+   "osm": "way/1343705964",
+   "name": "Climb Center CERO Climbing Gym",
+   "country": "JP",
+   "city": "府中町",
+   "lat": 34.388351,
+   "lng": 132.503838,
+   "type": "both",
+   "indoor": true,
+   "website": "https://cero-climbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1346925310",
+   "osm": "way/1346925310",
+   "name": null,
+   "country": "JP",
+   "city": "大村市",
+   "lat": 32.944673,
+   "lng": 129.931599,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1352916004",
+   "osm": "way/1352916004",
+   "name": null,
+   "country": "JP",
+   "city": "横須賀市",
+   "lat": 35.219099,
+   "lng": 139.702769,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.kanagawaparks.com/kurihama/facility/sports.html",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-w1354417238",
+   "osm": "way/1354417238",
+   "name": "クライミングジムＢＵＢＵ",
+   "country": "JP",
+   "city": "笠松町",
+   "lat": 35.36671,
+   "lng": 136.727026,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1377154567",
+   "osm": "way/1377154567",
+   "name": "天",
+   "country": "JP",
+   "city": "中央市",
+   "lat": 35.588574,
+   "lng": 138.519317,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://climbing-ten.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1419633515",
+   "osm": "way/1419633515",
+   "name": null,
+   "country": "JP",
+   "city": "松戸市",
+   "lat": 35.782673,
+   "lng": 139.885384,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1462850008",
+   "osm": "way/1462850008",
+   "name": "ひこねスカイアドベンチャー",
+   "country": "JP",
+   "city": "彦根市",
+   "lat": 35.272039,
+   "lng": 136.270401,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w173145107",
+   "osm": "way/173145107",
+   "name": "pb climbing Yokogawa",
+   "country": "JP",
+   "city": "広島市",
+   "lat": 34.408825,
+   "lng": 132.446967,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://pb-climbing.com/yokogawa-2",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w194519655",
+   "osm": "way/194519655",
+   "name": "北大山岳部",
+   "country": "JP",
+   "city": "札幌市",
+   "lat": 43.080609,
+   "lng": 141.332738,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w265197072",
+   "osm": "way/265197072",
+   "name": "J-Wall",
+   "country": "JP",
+   "city": "綾瀬市",
+   "lat": 35.407047,
+   "lng": 139.453141,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w369455908",
+   "osm": "way/369455908",
+   "name": null,
+   "country": "JP",
+   "city": "高梁市",
+   "lat": 34.805867,
+   "lng": 133.638155,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w399078652",
+   "osm": "way/399078652",
+   "name": "アヴュー",
+   "country": "JP",
+   "city": "水戸市",
+   "lat": 36.334021,
+   "lng": 140.478568,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w464899109",
+   "osm": "way/464899109",
+   "name": "御殿下記念館",
+   "country": "JP",
+   "city": "文京区",
+   "lat": 35.71211,
+   "lng": 139.763374,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w473322170",
+   "osm": "way/473322170",
+   "name": "日進市スポーツセンター",
+   "country": "JP",
+   "city": "日進市",
+   "lat": 35.129546,
+   "lng": 137.039198,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.nissin-sc.jp/index.html",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w561981405",
+   "osm": "way/561981405",
+   "name": "2NDWALLY BOULDERING",
+   "country": "JP",
+   "city": "八戸市",
+   "lat": 40.525002,
+   "lng": 141.477593,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://wallysan.jimdofree.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w586667566",
+   "osm": "way/586667566",
+   "name": "Sunny Space 岩んちゅ",
+   "country": "JP",
+   "city": "豊川市",
+   "lat": 34.834258,
+   "lng": 137.413422,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://iwanchu.net/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w586733450",
+   "osm": "way/586733450",
+   "name": "もりくらの壁",
+   "country": "JP",
+   "city": "大町市",
+   "lat": 36.507495,
+   "lng": 137.798857,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w588008863",
+   "osm": "way/588008863",
+   "name": "セントラルフィットネスクラブ湘南ライフタウン",
+   "country": "JP",
+   "city": "藤沢市",
+   "lat": 35.360291,
+   "lng": 139.447146,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w601092991",
+   "osm": "way/601092991",
+   "name": "ボルダリングジムSORA",
+   "country": "JP",
+   "city": "福山市",
+   "lat": 34.559968,
+   "lng": 133.346943,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w681554230",
+   "osm": "way/681554230",
+   "name": "ピナクルロックジム",
+   "country": "JP",
+   "city": "日立市",
+   "lat": 36.629003,
+   "lng": 140.683408,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://japan-alps.jp/gensdarmes/hitachi/index_h.html",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w682828709",
+   "osm": "way/682828709",
+   "name": "ビッグロック 日吉",
+   "country": "JP",
+   "city": "川崎市",
+   "lat": 35.542152,
+   "lng": 139.649929,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w743301677",
+   "osm": "way/743301677",
+   "name": "Fish and Bird",
+   "country": "JP",
+   "city": "江東区",
+   "lat": 35.67604,
+   "lng": 139.818013,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w771782051",
+   "osm": "way/771782051",
+   "name": null,
+   "country": "JP",
+   "city": null,
+   "lat": 26.641113,
+   "lng": 128.161072,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w823248928",
+   "osm": "way/823248928",
+   "name": "ボルダリングスペース CRACKER",
+   "country": "JP",
+   "city": "氷川町",
+   "lat": 32.561292,
+   "lng": 130.650825,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w884614453",
+   "osm": "way/884614453",
+   "name": null,
+   "country": "JP",
+   "city": "宜野湾市",
+   "lat": 26.301591,
+   "lng": 127.802877,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w966753237",
+   "osm": "way/966753237",
+   "name": "Climb Park BASE CAMP入間",
+   "country": "JP",
+   "city": "入間市",
+   "lat": 35.82639,
+   "lng": 139.402904,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://b-camp.jp/iruma/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w977755842",
+   "osm": "way/977755842",
+   "name": "PANZA(noborun!)",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.648615,
+   "lng": 135.509303,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w978693035",
+   "osm": "way/978693035",
+   "name": "PANZA(sorarun!)",
+   "country": "JP",
+   "city": "大阪市",
+   "lat": 34.648758,
+   "lng": 135.509076,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w979723386",
+   "osm": "way/979723386",
+   "name": "クライミングジムPOCKET",
+   "country": "JP",
+   "city": "川崎市",
+   "lat": 35.574222,
+   "lng": 139.644408,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w993218109",
+   "osm": "way/993218109",
+   "name": "宮城県クライミングウォール",
+   "country": "JP",
+   "city": "仙台市",
+   "lat": 38.237583,
+   "lng": 140.88612,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

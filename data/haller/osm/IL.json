@@ -1,0 +1,311 @@
+{
+ "country": "IL",
+ "fetched": "2026-12-21T18:26:18.207Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 17,
+ "gyms": [
+  {
+   "id": "osm-n10120373342",
+   "osm": "node/10120373342",
+   "name": "MY NINJA",
+   "country": "IL",
+   "city": "מודיעין-מכבים-רעות",
+   "lat": 31.905663,
+   "lng": 35.005609,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11035324444",
+   "osm": "node/11035324444",
+   "name": "Bloc Climbing",
+   "country": "IL",
+   "city": "חולון",
+   "lat": 32.05125,
+   "lng": 34.772698,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.thebloc.co.il/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13997357083",
+   "osm": "node/13997357083",
+   "name": "iClimb",
+   "country": "IL",
+   "city": "בת ים",
+   "lat": 31.98832,
+   "lng": 34.76965,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3957777287",
+   "osm": "node/3957777287",
+   "name": "טיפוס אורבני - מועדון טיפוס",
+   "country": "IL",
+   "city": "רחובות",
+   "lat": 31.909603,
+   "lng": 34.806914,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.uclimb.co.il/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5016958697",
+   "osm": "node/5016958697",
+   "name": null,
+   "country": "IL",
+   "city": "אילת",
+   "lat": 29.526855,
+   "lng": 34.914265,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6745095897",
+   "osm": "node/6745095897",
+   "name": "Cliff",
+   "country": "IL",
+   "city": "חדרה",
+   "lat": 32.440439,
+   "lng": 34.930799,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.cliffclimbing.co.il/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6745840987",
+   "osm": "node/6745840987",
+   "name": "Monkeys",
+   "country": "IL",
+   "city": "אבן יהודה",
+   "lat": 32.276869,
+   "lng": 34.861596,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.monkeysclimbinggym.co.il/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7692626085",
+   "osm": "node/7692626085",
+   "name": "קיר סנפלינג מצוק שילת נחל מודיעים",
+   "country": "IL",
+   "city": "מודיעין-מכבים-רעות",
+   "lat": 31.924957,
+   "lng": 35.01231,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8614506641",
+   "osm": "node/8614506641",
+   "name": "The Block",
+   "country": "IL",
+   "city": "ירושלים",
+   "lat": 31.782262,
+   "lng": 35.220836,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8677162640",
+   "osm": "node/8677162640",
+   "name": "מערות חלילים",
+   "country": "IL",
+   "city": "מבשרת ציון",
+   "lat": 31.804526,
+   "lng": 35.163932,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1184539796",
+   "osm": "way/1184539796",
+   "name": null,
+   "country": "IL",
+   "city": "בני ברק",
+   "lat": 32.101883,
+   "lng": 34.808925,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1355474438",
+   "osm": "way/1355474438",
+   "name": null,
+   "country": "IL",
+   "city": "כפר קרע",
+   "lat": 32.512012,
+   "lng": 35.003369,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1469148473",
+   "osm": "way/1469148473",
+   "name": null,
+   "country": "IL",
+   "city": "מודיעין-מכבים-רעות",
+   "lat": 31.917345,
+   "lng": 34.97846,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1469148474",
+   "osm": "way/1469148474",
+   "name": null,
+   "country": "IL",
+   "city": "מודיעין-מכבים-רעות",
+   "lat": 31.917339,
+   "lng": 34.978752,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w181231108",
+   "osm": "way/181231108",
+   "name": null,
+   "country": "IL",
+   "city": "טירת כרמל",
+   "lat": 32.790985,
+   "lng": 34.966652,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w827393980",
+   "osm": "way/827393980",
+   "name": "קיר שגיא",
+   "country": "IL",
+   "city": "كعبية طباش حجاجرة",
+   "lat": 32.700418,
+   "lng": 35.164214,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.geckoclimbing.co.il/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w91610421",
+   "osm": "way/91610421",
+   "name": "IClimb TLV",
+   "country": "IL",
+   "city": "תל אביב–יפו",
+   "lat": 32.097784,
+   "lng": 34.790669,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

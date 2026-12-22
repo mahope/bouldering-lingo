@@ -1,33 +1,55 @@
 # Bouldering Lingo
 
-Climbing terms explained for beginners, in English and Danish: flashcards with spaced repetition, a quiz,
+Climbing terms explained for beginners, in eight languages: flashcards with spaced repetition, a quiz,
 one page per term, guides to grades and getting started, and a map of climbing gyms.
 
 Live: <https://boulderlingo.com> (the old host <https://boulder.holstjensen.nu> serves the same site; canonical
 URLs point to boulderlingo.com).
 
-- 163 terms in 7 categories, each with a definition and an example "as heard in the gym" in both languages
+- 163 terms in 7 categories, each with a definition and an example "as heard in the gym" in every language
 - Flashcards with Leitner spaced repetition, a four-option quiz and progress per category (all in `localStorage`)
 - Works offline and installs as an app (service worker + web app manifest)
 - Plain HTML, CSS and JavaScript. No framework, and no build step is needed to *serve* the site
 
 ## Languages and URLs
 
-English lives at `/` and Danish under `/da/`.
+Eight languages: English at `/`, every other language under its own prefix (`/da/`, `/de/`, `/fr/`, `/es/`,
+`/it/`, `/nl/`, `/sv/`). Each language has its own slugs, so every language ranks for its own words.
 
-| Page | English | Danish |
-|------|---------|--------|
-| Flashcards | `/` | `/da/` |
-| Quiz | `/quiz.html` | `/da/quiz.html` |
-| All terms | `/terms.html` | `/da/termer.html` |
-| One term | `/terms/<slug>.html` | `/da/termer/<slug>.html` |
-| Categories, beginners, gyms, grades, guides, about | `/categories.html` … | `/da/kategorier.html` … |
+| Language | Home | Terms list | One term | Gyms |
+|----------|------|------------|----------|------|
+| English (`en`) | `/` | `/terms.html` | `/terms/<slug>.html` | `/gyms.html` |
+| Danish (`da`) | `/da/` | `/da/termer.html` | `/da/termer/<slug>.html` | `/da/haller.html` |
+| German (`de`) | `/de/` | `/de/begriffe.html` | `/de/begriffe/<slug>.html` | `/de/kletterhallen.html` |
+| French (`fr`) | `/fr/` | `/fr/termes.html` | `/fr/termes/<slug>.html` | `/fr/salles-escalade.html` |
+| Spanish (`es`) | `/es/` | `/es/terminos.html` | `/es/terminos/<slug>.html` | `/es/rocodromos.html` |
+| Italian (`it`) | `/it/` | `/it/termini.html` | `/it/termini/<slug>.html` | `/it/palestre.html` |
+| Dutch (`nl`) | `/nl/` | `/nl/termen.html` | `/nl/termen/<slug>.html` | `/nl/klimhallen.html` |
+| Swedish (`sv`) | `/sv/` | `/sv/termer.html` | `/sv/termer/<slug>.html` | `/sv/klatterhallar.html` |
+
+All page paths are defined in one place, `PAGE_SLUGS` and `TERM_DIR` in `scripts/lib/site.mjs`. Term slugs come from
+the term name in each language (`slugify(text, lang)`, with German ä/ö/ü/ß → ae/oe/ue/ss and Swedish å/ä/ö → a/a/o).
 
 Why English at the root: the domain is international (`.com`), most searches for climbing terms are in English,
-and `x-default` should point to the version most visitors can read. Danish keeps its own slugs (`/da/termer/kalk.html`),
-so both languages rank for their own words. Every page has `hreflang` links for `en`, `da` and `x-default`, a
-language switch, the right `lang` attribute and translated meta, Open Graph and JSON-LD. Visitors whose browser
-prefers the other language get a one-time suggestion banner (no automatic redirects).
+and `x-default` should point to the version most visitors can read. Every page has `hreflang` links for all eight
+languages plus `x-default`, the right `lang` attribute, translated meta, Open Graph (`og:locale` + seven
+`og:locale:alternate`) and JSON-LD. The language picker in the header is a `<details>` menu (works without
+JavaScript); the footer lists the same links. Visitors whose browser prefers another of the site's languages get a
+one-time suggestion banner, written in the suggested language (no automatic redirects; the choice is remembered in
+`localStorage`). Norwegian browsers are offered Danish.
+
+### Adding or changing a language
+
+1. Add the code to `LANGS` and `LANG_META` (prefix, `og:locale`, native name, quote marks) in `scripts/config.mjs`,
+   and its slugs to `PAGE_SLUGS`/`TERM_DIR` in `scripts/lib/site.mjs` (and the literal list in `tests/data.test.js`).
+2. `content/terms/<lang>.json`: `{ "categories": { <id>: { name, description } }, "terms": { <id>: { term, definition, example } } }`
+   for every category and term in `data.js` (English and Danish live in `data.js` itself).
+3. `src/pages/<id>.<lang>.html` for every article, with the same HTML and `{{placeholders}}` as English.
+4. `scripts/lib/i18n/<lang>.mjs` with exactly the keys of `en.mjs`, and import it in `scripts/lib/i18n.mjs`.
+5. `node scripts/check-translation.mjs <lang>` checks 2 and 3 in detail (missing terms, slug collisions, HTML structure,
+   placeholders); `npm test` fails if any term, category, UI key or page is missing in any language.
+
+Terminology choices per language are documented in `docs/oversaettelse/<lang>.md`.
 
 The old Danish URLs (`/termer.html`, `/haller.html`, …) redirect with 301 to their new `/da/` addresses (nginx).
 
@@ -46,16 +68,19 @@ Sources:
 | File | What |
 |------|------|
 | `scripts/config.mjs` | `SITE_URL`, legacy hosts, Umami settings, languages |
-| `data.js` | All terms and categories, both languages in one object per term |
+| `data.js` | All terms and categories: ids, relations and the English + Danish text |
+| `content/terms/<lang>.json` | Terms and categories in German, French, Spanish, Italian, Dutch and Swedish |
 | `gyms.js` | Climbing gyms (see "Gym data") |
+| `content/country-slugs.json` | The URL slug of every country in every language (see "Gym data") |
 | `src/pages/<id>.<lang>.html` | Article pages (what is bouldering, guide, grades, about) with front matter |
-| `scripts/lib/i18n.mjs` | Every UI string in both languages |
+| `scripts/lib/i18n/<lang>.mjs` | Every UI string, one file per language (`i18n.mjs` collects them) |
 | `scripts/lib/layout.mjs` | Page shell: head, meta, hreflang, header, footer |
 | `src/sw.js` | Service worker template |
 | `*.js`, `styles.css` | Browser code (`app.js` flashcards, `quiz.js`, `learn.js` spaced repetition, …) |
 
-Generated: every `.html` file, `terms/`, `da/`, `sitemap.xml`, `robots.txt`, `CNAME`, both `manifest.webmanifest`
-files, `sw.js` and `nginx.conf`.
+Generated: every `.html` file, `terms/`, the language folders (`da/`, `de/`, …), `terms-data/<lang>.js` (the term data
+for the browser, one language per file, so a page never downloads all eight), `sitemap.xml` (an index of `sitemaps/<lang>-pages|terms|gyms.xml`), `robots.txt`, `CNAME`,
+every `manifest.webmanifest`, `sw.js` and `nginx.conf`.
 
 In article pages you can use `{{url:<page-id>}}`, `{{term:<term-id>}}`, `{{count}}` and `{{categories}}`. The build
 fails on unknown placeholders, so links between pages and terms never break.
@@ -86,18 +111,21 @@ Add an object to `cards` in `data.js`:
 ```
 
 `id` is stable and used for progress in `localStorage` – never change an existing id. The page URL is made from the
-term name in each language. `tests/data.test.js` fails if a field is missing in either language, if two terms get the
+term name in each language. Add the same id to `terms` in every `content/terms/<lang>.json`.
+`tests/data.test.js` fails if a field is missing in any language, if two terms in one language get the
 same URL or if `related` points to a term that doesn't exist. Run `node scripts/build.mjs` afterwards.
 
 ### Images
 
-Icons (favicon, apple-touch, PWA 192/512/maskable) and the Open Graph images (`images/og-en.png`, `images/og-da.png`)
+Icons (favicon, apple-touch, PWA 192/512/maskable) and the Open Graph images (`images/og-<lang>.png`, one per language)
 are made by `npm run images` (`scripts/build-images.mjs`, needs `npm install` for `sharp`). Only needed when the
 logo or the OG text changes; commit the PNG files.
 
 ## Offline and installable (PWA)
 
-`sw.js` precaches every page in both languages, all scripts, styles, data and icons. Pages are served network-first
+`sw.js` precaches all scripts, styles, term data and icons plus each language's home (flashcards), quiz, term list and
+404 page. Every other page is cached the first time it is visited; offline without a cached copy you get the home page
+of the language you are in. Pages are served network-first
 (new content shows up right away, the cached copy is the offline fallback); versioned assets are served cache-first.
 
 **The cache version bumps itself:** it is a hash of everything the service worker caches, computed by the build.
@@ -115,9 +143,66 @@ week, box 5 two weeks. Answering a card early never moves it up, so "learned" (b
 on several different days. The quiz feeds the same boxes. Everything is stored under
 `bouldering-lingo-progress-v1` in `localStorage`; nothing leaves the browser.
 
+## Term of the day and grade converter
+
+- The home page shows a term of the day (`daily-term.js`): picked in the browser from the local date, the same for
+  everyone on the same day, and every term comes round once before any repeats. No server, no rebuild.
+- The grades page has a grade converter: two server-rendered tables (boulder: Font and V-scale; routes: French,
+  UIAA, YDS and British technical, from `scripts/lib/grades.mjs`) plus a picker (`grades-page.js`) that shows the
+  rough equivalents and highlights the rows. Boulder and route grades are never converted into each other.
+
 ## Gym data
 
-`gyms.js` is shaped for gyms worldwide, ready for importing gyms from other countries later:
+Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` at build time:
+
+- `gyms.js`: hand-checked Danish gyms. They win over an OpenStreetMap duplicate (same place within 150 m, or the
+  same simplified name within 1 km) and keep their own details.
+- `data/haller/osm/<CC>.json`: OpenStreetMap data (ODbL), one cached file per country, fetched by
+  `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, stops on 401/403/429, resumable;
+  `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). Every call goes to the next public Overpass instance, also
+  after a success, and `Retry-After` (seconds or date) is honoured per instance (`scripts/lib/polite-fetch.mjs`;
+  override the list with `OVERPASS_URL=a,b`). The cache is committed and covers all of ISO 3166-1 plus Kosovo, except
+  seven territories without a permanent civilian population (counts per country in `docs/haller-status.md`).
+- `data/haller/wikidata.json`: climbing gyms from Wikidata (CC0), fetched in one query by
+  `node scripts/hent-wikidata.mjs`. It adds a missing website (`websiteSource: "wikidata"`) or a gym the others do not
+  have (`source: "wikidata"`), and never overrides them. A new gym keeps the city Wikidata states; `scripts/lib/city-names.mjs`
+  holds the documented spelling variants (Bruges is Brugge) and the Wikidata ids of the states and provinces that are
+  not cities (by id, because Washington is both a state and a city).
+
+Only gyms known to be indoors, with a name and a website, and not marked closed are published (`isShown` in
+`scripts/lib/osm-gyms.mjs`). The build writes:
+
+| Output | What |
+|--------|------|
+| `/gyms.html` (and `/da/haller.html`, `/de/kletterhallen.html`, …) | World overview: map with one marker per country, country/city search, "near me" |
+| `/gyms/<country>.html` (`/da/haller/<land>.html`, …) | Country page for every country with a gym. With one or two gyms it is `noindex` and left out of the sitemap |
+| `/gyms/<country>/<city>.html` | City page, only for cities with at least 3 gyms. Names in other scripts are transliterated (`moskva`) or get `city-<hash>` (`scripts/lib/city-slug.mjs`) |
+| `/data/` (and `/<lang>/data/`) | Open data page: licence, fields, downloads |
+| `/data/gyms/<CC>.geojson`, `/data/gyms/world.geojson` | GeoJSON per country (what the maps load) and for the whole world, ODbL |
+
+Country slugs come from the committed table `content/country-slugs.json` (ISO code to slug per language), not from Node's
+country names, so a new Node version cannot move a page. `node scripts/landeslugs.mjs` adds missing countries and never
+changes an existing slug; changing one by hand needs a redirect in `scripts/lib/nginx.mjs`.
+
+Every gym links to its website, to directions (OpenStreetMap) and to "Report an error", which opens an anonymous
+OpenStreetMap note at the gym (no account, no backend). OpenStreetMap is credited on every gym page and the map.
+"Near me" uses the browser's geolocation only locally; the position is never stored or sent, nor used to centre the map
+(`tests/near-me.test.js` runs it with a known position and checks every request, map call and event;
+`tests/map-privacy.test.js` does it with the real Leaflet and compares the tile requests with those of a map that never
+knew the position).
+
+The map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both vendored in `vendor/` and loaded with SRI hashes
+computed by the build, with OpenStreetMap tiles (no API key). `node scripts/haller-status.mjs` writes
+[docs/haller-status.md](docs/haller-status.md) (gyms per continent and country). What is built, the research behind it
+(sources, licences, the Danish trial) and the proposed monthly update are in
+[docs/plan-haller-i-hele-verden.md](docs/plan-haller-i-hele-verden.md) (Danish); decisions in
+[docs/beslutninger.md](docs/beslutninger.md).
+
+`scripts/research/` is not part of the build: `osm-trial.mjs` made the Danish trial, and its matcher (`match.mjs`)
+measures how many hand-checked gyms OpenStreetMap finds. What the site shows is decided by `mergeGyms` in
+`scripts/lib/osm-gyms.mjs`; the plan explains why they differ.
+
+`gyms.js` keeps its own schema for the hand-checked gyms:
 
 ```js
 { id: "dk-boulders-aalborg",      // country-prefixed slug, stable
@@ -126,18 +211,17 @@ on several different days. The quiz feeds the same boxes. Everything is stored u
   website: "https://boulders.dk",
   disciplines: ["boulder"],       // boulder | rope
   operator: "commercial",         // commercial | club
-  source: "manual-2026-03",       // key in gymsData.sources (type, url, retrieved, note per language)
-  license: "own" }                // key in gymsData.licenses (name, url, attributionRequired)
+  source: "manual-2026-03",       // key in gymsData.sources
+  license: "own" }                // key in gymsData.licenses
 ```
 
-`countries` and `regions` hold names in both languages plus the map center. When importing from an open dataset,
-add a new `sources` entry and its license (for example OpenStreetMap data is ODbL and requires attribution).
-Only add gyms you can verify. The map uses Leaflet 1.9.4 (vendored in `vendor/`, BSD-2) with OpenStreetMap tiles,
-which need no API key.
+## Security
 
-The plan for gyms worldwide (sources, licences, throttling, data model, pages and operations) is in
-[`docs/plan-haller-i-hele-verden.md`](docs/plan-haller-i-hele-verden.md) (Danish). Nothing from it is implemented
-yet apart from the research script `scripts/research/osm-trial.mjs`.
+nginx (`nginx.conf`, generated by `scripts/lib/nginx.mjs`) sends on every response: a CSP without `unsafe-inline`
+(the inline theme script is allowed by its sha256; no inline styles anywhere), `frame-ancestors 'none'`,
+`X-Frame-Options: DENY`, HSTS, `Permissions-Policy` (geolocation only for the site itself), `Referrer-Policy`,
+`X-Content-Type-Options` and `Cross-Origin-Opener-Policy`. `/.well-known/security.txt` is generated with an expiry
+360 days after the newest gym data. `tests/security.test.js` checks all of it.
 
 ## Analytics
 
@@ -150,6 +234,8 @@ carry values from fixed lists:
 | `Flashcard` | `action` (knew/again), `box` (1–5), `category`, `lang`, `mode` (review/practice) |
 | `Flashcards Done` | `category`, `lang`, `mode` |
 | `Quiz` | `action` (start/complete), `category`, `lang`, `score_band` (0-49/50-79/80-99/100, on complete) |
+| `NearMe` | `result` (found/none/failed/denied), `lang` (never the position) |
+| `Grade` | `category` (boulder/route), `lang` (never the grade) |
 | `Category`, `Filter` | `category` (category id or gym discipline), `lang`, `page` |
 | `Search` | `page`, `lang`, `results` (some/none) – never the search text |
 | `Progress Reset` | `lang` |

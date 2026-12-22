@@ -1,0 +1,1312 @@
+{
+ "country": "AR",
+ "fetched": "2026-12-21T11:20:56.271Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 73,
+ "gyms": [
+  {
+   "id": "osm-n10061344924",
+   "osm": "node/10061344924",
+   "name": "Nogales Arriba",
+   "country": "AR",
+   "city": "Tandil",
+   "lat": -37.32768,
+   "lng": -59.160831,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10062600796",
+   "osm": "node/10062600796",
+   "name": "Nogales Abajo",
+   "country": "AR",
+   "city": "Tandil",
+   "lat": -37.326884,
+   "lng": -59.159618,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10062600814",
+   "osm": "node/10062600814",
+   "name": "Centro de Montaña Tandil",
+   "country": "AR",
+   "city": "Tandil",
+   "lat": -37.346028,
+   "lng": -59.169741,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10197461317",
+   "osm": "node/10197461317",
+   "name": "Estación Vertical",
+   "country": "AR",
+   "city": "Martínez",
+   "lat": -34.530695,
+   "lng": -58.497665,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10293289309",
+   "osm": "node/10293289309",
+   "name": "A Tope",
+   "country": "AR",
+   "city": "Béccar",
+   "lat": -34.460249,
+   "lng": -58.527309,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.atope.com.ar/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10536881420",
+   "osm": "node/10536881420",
+   "name": "Tomy",
+   "country": "AR",
+   "city": null,
+   "lat": -31.666789,
+   "lng": -64.898708,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881421",
+   "osm": "node/10536881421",
+   "name": "Ultimo Sol de Marzo",
+   "country": "AR",
+   "city": null,
+   "lat": -31.663368,
+   "lng": -64.900163,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881422",
+   "osm": "node/10536881422",
+   "name": "Lengua de Suegra",
+   "country": "AR",
+   "city": null,
+   "lat": -31.663894,
+   "lng": -64.898479,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881423",
+   "osm": "node/10536881423",
+   "name": "Toboganes",
+   "country": "AR",
+   "city": null,
+   "lat": -31.663768,
+   "lng": -64.89954,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881424",
+   "osm": "node/10536881424",
+   "name": "Torres Gemelas",
+   "country": "AR",
+   "city": null,
+   "lat": -31.672025,
+   "lng": -64.899071,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881425",
+   "osm": "node/10536881425",
+   "name": "El emoji fantasma",
+   "country": "AR",
+   "city": null,
+   "lat": -31.633691,
+   "lng": -64.913613,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881426",
+   "osm": "node/10536881426",
+   "name": "Ciclope",
+   "country": "AR",
+   "city": null,
+   "lat": -31.651088,
+   "lng": -64.899675,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881427",
+   "osm": "node/10536881427",
+   "name": "Escenario",
+   "country": "AR",
+   "city": null,
+   "lat": -31.647579,
+   "lng": -64.897305,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881428",
+   "osm": "node/10536881428",
+   "name": "Platea",
+   "country": "AR",
+   "city": null,
+   "lat": -31.647952,
+   "lng": -64.895803,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881429",
+   "osm": "node/10536881429",
+   "name": "Paraíso",
+   "country": "AR",
+   "city": null,
+   "lat": -31.647974,
+   "lng": -64.893795,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881430",
+   "osm": "node/10536881430",
+   "name": "El Corral",
+   "country": "AR",
+   "city": null,
+   "lat": -31.651332,
+   "lng": -64.892654,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881431",
+   "osm": "node/10536881431",
+   "name": "El Centurión",
+   "country": "AR",
+   "city": null,
+   "lat": -31.650475,
+   "lng": -64.892205,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881432",
+   "osm": "node/10536881432",
+   "name": "El Corral Anexo",
+   "country": "AR",
+   "city": null,
+   "lat": -31.650619,
+   "lng": -64.89343,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881433",
+   "osm": "node/10536881433",
+   "name": "La Ballena",
+   "country": "AR",
+   "city": null,
+   "lat": -31.671663,
+   "lng": -64.88778,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881434",
+   "osm": "node/10536881434",
+   "name": "Lancelot",
+   "country": "AR",
+   "city": null,
+   "lat": -31.649006,
+   "lng": -64.903112,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881435",
+   "osm": "node/10536881435",
+   "name": "Vuelo del Condor",
+   "country": "AR",
+   "city": null,
+   "lat": -31.696799,
+   "lng": -64.891393,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881436",
+   "osm": "node/10536881436",
+   "name": "El barrilete",
+   "country": "AR",
+   "city": null,
+   "lat": -31.673647,
+   "lng": -64.893743,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881437",
+   "osm": "node/10536881437",
+   "name": "El Barco",
+   "country": "AR",
+   "city": null,
+   "lat": -31.674072,
+   "lng": -64.887363,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10536881438",
+   "osm": "node/10536881438",
+   "name": "Boveda de Gol",
+   "country": "AR",
+   "city": null,
+   "lat": -31.701952,
+   "lng": -64.892751,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10680915021",
+   "osm": "node/10680915021",
+   "name": "Bajo Zero",
+   "country": "AR",
+   "city": "El Chaltén",
+   "lat": -49.324326,
+   "lng": -72.892013,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.elchalten.com/bajozero/index.php",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11047321697",
+   "osm": "node/11047321697",
+   "name": null,
+   "country": "AR",
+   "city": null,
+   "lat": -37.601662,
+   "lng": -59.473177,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11295815752",
+   "osm": "node/11295815752",
+   "name": null,
+   "country": "AR",
+   "city": "Pérez",
+   "lat": -33.011746,
+   "lng": -60.774334,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11540053118",
+   "osm": "node/11540053118",
+   "name": "Boulder",
+   "country": "AR",
+   "city": "Villa Maipú",
+   "lat": -34.587054,
+   "lng": -58.478182,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11914248956",
+   "osm": "node/11914248956",
+   "name": "Club Andino Villa La Angostura",
+   "country": "AR",
+   "city": "Villa La Angostura",
+   "lat": -40.767764,
+   "lng": -71.646624,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.cavla.com.ar/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12138112970",
+   "osm": "node/12138112970",
+   "name": "Avista",
+   "country": "AR",
+   "city": "Córdoba",
+   "lat": -31.425246,
+   "lng": -64.193369,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12374167498",
+   "osm": "node/12374167498",
+   "name": "La Matrix",
+   "country": "AR",
+   "city": null,
+   "lat": -37.903197,
+   "lng": -58.273459,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12694208677",
+   "osm": "node/12694208677",
+   "name": "Sector de escalada",
+   "country": "AR",
+   "city": null,
+   "lat": -49.326645,
+   "lng": -72.902898,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12724225978",
+   "osm": "node/12724225978",
+   "name": null,
+   "country": "AR",
+   "city": null,
+   "lat": -49.285856,
+   "lng": -72.942073,
+   "type": "both",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12732037819",
+   "osm": "node/12732037819",
+   "name": null,
+   "country": "AR",
+   "city": null,
+   "lat": -49.324965,
+   "lng": -72.894625,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12826445594",
+   "osm": "node/12826445594",
+   "name": "Escalada Potrero Alto",
+   "country": "AR",
+   "city": "Los Faldeos",
+   "lat": -40.136885,
+   "lng": -71.251662,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.smaescalada.com/guia/potrero-alto",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13208682423",
+   "osm": "node/13208682423",
+   "name": "La Ola",
+   "country": "AR",
+   "city": null,
+   "lat": -31.665721,
+   "lng": -64.900677,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13318226804",
+   "osm": "node/13318226804",
+   "name": "CN Fitness Gym",
+   "country": "AR",
+   "city": "Santiago del Estero",
+   "lat": -27.79863,
+   "lng": -64.27516,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13829997201",
+   "osm": "node/13829997201",
+   "name": "V Once Escalada",
+   "country": "AR",
+   "city": "Buenos Aires",
+   "lat": -34.611859,
+   "lng": -58.410098,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://v11escalada.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13831288131",
+   "osm": "node/13831288131",
+   "name": null,
+   "country": "AR",
+   "city": null,
+   "lat": -32.989662,
+   "lng": -69.770431,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14482853455",
+   "osm": "node/14482853455",
+   "name": null,
+   "country": "AR",
+   "city": "San Carlos de Bariloche",
+   "lat": -41.143271,
+   "lng": -71.378463,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2644588993",
+   "osm": "node/2644588993",
+   "name": "Canopy Del Lago",
+   "country": "AR",
+   "city": null,
+   "lat": -34.829369,
+   "lng": -68.519739,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n310397868",
+   "osm": "node/310397868",
+   "name": "Fugate",
+   "country": "AR",
+   "city": "Ciudad Autónoma de Buenos Aires",
+   "lat": -34.6096,
+   "lng": -58.424749,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4082203307",
+   "osm": "node/4082203307",
+   "name": "Rustik",
+   "country": "AR",
+   "city": "Ciudad Autónoma de Buenos Aires",
+   "lat": -34.570089,
+   "lng": -58.492738,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.escaladarustik.com.ar/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4100924681",
+   "osm": "node/4100924681",
+   "name": "muro del nahuel",
+   "country": "AR",
+   "city": "San Carlos de Bariloche",
+   "lat": -41.132481,
+   "lng": -71.289007,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4507370691",
+   "osm": "node/4507370691",
+   "name": "Realization",
+   "country": "AR",
+   "city": "Ciudad Autónoma de Buenos Aires",
+   "lat": -34.604422,
+   "lng": -58.462756,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.realizationescalada.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5746095984",
+   "osm": "node/5746095984",
+   "name": "Escalando",
+   "country": "AR",
+   "city": "Acassuso",
+   "lat": -34.471482,
+   "lng": -58.492562,
+   "type": "both",
+   "indoor": true,
+   "website": "http://escalando.com.ar/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5796697742",
+   "osm": "node/5796697742",
+   "name": null,
+   "country": "AR",
+   "city": null,
+   "lat": -37.944509,
+   "lng": -57.781452,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5912321086",
+   "osm": "node/5912321086",
+   "name": "Escalada deportiva Los Mogotes / Paso del Indio",
+   "country": "AR",
+   "city": "Capilla del Monte",
+   "lat": -30.842777,
+   "lng": -64.547954,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n601480453",
+   "osm": "node/601480453",
+   "name": "Frey",
+   "country": "AR",
+   "city": null,
+   "lat": -41.200122,
+   "lng": -71.487432,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6102945325",
+   "osm": "node/6102945325",
+   "name": null,
+   "country": "AR",
+   "city": null,
+   "lat": -49.327744,
+   "lng": -72.897371,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6320918286",
+   "osm": "node/6320918286",
+   "name": null,
+   "country": "AR",
+   "city": "El Bolsón",
+   "lat": -41.942707,
+   "lng": -71.541714,
+   "type": "boulder",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6389719652",
+   "osm": "node/6389719652",
+   "name": "Onania",
+   "country": "AR",
+   "city": "Tandil",
+   "lat": -37.360786,
+   "lng": -59.086749,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6923434368",
+   "osm": "node/6923434368",
+   "name": "Monkey Park",
+   "country": "AR",
+   "city": "Villa Carlos Paz",
+   "lat": -31.434239,
+   "lng": -64.498615,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8458352869",
+   "osm": "node/8458352869",
+   "name": "La Calma",
+   "country": "AR",
+   "city": "Tandil",
+   "lat": -37.357258,
+   "lng": -59.085487,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8934086482",
+   "osm": "node/8934086482",
+   "name": "Templo Alpino",
+   "country": "AR",
+   "city": "Mendoza",
+   "lat": -32.885835,
+   "lng": -68.852897,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8994418439",
+   "osm": "node/8994418439",
+   "name": "La Concha",
+   "country": "AR",
+   "city": "Tandil",
+   "lat": -37.313646,
+   "lng": -59.163768,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9338528765",
+   "osm": "node/9338528765",
+   "name": "Bochón de Piedras Grandes",
+   "country": "AR",
+   "city": "La Falda",
+   "lat": -31.089059,
+   "lng": -64.530676,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9572692591",
+   "osm": "node/9572692591",
+   "name": "Carapé (abajo)",
+   "country": "AR",
+   "city": null,
+   "lat": -30.958208,
+   "lng": -64.292733,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9701601441",
+   "osm": "node/9701601441",
+   "name": "Estación Vertical",
+   "country": "AR",
+   "city": "Martínez",
+   "lat": -34.530682,
+   "lng": -58.497806,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.estacionvertical.com.ar/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9712513142",
+   "osm": "node/9712513142",
+   "name": "Pista de Parkour",
+   "country": "AR",
+   "city": null,
+   "lat": -31.003264,
+   "lng": -64.529749,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9999801304",
+   "osm": "node/9999801304",
+   "name": "Joy Park",
+   "country": "AR",
+   "city": "Santa Lucía",
+   "lat": -31.560796,
+   "lng": -68.481868,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://joypark.com.ar/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-r14392713",
+   "osm": "relation/14392713",
+   "name": "Club Social y Deportivo El Biguá",
+   "country": "AR",
+   "city": "Neuquén",
+   "lat": -38.972513,
+   "lng": -68.054378,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1080928698",
+   "osm": "way/1080928698",
+   "name": "Skate & Bike Park",
+   "country": "AR",
+   "city": "Río Grande",
+   "lat": -53.7738,
+   "lng": -67.7209,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1121509044",
+   "osm": "way/1121509044",
+   "name": "Club Social y Deportivo El Plata",
+   "country": "AR",
+   "city": null,
+   "lat": -33.001519,
+   "lng": -69.262371,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1208938053",
+   "osm": "way/1208938053",
+   "name": null,
+   "country": "AR",
+   "city": "Cipolletti",
+   "lat": -38.931451,
+   "lng": -68.004171,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1228653683",
+   "osm": "way/1228653683",
+   "name": "pui peuma",
+   "country": "AR",
+   "city": null,
+   "lat": -39.339887,
+   "lng": -69.842646,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1327126580",
+   "osm": "way/1327126580",
+   "name": "Buena Vida Club & Spa",
+   "country": "AR",
+   "city": "Cipolletti",
+   "lat": -38.940155,
+   "lng": -67.99912,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.buenavida.com.ar/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1483134704",
+   "osm": "way/1483134704",
+   "name": "Palestra Nacional de Andinismo",
+   "country": "AR",
+   "city": "Valentín Alsina",
+   "lat": -34.675341,
+   "lng": -58.442773,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1582521665",
+   "osm": "way/1582521665",
+   "name": null,
+   "country": "AR",
+   "city": "Libertador General San Martín",
+   "lat": -23.813408,
+   "lng": -64.791984,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1585465155",
+   "osm": "way/1585465155",
+   "name": "CBA X Escalada",
+   "country": "AR",
+   "city": "Córdoba",
+   "lat": -31.3634,
+   "lng": -64.243655,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://deportes.cba.gov.ar/polo-deportivo-kempes/escuelas-polo-deportivo-kempes/escuelas-cbax/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w327151075",
+   "osm": "way/327151075",
+   "name": "SportClub",
+   "country": "AR",
+   "city": "San Carlos de Bariloche",
+   "lat": -41.126997,
+   "lng": -71.403413,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w629912184",
+   "osm": "way/629912184",
+   "name": "Club de Escalada Desplome Sur",
+   "country": "AR",
+   "city": "Trelew",
+   "lat": -43.262723,
+   "lng": -65.28551,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w648311980",
+   "osm": "way/648311980",
+   "name": "Centro Andino El Chalten",
+   "country": "AR",
+   "city": null,
+   "lat": -49.327567,
+   "lng": -72.89428,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "country": "OM",
+ "fetched": "2026-12-21T19:10:45.999Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n1342025340",
+   "osm": "node/1342025340",
+   "name": "Damien's Boulders",
+   "country": "OM",
+   "city": null,
+   "lat": 25.706935,
+   "lng": 56.247593,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

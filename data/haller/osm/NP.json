@@ -1,0 +1,116 @@
+{
+ "country": "NP",
+ "fetched": "2026-12-21T19:10:23.893Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 6,
+ "gyms": [
+  {
+   "id": "osm-n12890571170",
+   "osm": "node/12890571170",
+   "name": null,
+   "country": "NP",
+   "city": null,
+   "lat": 28.574931,
+   "lng": 84.188828,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3092671516",
+   "osm": "node/3092671516",
+   "name": "Astrek Climbing Wall",
+   "country": "NP",
+   "city": "काठमाडौं",
+   "lat": 27.716351,
+   "lng": 85.312678,
+   "type": "both",
+   "indoor": true,
+   "website": "http://astrekclimbingwall.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5420159853",
+   "osm": "node/5420159853",
+   "name": "Kathmandu Sport Climbing Centre",
+   "country": "NP",
+   "city": "काठमाडौं",
+   "lat": 27.715993,
+   "lng": 85.307471,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5481584718",
+   "osm": "node/5481584718",
+   "name": "Outdoor Adventure Centre",
+   "country": "NP",
+   "city": "Kathmandu",
+   "lat": 27.716309,
+   "lng": 85.313386,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6297357685",
+   "osm": "node/6297357685",
+   "name": "Kathmandu Sport Climbing Center",
+   "country": "NP",
+   "city": "काठमाडौं",
+   "lat": 27.716061,
+   "lng": 85.307554,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w544475497",
+   "osm": "way/544475497",
+   "name": "Maurice Herzog Climbing Wall",
+   "country": "NP",
+   "city": "पोखरा",
+   "lat": 28.18935,
+   "lng": 83.982852,
+   "type": "rope",
+   "indoor": true,
+   "website": "https://internationalmountainmuseum.org/?page_id=77",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "disused"
+   ]
+  }
+ ]
+}

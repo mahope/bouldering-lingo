@@ -1,0 +1,28 @@
+{
+ "country": "ET",
+ "fetched": "2026-12-21T18:47:34.985Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n4744623286",
+   "osm": "node/4744623286",
+   "name": null,
+   "country": "ET",
+   "city": null,
+   "lat": 7.095577,
+   "lng": 38.590774,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

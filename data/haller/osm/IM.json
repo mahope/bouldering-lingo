@@ -1,0 +1,25 @@
+{
+ "country": "IM",
+ "fetched": "2026-12-21T18:54:22.577Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-w1173431606",
+   "osm": "way/1173431606",
+   "name": "Hot Rocks",
+   "country": "IM",
+   "city": "Douglas",
+   "lat": 54.147745,
+   "lng": -4.50228,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://hotrocksclimbing.co.uk/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

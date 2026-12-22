@@ -1,0 +1,1592 @@
+{
+ "country": "UA",
+ "fetched": "2026-12-21T18:41:50.764Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 88,
+ "gyms": [
+  {
+   "id": "osm-n10101757457",
+   "osm": "node/10101757457",
+   "name": null,
+   "country": "UA",
+   "city": "Заозёрное",
+   "lat": 45.162453,
+   "lng": 33.274873,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10287685305",
+   "osm": "node/10287685305",
+   "name": "Сектор Ай-Никола",
+   "country": "UA",
+   "city": "Ореанда",
+   "lat": 44.45277,
+   "lng": 34.127169,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10287685306",
+   "osm": "node/10287685306",
+   "name": "Сектор Алим",
+   "country": "UA",
+   "city": "Курпаты",
+   "lat": 44.449412,
+   "lng": 34.124048,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10287685308",
+   "osm": "node/10287685308",
+   "name": "Никита",
+   "country": "UA",
+   "city": "Никита",
+   "lat": 44.518719,
+   "lng": 34.229075,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10287695210",
+   "osm": "node/10287695210",
+   "name": "Алимова Балка",
+   "country": "UA",
+   "city": "Куйбышево",
+   "lat": 44.684385,
+   "lng": 33.874512,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10289252625",
+   "osm": "node/10289252625",
+   "name": null,
+   "country": "UA",
+   "city": "Голубой Залив",
+   "lat": 44.400778,
+   "lng": 33.994362,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10289252626",
+   "osm": "node/10289252626",
+   "name": "Крыло лебедя",
+   "country": "UA",
+   "city": "Голубой Залив",
+   "lat": 44.400421,
+   "lng": 33.994533,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10289252627",
+   "osm": "node/10289252627",
+   "name": "Голова кошки",
+   "country": "UA",
+   "city": "Голубой Залив",
+   "lat": 44.401976,
+   "lng": 33.994783,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10292832108",
+   "osm": "node/10292832108",
+   "name": null,
+   "country": "UA",
+   "city": "Форос",
+   "lat": 44.391817,
+   "lng": 33.739798,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10292923794",
+   "osm": "node/10292923794",
+   "name": null,
+   "country": "UA",
+   "city": "Никита",
+   "lat": 44.518857,
+   "lng": 34.229334,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10292923821",
+   "osm": "node/10292923821",
+   "name": null,
+   "country": "UA",
+   "city": "Никита",
+   "lat": 44.51865,
+   "lng": 34.229631,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10587541744",
+   "osm": "node/10587541744",
+   "name": null,
+   "country": "UA",
+   "city": "Хмельницький",
+   "lat": 49.433419,
+   "lng": 26.992089,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10720939347",
+   "osm": "node/10720939347",
+   "name": null,
+   "country": "UA",
+   "city": "Калинівка",
+   "lat": 50.199869,
+   "lng": 30.265788,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10727946599",
+   "osm": "node/10727946599",
+   "name": null,
+   "country": "UA",
+   "city": "Золотоноша",
+   "lat": 49.645959,
+   "lng": 32.049251,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12047920044",
+   "osm": "node/12047920044",
+   "name": "Отаман",
+   "country": "UA",
+   "city": "Квасилів",
+   "lat": 50.578293,
+   "lng": 26.261536,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://paintball.rovno.ua/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12814238015",
+   "osm": "node/12814238015",
+   "name": null,
+   "country": "UA",
+   "city": "Алупка",
+   "lat": 44.42053,
+   "lng": 34.048581,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13071492586",
+   "osm": "node/13071492586",
+   "name": "Затеряный мир",
+   "country": "UA",
+   "city": "Новый Свет",
+   "lat": 44.821646,
+   "lng": 34.915648,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13272291485",
+   "osm": "node/13272291485",
+   "name": "Скеледром FORMAT",
+   "country": "UA",
+   "city": "Харків",
+   "lat": 49.98141,
+   "lng": 36.245456,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13410542180",
+   "osm": "node/13410542180",
+   "name": "MurawayNick",
+   "country": "UA",
+   "city": "Харків",
+   "lat": 50.006643,
+   "lng": 36.226973,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://muraway-nick.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n1367898112",
+   "osm": "node/1367898112",
+   "name": "Стенд «Вертикаль»",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.436548,
+   "lng": 30.422952,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2336851525",
+   "osm": "node/2336851525",
+   "name": "La Skala",
+   "country": "UA",
+   "city": "Дніпро",
+   "lat": 48.463449,
+   "lng": 35.052052,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://rockcenter.dp.ua/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n2581423552",
+   "osm": "node/2581423552",
+   "name": "Горная школа \"Категория трудности\"",
+   "country": "UA",
+   "city": "Береговое",
+   "lat": 44.420885,
+   "lng": 33.86777,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3084515470",
+   "osm": "node/3084515470",
+   "name": "Скелелазний центр \"Муравей\"",
+   "country": "UA",
+   "city": "Харків",
+   "lat": 49.993783,
+   "lng": 36.234087,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://muraway.com.ua/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3086802845",
+   "osm": "node/3086802845",
+   "name": "Гіперіон",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.473319,
+   "lng": 30.4985,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://hyperion.kiev.ua/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3348843118",
+   "osm": "node/3348843118",
+   "name": "Skala",
+   "country": "UA",
+   "city": "Слобожанське",
+   "lat": 48.529862,
+   "lng": 35.029999,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n347280952",
+   "osm": "node/347280952",
+   "name": null,
+   "country": "UA",
+   "city": "Тернопіль",
+   "lat": 49.529999,
+   "lng": 25.603498,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4238236534",
+   "osm": "node/4238236534",
+   "name": null,
+   "country": "UA",
+   "city": "Симферополь",
+   "lat": 44.946537,
+   "lng": 34.100691,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4523531227",
+   "osm": "node/4523531227",
+   "name": "The Wall",
+   "country": "UA",
+   "city": "Львів",
+   "lat": 49.832186,
+   "lng": 23.996524,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://the-wall.com.ua/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4893458753",
+   "osm": "node/4893458753",
+   "name": "Climbing area",
+   "country": "UA",
+   "city": "Одеса",
+   "lat": 46.47506,
+   "lng": 30.733946,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4945450412",
+   "osm": "node/4945450412",
+   "name": "Climbing gym up",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.400042,
+   "lng": 30.514305,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5659487030",
+   "osm": "node/5659487030",
+   "name": "Скалодром",
+   "country": "UA",
+   "city": "Маріуполь",
+   "lat": 47.121909,
+   "lng": 37.558967,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6606029534",
+   "osm": "node/6606029534",
+   "name": "Скеледром",
+   "country": "UA",
+   "city": "Луцьк",
+   "lat": 50.782858,
+   "lng": 25.366345,
+   "type": "unknown",
+   "indoor": false,
+   "website": "https://adrenalin.lutsk.ua/rozvagi/skeledrom/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6743497494",
+   "osm": "node/6743497494",
+   "name": "Маршрут скелелазіння \"Млинець\"",
+   "country": "UA",
+   "city": null,
+   "lat": 50.201182,
+   "lng": 28.387251,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6743497496",
+   "osm": "node/6743497496",
+   "name": "Маршрут скелелазіння \"Київ-20\"",
+   "country": "UA",
+   "city": null,
+   "lat": 50.20134,
+   "lng": 28.387889,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6791559476",
+   "osm": "node/6791559476",
+   "name": "Kuhen",
+   "country": "UA",
+   "city": "Житомир",
+   "lat": 50.239857,
+   "lng": 28.64531,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6791582500",
+   "osm": "node/6791582500",
+   "name": "Praska",
+   "country": "UA",
+   "city": "Житомир",
+   "lat": 50.2392,
+   "lng": 28.642912,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6797164159",
+   "osm": "node/6797164159",
+   "name": "Мішина скеля",
+   "country": "UA",
+   "city": "Житомир",
+   "lat": 50.240826,
+   "lng": 28.648082,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6873641254",
+   "osm": "node/6873641254",
+   "name": "Райховое",
+   "country": "UA",
+   "city": "Коростишів",
+   "lat": 50.330308,
+   "lng": 29.08385,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6947697253",
+   "osm": "node/6947697253",
+   "name": "Скалодром КПІскала",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.442564,
+   "lng": 30.449635,
+   "type": "both",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7223026659",
+   "osm": "node/7223026659",
+   "name": "Вороного",
+   "country": "UA",
+   "city": "Коростишів",
+   "lat": 50.322152,
+   "lng": 29.080407,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7223026660",
+   "osm": "node/7223026660",
+   "name": null,
+   "country": "UA",
+   "city": "Коростишів",
+   "lat": 50.314806,
+   "lng": 29.093786,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7223026661",
+   "osm": "node/7223026661",
+   "name": "Долина",
+   "country": "UA",
+   "city": "Коростишів",
+   "lat": 50.301376,
+   "lng": 29.0595,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738859",
+   "osm": "node/7426738859",
+   "name": "Башня",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.748301,
+   "lng": 33.902162,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738860",
+   "osm": "node/7426738860",
+   "name": "Кит",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.748154,
+   "lng": 33.901821,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738862",
+   "osm": "node/7426738862",
+   "name": "Баллон",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.748689,
+   "lng": 33.902426,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738863",
+   "osm": "node/7426738863",
+   "name": "Линза",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.748664,
+   "lng": 33.902736,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738864",
+   "osm": "node/7426738864",
+   "name": "Завиток",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.748477,
+   "lng": 33.903035,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738866",
+   "osm": "node/7426738866",
+   "name": "Альпинистов",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.74657,
+   "lng": 33.903688,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738867",
+   "osm": "node/7426738867",
+   "name": "Стадион",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.747265,
+   "lng": 33.899054,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738868",
+   "osm": "node/7426738868",
+   "name": "Братишки",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.746408,
+   "lng": 33.901332,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7426738869",
+   "osm": "node/7426738869",
+   "name": "Мир",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.746848,
+   "lng": 33.890637,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7570690847",
+   "osm": "node/7570690847",
+   "name": "Мотузковий парк",
+   "country": "UA",
+   "city": "Житомир",
+   "lat": 50.246956,
+   "lng": 28.664861,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7723207077",
+   "osm": "node/7723207077",
+   "name": "Турклуб КПІ \"Глобус\"",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.442505,
+   "lng": 30.448379,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.tkg.org.ua/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7857277676",
+   "osm": "node/7857277676",
+   "name": null,
+   "country": "UA",
+   "city": null,
+   "lat": 49.043575,
+   "lng": 23.682959,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7857302614",
+   "osm": "node/7857302614",
+   "name": null,
+   "country": "UA",
+   "city": null,
+   "lat": 49.04412,
+   "lng": 23.682108,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7874702318",
+   "osm": "node/7874702318",
+   "name": "Скеледром Funnatic",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.446569,
+   "lng": 30.443545,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8260404710",
+   "osm": "node/8260404710",
+   "name": "Скалодром Energy Wall",
+   "country": "UA",
+   "city": "Запоріжжя",
+   "lat": 47.872208,
+   "lng": 35.075714,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622217",
+   "osm": "node/8628622217",
+   "name": "Баба Галя Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.99659,
+   "lng": 33.589633,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622218",
+   "osm": "node/8628622218",
+   "name": "Шабля Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.997241,
+   "lng": 33.589527,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622219",
+   "osm": "node/8628622219",
+   "name": "Лінза Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.997504,
+   "lng": 33.587099,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622220",
+   "osm": "node/8628622220",
+   "name": "Дракон Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.997397,
+   "lng": 33.587012,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622221",
+   "osm": "node/8628622221",
+   "name": "Тотем Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.995783,
+   "lng": 33.586296,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622222",
+   "osm": "node/8628622222",
+   "name": "Домінанта Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.994402,
+   "lng": 33.587545,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622223",
+   "osm": "node/8628622223",
+   "name": "Рорайма сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.993345,
+   "lng": 33.591047,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622224",
+   "osm": "node/8628622224",
+   "name": "Патагонія Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.99316,
+   "lng": 33.591787,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622226",
+   "osm": "node/8628622226",
+   "name": "Гном Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.997997,
+   "lng": 33.587591,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622227",
+   "osm": "node/8628622227",
+   "name": "Айсфол Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.993285,
+   "lng": 33.594716,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8628622228",
+   "osm": "node/8628622228",
+   "name": "Чорний Потік Сектор",
+   "country": "UA",
+   "city": "Горішні Плавні",
+   "lat": 48.993749,
+   "lng": 33.588707,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8757608713",
+   "osm": "node/8757608713",
+   "name": "Лягушка",
+   "country": "UA",
+   "city": "Судак",
+   "lat": 44.892877,
+   "lng": 34.981529,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8784931114",
+   "osm": "node/8784931114",
+   "name": "Рельєф",
+   "country": "UA",
+   "city": "Суми",
+   "lat": 50.896976,
+   "lng": 34.797403,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9251198739",
+   "osm": "node/9251198739",
+   "name": "Сёстры",
+   "country": "UA",
+   "city": "Бахчисарай",
+   "lat": 44.746745,
+   "lng": 33.902582,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-r11010633",
+   "osm": "relation/11010633",
+   "name": null,
+   "country": "UA",
+   "city": null,
+   "lat": 48.099679,
+   "lng": 33.523611,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1086057470",
+   "osm": "way/1086057470",
+   "name": "Скелелазний центр \"Острів\"",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.46283,
+   "lng": 30.536146,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1135287403",
+   "osm": "way/1135287403",
+   "name": null,
+   "country": "UA",
+   "city": "Хмельницький",
+   "lat": 49.433423,
+   "lng": 26.992089,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1284479200",
+   "osm": "way/1284479200",
+   "name": null,
+   "country": "UA",
+   "city": "Вишгород",
+   "lat": 50.53242,
+   "lng": 30.514663,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w150279639",
+   "osm": "way/150279639",
+   "name": "Нижня підпірна стіна - Київська фортеця",
+   "country": "UA",
+   "city": "Київ",
+   "lat": 50.447956,
+   "lng": 30.547219,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w158022936",
+   "osm": "way/158022936",
+   "name": "Скалодром \"Вертикаль\"",
+   "country": "UA",
+   "city": "Харків",
+   "lat": 49.961202,
+   "lng": 36.315504,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w231221212",
+   "osm": "way/231221212",
+   "name": null,
+   "country": "UA",
+   "city": "Алушта",
+   "lat": 44.678198,
+   "lng": 34.414345,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://tcskr.ru/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-w238418716",
+   "osm": "way/238418716",
+   "name": "Скалодром \"Вертикаль\"",
+   "country": "UA",
+   "city": "Харків",
+   "lat": 49.961524,
+   "lng": 36.316112,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w329331228",
+   "osm": "way/329331228",
+   "name": "Скеледром",
+   "country": "UA",
+   "city": "Чкаловский пляж",
+   "lat": 46.442412,
+   "lng": 30.771496,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w352558068",
+   "osm": "way/352558068",
+   "name": "Мотузковий парк \"Мауглі\"",
+   "country": "UA",
+   "city": "Вишневе",
+   "lat": 50.442377,
+   "lng": 30.375,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://maugli.kiev.ua/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w475452188",
+   "osm": "way/475452188",
+   "name": "Бухта",
+   "country": "UA",
+   "city": "Львів",
+   "lat": 49.84007,
+   "lng": 23.980808,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://bukhta.lviv.ua/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w680181321",
+   "osm": "way/680181321",
+   "name": "Yablunevui’s Sport-Area",
+   "country": "UA",
+   "city": "Обухів",
+   "lat": 50.088352,
+   "lng": 30.604506,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w744088098",
+   "osm": "way/744088098",
+   "name": "Скеледром \"Козак\"",
+   "country": "UA",
+   "city": "Рівне",
+   "lat": 50.637322,
+   "lng": 26.208528,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w820943998",
+   "osm": "way/820943998",
+   "name": "Скалодром",
+   "country": "UA",
+   "city": "Ясна Поляна",
+   "lat": 48.717849,
+   "lng": 37.550067,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w824366579",
+   "osm": "way/824366579",
+   "name": "Спортивний комплекс \"Слобожанський\"",
+   "country": "UA",
+   "city": "Слобожанське",
+   "lat": 48.537719,
+   "lng": 35.079778,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w92729900",
+   "osm": "way/92729900",
+   "name": "Манеж ХАІ",
+   "country": "UA",
+   "city": "Харків",
+   "lat": 50.045099,
+   "lng": 36.284097,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w956421204",
+   "osm": "way/956421204",
+   "name": null,
+   "country": "UA",
+   "city": "Старий Крим",
+   "lat": 47.127958,
+   "lng": 37.514599,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "country": "AL",
+ "fetched": "2026-12-21T11:04:07.005Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 9,
+ "gyms": [
+  {
+   "id": "osm-n10316468031",
+   "osm": "node/10316468031",
+   "name": null,
+   "country": "AL",
+   "city": "Durrës",
+   "lat": 41.371158,
+   "lng": 19.444432,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12669915988",
+   "osm": "node/12669915988",
+   "name": "Sport Vision",
+   "country": "AL",
+   "city": "Elbasan",
+   "lat": 41.111877,
+   "lng": 20.084505,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://sportvision.al/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5045931757",
+   "osm": "node/5045931757",
+   "name": "Sport Climbing",
+   "country": "AL",
+   "city": null,
+   "lat": 42.397845,
+   "lng": 19.776477,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7620268455",
+   "osm": "node/7620268455",
+   "name": "Escalade 1 ou plusieurs voies",
+   "country": "AL",
+   "city": null,
+   "lat": 40.128376,
+   "lng": 19.671825,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7620285157",
+   "osm": "node/7620285157",
+   "name": "Escalade",
+   "country": "AL",
+   "city": null,
+   "lat": 40.125932,
+   "lng": 19.671641,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7620308967",
+   "osm": "node/7620308967",
+   "name": "Escalade",
+   "country": "AL",
+   "city": null,
+   "lat": 40.126344,
+   "lng": 19.671071,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7890561600",
+   "osm": "node/7890561600",
+   "name": "Rock Tirana Climbing Gym",
+   "country": "AL",
+   "city": "Tirana",
+   "lat": 41.322849,
+   "lng": 19.829761,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.rocktirana.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9649432587",
+   "osm": "node/9649432587",
+   "name": "Qendër Alpinizmi Guri i Cjapit",
+   "country": "AL",
+   "city": "Korçë",
+   "lat": 40.622873,
+   "lng": 20.779743,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.instagram.com/climbalbania/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n9689468657",
+   "osm": "node/9689468657",
+   "name": "Brar",
+   "country": "AL",
+   "city": "Tiranë",
+   "lat": 41.399684,
+   "lng": 19.903687,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

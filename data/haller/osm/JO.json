@@ -1,0 +1,160 @@
+{
+ "country": "JO",
+ "fetched": "2026-12-21T18:56:18.222Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 8,
+ "gyms": [
+  {
+   "id": "osm-n5106814619",
+   "osm": "node/5106814619",
+   "name": null,
+   "country": "JO",
+   "city": null,
+   "lat": 29.577299,
+   "lng": 35.41092,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5107126120",
+   "osm": "node/5107126120",
+   "name": null,
+   "country": "JO",
+   "city": null,
+   "lat": 29.579986,
+   "lng": 35.413176,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5107127027",
+   "osm": "node/5107127027",
+   "name": null,
+   "country": "JO",
+   "city": null,
+   "lat": 29.55886,
+   "lng": 35.407424,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5107127039",
+   "osm": "node/5107127039",
+   "name": null,
+   "country": "JO",
+   "city": null,
+   "lat": 29.571776,
+   "lng": 35.437957,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5107127051",
+   "osm": "node/5107127051",
+   "name": null,
+   "country": "JO",
+   "city": null,
+   "lat": 29.579949,
+   "lng": 35.435983,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5107138997",
+   "osm": "node/5107138997",
+   "name": null,
+   "country": "JO",
+   "city": null,
+   "lat": 29.561099,
+   "lng": 35.436734,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5107139000",
+   "osm": "node/5107139000",
+   "name": null,
+   "country": "JO",
+   "city": null,
+   "lat": 29.559215,
+   "lng": 35.435833,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w588712642",
+   "osm": "way/588712642",
+   "name": "Climbat",
+   "country": "JO",
+   "city": "عمان",
+   "lat": 31.88239,
+   "lng": 35.843484,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

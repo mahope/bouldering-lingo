@@ -1,0 +1,27 @@
+{
+ "country": "KE",
+ "fetched": "2026-12-21T18:56:48.932Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n5840443785",
+   "osm": "node/5840443785",
+   "name": "Climb Blue Sky",
+   "country": "KE",
+   "city": "Nairobi",
+   "lat": -1.258253,
+   "lng": 36.818525,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "country": "SM",
+ "fetched": "2026-12-21T19:17:53.439Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-w937780264",
+   "osm": "way/937780264",
+   "name": null,
+   "country": "SM",
+   "city": "Città di San Marino",
+   "lat": 43.928775,
+   "lng": 12.452768,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

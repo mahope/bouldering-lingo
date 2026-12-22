@@ -1,0 +1,27 @@
+{
+ "country": "MQ",
+ "fetched": "2026-12-21T21:10:26.737Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-n8853305175",
+   "osm": "node/8853305175",
+   "name": "Clip'n Climb Martinique",
+   "country": "MQ",
+   "city": "Schœlcher",
+   "lat": 14.603509,
+   "lng": -61.090645,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

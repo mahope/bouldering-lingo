@@ -1,0 +1,98 @@
+{
+ "country": "IQ",
+ "fetched": "2026-12-21T18:54:48.296Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 5,
+ "gyms": [
+  {
+   "id": "osm-n11754473932",
+   "osm": "node/11754473932",
+   "name": "Fv Gym",
+   "country": "IQ",
+   "city": "دهۆک",
+   "lat": 36.842134,
+   "lng": 42.963196,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.instagram.com/fvgym__/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12572379959",
+   "osm": "node/12572379959",
+   "name": "تجهيزات شفيق للملابس  الرياضة",
+   "country": "IQ",
+   "city": "السماوة",
+   "lat": 31.312432,
+   "lng": 45.27063,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6592347135",
+   "osm": "node/6592347135",
+   "name": "هۆڵی لەشجوانی شێرکۆ",
+   "country": "IQ",
+   "city": "سۆران",
+   "lat": 36.650663,
+   "lng": 44.544012,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8073965201",
+   "osm": "node/8073965201",
+   "name": null,
+   "country": "IQ",
+   "city": "کۆڕێ",
+   "lat": 36.394976,
+   "lng": 44.286182,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w306772911",
+   "osm": "way/306772911",
+   "name": "Sami Park Climbing Wall",
+   "country": "IQ",
+   "city": "ھەولێر",
+   "lat": 36.195901,
+   "lng": 43.981919,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

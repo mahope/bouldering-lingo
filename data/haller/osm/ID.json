@@ -1,0 +1,988 @@
+{
+ "country": "ID",
+ "fetched": "2026-12-21T18:54:02.218Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 53,
+ "gyms": [
+  {
+   "id": "osm-n12041283014",
+   "osm": "node/12041283014",
+   "name": null,
+   "country": "ID",
+   "city": "Gunungkidul",
+   "lat": -8.182037,
+   "lng": 110.681809,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12593318002",
+   "osm": "node/12593318002",
+   "name": null,
+   "country": "ID",
+   "city": "Pati",
+   "lat": -6.738356,
+   "lng": 111.02469,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12698656358",
+   "osm": "node/12698656358",
+   "name": null,
+   "country": "ID",
+   "city": "Bae",
+   "lat": -6.785075,
+   "lng": 110.866169,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12942433554",
+   "osm": "node/12942433554",
+   "name": null,
+   "country": "ID",
+   "city": "Cirebon",
+   "lat": -6.735159,
+   "lng": 108.531396,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13038400615",
+   "osm": "node/13038400615",
+   "name": null,
+   "country": "ID",
+   "city": "Jakarta",
+   "lat": -6.213429,
+   "lng": 106.799235,
+   "type": "rope",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13243585742",
+   "osm": "node/13243585742",
+   "name": "Panjat Tebing",
+   "country": "ID",
+   "city": "Merakurak",
+   "lat": -6.885725,
+   "lng": 112.016688,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13354688222",
+   "osm": "node/13354688222",
+   "name": null,
+   "country": "ID",
+   "city": "Depok",
+   "lat": -6.370193,
+   "lng": 106.824135,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13683596801",
+   "osm": "node/13683596801",
+   "name": "Climbing Wall",
+   "country": "ID",
+   "city": "Kuta Utara",
+   "lat": -8.659014,
+   "lng": 115.138394,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14384323724",
+   "osm": "node/14384323724",
+   "name": "Panjat Tebing",
+   "country": "ID",
+   "city": "Tuban",
+   "lat": -6.891175,
+   "lng": 112.042216,
+   "type": "rope",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14384323725",
+   "osm": "node/14384323725",
+   "name": "Panjat Tebing",
+   "country": "ID",
+   "city": "Tuban",
+   "lat": -6.891153,
+   "lng": 112.04218,
+   "type": "rope",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1912469563",
+   "osm": "node/1912469563",
+   "name": null,
+   "country": "ID",
+   "city": "Jakarta",
+   "lat": -6.221701,
+   "lng": 106.833804,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2690662517",
+   "osm": "node/2690662517",
+   "name": "Bumi Perkemahan Jakamandala",
+   "country": "ID",
+   "city": "Mataram",
+   "lat": -8.582628,
+   "lng": 116.088022,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3123405249",
+   "osm": "node/3123405249",
+   "name": "Panjat Dinding ITS",
+   "country": "ID",
+   "city": "Surabaya",
+   "lat": -7.28404,
+   "lng": 112.793085,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3208359775",
+   "osm": "node/3208359775",
+   "name": "Tembok Panjat Tebing Outdoor",
+   "country": "ID",
+   "city": "Denpasar",
+   "lat": -8.651245,
+   "lng": 115.222925,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3222554721",
+   "osm": "node/3222554721",
+   "name": "Panjat tebing",
+   "country": "ID",
+   "city": "Karangasem",
+   "lat": -8.442429,
+   "lng": 115.598831,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3226063768",
+   "osm": "node/3226063768",
+   "name": "Dinding Panjat Tebing",
+   "country": "ID",
+   "city": "Bengkalis",
+   "lat": 1.491625,
+   "lng": 102.127057,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4346332171",
+   "osm": "node/4346332171",
+   "name": "Climbing Wall Kappa UI",
+   "country": "ID",
+   "city": "Depok",
+   "lat": -6.36255,
+   "lng": 106.825551,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5048597766",
+   "osm": "node/5048597766",
+   "name": "Lembah kera",
+   "country": "ID",
+   "city": "Pagak",
+   "lat": -8.200751,
+   "lng": 112.531609,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5059098926",
+   "osm": "node/5059098926",
+   "name": "Class5 climbing",
+   "country": "ID",
+   "city": "Surabaya",
+   "lat": -7.297659,
+   "lng": 112.680697,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6723465481",
+   "osm": "node/6723465481",
+   "name": "Lapangan Midder",
+   "country": "ID",
+   "city": "Selong",
+   "lat": -8.630661,
+   "lng": 116.54232,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6905624046",
+   "osm": "node/6905624046",
+   "name": "Swanarapala Climbing Wall",
+   "country": "ID",
+   "city": "Jakarta",
+   "lat": -6.20198,
+   "lng": 106.780369,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7436513651",
+   "osm": "node/7436513651",
+   "name": null,
+   "country": "ID",
+   "city": "Banjar",
+   "lat": -7.367918,
+   "lng": 108.535391,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7742927329",
+   "osm": "node/7742927329",
+   "name": null,
+   "country": "ID",
+   "city": "Pandeglang",
+   "lat": -6.310305,
+   "lng": 106.106065,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8948953114",
+   "osm": "node/8948953114",
+   "name": null,
+   "country": "ID",
+   "city": "Tabanan",
+   "lat": -8.536648,
+   "lng": 115.135939,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9024237694",
+   "osm": "node/9024237694",
+   "name": "Panjat Tebing",
+   "country": "ID",
+   "city": "Tuban",
+   "lat": -6.901264,
+   "lng": 112.044166,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9880126682",
+   "osm": "node/9880126682",
+   "name": "Climbing Wall",
+   "country": "ID",
+   "city": "Setu",
+   "lat": -6.310311,
+   "lng": 107.000085,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-r22075499",
+   "osm": "relation/22075499",
+   "name": "GOR Rangga Jaya Anoraga",
+   "country": "ID",
+   "city": "Tuban",
+   "lat": -6.891568,
+   "lng": 112.04178,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1061948016",
+   "osm": "way/1061948016",
+   "name": null,
+   "country": "ID",
+   "city": "Bandung",
+   "lat": -6.87333,
+   "lng": 107.611664,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1061948017",
+   "osm": "way/1061948017",
+   "name": null,
+   "country": "ID",
+   "city": "Bandung",
+   "lat": -6.873283,
+   "lng": 107.611582,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1061948018",
+   "osm": "way/1061948018",
+   "name": null,
+   "country": "ID",
+   "city": "Bandung",
+   "lat": -6.873222,
+   "lng": 107.611488,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1061948019",
+   "osm": "way/1061948019",
+   "name": null,
+   "country": "ID",
+   "city": "Bandung",
+   "lat": -6.873156,
+   "lng": 107.611489,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1061948020",
+   "osm": "way/1061948020",
+   "name": null,
+   "country": "ID",
+   "city": "Bandung",
+   "lat": -6.873457,
+   "lng": 107.611755,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1069153291",
+   "osm": "way/1069153291",
+   "name": "Bali Climbing Canggu Canggu",
+   "country": "ID",
+   "city": "Kuta Utara",
+   "lat": -8.654094,
+   "lng": 115.129778,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1069977718",
+   "osm": "way/1069977718",
+   "name": "Stadion Pecangakan Negara",
+   "country": "ID",
+   "city": "Negara",
+   "lat": -8.354785,
+   "lng": 114.637127,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1210133020",
+   "osm": "way/1210133020",
+   "name": "GOR Lembu Peteng",
+   "country": "ID",
+   "city": "Tulungagung",
+   "lat": -8.069897,
+   "lng": 111.881305,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1270324293",
+   "osm": "way/1270324293",
+   "name": "Lapangan Panjat Tebing",
+   "country": "ID",
+   "city": "Tembilahan",
+   "lat": -0.307535,
+   "lng": 103.159503,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1337376231",
+   "osm": "way/1337376231",
+   "name": null,
+   "country": "ID",
+   "city": "Kijang",
+   "lat": 0.849704,
+   "lng": 104.602925,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1352271530",
+   "osm": "way/1352271530",
+   "name": null,
+   "country": "ID",
+   "city": "Semarang",
+   "lat": -7.052953,
+   "lng": 110.391514,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1381406637",
+   "osm": "way/1381406637",
+   "name": null,
+   "country": "ID",
+   "city": "Gresik",
+   "lat": -7.18674,
+   "lng": 112.652353,
+   "type": "rope",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1417579095",
+   "osm": "way/1417579095",
+   "name": "Jakarta International Climbing Wall Park",
+   "country": "ID",
+   "city": "Bekasi",
+   "lat": -6.176401,
+   "lng": 106.953392,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1459987899",
+   "osm": "way/1459987899",
+   "name": null,
+   "country": "ID",
+   "city": "Depok",
+   "lat": -6.439082,
+   "lng": 106.829015,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1460398568",
+   "osm": "way/1460398568",
+   "name": "Pusat Panjat Tebing Kota Tangerang",
+   "country": "ID",
+   "city": "Tangerang",
+   "lat": -6.184947,
+   "lng": 106.695982,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1461974573",
+   "osm": "way/1461974573",
+   "name": "Unggul Sports Center",
+   "country": "ID",
+   "city": "Singosari",
+   "lat": -7.918494,
+   "lng": 112.65526,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w168609999",
+   "osm": "way/168609999",
+   "name": "Wall Climbing UNPAD",
+   "country": "ID",
+   "city": "Jatinangor",
+   "lat": -6.931017,
+   "lng": 107.774711,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w264293257",
+   "osm": "way/264293257",
+   "name": null,
+   "country": "ID",
+   "city": "Mataram",
+   "lat": -8.580493,
+   "lng": 116.087667,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w310746565",
+   "osm": "way/310746565",
+   "name": null,
+   "country": "ID",
+   "city": "Depok",
+   "lat": -6.306226,
+   "lng": 106.826586,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w323620824",
+   "osm": "way/323620824",
+   "name": "wall climbing MASTAPALA",
+   "country": "ID",
+   "city": "Branta Tinggi",
+   "lat": -7.197794,
+   "lng": 113.473003,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w504552696",
+   "osm": "way/504552696",
+   "name": "GOR Poso",
+   "country": "ID",
+   "city": "Poso",
+   "lat": -1.380787,
+   "lng": 120.760404,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w705083426",
+   "osm": "way/705083426",
+   "name": null,
+   "country": "ID",
+   "city": "Banjarmasin",
+   "lat": -3.332117,
+   "lng": 114.616522,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w709625108",
+   "osm": "way/709625108",
+   "name": null,
+   "country": "ID",
+   "city": "Banjarmasin",
+   "lat": -3.301372,
+   "lng": 114.588997,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w710981267",
+   "osm": "way/710981267",
+   "name": null,
+   "country": "ID",
+   "city": "Banjarmasin",
+   "lat": -3.297608,
+   "lng": 114.58879,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w767451341",
+   "osm": "way/767451341",
+   "name": "Wall Climbing UIN Sunan Kalijaga",
+   "country": "ID",
+   "city": "Yogyakarta",
+   "lat": -7.785343,
+   "lng": 110.396361,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w886386395",
+   "osm": "way/886386395",
+   "name": null,
+   "country": "ID",
+   "city": "Wates",
+   "lat": -7.85786,
+   "lng": 110.156599,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

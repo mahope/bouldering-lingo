@@ -1,0 +1,28 @@
+{
+ "country": "GH",
+ "fetched": "2026-12-21T18:50:04.051Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 1,
+ "gyms": [
+  {
+   "id": "osm-w99606732",
+   "osm": "way/99606732",
+   "name": null,
+   "country": "GH",
+   "city": null,
+   "lat": 6.074397,
+   "lng": 0.053264,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,888 @@
+{
+ "country": "MX",
+ "fetched": "2026-12-21T18:25:27.026Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 49,
+ "gyms": [
+  {
+   "id": "osm-n10874613222",
+   "osm": "node/10874613222",
+   "name": "F2 Sala de Escalada",
+   "country": "MX",
+   "city": "San Hipólito Chimalpa",
+   "lat": 19.316352,
+   "lng": -98.246461,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11239794055",
+   "osm": "node/11239794055",
+   "name": "Linaresmite",
+   "country": "MX",
+   "city": "Fresnillo",
+   "lat": 23.138785,
+   "lng": -102.948101,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11552946368",
+   "osm": "node/11552946368",
+   "name": "Sala de escalada Yah_gul",
+   "country": "MX",
+   "city": "Oaxaca City",
+   "lat": 17.058484,
+   "lng": -96.715575,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12542923632",
+   "osm": "node/12542923632",
+   "name": "Wellness Fitness AD",
+   "country": "MX",
+   "city": "San Pablo Autopan",
+   "lat": 19.347889,
+   "lng": -99.654064,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12843132686",
+   "osm": "node/12843132686",
+   "name": "Karakorum",
+   "country": "MX",
+   "city": "Xalapa",
+   "lat": 19.552649,
+   "lng": -96.926335,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13143702486",
+   "osm": "node/13143702486",
+   "name": "Cubo Bouldering PXM",
+   "country": "MX",
+   "city": "Brisas de Zicatela",
+   "lat": 15.833112,
+   "lng": -97.043542,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13542190779",
+   "osm": "node/13542190779",
+   "name": "Levita Centro de Escalada",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.415275,
+   "lng": -99.164608,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13680274434",
+   "osm": "node/13680274434",
+   "name": "Ika Climbing Gym",
+   "country": "MX",
+   "city": "Chihuahua",
+   "lat": 28.622371,
+   "lng": -106.091737,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://ikaclimbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13768788485",
+   "osm": "node/13768788485",
+   "name": "Adamanta Escandón",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.401799,
+   "lng": -99.175922,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13920687283",
+   "osm": "node/13920687283",
+   "name": "Adamanta Satellite",
+   "country": "MX",
+   "city": "Naucalpan de Juárez",
+   "lat": 19.493365,
+   "lng": -99.236394,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13974671088",
+   "osm": "node/13974671088",
+   "name": "Adamanta Del Valle",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.373868,
+   "lng": -99.172771,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13986960449",
+   "osm": "node/13986960449",
+   "name": "Boxeo Vieja Escuela",
+   "country": "MX",
+   "city": "Pachuca",
+   "lat": 20.124244,
+   "lng": -98.731204,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13993316734",
+   "osm": "node/13993316734",
+   "name": "Studio Roca",
+   "country": "MX",
+   "city": "Xalapa",
+   "lat": 19.526915,
+   "lng": -96.910091,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14112788389",
+   "osm": "node/14112788389",
+   "name": "Crux",
+   "country": "MX",
+   "city": "Aguascalientes",
+   "lat": 21.896696,
+   "lng": -102.304734,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14319884502",
+   "osm": "node/14319884502",
+   "name": "Adamanta",
+   "country": "MX",
+   "city": "San Bernardino Tlaxcalancingo",
+   "lat": 19.025225,
+   "lng": -98.236194,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.adamanta.mx/puebla",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n1609784277",
+   "osm": "node/1609784277",
+   "name": "Total Fitness",
+   "country": "MX",
+   "city": "Ciudad Juárez",
+   "lat": 31.686106,
+   "lng": -106.408732,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.totalfitnessjuarez.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5560889780",
+   "osm": "node/5560889780",
+   "name": "Kaya - Escuela de Escalada",
+   "country": "MX",
+   "city": "San Luis Potosi",
+   "lat": 22.134594,
+   "lng": -101.018339,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.instagram.com/kayaslp/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n6069139144",
+   "osm": "node/6069139144",
+   "name": null,
+   "country": "MX",
+   "city": null,
+   "lat": 20.570599,
+   "lng": -100.00217,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6421834700",
+   "osm": "node/6421834700",
+   "name": null,
+   "country": "MX",
+   "city": "Villa Benito Juárez",
+   "lat": 25.480947,
+   "lng": -108.165663,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6654163802",
+   "osm": "node/6654163802",
+   "name": "Club Campestre Santa María",
+   "country": "MX",
+   "city": "Tlalmanalco",
+   "lat": 19.196082,
+   "lng": -98.819333,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7362002800",
+   "osm": "node/7362002800",
+   "name": "Kardio Fit Escaladoras",
+   "country": "MX",
+   "city": "Villa de Álvarez",
+   "lat": 19.28589,
+   "lng": -103.735216,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.facebook.com/kardiofitescaladoras/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7587880072",
+   "osm": "node/7587880072",
+   "name": "Rock Solid",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.346773,
+   "lng": -99.169283,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7729395504",
+   "osm": "node/7729395504",
+   "name": "Pared para escalar",
+   "country": "MX",
+   "city": null,
+   "lat": 25.231916,
+   "lng": -100.434176,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7772297483",
+   "osm": "node/7772297483",
+   "name": "Jump-In",
+   "country": "MX",
+   "city": "Jesús del Monte",
+   "lat": 19.39974,
+   "lng": -99.272075,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8494340757",
+   "osm": "node/8494340757",
+   "name": "AdventureLand Micos",
+   "country": "MX",
+   "city": null,
+   "lat": 22.106763,
+   "lng": -99.159072,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9181429067",
+   "osm": "node/9181429067",
+   "name": null,
+   "country": "MX",
+   "city": null,
+   "lat": 20.151248,
+   "lng": -99.913383,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9181429069",
+   "osm": "node/9181429069",
+   "name": null,
+   "country": "MX",
+   "city": null,
+   "lat": 20.151322,
+   "lng": -99.91222,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9181429070",
+   "osm": "node/9181429070",
+   "name": null,
+   "country": "MX",
+   "city": null,
+   "lat": 20.15195,
+   "lng": -99.913518,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9181429071",
+   "osm": "node/9181429071",
+   "name": null,
+   "country": "MX",
+   "city": null,
+   "lat": 20.151878,
+   "lng": -99.91429,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1007833895",
+   "osm": "way/1007833895",
+   "name": "Santuario Boulder",
+   "country": "MX",
+   "city": "Aguascalientes",
+   "lat": 21.902387,
+   "lng": -102.301373,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1163991619",
+   "osm": "way/1163991619",
+   "name": "El Potrero Chico",
+   "country": "MX",
+   "city": "Hidalgo",
+   "lat": 25.948363,
+   "lng": -100.479428,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1298637493",
+   "osm": "way/1298637493",
+   "name": "Toka Climbing",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.45627,
+   "lng": -99.164618,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1312945095",
+   "osm": "way/1312945095",
+   "name": "Muro de Escalada",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.453899,
+   "lng": -99.172128,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1317497832",
+   "osm": "way/1317497832",
+   "name": "Rock Solid Mérida",
+   "country": "MX",
+   "city": "Mérida",
+   "lat": 21.003096,
+   "lng": -89.625938,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.instagram.com/rocksolid.merida/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1421674346",
+   "osm": "way/1421674346",
+   "name": "Moonrock Boulder",
+   "country": "MX",
+   "city": "San Andrés Cholula",
+   "lat": 19.051844,
+   "lng": -98.293909,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.moonrockboulder.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1426557847",
+   "osm": "way/1426557847",
+   "name": null,
+   "country": "MX",
+   "city": "San Juan Cuautlancingo",
+   "lat": 19.062484,
+   "lng": -98.261853,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1435561179",
+   "osm": "way/1435561179",
+   "name": "High Ball",
+   "country": "MX",
+   "city": "Tlaxcala",
+   "lat": 19.390403,
+   "lng": -98.30113,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1435561180",
+   "osm": "way/1435561180",
+   "name": "Platillo",
+   "country": "MX",
+   "city": "Tlaxcala",
+   "lat": 19.390898,
+   "lng": -98.300926,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1435561183",
+   "osm": "way/1435561183",
+   "name": "Vias",
+   "country": "MX",
+   "city": "Tlaxcala",
+   "lat": 19.391178,
+   "lng": -98.300956,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1435561185",
+   "osm": "way/1435561185",
+   "name": "La vista al águila",
+   "country": "MX",
+   "city": "Tlaxcala",
+   "lat": 19.391877,
+   "lng": -98.301865,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1435561188",
+   "osm": "way/1435561188",
+   "name": "El águila",
+   "country": "MX",
+   "city": "Tlaxcala",
+   "lat": 19.392071,
+   "lng": -98.302431,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1435561189",
+   "osm": "way/1435561189",
+   "name": "La copa",
+   "country": "MX",
+   "city": "Tlaxcala",
+   "lat": 19.391747,
+   "lng": -98.302915,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1435561190",
+   "osm": "way/1435561190",
+   "name": "Interstelar",
+   "country": "MX",
+   "city": "Tlaxcala",
+   "lat": 19.39094,
+   "lng": -98.302087,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1509647307",
+   "osm": "way/1509647307",
+   "name": "Mini muro de Escalada",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.453876,
+   "lng": -99.172265,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1543031213",
+   "osm": "way/1543031213",
+   "name": null,
+   "country": "MX",
+   "city": "Monterrey",
+   "lat": 25.649427,
+   "lng": -100.285316,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w674113109",
+   "osm": "way/674113109",
+   "name": "Vertimania Mixcoac",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.379147,
+   "lng": -99.185833,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w812378629",
+   "osm": "way/812378629",
+   "name": "Rock Solid",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.346808,
+   "lng": -99.169453,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w923921403",
+   "osm": "way/923921403",
+   "name": null,
+   "country": "MX",
+   "city": null,
+   "lat": 19.310918,
+   "lng": -99.168052,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w970240362",
+   "osm": "way/970240362",
+   "name": "Golden Boy Gym",
+   "country": "MX",
+   "city": "Ciudad de México",
+   "lat": 19.363659,
+   "lng": -99.150783,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,664 @@
+{
+ "country": "TH",
+ "fetched": "2026-12-21T19:21:54.808Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 37,
+ "gyms": [
+  {
+   "id": "osm-n10997426155",
+   "osm": "node/10997426155",
+   "name": "The Bunker",
+   "country": "TH",
+   "city": null,
+   "lat": 10.078293,
+   "lng": 99.830713,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11009651985",
+   "osm": "node/11009651985",
+   "name": "WellFit Bon Marché",
+   "country": "TH",
+   "city": "จตุจักร",
+   "lat": 13.838456,
+   "lng": 100.550881,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11112955887",
+   "osm": "node/11112955887",
+   "name": "Urban Playground Climbing",
+   "country": "TH",
+   "city": "กรุงเทพมหานคร",
+   "lat": 13.736298,
+   "lng": 100.57636,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.urbanplaygroundclimbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n1141879128",
+   "osm": "node/1141879128",
+   "name": "Hot Rock Climbing School",
+   "country": "TH",
+   "city": null,
+   "lat": 8.011468,
+   "lng": 98.838386,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12082595476",
+   "osm": "node/12082595476",
+   "name": "Koh Tao Climbing Project",
+   "country": "TH",
+   "city": null,
+   "lat": 10.078599,
+   "lng": 99.837632,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12603635564",
+   "osm": "node/12603635564",
+   "name": "King Climbers",
+   "country": "TH",
+   "city": null,
+   "lat": 8.012178,
+   "lng": 98.839809,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12603635565",
+   "osm": "node/12603635565",
+   "name": "Reilay Rock Climbing",
+   "country": "TH",
+   "city": null,
+   "lat": 8.01192,
+   "lng": 98.839313,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12606340154",
+   "osm": "node/12606340154",
+   "name": "Diamond Cave",
+   "country": "TH",
+   "city": null,
+   "lat": 8.01414,
+   "lng": 98.841931,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12608973187",
+   "osm": "node/12608973187",
+   "name": "One Two Three Wall",
+   "country": "TH",
+   "city": null,
+   "lat": 8.007321,
+   "lng": 98.841799,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12611788018",
+   "osm": "node/12611788018",
+   "name": "Escher Wall",
+   "country": "TH",
+   "city": null,
+   "lat": 8.007945,
+   "lng": 98.836634,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12611788019",
+   "osm": "node/12611788019",
+   "name": "Wild Kingdom Wall",
+   "country": "TH",
+   "city": null,
+   "lat": 8.020843,
+   "lng": 98.83177,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12611788020",
+   "osm": "node/12611788020",
+   "name": "The Nest",
+   "country": "TH",
+   "city": null,
+   "lat": 8.020717,
+   "lng": 98.831692,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12612415405",
+   "osm": "node/12612415405",
+   "name": "Monkey World right side",
+   "country": "TH",
+   "city": null,
+   "lat": 8.020518,
+   "lng": 98.831292,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12612415406",
+   "osm": "node/12612415406",
+   "name": "Mammoth Cove",
+   "country": "TH",
+   "city": null,
+   "lat": 8.019352,
+   "lng": 98.831107,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12612415407",
+   "osm": "node/12612415407",
+   "name": "Firewall",
+   "country": "TH",
+   "city": null,
+   "lat": 8.018232,
+   "lng": 98.830424,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12612415408",
+   "osm": "node/12612415408",
+   "name": "Melting Wall",
+   "country": "TH",
+   "city": null,
+   "lat": 8.017973,
+   "lng": 98.830289,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12669022522",
+   "osm": "node/12669022522",
+   "name": "Climbing Area",
+   "country": "TH",
+   "city": "พังงา",
+   "lat": 8.433852,
+   "lng": 98.517977,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13718179679",
+   "osm": "node/13718179679",
+   "name": "Balance Prime",
+   "country": "TH",
+   "city": "กรุงเทพมหานคร",
+   "lat": 13.716481,
+   "lng": 100.532171,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13988478934",
+   "osm": "node/13988478934",
+   "name": "Bloc City Climbing Gym",
+   "country": "TH",
+   "city": "กรุงเทพมหานคร",
+   "lat": 13.733116,
+   "lng": 100.529915,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3019116492",
+   "osm": "node/3019116492",
+   "name": "Crazy Horse, rock climbing crag",
+   "country": "TH",
+   "city": null,
+   "lat": 18.782225,
+   "lng": 99.23691,
+   "type": "unknown",
+   "indoor": false,
+   "website": "https://www.thailandclimbing.com/climb-crazy-horse/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3450816427",
+   "osm": "node/3450816427",
+   "name": "Fairtex",
+   "country": "TH",
+   "city": "พัทยา",
+   "lat": 12.951553,
+   "lng": 100.889882,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.fairtexpattaya.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n3457273031",
+   "osm": "node/3457273031",
+   "name": null,
+   "country": "TH",
+   "city": null,
+   "lat": 14.832036,
+   "lng": 100.75529,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4267972496",
+   "osm": "node/4267972496",
+   "name": "Star Hostel",
+   "country": "TH",
+   "city": null,
+   "lat": 10.093781,
+   "lng": 99.829492,
+   "type": "unknown",
+   "indoor": false,
+   "website": "http://www.thailandrockclimbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4440043790",
+   "osm": "node/4440043790",
+   "name": null,
+   "country": "TH",
+   "city": null,
+   "lat": 8.011487,
+   "lng": 98.83837,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://www.railay.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-n4506370350",
+   "osm": "node/4506370350",
+   "name": "Urban Playground",
+   "country": "TH",
+   "city": "กรุงเทพมหานคร",
+   "lat": 13.736519,
+   "lng": 100.576005,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4542185599",
+   "osm": "node/4542185599",
+   "name": "Decathlon",
+   "country": "TH",
+   "city": "บางกรวย",
+   "lat": 13.788205,
+   "lng": 100.5018,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4621645591",
+   "osm": "node/4621645591",
+   "name": null,
+   "country": "TH",
+   "city": "เชิงทะเล",
+   "lat": 7.975204,
+   "lng": 98.340401,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.rebelrockclimbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-n5217289578",
+   "osm": "node/5217289578",
+   "name": null,
+   "country": "TH",
+   "city": null,
+   "lat": 8.013564,
+   "lng": 98.83993,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5374585867",
+   "osm": "node/5374585867",
+   "name": "Rock Domain",
+   "country": "TH",
+   "city": "บางแก้ว",
+   "lat": 13.663948,
+   "lng": 100.6479,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.rockdomaingym.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5401299426",
+   "osm": "node/5401299426",
+   "name": null,
+   "country": "TH",
+   "city": null,
+   "lat": 7.740952,
+   "lng": 98.775016,
+   "type": "unknown",
+   "indoor": null,
+   "website": "http://www.phiphiislandclimbers.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name"
+   ]
+  },
+  {
+   "id": "osm-n7040174202",
+   "osm": "node/7040174202",
+   "name": "Shadow Rock Climbing",
+   "country": "TH",
+   "city": null,
+   "lat": 8.009842,
+   "lng": 98.840261,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1159988644",
+   "osm": "way/1159988644",
+   "name": "Progression Climbing Gym",
+   "country": "TH",
+   "city": "หนองหอย",
+   "lat": 18.74676,
+   "lng": 98.987923,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1472527020",
+   "osm": "way/1472527020",
+   "name": "Upside",
+   "country": "TH",
+   "city": "เกาะพะงัน",
+   "lat": 9.736498,
+   "lng": 99.99233,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1472922249",
+   "osm": "way/1472922249",
+   "name": "Grip Climb & Café",
+   "country": "TH",
+   "city": null,
+   "lat": 9.713051,
+   "lng": 99.984555,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w183827930",
+   "osm": "way/183827930",
+   "name": "Pattaya Shooting Park",
+   "country": "TH",
+   "city": "พัทยา",
+   "lat": 12.8645,
+   "lng": 100.916723,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.pattayashootingpark.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w337525524",
+   "osm": "way/337525524",
+   "name": null,
+   "country": "TH",
+   "city": "เชียงใหม่",
+   "lat": 18.783588,
+   "lng": 98.990134,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w565659975",
+   "osm": "way/565659975",
+   "name": "Climb Central Bangkok",
+   "country": "TH",
+   "city": "กรุงเทพมหานคร",
+   "lat": 13.686231,
+   "lng": 100.420776,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://climbcentral.co.th/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

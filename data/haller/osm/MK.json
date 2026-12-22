@@ -1,0 +1,46 @@
+{
+ "country": "MK",
+ "fetched": "2026-12-21T19:04:00.540Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 2,
+ "gyms": [
+  {
+   "id": "osm-w1065807693",
+   "osm": "way/1065807693",
+   "name": "Вештачка Карпа - Планинарски Дом Вртешка",
+   "country": "MK",
+   "city": null,
+   "lat": 41.759737,
+   "lng": 22.414891,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w176516632",
+   "osm": "way/176516632",
+   "name": null,
+   "country": "MK",
+   "city": "Скопје",
+   "lat": 42.009203,
+   "lng": 21.393216,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  }
+ ]
+}

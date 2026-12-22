@@ -1,0 +1,410 @@
+{
+ "country": "PH",
+ "fetched": "2026-12-21T19:12:51.063Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 22,
+ "gyms": [
+  {
+   "id": "osm-n11545049088",
+   "osm": "node/11545049088",
+   "name": "Power Up",
+   "country": "PH",
+   "city": "Pateros",
+   "lat": 14.55073,
+   "lng": 121.049655,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11545063934",
+   "osm": "node/11545063934",
+   "name": "Power Up",
+   "country": "PH",
+   "city": "Muntinlupa",
+   "lat": 14.414955,
+   "lng": 121.042697,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12060651017",
+   "osm": "node/12060651017",
+   "name": null,
+   "country": "PH",
+   "city": "San Mateo",
+   "lat": 14.712305,
+   "lng": 121.071215,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12109391796",
+   "osm": "node/12109391796",
+   "name": "Boulder24",
+   "country": "PH",
+   "city": "Davao City",
+   "lat": 7.081543,
+   "lng": 125.608638,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12367628416",
+   "osm": "node/12367628416",
+   "name": null,
+   "country": "PH",
+   "city": "Baguio",
+   "lat": 16.409903,
+   "lng": 120.588263,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12367628417",
+   "osm": "node/12367628417",
+   "name": null,
+   "country": "PH",
+   "city": "Baguio",
+   "lat": 16.409915,
+   "lng": 120.588291,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12421039877",
+   "osm": "node/12421039877",
+   "name": null,
+   "country": "PH",
+   "city": "Lipa",
+   "lat": 13.93559,
+   "lng": 121.160968,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12495504718",
+   "osm": "node/12495504718",
+   "name": "Iloilo Adventure Central",
+   "country": "PH",
+   "city": "Iloilo City",
+   "lat": 10.702173,
+   "lng": 122.545161,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2338790835",
+   "osm": "node/2338790835",
+   "name": "Repelling Platform",
+   "country": "PH",
+   "city": "Babak",
+   "lat": 7.176459,
+   "lng": 125.725965,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2338790843",
+   "osm": "node/2338790843",
+   "name": "Wall Climbing Platform",
+   "country": "PH",
+   "city": "Babak",
+   "lat": 7.176492,
+   "lng": 125.725951,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2498194557",
+   "osm": "node/2498194557",
+   "name": null,
+   "country": "PH",
+   "city": null,
+   "lat": 13.522281,
+   "lng": 124.213601,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n2612566223",
+   "osm": "node/2612566223",
+   "name": "Rock Climbing",
+   "country": "PH",
+   "city": "Sagada",
+   "lat": 17.081125,
+   "lng": 120.905229,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3720775543",
+   "osm": "node/3720775543",
+   "name": "Guru Rock Climbing Gym",
+   "country": "PH",
+   "city": "Cagayan de Oro",
+   "lat": 8.460129,
+   "lng": 124.64375,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4548680104",
+   "osm": "node/4548680104",
+   "name": "Greyhound Climbing Gym",
+   "country": "PH",
+   "city": "Dumaguete",
+   "lat": 9.307268,
+   "lng": 123.299081,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4950080032",
+   "osm": "node/4950080032",
+   "name": "Climb Central",
+   "country": "PH",
+   "city": "Mandaluyong",
+   "lat": 14.578491,
+   "lng": 121.053936,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://climbcentral.ph/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5197347456",
+   "osm": "node/5197347456",
+   "name": "Altimonan",
+   "country": "PH",
+   "city": "Atimonan",
+   "lat": 13.999179,
+   "lng": 121.867513,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5309203921",
+   "osm": "node/5309203921",
+   "name": "Ulo ng Apo Mountaineering Club",
+   "country": "PH",
+   "city": "Olongapo",
+   "lat": 14.828844,
+   "lng": 120.278115,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5891851088",
+   "osm": "node/5891851088",
+   "name": "Longest and most modern Rope Course in the Country",
+   "country": "PH",
+   "city": null,
+   "lat": 10.661058,
+   "lng": 123.143997,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8191303098",
+   "osm": "node/8191303098",
+   "name": "Climb Central",
+   "country": "PH",
+   "city": "Mandaluyong",
+   "lat": 14.578552,
+   "lng": 121.053974,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9329113138",
+   "osm": "node/9329113138",
+   "name": "Camp Conquer",
+   "country": "PH",
+   "city": "Antipolo",
+   "lat": 14.602252,
+   "lng": 121.14882,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1086320460",
+   "osm": "way/1086320460",
+   "name": null,
+   "country": "PH",
+   "city": null,
+   "lat": 15.497284,
+   "lng": 120.389072,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1105786767",
+   "osm": "way/1105786767",
+   "name": "Vertex Bouldering Iloilo",
+   "country": "PH",
+   "city": "Iloilo City",
+   "lat": 10.711366,
+   "lng": 122.550675,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

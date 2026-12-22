@@ -1,4 +1,6 @@
 // Matching of hand-verified gyms against OSM candidates. Pure functions, used by osm-trial.mjs and its test.
+// Research only: one-to-one pairs with a "check by hand" mark. The build merges with mergeGyms in
+// scripts/lib/osm-gyms.mjs, which answers another question (see "To matchere, to opgaver" in the plan).
 
 const metres = (a, b) => {
     const rad = Math.PI / 180;

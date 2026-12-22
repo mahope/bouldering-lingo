@@ -1,0 +1,331 @@
+{
+ "country": "CO",
+ "fetched": "2026-12-21T13:04:19.102Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 18,
+ "gyms": [
+  {
+   "id": "osm-n11117269528",
+   "osm": "node/11117269528",
+   "name": "Rocas de Suesca",
+   "country": "CO",
+   "city": "Suesca",
+   "lat": 5.094803,
+   "lng": -73.792106,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11154760720",
+   "osm": "node/11154760720",
+   "name": "Machetá Vieja",
+   "country": "CO",
+   "city": "Machetá",
+   "lat": 5.077494,
+   "lng": -73.577311,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12300199790",
+   "osm": "node/12300199790",
+   "name": null,
+   "country": "CO",
+   "city": "Armenia",
+   "lat": 4.551934,
+   "lng": -75.668727,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12772686843",
+   "osm": "node/12772686843",
+   "name": null,
+   "country": "CO",
+   "city": null,
+   "lat": 6.368218,
+   "lng": -73.173056,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12779155692",
+   "osm": "node/12779155692",
+   "name": "Escalada La Mojarra Sector 10",
+   "country": "CO",
+   "city": "Los Santos",
+   "lat": 6.776657,
+   "lng": -73.083676,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.fundacionrocasdelamojarra.org/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n1943718225",
+   "osm": "node/1943718225",
+   "name": null,
+   "country": "CO",
+   "city": "Manizales",
+   "lat": 5.057814,
+   "lng": -75.490442,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5544151339",
+   "osm": "node/5544151339",
+   "name": "Rocódromo La Cueva",
+   "country": "CO",
+   "city": "Ibagué",
+   "lat": 4.434881,
+   "lng": -75.216249,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9023539802",
+   "osm": "node/9023539802",
+   "name": "La Otra Mitad",
+   "country": "CO",
+   "city": "Armenia",
+   "lat": 4.548848,
+   "lng": -75.661209,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9496905168",
+   "osm": "node/9496905168",
+   "name": null,
+   "country": "CO",
+   "city": "Bogotá",
+   "lat": 4.666374,
+   "lng": -74.096808,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1366077482",
+   "osm": "way/1366077482",
+   "name": "Aventura Manrique",
+   "country": "CO",
+   "city": "Medellín",
+   "lat": 6.266809,
+   "lng": -75.525376,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1377601636",
+   "osm": "way/1377601636",
+   "name": null,
+   "country": "CO",
+   "city": "Bogotá",
+   "lat": 4.590769,
+   "lng": -74.125121,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1380351233",
+   "osm": "way/1380351233",
+   "name": "Peñon de Las Águilas",
+   "country": "CO",
+   "city": "Tópaga",
+   "lat": 5.794861,
+   "lng": -72.824326,
+   "type": "rope",
+   "indoor": null,
+   "website": "http://www.monodedo.com/md%20colombia/mdcolombia/dondeEscalar/topos/PuenteReyes.htm",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1380355018",
+   "osm": "way/1380355018",
+   "name": "Escalada Peñas de Machetá",
+   "country": "CO",
+   "city": "Machetá",
+   "lat": 5.081229,
+   "lng": -73.567871,
+   "type": "rope",
+   "indoor": null,
+   "website": "https://www.thecrag.com/es/escalar/colombia/macheta",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1476912303",
+   "osm": "way/1476912303",
+   "name": "Gimnacio al aire libre",
+   "country": "CO",
+   "city": "Bello",
+   "lat": 6.2932,
+   "lng": -75.583681,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w193516212",
+   "osm": "way/193516212",
+   "name": null,
+   "country": "CO",
+   "city": "Bogotá",
+   "lat": 4.600259,
+   "lng": -74.062517,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w329794535",
+   "osm": "way/329794535",
+   "name": "Altitud",
+   "country": "CO",
+   "city": "Medellin",
+   "lat": 6.234869,
+   "lng": -75.594718,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w463713953",
+   "osm": "way/463713953",
+   "name": "Plaza del minero",
+   "country": "CO",
+   "city": "Zipaquirá",
+   "lat": 5.018698,
+   "lng": -74.009435,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w548270122",
+   "osm": "way/548270122",
+   "name": "El Muro Escalada Deportiva",
+   "country": "CO",
+   "city": "Medellín",
+   "lat": 6.242909,
+   "lng": -75.595069,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.elmuroed.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  }
+ ]
+}

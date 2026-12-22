@@ -19,12 +19,19 @@ export const UMAMI = {
     domains: [SITE_HOST, ...LEGACY_HOSTS]
 };
 
-// English lives at the root (international default, x-default), Danish under /da/.
-export const LANGS = ['en', 'da'];
+// English lives at the root (international default, x-default); every other language under /<lang>/.
+// quote: [open, close] marks for examples in that language's typography.
+export const LANGS = ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'];
 export const DEFAULT_LANG = 'en';
 export const LANG_META = {
-    en: { prefix: '', ogLocale: 'en_US', name: 'English', short: 'EN' },
-    da: { prefix: '/da', ogLocale: 'da_DK', name: 'Dansk', short: 'DA' }
+    en: { prefix: '', ogLocale: 'en_US', name: 'English', short: 'EN', quote: ['“', '”'] },
+    da: { prefix: '/da', ogLocale: 'da_DK', name: 'Dansk', short: 'DA', quote: ['»', '«'] },
+    de: { prefix: '/de', ogLocale: 'de_DE', name: 'Deutsch', short: 'DE', quote: ['„', '“'] },
+    fr: { prefix: '/fr', ogLocale: 'fr_FR', name: 'Français', short: 'FR', quote: ['« ', ' »'] },
+    es: { prefix: '/es', ogLocale: 'es_ES', name: 'Español', short: 'ES', quote: ['«', '»'] },
+    it: { prefix: '/it', ogLocale: 'it_IT', name: 'Italiano', short: 'IT', quote: ['«', '»'] },
+    nl: { prefix: '/nl', ogLocale: 'nl_NL', name: 'Nederlands', short: 'NL', quote: ['‘', '’'] },
+    sv: { prefix: '/sv', ogLocale: 'sv_SE', name: 'Svenska', short: 'SV', quote: ['”', '”'] }
 };
 
 export const THEME_COLORS = { light: '#f6f7f4', dark: '#0d0f0e' };

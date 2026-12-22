@@ -1,0 +1,1336 @@
+{
+ "country": "SI",
+ "fetched": "2026-12-21T18:20:42.003Z",
+ "source": "osm",
+ "license": "ODbL-1.0",
+ "count": 74,
+ "gyms": [
+  {
+   "id": "osm-n10007087706",
+   "osm": "node/10007087706",
+   "name": "Mlinarjeva peč",
+   "country": "SI",
+   "city": null,
+   "lat": 46.393107,
+   "lng": 14.503129,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10018043097",
+   "osm": "node/10018043097",
+   "name": "Igrišče Supernova Rudnik",
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.021334,
+   "lng": 14.536134,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10025780416",
+   "osm": "node/10025780416",
+   "name": "Balvanija",
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.06883,
+   "lng": 14.518692,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://balvanija.si/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n10083646414",
+   "osm": "node/10083646414",
+   "name": "Zadnje plosce",
+   "country": "SI",
+   "city": null,
+   "lat": 45.821844,
+   "lng": 13.981781,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n10937200659",
+   "osm": "node/10937200659",
+   "name": "Plezališče Pezarca",
+   "country": "SI",
+   "city": "Jesenice",
+   "lat": 46.468158,
+   "lng": 14.053884,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11222012071",
+   "osm": "node/11222012071",
+   "name": "Risnik",
+   "country": "SI",
+   "city": null,
+   "lat": 45.678115,
+   "lng": 13.966787,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.plezanje.net/plezalisce/risnik",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n11222256622",
+   "osm": "node/11222256622",
+   "name": "Picapolonica",
+   "country": "SI",
+   "city": null,
+   "lat": 45.825138,
+   "lng": 13.977947,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11361654244",
+   "osm": "node/11361654244",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.670026,
+   "lng": 16.339006,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n11847215201",
+   "osm": "node/11847215201",
+   "name": null,
+   "country": "SI",
+   "city": "Bled",
+   "lat": 46.369798,
+   "lng": 14.099737,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12055455013",
+   "osm": "node/12055455013",
+   "name": "Plezališče Drnulk",
+   "country": "SI",
+   "city": null,
+   "lat": 46.064665,
+   "lng": 13.812185,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12254711338",
+   "osm": "node/12254711338",
+   "name": "Climbing ranch",
+   "country": "SI",
+   "city": "Radovljica",
+   "lat": 46.347495,
+   "lng": 14.19206,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12467006355",
+   "osm": "node/12467006355",
+   "name": "Bovec Sport Center A+",
+   "country": "SI",
+   "city": "Bovec",
+   "lat": 46.33228,
+   "lng": 13.537366,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://bovec-sc.si/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n12748613157",
+   "osm": "node/12748613157",
+   "name": "Slap pod Kupljenikom",
+   "country": "SI",
+   "city": "Bled",
+   "lat": 46.343051,
+   "lng": 14.091775,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12759357645",
+   "osm": "node/12759357645",
+   "name": "Outdoor climbing wall",
+   "country": "SI",
+   "city": null,
+   "lat": 46.33605,
+   "lng": 15.879356,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12809580227",
+   "osm": "node/12809580227",
+   "name": "Stara Čreta - Leva stena",
+   "country": "SI",
+   "city": null,
+   "lat": 46.272314,
+   "lng": 14.954538,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12809580228",
+   "osm": "node/12809580228",
+   "name": "Stara Čreta - Srednja stena",
+   "country": "SI",
+   "city": null,
+   "lat": 46.272524,
+   "lng": 14.955225,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n12828520271",
+   "osm": "node/12828520271",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.443489,
+   "lng": 15.448888,
+   "type": "rope",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1295329194",
+   "osm": "node/1295329194",
+   "name": "Štenge",
+   "country": "SI",
+   "city": "Mežica",
+   "lat": 46.509705,
+   "lng": 14.824529,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13246036862",
+   "osm": "node/13246036862",
+   "name": "Društvo ekstremnih športov - DEŠ",
+   "country": "SI",
+   "city": "Šempeter pri Gorici",
+   "lat": 45.927883,
+   "lng": 13.639336,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13342662352",
+   "osm": "node/13342662352",
+   "name": "Korenjak",
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.009039,
+   "lng": 14.370724,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13366328891",
+   "osm": "node/13366328891",
+   "name": null,
+   "country": "SI",
+   "city": "Novo mesto",
+   "lat": 45.803653,
+   "lng": 15.162397,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13427626643",
+   "osm": "node/13427626643",
+   "name": "Bolder scena Kranj",
+   "country": "SI",
+   "city": "Kranj",
+   "lat": 46.236146,
+   "lng": 14.373945,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://bolderscena.si/kranj/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13458428574",
+   "osm": "node/13458428574",
+   "name": "Plezališče Tivoli",
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.057613,
+   "lng": 14.497134,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://plezalisce-tivoli.si/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n13564037194",
+   "osm": "node/13564037194",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.107368,
+   "lng": 14.742406,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n1356835446",
+   "osm": "node/1356835446",
+   "name": "Burjakova stena",
+   "country": "SI",
+   "city": null,
+   "lat": 46.47156,
+   "lng": 14.789412,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13593551754",
+   "osm": "node/13593551754",
+   "name": null,
+   "country": "SI",
+   "city": "Radovljica",
+   "lat": 46.381951,
+   "lng": 14.214536,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13942072626",
+   "osm": "node/13942072626",
+   "name": "Plezalni center Celje",
+   "country": "SI",
+   "city": "Celje",
+   "lat": 46.235538,
+   "lng": 15.265553,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13942153606",
+   "osm": "node/13942153606",
+   "name": "Bolderaj",
+   "country": "SI",
+   "city": "Celje",
+   "lat": 46.229658,
+   "lng": 15.27885,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n13942197249",
+   "osm": "node/13942197249",
+   "name": "Klajmber",
+   "country": "SI",
+   "city": "Maribor",
+   "lat": 46.554779,
+   "lng": 15.635451,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14041905295",
+   "osm": "node/14041905295",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.393536,
+   "lng": 14.498894,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n14183873274",
+   "osm": "node/14183873274",
+   "name": null,
+   "country": "SI",
+   "city": "Prevalje",
+   "lat": 46.547651,
+   "lng": 14.92209,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n3542528909",
+   "osm": "node/3542528909",
+   "name": "Alpinistični poligon",
+   "country": "SI",
+   "city": null,
+   "lat": 45.824646,
+   "lng": 13.979123,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n4031040726",
+   "osm": "node/4031040726",
+   "name": "Gorje",
+   "country": "SI",
+   "city": "Bled",
+   "lat": 46.373167,
+   "lng": 14.069861,
+   "type": "rope",
+   "indoor": false,
+   "website": "https://www.slovenia-trips.com/eng/rock-climbing/trip/1014/Gorje",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n4031051997",
+   "osm": "node/4031051997",
+   "name": "Kamnitnik",
+   "country": "SI",
+   "city": "Škofja Loka",
+   "lat": 46.169726,
+   "lng": 14.311205,
+   "type": "unknown",
+   "indoor": false,
+   "website": "https://www.slovenia-trips.com/eng/rock-climbing/trip/1015/Kamnitnik",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n5095619490",
+   "osm": "node/5095619490",
+   "name": null,
+   "country": "SI",
+   "city": "Kobarid",
+   "lat": 46.249597,
+   "lng": 13.586877,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n5734391814",
+   "osm": "node/5734391814",
+   "name": "Kozja jama",
+   "country": "SI",
+   "city": "Postojna",
+   "lat": 45.802595,
+   "lng": 14.211648,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6326554707",
+   "osm": "node/6326554707",
+   "name": null,
+   "country": "SI",
+   "city": "Domžale",
+   "lat": 46.148755,
+   "lng": 14.603529,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n6976698249",
+   "osm": "node/6976698249",
+   "name": "Plus Climbing Sežana",
+   "country": "SI",
+   "city": "Sežana",
+   "lat": 45.706879,
+   "lng": 13.868354,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7080795880",
+   "osm": "node/7080795880",
+   "name": "Plus Climbing",
+   "country": "SI",
+   "city": "Koper / Capodistria",
+   "lat": 45.540094,
+   "lng": 13.731732,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://www.plus-climbing.com/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7218832041",
+   "osm": "node/7218832041",
+   "name": "Plezališče Luknja",
+   "country": "SI",
+   "city": "Novo mesto",
+   "lat": 45.817797,
+   "lng": 15.09559,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n7434413860",
+   "osm": "node/7434413860",
+   "name": "Bricalp",
+   "country": "SI",
+   "city": "Škofja Loka",
+   "lat": 46.181871,
+   "lng": 14.319279,
+   "type": "unknown",
+   "indoor": true,
+   "website": "http://www.bricalp.si/plezalni-center/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n7460755751",
+   "osm": "node/7460755751",
+   "name": "Športno društvo EXPLORER",
+   "country": "SI",
+   "city": "Sežana",
+   "lat": 45.69824,
+   "lng": 13.8863,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.explorer-diving.si/",
+   "club": true,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8148693644",
+   "osm": "node/8148693644",
+   "name": "Kovačevc",
+   "country": "SI",
+   "city": "Jesenice",
+   "lat": 46.450705,
+   "lng": 14.037523,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8200058224",
+   "osm": "node/8200058224",
+   "name": "Mlinska peč",
+   "country": "SI",
+   "city": "Jesenice",
+   "lat": 46.457187,
+   "lng": 14.037602,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8639688163",
+   "osm": "node/8639688163",
+   "name": null,
+   "country": "SI",
+   "city": "Domžale",
+   "lat": 46.140479,
+   "lng": 14.604701,
+   "type": "rope",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8734839856",
+   "osm": "node/8734839856",
+   "name": "Naravno Plezališče",
+   "country": "SI",
+   "city": null,
+   "lat": 45.434825,
+   "lng": 15.188912,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8738856491",
+   "osm": "node/8738856491",
+   "name": "Iglu Šport",
+   "country": "SI",
+   "city": "Solkan",
+   "lat": 45.973223,
+   "lng": 13.64845,
+   "type": "unknown",
+   "indoor": null,
+   "website": "https://www.iglusport.si/lokacije/solkan",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-n8849949667",
+   "osm": "node/8849949667",
+   "name": "Plezališče Kupljenik",
+   "country": "SI",
+   "city": "Bled",
+   "lat": 46.337586,
+   "lng": 14.076846,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8850064119",
+   "osm": "node/8850064119",
+   "name": "Plezališče Bodešče",
+   "country": "SI",
+   "city": "Radovljica",
+   "lat": 46.342942,
+   "lng": 14.141301,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8850092537",
+   "osm": "node/8850092537",
+   "name": "Plezališče Bohinjska Bela",
+   "country": "SI",
+   "city": "Bled",
+   "lat": 46.348054,
+   "lng": 14.059406,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n8888216773",
+   "osm": "node/8888216773",
+   "name": "Plezališče Bellevue",
+   "country": "SI",
+   "city": null,
+   "lat": 46.27424,
+   "lng": 13.885638,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9523018935",
+   "osm": "node/9523018935",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 45.973785,
+   "lng": 14.83334,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9523018936",
+   "osm": "node/9523018936",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 45.973515,
+   "lng": 14.832226,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-n9766770306",
+   "osm": "node/9766770306",
+   "name": "Pod Golico",
+   "country": "SI",
+   "city": "Jesenice",
+   "lat": 46.476974,
+   "lng": 14.063022,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-r13306164",
+   "osm": "relation/13306164",
+   "name": null,
+   "country": "SI",
+   "city": "Postojna",
+   "lat": 45.731645,
+   "lng": 14.183375,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1179699423",
+   "osm": "way/1179699423",
+   "name": null,
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.044589,
+   "lng": 14.454179,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1235939716",
+   "osm": "way/1235939716",
+   "name": "Bolder Scena",
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.07314,
+   "lng": 14.497581,
+   "type": "boulder",
+   "indoor": true,
+   "website": "https://bolderscena.si/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w1246130356",
+   "osm": "way/1246130356",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.485161,
+   "lng": 13.839055,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1291132457",
+   "osm": "way/1291132457",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.433461,
+   "lng": 14.234286,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1373205265",
+   "osm": "way/1373205265",
+   "name": null,
+   "country": "SI",
+   "city": "Domžale",
+   "lat": 46.142279,
+   "lng": 14.593445,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1378289831",
+   "osm": "way/1378289831",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.336047,
+   "lng": 15.879352,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1489274112",
+   "osm": "way/1489274112",
+   "name": "Dvorana Zlato polje",
+   "country": "SI",
+   "city": "Kranj",
+   "lat": 46.250933,
+   "lng": 14.349829,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1515520621",
+   "osm": "way/1515520621",
+   "name": null,
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.039037,
+   "lng": 14.486794,
+   "type": "unknown",
+   "indoor": false,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1529611684",
+   "osm": "way/1529611684",
+   "name": "Bolderaj",
+   "country": "SI",
+   "city": "Celje",
+   "lat": 46.229624,
+   "lng": 15.278851,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w1529631859",
+   "osm": "way/1529631859",
+   "name": "Plezalni center Slovenska Bistrica",
+   "country": "SI",
+   "city": "Slovenska Bistrica",
+   "lat": 46.392796,
+   "lng": 15.564795,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w154100528",
+   "osm": "way/154100528",
+   "name": "Univerzitetni Športni Center Leona Štuklja",
+   "country": "SI",
+   "city": "Maribor",
+   "lat": 46.562199,
+   "lng": 15.62665,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.um.si/o-univerzi/univerzitetni-sportni-center-leona-stuklja/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w165815346",
+   "osm": "way/165815346",
+   "name": "Plezalni klub Ascendo",
+   "country": "SI",
+   "city": "Grosuplje",
+   "lat": 45.95709,
+   "lng": 14.658294,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w233630264",
+   "osm": "way/233630264",
+   "name": "Plezalni center Ljubljana",
+   "country": "SI",
+   "city": "Ljubljana",
+   "lat": 46.049628,
+   "lng": 14.54874,
+   "type": "both",
+   "indoor": true,
+   "website": "https://www.plezalnicenter.si/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w456394327",
+   "osm": "way/456394327",
+   "name": "Športna dvorana OŠ Milojke Štrukelj",
+   "country": "SI",
+   "city": "Nova Gorica",
+   "lat": 45.957416,
+   "lng": 13.644362,
+   "type": "unknown",
+   "indoor": true,
+   "website": "https://www.gimng.si/o-soli/telovadnica/",
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": []
+  },
+  {
+   "id": "osm-w608064495",
+   "osm": "way/608064495",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.37853,
+   "lng": 14.582111,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w608064497",
+   "osm": "way/608064497",
+   "name": null,
+   "country": "SI",
+   "city": null,
+   "lat": 46.378875,
+   "lng": 14.587245,
+   "type": "unknown",
+   "indoor": null,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w685863613",
+   "osm": "way/685863613",
+   "name": null,
+   "country": "SI",
+   "city": "Idrija",
+   "lat": 45.98707,
+   "lng": 13.996123,
+   "type": "boulder",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w759227692",
+   "osm": "way/759227692",
+   "name": null,
+   "country": "SI",
+   "city": "Slovenj Gradec",
+   "lat": 46.507384,
+   "lng": 15.086248,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-name",
+    "no-website"
+   ]
+  },
+  {
+   "id": "osm-w857208079",
+   "osm": "way/857208079",
+   "name": "Dvorana Edmunda Čibeja",
+   "country": "SI",
+   "city": "Ajdovščina",
+   "lat": 45.902672,
+   "lng": 13.882859,
+   "type": "unknown",
+   "indoor": true,
+   "website": null,
+   "source": "osm",
+   "license": "ODbL-1.0",
+   "lastSeen": "2026-12-21",
+   "flags": [
+    "no-website"
+   ]
+  }
+ ]
+}

@@ -32,7 +32,7 @@ test('every term has every field in every language', () => {
             }
             assert.deepEqual(Object.keys(card[lang]).sort(), [...CARD_FIELDS].sort(), `${card.id}: ${lang} har ukendte felter`);
         }
-        const extra = Object.keys(card).filter((k) => !['id', 'category', 'beginner', 'related', ...LANGS].includes(k));
+        const extra = Object.keys(card).filter((k) => !['id', 'category', 'level', 'beginner', 'related', ...LANGS].includes(k));
         assert.deepEqual(extra, [], `${card.id}: ukendte felter ${extra}`);
     }
 });
@@ -77,6 +77,13 @@ test('categories have a name and description in every language, and every catego
             assert.ok(isText(cat[lang] && cat[lang].description), `${id}: ${lang}.description mangler`);
         }
         assert.ok(data.cards.some((c) => c.category === id), `${id}: ingen termer`);
+    }
+});
+
+test('every term has a difficulty from 1 to 3, and beginner terms are easy', () => {
+    for (const card of data.cards) {
+        assert.ok([1, 2, 3].includes(card.level), `${card.id}: level er ${card.level}`);
+        if (card.beginner) assert.equal(card.level, 1, `${card.id}: begynderterm skal være let`);
     }
 });
 

@@ -412,8 +412,38 @@ a.badge:hover { text-decoration: underline; }
 
 /* ===== Flashcards ===== */
 .trainer { max-width: 640px; }
-.trainer-status { color: var(--muted); font-weight: 600; margin-bottom: 0.75rem; min-height: 1.6em; }
-.flashcard { perspective: 1400px; cursor: pointer; margin-bottom: 1rem; }
+.mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 1rem;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+.mode-switch .chip { justify-content: center; text-align: center; border-color: transparent; background: transparent; }
+.mode-switch .chip[aria-pressed="true"] { background: var(--accent); }
+.trainer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+.trainer-status { color: var(--muted); font-weight: 600; margin: 0; min-height: 1.6em; font-variant-numeric: tabular-nums; }
+.round-track { margin-bottom: 0.75rem; }
+.round-panel {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+.round-panel.is-done { background: var(--accent-soft); border-color: transparent; }
+.round-panel h2 { margin-top: 0; }
+.round-panel .cta-row { margin-bottom: 0; }
+.round-streak { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
+.round-streak-now { font-size: 1.35rem; font-weight: 800; color: var(--accent-text); }
+.flashcard { perspective: 1400px; cursor: pointer; margin-bottom: 1rem; touch-action: pan-y; }
+.flashcard.no-flip .flashcard-inner { transition: none; }
+.flashcard.is-new { animation: card-in 0.2s ease-out; }
+.flashcard.is-dragging { user-select: none; -webkit-user-select: none; }
+@keyframes card-in { from { opacity: 0; } }
 .flashcard-inner {
     position: relative;
     display: grid;
@@ -440,6 +470,7 @@ a.badge:hover { text-decoration: underline; }
 .flashcard-front .badge { position: absolute; top: 1rem; right: 1rem; }
 .flashcard-back { transform: rotateY(180deg); }
 .flashcard-term { font-size: clamp(2rem, 7vw, 2.8rem); font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+.flashcard-term.is-meaning { font-size: 1.15rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; padding-top: 1.75rem; }
 .flashcard-term-small { font-weight: 800; font-size: 1.2rem; margin: 0; }
 .flashcard-definition { font-size: 1.1rem; margin: 0; }
 .flashcard-hint { color: var(--muted); margin: 0; font-size: 0.95rem; }
@@ -447,6 +478,7 @@ a.badge:hover { text-decoration: underline; }
 .example { color: var(--muted); font-style: italic; margin: 0; }
 .trainer-actions { margin-bottom: 0.75rem; }
 .answer-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.answer-buttons .is-target { outline: 3px solid var(--focus); outline-offset: 2px; }
 .trainer-done {
     padding: 1.5rem;
     border-radius: var(--radius);
@@ -455,7 +487,12 @@ a.badge:hover { text-decoration: underline; }
 }
 .trainer-done h2 { margin-top: 0; }
 .keyboard-hint { color: var(--muted); font-size: 0.9rem; }
-@media (hover: none) { .keyboard-hint { display: none; } }
+.swipe-hint { display: none; color: var(--muted); font-size: 0.9rem; }
+@media (hover: none) {
+    .keyboard-hint { display: none; }
+    .swipe-hint { display: block; }
+}
+.reset-status { font-weight: 600; margin: 0; }
 
 .progress-panel {
     max-width: 640px;

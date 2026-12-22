@@ -118,7 +118,7 @@
         return list;
     }
 
-    var api = { createStore: createStore, shuffle: shuffle, INTERVALS: INTERVALS, LEARNED_BOX: LEARNED_BOX, KEY: KEY };
+    var api = { createStore: createStore, shuffle: shuffle, dayNumber: dayNumber, INTERVALS: INTERVALS, LEARNED_BOX: LEARNED_BOX, KEY: KEY };
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;

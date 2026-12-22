@@ -1,0 +1,797 @@
+{
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "country": "DK",
+  "backend": "postpass",
+  "osmTimestamp": "2026-12-22T10:47:25Z",
+  "query": "SELECT p.osm_type, p.osm_id, p.tags, ST_PointOnSurface(p.geom) AS geom\nFROM postpass_pointpolygon p, postpass_polygon c\nWHERE c.tags->>'boundary' = 'administrative' AND c.tags->>'admin_level' = '2' AND c.tags->>'ISO3166-1' = 'DK'\n  AND p.geom && c.geom AND ST_Intersects(p.geom, c.geom)\n  AND (p.tags->>'sport' ~ 'climbing|bouldering' OR p.tags ? 'climbing:boulder'\n    OR p.tags->>'disused:sport' ~ 'climbing|bouldering' OR p.tags->>'abandoned:sport' ~ 'climbing|bouldering'\n    OR (p.tags->>'leisure' ~ '^(sports_centre|fitness_centre|sports_hall)$' AND p.tags->>'name' ~* 'boulder|klatre|klatring|bloc'))",
+  "elements": 103,
+  "classes": {
+    "uncertain": 12,
+    "gym": 50,
+    "unnamed": 28,
+    "outdoor": 10,
+    "playground": 1,
+    "closed": 2
+  },
+  "manualGyms": 64,
+  "matched": [
+    {
+      "manual": "Aarhus Klatreklub",
+      "osm": "node/13001261078",
+      "osmName": "Aarhus Klatreklub",
+      "metres": 13,
+      "check": false
+    },
+    {
+      "manual": "Boulders Aalborg",
+      "osm": "node/13346573952",
+      "osmName": "Boulders Aalborg",
+      "metres": 17,
+      "check": false
+    },
+    {
+      "manual": "Boulders Aarhus Syd",
+      "osm": "node/10812973386",
+      "osmName": "Boulders Aarhus Syd",
+      "metres": 21,
+      "check": false
+    },
+    {
+      "manual": "Boulders Aarhus Aaby",
+      "osm": "node/13001066187",
+      "osmName": "Boulders Aarhus Aaby",
+      "metres": 22,
+      "check": false
+    },
+    {
+      "manual": "Ulsted Klatreklub",
+      "osm": "node/14096894417",
+      "osmName": "Ulsted Klatreklub",
+      "metres": 26,
+      "check": false
+    },
+    {
+      "manual": "Odense Klatreklub",
+      "osm": "node/11282976138",
+      "osmName": "Odense Klatreklub",
+      "metres": 40,
+      "check": false
+    },
+    {
+      "manual": "Odsherred Boulders",
+      "osm": "node/13668596914",
+      "osmName": "Odsherred Boulders",
+      "metres": 45,
+      "check": false
+    },
+    {
+      "manual": "IFM Klatreklub",
+      "osm": "node/14143871433",
+      "osmName": "IFM Klatreklub",
+      "metres": 63,
+      "check": false
+    },
+    {
+      "manual": "Holstebloc",
+      "osm": "node/13612248704",
+      "osmName": "Holstebloc",
+      "metres": 68,
+      "check": false
+    },
+    {
+      "manual": "Kolding Klatreklub",
+      "osm": "node/1280126704",
+      "osmName": "Kolding Klatreklub",
+      "metres": 78,
+      "check": false
+    },
+    {
+      "manual": "Boulders Vanløse",
+      "osm": "node/13008996891",
+      "osmName": "Boulders Vanløse",
+      "metres": 183,
+      "check": false
+    },
+    {
+      "manual": "Torup Klatreklub",
+      "osm": "node/13468014551",
+      "osmName": "Torup Klatreklub",
+      "metres": 411,
+      "check": false
+    },
+    {
+      "manual": "Boulders Sydhavn",
+      "osm": "node/13517512416",
+      "osmName": "Boulders Sydhavn",
+      "metres": 422,
+      "check": false
+    },
+    {
+      "manual": "PLØKS",
+      "osm": "node/11936799472",
+      "osmName": "PLØKS - Skovlunde Klatreklub",
+      "metres": 44,
+      "check": false
+    },
+    {
+      "manual": "Søborg Klatreklub",
+      "osm": "node/14257507661",
+      "osmName": "Bison Boulders",
+      "metres": 1,
+      "check": true
+    },
+    {
+      "manual": "Boulders Odense",
+      "osm": "node/5564631076",
+      "osmName": "Boulders",
+      "metres": 2,
+      "check": true
+    },
+    {
+      "manual": "Roskilde Klatreklub",
+      "osm": "node/5286426381",
+      "osmName": "Roskilde Klatreklub - Bouldering (ROKK)",
+      "metres": 24,
+      "check": true
+    },
+    {
+      "manual": "Boulders Aarhus City",
+      "osm": "node/9343929026",
+      "osmName": "Boulders - Aarhus C",
+      "metres": 81,
+      "check": true
+    }
+  ],
+  "onlyManual": [
+    {
+      "id": "dk-boulders-amager",
+      "name": "Boulders Amager",
+      "city": "København"
+    },
+    {
+      "id": "dk-boulders-hvidovre",
+      "name": "Boulders Hvidovre",
+      "city": "Hvidovre"
+    },
+    {
+      "id": "dk-boulders-valby",
+      "name": "Boulders Valby",
+      "city": "København"
+    },
+    {
+      "id": "dk-blocs-og-walls",
+      "name": "Blocs & Walls",
+      "city": "København"
+    },
+    {
+      "id": "dk-noerrebro-klatreklub",
+      "name": "Nørrebro Klatreklub",
+      "city": "København"
+    },
+    {
+      "id": "dk-dbkk-sundholm",
+      "name": "DBKK Sundholm",
+      "city": "København"
+    },
+    {
+      "id": "dk-dbkk-amager-nordvaeg",
+      "name": "DBKK Amager Nordvæg",
+      "city": "København"
+    },
+    {
+      "id": "dk-klatreklubben-skorstenen",
+      "name": "Klatreklubben Skorstenen",
+      "city": "Albertslund"
+    },
+    {
+      "id": "dk-gak-hilleroed-klatreklub",
+      "name": "GaK Hillerød Klatreklub",
+      "city": "Hillerød"
+    },
+    {
+      "id": "dk-klatreklub-nordsjaelland",
+      "name": "Klatreklub Nordsjælland",
+      "city": "Humlebæk"
+    },
+    {
+      "id": "dk-hedehusene-if-klatring",
+      "name": "Hedehusene IF Klatring",
+      "city": "Hedehusene"
+    },
+    {
+      "id": "dk-koege-klatreklub",
+      "name": "Køge Klatreklub",
+      "city": "Køge"
+    },
+    {
+      "id": "dk-holbaek-klatreklub",
+      "name": "Holbæk Klatreklub",
+      "city": "Holbæk"
+    },
+    {
+      "id": "dk-klatreklubben-giraffen",
+      "name": "Klatreklubben Giraffen",
+      "city": "Hvalsø"
+    },
+    {
+      "id": "dk-naestved-klatreklub",
+      "name": "Næstved Klatreklub",
+      "city": "Næstved"
+    },
+    {
+      "id": "dk-crux-klatreklub",
+      "name": "CRUX Klatreklub",
+      "city": "Skælskør"
+    },
+    {
+      "id": "dk-soroe-klatreklub",
+      "name": "Sorø Klatreklub",
+      "city": "Sorø"
+    },
+    {
+      "id": "dk-sydsjaellands-klatreklub",
+      "name": "Sydsjællands Klatreklub",
+      "city": "Vordingborg"
+    },
+    {
+      "id": "dk-skibby-klatreklub",
+      "name": "Skibby Klatreklub",
+      "city": "Skibby"
+    },
+    {
+      "id": "dk-slangerup-klatreklub",
+      "name": "Slangerup Klatreklub",
+      "city": "Slangerup"
+    },
+    {
+      "id": "dk-moens-klatreklub",
+      "name": "Møns Klatreklub",
+      "city": "Møn"
+    },
+    {
+      "id": "dk-nykoebing-falster-klatreklub",
+      "name": "Nykøbing Falster Klatreklub",
+      "city": "Nykøbing F"
+    },
+    {
+      "id": "dk-boulders-aarhus-nord",
+      "name": "Boulders Aarhus Nord",
+      "city": "Aarhus"
+    },
+    {
+      "id": "dk-oestjysk-klatreklub",
+      "name": "Østjysk Klatreklub",
+      "city": "Horsens"
+    },
+    {
+      "id": "dk-silkeborg-klatreklub",
+      "name": "Silkeborg Klatreklub",
+      "city": "Silkeborg"
+    },
+    {
+      "id": "dk-viborg-klatreklub",
+      "name": "Viborg Klatreklub",
+      "city": "Viborg"
+    },
+    {
+      "id": "dk-herning-klatreklub",
+      "name": "Herning Klatreklub",
+      "city": "Herning"
+    },
+    {
+      "id": "dk-ry-klatreklub",
+      "name": "Ry Klatreklub",
+      "city": "Ry"
+    },
+    {
+      "id": "dk-hammel-klatreklub",
+      "name": "Hammel Klatreklub",
+      "city": "Hammel"
+    },
+    {
+      "id": "dk-odense-boulderklub",
+      "name": "Odense Boulderklub",
+      "city": "Odense"
+    },
+    {
+      "id": "dk-odense-sportsklatreklub",
+      "name": "Odense SportsKlatreKlub",
+      "city": "Odense"
+    },
+    {
+      "id": "dk-nyborg-klatreklub",
+      "name": "Nyborg Klatreklub",
+      "city": "Nyborg"
+    },
+    {
+      "id": "dk-svendborg-klatreklub",
+      "name": "Svendborg Klatreklub",
+      "city": "Svendborg"
+    },
+    {
+      "id": "dk-esbjerg-boulderklub",
+      "name": "Esbjerg Boulderklub",
+      "city": "Esbjerg"
+    },
+    {
+      "id": "dk-ribe-klatreklub",
+      "name": "Ribe Klatreklub",
+      "city": "Ribe"
+    },
+    {
+      "id": "dk-haderslev-klatreklub",
+      "name": "Haderslev Klatreklub",
+      "city": "Haderslev"
+    },
+    {
+      "id": "dk-soenderborg-klatreklub",
+      "name": "Sønderborg Klatreklub",
+      "city": "Sønderborg"
+    },
+    {
+      "id": "dk-bramming-klatreklub",
+      "name": "Bramming Klatreklub",
+      "city": "Bramming"
+    },
+    {
+      "id": "dk-brandbjerg-klatreklub",
+      "name": "Brandbjerg Klatreklub",
+      "city": "Jelling"
+    },
+    {
+      "id": "dk-firehoeje-klatring",
+      "name": "Firehøje Klatring",
+      "city": "Vandel"
+    },
+    {
+      "id": "dk-vertical-hjoerring-klatreklub",
+      "name": "Vertical Hjørring Klatreklub",
+      "city": "Hjørring"
+    },
+    {
+      "id": "dk-thy-frilufts-og-klatreklub",
+      "name": "Thy Frilufts- & Klatreklub",
+      "city": "Thisted"
+    },
+    {
+      "id": "dk-tgi-boulders",
+      "name": "TGI Boulders",
+      "city": "Klitmøller"
+    },
+    {
+      "id": "dk-vestjysk-klatreklub",
+      "name": "Vestjysk Klatreklub",
+      "city": "Hjerm"
+    },
+    {
+      "id": "dk-bornholms-klatreklub",
+      "name": "Bornholms Klatreklub",
+      "city": "Rønne"
+    },
+    {
+      "id": "dk-allinge-sandvig-klatreklub",
+      "name": "Allinge-Sandvig Klatreklub",
+      "city": "Allinge"
+    }
+  ],
+  "onlyOsm": [
+    {
+      "osm": "node/1820330483",
+      "name": "Hestekløve",
+      "lat": 55.1152137,
+      "lng": 15.1449709,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "node/8088245501",
+      "name": "GoMonkey Gladsaxe",
+      "lat": 55.73178,
+      "lng": 12.497969,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://gomonkey.dk/"
+    },
+    {
+      "osm": "node/5300558124",
+      "name": "Go monkey træklatring",
+      "lat": 55.7344444,
+      "lng": 12.4948923,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "node/10059083734",
+      "name": "Boulders",
+      "lat": 55.6610635,
+      "lng": 12.5152288,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://www.boulders.dk/valby"
+    },
+    {
+      "osm": "node/8463771640",
+      "name": "GoMonkey",
+      "lat": 55.6706529,
+      "lng": 12.5186533,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://gomonkey.dk/forest-koebenhavn/"
+    },
+    {
+      "osm": "node/11947788500",
+      "name": "Beta Boulders Østerbro",
+      "lat": 55.7069382,
+      "lng": 12.5610671,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://betaboulders.com/oesterbro/"
+    },
+    {
+      "osm": "node/11760931112",
+      "name": "Boulders Amager",
+      "lat": 55.6193787,
+      "lng": 12.6305707,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://boulders.dk/gyms"
+    },
+    {
+      "osm": "node/9180771144",
+      "name": "Beta Boulders Sydhavn",
+      "lat": 55.6557971,
+      "lng": 12.5510318,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://betaboulders.com/"
+    },
+    {
+      "osm": "node/5339458622",
+      "name": "Copenhagen Boulders",
+      "lat": 55.6413012,
+      "lng": 12.5389893,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://boulders.dk/kbhsydhavn"
+    },
+    {
+      "osm": "node/13069219040",
+      "name": "Bison Boulders Kødbyen",
+      "lat": 55.6672116,
+      "lng": 12.5609106,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://www.bison-boulders.com/kodyben"
+    },
+    {
+      "osm": "node/10929149518",
+      "name": "Boulders Hvidovre",
+      "lat": 55.6269818,
+      "lng": 12.4847146,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://boulders.dk/gyms"
+    },
+    {
+      "osm": "node/13306109080",
+      "name": "Til-Tops",
+      "lat": 55.7832794,
+      "lng": 12.4554518,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "https://til-tops.dk/"
+    },
+    {
+      "osm": "node/6413895871",
+      "name": "Beta Boulders Vanløse",
+      "lat": 55.683479,
+      "lng": 12.4910409,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://www.betaboulders.com"
+    },
+    {
+      "osm": "node/14085228169",
+      "name": "Aalborg Klatreklub",
+      "lat": 57.0338905,
+      "lng": 9.9343229,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://www.aalborgklatreklub.dk/faciliteter-eternitten"
+    },
+    {
+      "osm": "node/2848452888",
+      "name": "Freeclimbing",
+      "lat": 57.3797821,
+      "lng": 9.7169211,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "node/4612915063",
+      "name": "Gorilla Park Vejle",
+      "lat": 55.7121349,
+      "lng": 9.5655073,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://gorillapark.dk/"
+    },
+    {
+      "osm": "node/11357606527",
+      "name": "Sydfyns Forening for Kreativ Bevægelse",
+      "lat": 55.0588523,
+      "lng": 10.6171623,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://cirkusogboulder.ukrudt.net/"
+    },
+    {
+      "osm": "node/11124399311",
+      "name": "Klatreparken",
+      "lat": 56.4430581,
+      "lng": 9.9572588,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://www.klatreparken.dk/randers/om-klatreparken-randers/"
+    },
+    {
+      "osm": "node/5660264062",
+      "name": "Highpark Sønderjylland",
+      "lat": 55.1107367,
+      "lng": 9.440335,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "http://highparksoenderjylland.dk"
+    },
+    {
+      "osm": "node/8989946950",
+      "name": "GoMonkey",
+      "lat": 55.4748616,
+      "lng": 9.4312745,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://gomonkey.dk/kolding/"
+    },
+    {
+      "osm": "node/4142852928",
+      "name": "Esbjerg Klatrehal",
+      "lat": 55.4962677,
+      "lng": 8.4543922,
+      "class": "gym",
+      "disciplines": [],
+      "website": "http://www.4esbjerg.dk/WP/klatre-gruppen/ope"
+    },
+    {
+      "osm": "node/13373678295",
+      "name": "Aalborg Klatreklub",
+      "lat": 57.0501436,
+      "lng": 9.8983142,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://www.aalborgklatreklub.dk"
+    },
+    {
+      "osm": "node/13468014545",
+      "name": "Klatrevæg",
+      "lat": 55.9837916,
+      "lng": 11.9430925,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "node/6415194378",
+      "name": "Bison Boulders",
+      "lat": 55.7405862,
+      "lng": 12.4770896,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://www.bison-boulders.com"
+    },
+    {
+      "osm": "node/11088828039",
+      "name": "Kids track",
+      "lat": 55.2592693,
+      "lng": 11.9798922,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "node/10243495095",
+      "name": "Airtrix Klatre & Trampolinpark",
+      "lat": 55.7172527,
+      "lng": 12.6069157,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "node/2513626946",
+      "name": "Blocs and Walls",
+      "lat": 55.6929431,
+      "lng": 12.6106116,
+      "class": "gym",
+      "disciplines": [],
+      "website": "http://www.blocs-walls.dk"
+    },
+    {
+      "osm": "node/6744139738",
+      "name": "Urban Ranger Camp",
+      "lat": 55.6922907,
+      "lng": 12.6159494,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "https://urbanrangercamp.dk/"
+    },
+    {
+      "osm": "node/9344095747",
+      "name": "Boulders - Aarhus N",
+      "lat": 56.2051427,
+      "lng": 10.1816936,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://boulders.dk/aarhusn"
+    },
+    {
+      "osm": "way/269262855",
+      "name": "DGI-Huset Aarhus",
+      "lat": 56.1488597,
+      "lng": 10.206223854,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://www.dgi-huset.dk/"
+    },
+    {
+      "osm": "way/112383111",
+      "name": "BaNanna Park (climbing tower)",
+      "lat": 55.699659,
+      "lng": 12.549464927,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "way/972784110",
+      "name": "Gavnø Go Fly",
+      "lat": 55.1864054,
+      "lng": 11.722132585,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "way/551816776",
+      "name": "Klatreparken",
+      "lat": 55.7124982,
+      "lng": 9.564770683,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "way/118335797",
+      "name": "Funky Monkey Park",
+      "lat": 55.37949085,
+      "lng": 10.427557006,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "https://gomonkey.dk/odense/"
+    },
+    {
+      "osm": "way/523250388",
+      "name": "Skjoldnæs Fyr",
+      "lat": 54.96934555,
+      "lng": 10.206779302,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "way/782743686",
+      "name": "Bjerget",
+      "lat": 55.7042025,
+      "lng": 8.6300194,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "way/323047464",
+      "name": "GoMonkey",
+      "lat": 55.47379285,
+      "lng": 9.430499053,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "https://gomonkey.dk/kolding/"
+    },
+    {
+      "osm": "way/438756608",
+      "name": "Til Tops",
+      "lat": 55.1945968,
+      "lng": 14.909146768,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "https://bornholmklatrebane.dk/"
+    },
+    {
+      "osm": "way/500237527",
+      "name": "Camp Adventure",
+      "lat": 55.2566968,
+      "lng": 11.977647184,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "https://campadventure.dk/"
+    },
+    {
+      "osm": "relation/20735134",
+      "name": "Junglebane",
+      "lat": 55.0073009,
+      "lng": 11.931256489,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    },
+    {
+      "osm": "way/150591855",
+      "name": "GAME Streetmekka Aalborg",
+      "lat": 57.0359211,
+      "lng": 9.936953378,
+      "class": "gym",
+      "disciplines": [
+        "boulder"
+      ],
+      "website": "https://game.ngo/da/game-streetmekka-aalborg/"
+    },
+    {
+      "osm": "way/360217182",
+      "name": "Junglefun",
+      "lat": 55.6204609,
+      "lng": 8.297779785,
+      "class": "gym",
+      "disciplines": [],
+      "website": "https://junglefun.dk/"
+    },
+    {
+      "osm": "way/1414503357",
+      "name": "Gorilla Park",
+      "lat": 55.0978726,
+      "lng": 10.482228665,
+      "class": "uncertain",
+      "disciplines": [],
+      "website": "https://www.gorillapark.dk"
+    },
+    {
+      "osm": "way/721131924",
+      "name": "Klatrefidusen (108)",
+      "lat": 55.8961937,
+      "lng": 11.608683565,
+      "class": "gym",
+      "disciplines": [],
+      "website": null
+    }
+  ]
+}

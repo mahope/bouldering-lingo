@@ -144,6 +144,7 @@ export function isShown(g) {
 
 // Merge: manual (checked) gyms first, then OSM records that are not duplicates of an earlier record.
 // When OSM duplicates a manual gym, the manual record wins and remembers the OSM id.
+// scripts/research/match.mjs also pairs gyms, but only to measure coverage; it never decides what is shown.
 export function mergeGyms(manual, osmLists) {
     const merged = manual.map((g) => ({ ...g, flags: [] }));
     const seenOsm = new Set();

@@ -187,9 +187,14 @@ knew the position).
 
 The map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both vendored in `vendor/` and loaded with SRI hashes
 computed by the build, with OpenStreetMap tiles (no API key). `node scripts/haller-status.mjs` writes
-[docs/haller-status.md](docs/haller-status.md) (gyms per continent and country). The plan and the proposed monthly
-update are in [docs/plan-haller-i-hele-verden.md](docs/plan-haller-i-hele-verden.md); decisions in
+[docs/haller-status.md](docs/haller-status.md) (gyms per continent and country). What is built, the research behind it
+(sources, licences, the Danish trial) and the proposed monthly update are in
+[docs/plan-haller-i-hele-verden.md](docs/plan-haller-i-hele-verden.md) (Danish); decisions in
 [docs/beslutninger.md](docs/beslutninger.md).
+
+`scripts/research/` is not part of the build: `osm-trial.mjs` made the Danish trial, and its matcher (`match.mjs`)
+measures how many hand-checked gyms OpenStreetMap finds. What the site shows is decided by `mergeGyms` in
+`scripts/lib/osm-gyms.mjs`; the plan explains why they differ.
 
 `gyms.js` keeps its own schema for the hand-checked gyms:
 

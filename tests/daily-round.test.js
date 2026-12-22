@@ -132,6 +132,17 @@ test('a round can be resumed the same day and is replaced the next', () => {
     assert.deepEqual(reloaded.daily.start(() => ['x']).ids, ['x']);
 });
 
+test('a second round on the same day leaves the streak as it was', () => {
+    const { daily, play, at } = setup('2026-12-21T10:00:00');
+    play();
+    at('2026-12-22T10:00:00');
+    play();
+    const again = daily.start(() => IDS.slice(), () => false); // the stored round has terms that no longer exist
+    again.ids.forEach((id) => daily.answer(id, true));
+    assert.equal(daily.status().state, 'done');
+    assert.equal(daily.status().streak, 2);
+});
+
 test('an answer from a second tab that is behind is not recorded', () => {
     const storage = fakeStorage();
     const a = setup('2026-12-22T10:00:00', storage).daily;

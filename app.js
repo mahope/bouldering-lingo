@@ -95,6 +95,7 @@
     function showView(view) {
         card.hidden = view !== 'card';
         actions.hidden = view !== 'card';
+        el('cardHelp').hidden = view !== 'card';
         done.hidden = view !== 'done';
         el('roundPanel').hidden = view !== 'round';
         el('trainerBar').hidden = view === 'round';

@@ -255,8 +255,10 @@ function buildHome(lang) {
             <p id="doneText"></p>
             <p class="cta-row"><button type="button" class="btn btn-primary" id="anywayBtn"></button> <a class="btn btn-secondary" href="${pageUrl('quiz', lang)}">${esc(ui.nav.quiz)}</a></p>
         </div>
-        <p class="keyboard-hint">${esc(p.keyboardHint)}</p>
-        <p class="swipe-hint">${esc(p.swipeHint)}</p>
+        <div id="cardHelp">
+            <p class="keyboard-hint">${esc(p.keyboardHint)}</p>
+            <p class="swipe-hint">${esc(p.swipeHint)}</p>
+        </div>
     </section>
     <section class="daily-term js-only" id="dailyTerm" aria-labelledby="dailyHeading" hidden>
         <h2 id="dailyHeading">${esc(ui.extras.dailyHeading)}</h2>

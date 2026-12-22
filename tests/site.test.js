@@ -35,6 +35,13 @@ test('generated files are up to date with data.js, src/pages and SITE_URL', () =
     assert.match(output, /^OK:/);
 });
 
+test('no generated page has trailing whitespace', () => {
+    for (const file of htmlFiles()) {
+        const line = read(file).split('\n').findIndex((l) => /\s$/.test(l));
+        assert.equal(line, -1, `${file}:${line + 1}`);
+    }
+});
+
 test('every canonical, og:url, og:image and hreflang uses SITE_URL', () => {
     const files = htmlFiles();
     assert.ok(files.length > 300, `kun ${files.length} HTML-filer`);

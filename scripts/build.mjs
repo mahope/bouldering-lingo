@@ -12,11 +12,12 @@ import { renderPage, manifestUrl } from './lib/layout.mjs';
 import { nginxConfig } from './lib/nginx.mjs';
 import {
     ROOT, PAGES, TERM_DIR, GYM_DIR, GEO_DIR, loadData, loadGyms, pageUrl, termUrl, termSlug, abs, esc, asset, fileForUrl,
-    hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, slugify, localeCompare
+    hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, localeCompare
 } from './lib/site.mjs';
 import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
 import { buildWorld, readOsmCache, readWikidata, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
 import { inCountry, countryName } from './lib/countries.mjs';
+import { countrySlug } from './lib/country-slugs.mjs';
 
 const data = loadData();
 const gymsData = loadGyms();
@@ -486,10 +487,10 @@ const MAP_ASSETS = {
 const mapClient = Object.fromEntries(Object.entries(MAP_ASSETS).map(([k, url]) => [k, { url: asset(url), sri: sri(url) }]));
 
 function countryUrl(c, lang) {
-    return GYM_DIR[lang] + slugify(countryName(c.cc, lang), lang) + '.html';
+    return GYM_DIR[lang] + countrySlug(c.cc, lang) + '.html';
 }
 function cityUrl(c, city, lang) {
-    return GYM_DIR[lang] + slugify(countryName(c.cc, lang), lang) + '/' + city.slug + '.html';
+    return GYM_DIR[lang] + countrySlug(c.cc, lang) + '/' + city.slug + '.html';
 }
 function geoUrl(cc) {
     return GEO_DIR + cc + '.geojson';
@@ -506,8 +507,8 @@ function gymCard(g, lang, { showCity = true } = {}) {
     const w = UI[lang].world;
     const place = [showCity && g.city, g.address && g.address !== g.city ? g.address.replace(/, Danmark$/, '') : null].filter(Boolean).join(' · ');
     return `<li class="gym-card" data-id="${esc(g.id)}" data-discipline="${g.type}" data-search="${esc(`${g.name} ${g.city || ''}`.toLowerCase())}">
-                <h3><a href="${esc(g.website)}" rel="noopener">${esc(g.name)}</a></h3>
-                ${place ? `<p class="muted small">${esc(place)}</p>` : ''}
+                <h3><a href="${esc(g.website)}" rel="noopener">${esc(g.name)}</a></h3>${place ? `
+                <p class="muted small">${esc(place)}</p>` : ''}
                 <p class="gym-tags"><span class="badge badge-${g.type}">${esc(gymTypeLabel(g.type, lang))}</span></p>
                 <p class="gym-links small"><a href="${esc(directionsUrl(g))}" rel="noopener">${esc(w.directions)}</a> <a href="${esc(reportUrl(g))}" rel="noopener nofollow" aria-label="${esc(t(lang, 'world.reportErrorLabel', { name: g.name }))}">${esc(w.reportError)}</a></p>
             </li>`;

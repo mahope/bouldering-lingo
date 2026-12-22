@@ -71,6 +71,7 @@ Sources:
 | `data.js` | All terms and categories: ids, relations and the English + Danish text |
 | `content/terms/<lang>.json` | Terms and categories in German, French, Spanish, Italian, Dutch and Swedish |
 | `gyms.js` | Climbing gyms (see "Gym data") |
+| `content/country-slugs.json` | The URL slug of every country in every language (see "Gym data") |
 | `src/pages/<id>.<lang>.html` | Article pages (what is bouldering, guide, grades, about) with front matter |
 | `scripts/lib/i18n/<lang>.mjs` | Every UI string, one file per language (`i18n.mjs` collects them) |
 | `scripts/lib/layout.mjs` | Page shell: head, meta, hreflang, header, footer |
@@ -178,6 +179,10 @@ Only gyms known to be indoors, with a name and a website, and not marked closed 
 | `/gyms/<country>/<city>.html` | City page, only for cities with at least 3 gyms. Names in other scripts are transliterated (`moskva`) or get `city-<hash>` (`scripts/lib/city-slug.mjs`) |
 | `/data/` (and `/<lang>/data/`) | Open data page: licence, fields, downloads |
 | `/data/gyms/<CC>.geojson`, `/data/gyms/world.geojson` | GeoJSON per country (what the maps load) and for the whole world, ODbL |
+
+Country slugs come from the committed table `content/country-slugs.json` (ISO code to slug per language), not from Node's
+country names, so a new Node version cannot move a page. `node scripts/landeslugs.mjs` adds missing countries and never
+changes an existing slug; changing one by hand needs a redirect in `scripts/lib/nginx.mjs`.
 
 Every gym links to its website, to directions (OpenStreetMap) and to "Report an error", which opens an anonymous
 OpenStreetMap note at the gym (no account, no backend). OpenStreetMap is credited on every gym page and the map.

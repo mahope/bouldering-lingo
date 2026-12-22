@@ -72,8 +72,7 @@ export function renderPage(page) {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${esc(page.title)}</title>
     <meta name="description" content="${esc(page.description)}">
-    ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-    ${hreflang}
+    ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}${hreflang && `\n    ${hreflang}`}
     <meta property="og:type" content="${page.ogType || 'website'}">
     <meta property="og:site_name" content="${SITE_NAME}">
     <meta property="og:title" content="${esc(page.ogTitle || page.title)}">
@@ -94,8 +93,7 @@ export function renderPage(page) {
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <link rel="manifest" href="${manifestUrl(lang)}">
     <script>${THEME_BOOT}</script>
-    ${styles}
-    ${jsonLd}
+    ${styles}${jsonLd && `\n    ${jsonLd}`}
     <script defer src="${asset('/page-extras.js')}"></script>
     <script defer src="${UMAMI.src}" data-website-id="${UMAMI.websiteId}" data-domains="${UMAMI.domains.join(',')}" data-before-send="umamiBeforeSend"></script>
 </head>

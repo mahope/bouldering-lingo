@@ -68,7 +68,7 @@ Kun haller, der er kendt indendørs, har navn og website og ikke er markeret `di
 - Kortet på lande- og bysider henter kun landets GeoJSON (`/data/gyms/<CC>.geojson`) og klynger markører med Leaflet.markercluster. Leaflet og markercluster ligger i `vendor/` og indlæses med SRI.
 - "Nær mig": positionen fra browserens geolocation bruges kun lokalt til at vælge lande og regne afstand; den gemmes og sendes ikke, og analytics får kun `found`/`none`/`failed`/`denied`.
 - `/data/`: licens, felter og downloads (pr. land og hele verden) under ODbL.
-- Landesidernes adresser ligger fast i `data/country-slugs.json`, så en ny Node-version ikke kan flytte en side.
+- Landesidernes adresser ligger fast i `content/country-slugs.json`, så en ny Node-version ikke kan flytte en side.
 
 ## Drift: månedlig opdatering (forslag, ikke bygget)
 

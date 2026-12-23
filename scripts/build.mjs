@@ -15,7 +15,7 @@ import {
     hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, localeCompare
 } from './lib/site.mjs';
 import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
-import { buildWorld, readOsmCache, readWikidata, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
+import { buildWorld, readOsmCache, readWikidata, readNotDuplicates, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
 import { inCountry, countryName } from './lib/countries.mjs';
 import { countrySlug } from './lib/country-slugs.mjs';
 import { countryIndexLangs, cityIndexLangs } from './lib/gym-index.mjs';
@@ -501,7 +501,7 @@ ${otherLangs(lang).map((l) => `                <li><span class="muted small">${e
 
 // ---------- climbing gyms worldwide ----------
 
-const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT));
+const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT), readNotDuplicates(ROOT));
 const sri = (urlPath) => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(ROOT, urlPath.slice(1)))).digest('base64');
 const MAP_ASSETS = {
     css: '/vendor/leaflet-1.9.4/leaflet.css',

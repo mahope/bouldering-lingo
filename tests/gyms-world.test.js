@@ -328,3 +328,13 @@ test('country pages read naturally: articles where the language needs them and n
         }
     }
 });
+
+test('two gyms listed as different places are both kept, although name and distance look like one gym', async () => {
+    const { mergeGyms } = await import('../scripts/lib/osm-gyms.mjs');
+    const manual = [{ id: 'dk-boulders-vanloese', name: 'Boulders Vanløse', lat: 55.6873, lng: 12.493002, source: 'manual' }];
+    const osm = [[{ id: 'osm-n1', osm: 'node/1', name: 'Beta Boulders Vanløse', lat: 55.683479, lng: 12.491041, source: 'osm', flags: [] }]];
+    assert.equal(mergeGyms(manual, osm).length, 1);
+    assert.equal(mergeGyms(manual, osm, [{ manual: 'dk-boulders-vanloese', other: 'osm-n1' }]).length, 2);
+    const shown = JSON.parse(read('data/gyms/DK.geojson')).features.map((f) => f.properties.name);
+    assert.ok(shown.includes('Boulders Vanløse') && shown.includes('Beta Boulders Vanløse'));
+});

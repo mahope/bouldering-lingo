@@ -144,15 +144,17 @@ export function isShown(g) {
 
 // Merge: manual (checked) gyms first, then OSM records that are not duplicates of an earlier record.
 // When OSM duplicates a manual gym, the manual record wins and remembers the OSM id.
+// notDuplicates lists pairs ({ manual, other }) that look alike but are two gyms (content/gym-not-duplicates.json).
 // scripts/research/match.mjs also pairs gyms, but only to measure coverage; it never decides what is shown.
-export function mergeGyms(manual, osmLists) {
+export function mergeGyms(manual, osmLists, notDuplicates = []) {
+    const areTwoGyms = (m, g) => notDuplicates.some((p) => p.manual === m.id && p.other === g.id);
     const merged = manual.map((g) => ({ ...g, flags: [] }));
     const seenOsm = new Set();
     for (const list of osmLists) {
         for (const g of list) {
             if (seenOsm.has(g.osm)) continue;
             seenOsm.add(g.osm);
-            const dup = merged.find((m) => Math.abs(m.lat - g.lat) < 0.02 && Math.abs(m.lng - g.lng) < 0.03 && sameGym(m, g));
+            const dup = merged.find((m) => Math.abs(m.lat - g.lat) < 0.02 && Math.abs(m.lng - g.lng) < 0.03 && !areTwoGyms(m, g) && sameGym(m, g));
             if (dup) {
                 if (dup.source === 'osm') {
                     // Keep the richer record of two OSM duplicates.

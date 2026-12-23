@@ -43,9 +43,13 @@ export function readWikidata(root) {
     return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).gyms : [];
 }
 
-export function buildWorld(manualGyms, osmCaches, wikidata = []) {
+export function readNotDuplicates(root) {
+    return JSON.parse(fs.readFileSync(path.join(root, 'content', 'gym-not-duplicates.json'), 'utf8')).pairs;
+}
+
+export function buildWorld(manualGyms, osmCaches, wikidata = [], notDuplicates = []) {
     const manual = manualGyms.map(manualToRecord);
-    const merged = supplementWithWikidata(mergeGyms(manual, osmCaches.map((c) => c.gyms)), wikidata);
+    const merged = supplementWithWikidata(mergeGyms(manual, osmCaches.map((c) => c.gyms), notDuplicates), wikidata);
     const shown = merged.filter(isShown).filter((g) => COUNTRY_CONTINENT[g.country]);
     const fetched = osmCaches.map((c) => c.fetched).filter(Boolean).sort();
     const updated = (fetched[fetched.length - 1] || '').slice(0, 10) || null;

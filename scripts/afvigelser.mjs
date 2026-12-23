@@ -60,7 +60,7 @@ const later = [
 const added = [
     { files: /^(stil\.css|side\.js|haller\.js|grader\.js|ape-index\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
     { files: /^vendor\/leaflet/, reason: 'Kortbiblioteket med licenser. Det ligger også på det gamle site, men bliver ikke skrevet af scripts/build.mjs.' },
-    { files: /^images\/[\w-]+\.(png|webp|svg)$/, reason: 'Billeder, der også ligger på det gamle site, men ikke bliver skrevet af scripts/build.mjs.' },
+    { files: /^images\/[\w-]+\.(png|webp|svg)$/, reason: 'Ikoner og delingsbilleder i det nye design på de gamle adresser. Det gamle byg skriver dem ikke, så de står ikke på dets liste.' },
 ];
 
 const deviations = [

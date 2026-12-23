@@ -31,7 +31,9 @@ priv struct QuizLd { @std.Json(rename: "@type") kind: str = "Quiz", name: Text, 
 // ---------- artiklens tekst ----------
 
 /// Navnene på klasser i artiklerne og dem, det nye design bruger. Artiklerne er fælles med det gamle site indtil skiftet.
-const MARKUP: [(str, str); 11] = [
+const MARKUP: [(str, str); 12] = [
+    // Hjørnet af en tabel er ikke en overskrift, når det er tomt.
+    ("<th scope=\"col\"></th>", "<td></td>")
     ("class=\"btn btn-primary\"", "class=\"button go\"")
     ("class=\"btn btn-secondary\"", "class=\"button\"")
     ("class=\"visually-hidden\"", "class=\"unseen\"")

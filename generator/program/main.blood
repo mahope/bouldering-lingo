@@ -69,7 +69,6 @@ priv fn build(sources: Vec<bl.Source>, root: str, client: str, out: str) -> u64 
     let written: Set<str> = Set.new()
     let assets = bl.Assets { version: Map.new(), integrity: Map.new() }
     bl_program.copy(std.path.join(root, "statisk"), "", out, mut assets, mut written)?
-    bl_program.copy(std.path.join(root, "images"), "/images", out, mut assets, mut written)?
     bl_program.copy(std.path.join(root, "vendor"), "/vendor", out, mut assets, mut written)?
     bl_program.copy(std.path.join(client, "filer"), "", out, mut assets, mut written)?
     let site = bl.Site.read(sources)?

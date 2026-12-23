@@ -1,9 +1,11 @@
 // The new site in dist/ in a real browser: layout, axe, keyboard, themes, search and saved progress.
 //
-//   node tests/browser/nyt.mjs [chromium|firefox|webkit]… [only=text]     default: all three browsers, everything
+//   node tests/browser/nyt.mjs [chromium|firefox|webkit]… [only=text] [part=1/3]     default: all three browsers, everything
+//
+// `part` runs every third check from the first, so the parts can run at the same time.
 //
 // Needs `npm ci --ignore-scripts`, `npx playwright install` and a site built with scripts/byg.sh. The pages get the
-// Content-Security-Policy from nginx.conf, and statistics are recorded here and never sent.
+// Content-Security-Policy from dist/nginx.conf, and statistics are recorded here and never sent.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -15,9 +17,9 @@ const root = path.join(import.meta.dirname, '../..');
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const LANGUAGES = {
-    da: ['/da/', '/da/termer.html', '/da/kategorier.html', '/da/klatretermer-for-begyndere.html', '/da/termer/crimp.html', '/da/termer/crux.html', '/da/haller.html', '/da/haller/danmark.html', '/da/haller/danmark/koebenhavn.html', '/da/data/'],
-    de: ['/de/', '/de/begriffe.html', '/de/kategorien.html', '/de/kletterbegriffe-fuer-anfaenger.html', '/de/begriffe/seitgriff.html', '/de/begriffe/koerperschwerpunkt.html', '/de/kletterhallen.html', '/de/kletterhallen/oesterreich.html', '/de/kletterhallen/deutschland/berlin.html', '/de/data/'],
-    nl: ['/nl/', '/nl/termen.html', '/nl/categorieen.html', '/nl/klimtermen-voor-beginners.html', '/nl/termen/pinch.html', '/nl/termen/krachtuithoudingsvermogen.html', '/nl/klimhallen.html', '/nl/klimhallen/belgie.html', '/nl/klimhallen/belgie/gent.html', '/nl/data/'],
+    da: ['/da/', '/da/termer.html', '/da/kategorier.html', '/da/klatretermer-for-begyndere.html', '/da/termer/crimp.html', '/da/termer/crux.html', '/da/haller.html', '/da/haller/danmark.html', '/da/haller/danmark/koebenhavn.html', '/da/data/', '/da/hvad-er-bouldering.html', '/da/begynderguide.html', '/da/gradering.html', '/da/ape-index-beregner.html', '/da/om.html', '/da/quiz.html', '/da/404.html'],
+    de: ['/de/', '/de/begriffe.html', '/de/kategorien.html', '/de/kletterbegriffe-fuer-anfaenger.html', '/de/begriffe/seitgriff.html', '/de/begriffe/koerperschwerpunkt.html', '/de/kletterhallen.html', '/de/kletterhallen/oesterreich.html', '/de/kletterhallen/deutschland/berlin.html', '/de/data/', '/de/was-ist-bouldern.html', '/de/anfaenger-guide.html', '/de/schwierigkeitsgrade.html', '/de/ape-index-rechner.html', '/de/ueber.html', '/de/quiz.html', '/de/404.html'],
+    nl: ['/nl/', '/nl/termen.html', '/nl/categorieen.html', '/nl/klimtermen-voor-beginners.html', '/nl/termen/pinch.html', '/nl/termen/krachtuithoudingsvermogen.html', '/nl/klimhallen.html', '/nl/klimhallen/belgie.html', '/nl/klimhallen/belgie/gent.html', '/nl/data/', '/nl/wat-is-boulderen.html', '/nl/beginnersgids.html', '/nl/graderingen.html', '/nl/ape-index-berekenen.html', '/nl/over.html', '/nl/quiz.html', '/nl/404.html'],
 };
 /** A map tile. The real ones are never fetched, but their addresses are recorded. */
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#dde"/></svg>';
@@ -33,9 +35,11 @@ async function run(name) {
     const browser = await playwright[name].launch();
     const failed = [];
     let passed = 0;
+    let turn = 0;
     /** A new visitor. What would have been sent to the statistics ends up in `window.sent`. */
-    async function open(url, { width = 1366, dark = false, saved = { 'bouldering-lingo-lang': 'da' }, expected = null, broken = null, ...options } = {}) {
-        const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 768 }, colorScheme: dark ? 'dark' : 'light', locale: 'da-DK', ...options });
+    async function open(url, { width = 1366, dark = false, saved = { 'bouldering-lingo-lang': 'da' }, expected = null, broken = null, ownServer = false, ...options } = {}) {
+        const from = ownServer ? await serve(path.join(root, 'dist')) : site;
+        const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 768 }, colorScheme: dark ? 'dark' : 'light', locale: 'da-DK', serviceWorkers: 'block', ...options });
         const problems = [];
         await context.route(/^https:\/\/stats\.mahoje\.dk\//, (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.sent=[];window.umami={track:(n,p)=>window.sent.push([n,p])}' }));
         await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (r) => r.fulfill({ contentType: 'image/svg+xml', body: TILE }));
@@ -45,14 +49,14 @@ async function run(name) {
         page.on('console', (m) => { if (m.type() === 'error' && !expected?.test(m.text())) problems.push(m.text()); });
         page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
         if (options.javaScriptEnabled !== false) await page.addInitScript((s) => { if (!sessionStorage.getItem('begun')) { sessionStorage.setItem('begun', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, saved);
-        await page.goto(site.url + url);
-        return { page, problems, close: () => context.close() };
+        await page.goto(from.url + url);
+        return { page, problems, from, close: () => context.close() };
     }
     async function check(title, url, options, job) {
-        if (!title.includes(only)) return;
+        if (!title.includes(only) || turn++ % parts !== part - 1) return;
         const o = await open(url, options);
         try {
-            await job(o.page);
+            await job(o.page, o.from);
             assert.deepEqual(o.problems, []);
             passed++;
         } catch (e) { failed.push(`${name}: ${title}\n    ${String(e.message).split('\n').slice(0, 12).join('\n    ')}`); }
@@ -74,6 +78,11 @@ async function run(name) {
         boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) out.push(`${Math.round(a.left)},${Math.round(a.top)} og ${Math.round(b.left)},${Math.round(b.top)}`); }));
         return out;
     });
+    const calculate = async (page, height, span) => {
+        await page.locator('#heightCm').fill(height);
+        await page.locator('#spanCm').fill(span);
+        await page.locator('#apeForm button[type=submit]').click();
+    };
     const saved = (page, key) => page.evaluate((k) => localStorage.getItem(k), key);
 
     const views = Object.values(LANGUAGES).flat().flatMap((url) => [390, 1366].flatMap((width) => [false, true].map((dark) => ({ url, width, dark }))));
@@ -82,6 +91,15 @@ async function run(name) {
         await page.evaluate(() => { for (const d of document.querySelectorAll('.shout')) d.open = true; });
         await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
         if (await page.locator('#gymMap').count()) await openMap(page);
+        // The converter with an answer, and the calculator with a result and a mistake.
+        if (await page.locator('#gradePick').count()) await page.locator('#gradePick').selectOption('boulder:0:6A');
+        if (await page.locator('#apeForm').count()) {
+            await calculate(page, '180', '185');
+            assert.equal(await page.locator('#apeShare').isVisible(), true);
+            await page.locator('#spanCm').fill('18x');
+            await page.locator('#apeForm button[type=submit]').click();
+            assert.equal(await page.locator('#spanError').isVisible(), true);
+        }
         await page.evaluate(axe);
         const found = await page.evaluate((tags) => axe.run(document, { runOnly: tags }), TAGS);
         assert.deepEqual(found.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' ')}`), []);
@@ -91,8 +109,9 @@ async function run(name) {
     }));
 
     // The two languages that write long words as one, on the narrowest phones.
-    const words = name !== 'chromium' ? [] : [...['de/begriffe', 'nl/termen'].flatMap((d) => readdirSync(path.join(root, 'dist', d)).map((f) => `/${d}/${f}`)), '/', '/de/', '/nl/', '/fr/', '/es/', '/it/', '/sv/', '/da/', '/de/begriffe.html', '/nl/termen.html'];
+    const words = name !== 'chromium' || !'lange ord'.includes(only) ? [] : [...['de/begriffe', 'nl/termen'].flatMap((d) => readdirSync(path.join(root, 'dist', d)).map((f) => `/${d}/${f}`)), '/', '/de/', '/nl/', '/fr/', '/es/', '/it/', '/sv/', '/da/', '/de/begriffe.html', '/nl/termen.html', ...['de', 'nl'].flatMap((d) => readdirSync(path.join(root, 'dist', d)).filter((f) => f.endsWith('.html')).map((f) => `/${d}/${f}`))];
     for (const width of words.length ? [320, 390] : []) {
+        if (turn++ % parts !== part - 1) continue;
         const o = await open('/', { width });
         const pages = [o.page, await o.page.context().newPage(), await o.page.context().newPage(), await o.page.context().newPage()];
         const bad = [];
@@ -375,6 +394,81 @@ async function run(name) {
             assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
             assert.equal(await page.locator('.suggest a').getAttribute('href'), '/da/haller/danmark.html');
         }],
+        ['omregneren svarer og viser rækken', '/da/gradering.html', { width: 390 }, async (page) => {
+            const pick = page.locator('#gradePick');
+            await pick.selectOption('boulder:1:V3');
+            assert.equal(await page.locator('#gradeResult').textContent(), 'V3 (V-skala) svarer cirka til 6A–6A+ (Font).');
+            assert.deepEqual(await page.locator('.match').evaluateAll((all) => all.map((r) => r.closest('table').id)), ['grades-boulder', 'grades-boulder']);
+            await pick.selectOption({ index: 0 });
+            assert.equal(await page.locator('#gradeResult').textContent(), '');
+            assert.equal(await page.locator('.match').count(), 0);
+            // Which grade was picked is nobody's business.
+            assert.deepEqual(await page.evaluate(() => window.sent), [['Grade', { category: 'boulder', lang: 'da' }]]);
+        }],
+        ['ape index: resultat, fejl, enheder og et link, der kan deles', '/da/ape-index-beregner.html', { width: 390 }, async (page) => {
+            const value = () => page.locator('#apeValue').textContent();
+            const asked = [];
+            page.on('request', (r) => asked.push(`${r.url()} ${r.postData() ?? ''}`));
+            await page.evaluate(() => { window.copied = []; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.copied.push(t); } } }); });
+            await calculate(page, '176,83', '171.29');
+            assert.equal(await value(), '−5,5\u00a0cm, forhold 0,97');
+            await page.locator('button[data-unit="in"]').click();
+            assert.equal(await value(), '−2,2\u00a0tommer, forhold 0,97');
+            await page.locator('button[data-unit="cm"]').click();
+            assert.deepEqual([await page.locator('#heightCm').inputValue(), await page.locator('#spanCm').inputValue()], ['176,83', '171,29']);
+            if (!(await page.evaluate(() => 'share' in navigator))) {
+                await page.locator('#apeShareButton').click();
+                assert.deepEqual(await page.evaluate(() => window.copied), [`${site.url}/da/ape-index-beregner.html#h=176.83&s=171.29&u=cm`]);
+            }
+            await calculate(page, '1,8', '171');
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'heightCm');
+            assert.equal(await page.locator('#heightCm').getAttribute('aria-invalid'), 'true');
+            assert.match(await page.locator('#heightError').textContent(), /80/);
+            assert.equal(await value(), '');
+            // Chromium asks for the icon whenever it likes.
+            assert.deepEqual(asked.filter((u) => !u.includes('/images/favicon')), []);
+            assert.doesNotMatch(JSON.stringify(await page.evaluate(() => [window.sent, { ...localStorage }])), /17[16]|0,97|5,5/);
+        }],
+        ['et delt ape index åbner med resultatet', '/da/ape-index-beregner.html#h=180&s=185&u=cm', {}, async (page) => {
+            assert.equal(await page.locator('#apeValue').textContent(), '+5\u00a0cm, forhold 1,03');
+            await page.evaluate(() => { location.hash = '#h=180&s=180&u=cm'; });
+            await page.waitForFunction(() => document.getElementById('apeValue').textContent.startsWith('0'));
+        }],
+        ['omregner og beregner uden JavaScript: kun det, der virker', '/da/gradering.html', { javaScriptEnabled: false }, async (page) => {
+            assert.equal(await page.locator('#gradePick').isVisible(), false);
+            assert.equal(await page.locator('#grades-boulder tbody tr:visible').count(), await page.locator('#grades-boulder tbody tr').count());
+            await page.goto(`${site.url}/da/ape-index-beregner.html`);
+            assert.equal(await page.locator('#apeForm').isVisible(), false);
+            assert.match(await page.locator('main').innerText(), /185 \/ 180 = 1,03/);
+        }],
+        ['en side, der ikke findes, svarer på sprogets eget', '/da/', { expected: /404/ }, async (page) => {
+            page.removeAllListeners('response');
+            for (const [url, lang, home] of [['/da/findes-ikke.html', 'da', '/da/'], ['/nl/x/y.html', 'nl', '/nl/'], ['/findes-ikke', 'en', '/']]) {
+                assert.equal((await page.goto(site.url + url)).status(), 404);
+                assert.equal(await page.locator('html').getAttribute('lang'), lang);
+                assert.equal(await page.locator('.ways a').first().getAttribute('href'), home);
+                // The styles and the font come from the root, however deep the address is.
+                assert.equal(await page.evaluate(() => document.fonts.check('700 16px Lexend') && getComputedStyle(document.querySelector('h1')).fontFamily.includes('Lexend')), true);
+            }
+        }],
+        // Playwright can only take the net away from a service worker in Chromium, so here the server really stops.
+        ['uden net: sider, man har set, øvelsens side og ens eget sprog', '/da/', { serviceWorkers: 'allow', ownServer: true, expected: /.*/ }, async (page, own) => {
+            await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+            await page.waitForFunction(() => navigator.serviceWorker.controller);
+            await page.goto(`${own.url}/da/termer/crimp.html`);
+            const seen = await page.locator('h1').textContent();
+            await own.close();
+            for (const [url, title] of [['/da/termer/crimp.html', seen], ['/da/ape-index-beregner.html', 'Ape index-beregner'], ['/da/termer.html?category=grip', null], ['/da/quiz.html', 'Quiz om klatretermer']]) {
+                await page.goto(own.url + url);
+                if (title) assert.equal(await page.locator('h1').textContent(), title);
+                assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.top')).display !== 'block' || document.styleSheets.length > 0), true);
+            }
+            const home = await page.goto(`${own.url}/da/termer/jug.html`);
+            assert.equal(home.ok(), true);
+            assert.equal(await page.locator('body').getAttribute('data-page'), 'home');
+            assert.equal(await page.locator('html').getAttribute('lang'), 'da');
+            assert.deepEqual(await page.evaluate(async () => (await caches.keys()).length), 1);
+        }],
         ['sætningerne kan læses, når teksten er dobbelt så stor', '/de/', { width: 1366 }, async (page) => {
             await page.evaluate(() => { for (const s of document.styleSheets) for (const r of [...s.cssRules]) if (r.selectorText === 'body') r.style.fontSize = '2rem'; });
             assert.equal(await overflow(page), 0);
@@ -388,7 +482,9 @@ async function run(name) {
 }
 
 const only = process.argv.slice(2).find((a) => a.startsWith('only='))?.slice(5) ?? '';
-const wanted = process.argv.slice(2).filter((a) => !a.startsWith('only='));
+const [part, parts] = (process.argv.slice(2).find((a) => a.startsWith('part='))?.slice(5) ?? '1/1').split('/').map(Number);
+assert.ok(part >= 1 && part <= parts, 'part=1/3');
+const wanted = process.argv.slice(2).filter((a) => !a.includes('='));
 let bad = 0;
 for (const name of wanted.length ? wanted : ['chromium', 'firefox', 'webkit']) bad += await run(name);
 await site.close();

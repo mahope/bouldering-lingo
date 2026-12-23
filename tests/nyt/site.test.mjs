@@ -204,12 +204,24 @@ test('a page that is not there says so in the language of its address, with link
     }
 });
 
+test('the icons and the shared pictures have the size the pages and the manifests say', () => {
+    const size = (url) => { const b = readFileSync(path.join(dist, url)); assert.equal(b.toString('latin1', 1, 4), 'PNG', url); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
+    const shared = new Set([...pages.values()].map((html) => html.match(/property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1]).filter(Boolean));
+    assert.equal(shared.size, 8);
+    for (const url of shared) assert.equal(size(url), '1200x630', url);
+    const { icons } = JSON.parse(readFileSync(path.join(dist, 'manifest.webmanifest'), 'utf8'));
+    assert.equal(icons.length, 3);
+    for (const { src, sizes } of icons) assert.equal(size(src), sizes, src);
+    assert.equal(size('/images/favicon-32x32.png'), '32x32');
+    assert.equal(size('/images/apple-touch-icon.png'), '180x180');
+});
+
 test('building for another domain changes every whole address', () => {
     const dir = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-'));
     try {
         const [from, out] = ['rod', 'ud'].map((d) => path.join(dir, d));
         mkdirSync(from);
-        for (const d of ['data', 'statisk', 'images', 'vendor']) symlinkSync(path.join(root, d), path.join(from, d));
+        for (const d of ['data', 'statisk', 'vendor']) symlinkSync(path.join(root, d), path.join(from, d));
         cpSync(path.join(root, 'indhold'), path.join(from, 'indhold'), { recursive: true });
         const about = json('site.json');
         writeFileSync(path.join(from, 'indhold/site.json'), JSON.stringify({ ...about, url: 'https://example.test' }));
@@ -227,12 +239,12 @@ test('a change to a page, a script or an icon gives the service worker a new ver
     try {
         const from = path.join(dir, 'rod');
         mkdirSync(from);
-        for (const d of ['data', 'statisk', 'vendor']) symlinkSync(path.join(root, d), path.join(from, d));
-        for (const d of ['indhold', 'images']) cpSync(path.join(root, d), path.join(from, d), { recursive: true });
+        for (const d of ['data', 'vendor']) symlinkSync(path.join(root, d), path.join(from, d));
+        for (const d of ['indhold', 'statisk']) cpSync(path.join(root, d), path.join(from, d), { recursive: true });
         let n = 0;
         const build = () => { const out = path.join(dir, String(n++)); execFileSync(path.join(root, 'generator/build/bl'), ['byg', from, path.join(root, 'klient/build'), out], { stdio: 'pipe' }); return version(out); };
         const change = (file, edit) => { const at = path.join(from, file); const before = readFileSync(at); writeFileSync(at, edit(before)); const v = build(); writeFileSync(at, before); return v; };
-        const seen = [version(dist), change('indhold/artikler/guide.sv.html', (b) => b.toString().replace('</h1>', '!</h1>')), change('images/icon-192.png', (b) => Buffer.concat([b, Buffer.from('x')]))];
+        const seen = [version(dist), change('indhold/artikler/guide.sv.html', (b) => b.toString().replace('</h1>', '!</h1>')), change('statisk/images/icon-192.png', (b) => Buffer.concat([b, Buffer.from('x')]))];
         assert.equal(build(), seen[0]);
         assert.equal(new Set(seen).size, 3, seen.join(' '));
     } finally { rmSync(dir, { recursive: true, force: true }); }

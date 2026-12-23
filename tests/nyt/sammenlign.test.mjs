@@ -90,6 +90,30 @@ test('a GeoJSON file with one other byte is found', () => {
     } finally { for (const dir of [oldDir(), newDir()]) rmSync(path.join(dir, 'data'), { recursive: true }); }
 });
 
+test('a mistake in a file around the pages is found, also when a rule lets the file differ', () => {
+    const cases = {
+        'sitemaps/da-pages.xml': ['<loc>https://boulderlingo.com/da/om.html</loc>', ''],
+        'robots.txt': ['Allow: /', 'Disallow: /'],
+        '.well-known/security.txt': ['Contact:', 'Kontakt:'],
+        'da/manifest.webmanifest': ['"display": "standalone"', '"display": "browser"'],
+        'sw.js': ['"/da/quiz.html",', ''],
+        'nginx.conf': ['location = /om.html { return 301 /da/om.html; }', 'location = /om.html { return 301 /da/; }'],
+        CNAME: ['boulderlingo.com', 'www.boulderlingo.com'],
+    };
+    const put = (to, file) => { const at = path.join(to, file); mkdirSync(path.dirname(at), { recursive: true }); cpSync(path.join(to === oldDir() ? root : path.join(root, 'dist'), file), at); };
+    for (const file of Object.keys(cases)) for (const to of [oldDir(), newDir()]) put(to, file);
+    try {
+        assert.deepEqual(faults(), []);
+        for (const [file, [old, text]] of Object.entries(cases)) broken(file, old, text, () => assert.deepEqual(faults(), [`brødtekst missing ${file}`], file));
+        // The policy may not get looser in one of the blocks.
+        broken('nginx.conf', "object-src 'none'", "object-src 'self'", () => assert.deepEqual(faults(), ['brødtekst missing nginx.conf']));
+        // A rule that no file needs is a mistake.
+        cpSync(path.join(oldDir(), 'nginx.conf'), path.join(newDir(), 'nginx.conf'));
+        const stale = compareSites(oldDir(), newDir(), rules).faults.filter((f) => f.way === 'stale').map((f) => f.value);
+        assert.ok(stale.some((v) => v.startsWith('Hoveder, adresser og alle 301')) && !stale.some((v) => v.startsWith('Appens farver')));
+    } finally { for (const to of [oldDir(), newDir()]) for (const file of [...Object.keys(cases), 'sitemaps', '.well-known']) rmSync(path.join(to, file), { recursive: true, force: true }); }
+});
+
 test('a page only one of the sites has is found, and so is a page that is built but still listed as later', () => {
     writeFileSync(path.join(newDir(), 'da/ny.html'), readFileSync(path.join(newDir(), CRUX)));
     assert.deepEqual(faults(), ['adresse extra da/ny.html']);

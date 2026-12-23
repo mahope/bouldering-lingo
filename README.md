@@ -284,6 +284,7 @@ carry values from fixed lists:
 | `NearMe` | `result` (found/none/failed/denied), `lang` (never the position) |
 | `Grade` | `category` (boulder/route), `lang` (never the grade) |
 | `ApeIndex` | `action` (calculate/share), `unit` (cm/in), `lang` (never the numbers or the result) |
+| `Share` | `action` (share/copy), `lang` (new site; never which term) |
 | `Category`, `Filter` | `category` (category id or gym discipline), `lang`, `page` |
 | `Search` | `page`, `lang`, `results` (some/none) – never the search text |
 | `Progress Reset` | `lang` |
@@ -317,6 +318,7 @@ The site is being rewritten in steps, and the live site is not affected until th
 npm ci --ignore-scripts
 scripts/byg.sh               # writes dist/ (needs Clang, installs Blood)
 npm run nyt:test
+npm run nyt:ordbilleder      # share pictures, after a term or its example has changed (needs dist/; build again afterwards)
 npm run nyt:sammenlign       # every address against the old site; wanted differences are in scripts/afvigelser.mjs
 npm run nyt:browser          # Chromium, Firefox and WebKit
 npm run nyt:oevelser         # flashcards, daily round and quiz on both sites, saved progress and switching between them
@@ -324,6 +326,11 @@ NYT=1 npm run test:browser   # the ape index calculator with the real statistics
 npm run nyt:nginx            # every address, redirect and header in a real nginx (needs Docker)
 npm run nyt:html             # every page through the Nu HTML checker (needs Docker)
 ```
+
+New on it: every term has a share button and its own share picture with the line from the gym (`statisk/images/ord/`, 1,304
+files, 18 MB, made by `scripts/byg-ordbilleder.mjs` and committed), every language has a term list made for paper
+(`print` in `indhold/sider.json`), and the gym lists and "near me" can be filtered by bouldering, rope, both or type not
+listed, with a count on each.
 
 The gyms are merged in Blood into the same GeoJSON files as today. Blood cannot sort by language, so the order comes from
 `indhold/alfabet.json`. Run `node scripts/lav-alfabet.mjs` when `scripts/tjek.sh` reports an unknown character, usually

@@ -53,7 +53,8 @@
     "jug": {
       "term": "Jugg",
       "definition": "Ett stort, djupt grepp som du kan sluta hela handen runt, den lättaste sortens grepp och perfekt att vila på. Ordet kommer från engelskans ”jug” (kanna), och vissa säger balja eller hink.",
-      "example": "Det finns en jättejugg halvvägs upp. Skaka ur där."
+      "example": "Det finns en jättejugg halvvägs upp. Skaka ur där.",
+      "mark": "jättejugg"
     },
     "crimp": {
       "term": "Crimp",
@@ -83,7 +84,8 @@
     "pocket": {
       "term": "Hål",
       "definition": "Ett hål som du sticker in ett eller flera fingrar i. Två- och trefingerhål är vanliga, och små hål är tuffa för senorna. Kallas också pocket.",
-      "example": "Långfinger och ringfinger i tvåfingerhålet."
+      "example": "Långfinger och ringfinger i tvåfingerhålet.",
+      "mark": "tvåfingerhålet"
     },
     "mono": {
       "term": "Mono",
@@ -188,7 +190,8 @@
     "mantle": {
       "term": "Mantla",
       "definition": "Att trycka ner på en avsats eller toppen av ett block för att få upp kroppen och över, ungefär som när du tar dig upp ur en pool. Kallas också mantle.",
-      "example": "Toppen är en läskig mantling."
+      "example": "Toppen är en läskig mantling.",
+      "mark": "mantling"
     },
     "heel-hook": {
       "term": "Hälkrok",
@@ -253,7 +256,8 @@
     "foot-swap": {
       "term": "Fotbyte",
       "definition": "Att byta vilken fot som står på ett fotgrepp utan att kliva av, till exempel genom att dra ut ena foten samtidigt som den andra kommer in.",
-      "example": "Byt fot på listen och flagga sen."
+      "example": "Byt fot på listen och flagga sen.",
+      "mark": "Byt fot"
     },
     "high-step": {
       "term": "Högt steg",
@@ -263,7 +267,8 @@
     "rockover": {
       "term": "Rockover",
       "definition": "Att flytta all tyngd över en hög fot och trycka upp på den, så att höften rullar över foten.",
-      "example": "Rocka över höger fot och tryck upp till listen."
+      "example": "Rocka över höger fot och tryck upp till listen.",
+      "mark": "Rocka över"
     },
     "cross-through": {
       "term": "Korsa",
@@ -283,12 +288,14 @@
     "palming": {
       "term": "Palming",
       "definition": "Att trycka mot väggen eller en form med öppen handflata i stället för att greppa. Vanligt på plattor och i hörn. Verbet är palma.",
-      "example": "Det finns inga grepp kvar, palma volymen och kliv upp."
+      "example": "Det finns inga grepp kvar, palma volymen och kliv upp.",
+      "mark": "palma"
     },
     "stemming": {
       "term": "Stämma",
       "definition": "Att trycka utåt med fötterna, och ibland händerna, mot två väggar som står mot varandra, till exempel i ett hörn. Kallas också stemming.",
-      "example": "Stäm mellan de två volymerna och vila armarna."
+      "example": "Stäm mellan de två volymerna och vila armarna.",
+      "mark": "Stäm"
     },
     "layback": {
       "term": "Layback",
@@ -353,7 +360,8 @@
     "hips-in": {
       "term": "Höften in",
       "definition": "Att hålla höften nära väggen så att tyngden ligger över fötterna och armarna får jobba mindre.",
-      "example": "Få in höften, du hänger för långt ut."
+      "example": "Få in höften, du hänger för långt ut.",
+      "mark": "in höften"
     },
     "straight-arms": {
       "term": "Raka armar",
@@ -473,7 +481,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "En justerbar LED-träningsboard med en standardiserad greppuppsättning och problem i en app. Vinkeln går att ändra, oftast från lodrät upp till 70 grader.",
-      "example": "Ställ Kiltern på 40, jag vill träna power i dag."
+      "example": "Ställ Kiltern på 40, jag vill träna power i dag.",
+      "mark": "Kiltern"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -553,7 +562,8 @@
     "downgrade": {
       "term": "Nedgradering",
       "definition": "När någon tycker att ett problem förtjänar en lägre grad, eller när graden sänks efter att fler har klättrat det. Kallas också downgrade.",
-      "example": "Folk nedgraderar den hela tiden, men jag tyckte den var svår."
+      "example": "Folk nedgraderar den hela tiden, men jag tyckte den var svår.",
+      "mark": "nedgraderar"
     },
     "upgrade": {
       "term": "Uppgradering",
@@ -583,12 +593,14 @@
     "brush": {
       "term": "Borste",
       "definition": "En hård borste för att rengöra greppen från krita och fett så att de håller bättre. Att borsta greppen efter ditt försök är god sed.",
-      "example": "Borsta crimpsen, de är helt fettiga."
+      "example": "Borsta crimpsen, de är helt fettiga.",
+      "mark": "Borsta"
     },
     "climbing-shoes": {
       "term": "Klätterskor",
       "definition": "Tajta skor med klibbiga gummisulor. Platta, bekväma skor passar nybörjare, och nedåtböjda, aggressiva skor passar branta väggar.",
-      "example": "Mina aggressiva skor är bäst på överhäng."
+      "example": "Mina aggressiva skor är bäst på överhäng.",
+      "mark": "skor"
     },
     "downturned": {
       "term": "Downturned",
@@ -603,12 +615,14 @@
     "crash-pad": {
       "term": "Crashpad",
       "definition": "En tjock hopfällbar skumgummimatta som du bär som en ryggsäck och lägger under block utomhus för att landa på. Oftast bara pad.",
-      "example": "Vi behöver minst tre pads till den där highballen."
+      "example": "Vi behöver minst tre pads till den där highballen.",
+      "mark": "pads"
     },
     "mats": {
       "term": "Mattor",
       "definition": "Det tjocka stoppade golvet i en boulderhall som du landar på. Sitt eller gå aldrig under någon som klättrar.",
-      "example": "Sitt inte på mattan under någon som klättrar."
+      "example": "Sitt inte på mattan under någon som klättrar.",
+      "mark": "mattan"
     },
     "tape": {
       "term": "Tejp",
@@ -628,7 +642,8 @@
     "campus-board": {
       "term": "Campusboard",
       "definition": "En överhängande bräda med trälister som du klättrar på utan fötter för att träna power. Tufft för fingrarna och tänkt för erfarna klättrare.",
-      "example": "Campuslister sliter hårt på fingrarna, värm upp ordentligt."
+      "example": "Campuslister sliter hårt på fingrarna, värm upp ordentligt.",
+      "mark": "Campuslister"
     },
     "bouldering": {
       "term": "Bouldering",
@@ -718,12 +733,14 @@
     "route-setter": {
       "term": "Routesetter",
       "definition": "Personen som designar och skruvar problemen i en hall. Kallas också skruvare eller ledbyggare.",
-      "example": "Routesettarna har gjort några riktigt kreativa drag."
+      "example": "Routesettarna har gjort några riktigt kreativa drag.",
+      "mark": "Routesettarna"
     },
     "reset": {
       "term": "Omskruvning",
       "definition": "När hallen plockar ner allt på en vägg och skruvar nya problem på den.",
-      "example": "Sektion B skruvas om på måndag."
+      "example": "Sektion B skruvas om på måndag.",
+      "mark": "skruvas om"
     },
     "session": {
       "term": "Session",
@@ -778,7 +795,8 @@
     "techy": {
       "term": "Teknisk",
       "definition": "Beskriver ett problem som kräver exakt teknik och balans snarare än styrka.",
-      "example": "Plattorna här är supertekniska."
+      "example": "Plattorna här är supertekniska.",
+      "mark": "supertekniska"
     },
     "reachy": {
       "term": "Reachy",
@@ -833,7 +851,8 @@
     "allez": {
       "term": "Allez!",
       "definition": "Franska för ”kör!”, som klättrare över hela världen ropar för att heja fram någon genom ett svårt drag.",
-      "example": "Allez, allez, du fixar det!"
+      "example": "Allez, allez, du fixar det!",
+      "mark": "Allez, allez"
     },
     "psyched": {
       "term": "Peppad",

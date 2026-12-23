@@ -1,0 +1,34 @@
+/* Ordlisten til print. På skærmen er den en side som de andre. På papir er der kun ordene og adressen. */
+.sheet { padding: 0 var(--luft) 3.5rem; }
+.sheet section { padding-top: 2.8rem; }
+.sheet h2 + p { margin-top: .4rem; color: var(--svag); }
+.sheet dl { columns: 22rem; column-gap: 3rem; margin: 1.4rem 0 0; }
+.sheet dl > div { break-inside: avoid; padding-bottom: .9rem; }
+.sheet dt { font-weight: 700; }
+.sheet dt a { display: inline-block; padding: .1rem 0; }
+.sheet dd { margin: 0; }
+.sheet-foot { display: none; }
+
+@media print {
+    /* Siden er lige bred på A4 og Letter, så kun længden er forskellig. Browseren vælger papiret. */
+    @page { margin: 14mm 14mm 12mm; }
+    :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { color-scheme: light; --bund: #fff; --blaek: #000; --svag: #000; --maatte: #fff; }
+    html, body { background: #fff; }
+    body { font-size: 9.5pt; line-height: 1.38; color: #000; }
+    .top, .foot, .skip, .suggest, .opening p { display: none; }
+    .opening { padding: 0 0 5mm; }
+    h1 { font-size: 22pt; }
+    /* En bund, der hører til en tabel, bliver gentaget på hver side, og teksten kan ikke løbe ind under den. */
+    .sheet { display: table; width: 100%; padding: 0; }
+    .sheet-body { display: table-row-group; }
+    .sheet-foot { display: table-footer-group; break-inside: avoid; font-size: 8.5pt; }
+    .sheet-foot p { max-width: none; margin-top: 4mm; padding-top: 1.5mm; border-top: .5pt solid #000; }
+    .sheet section { padding: 0; }
+    .sheet section + section { break-before: page; }
+    .sheet h2 { break-after: avoid; padding-bottom: 1.5mm; border-bottom: 1.5pt solid #000; font-size: 15pt; }
+    .sheet h2 + p { break-after: avoid; max-width: none; margin-top: 1.5mm; }
+    .sheet dl { columns: 2; column-gap: 9mm; margin-top: 4mm; }
+    .sheet dl > div { padding-bottom: 2.2mm; }
+    .sheet dt { font-size: 10.5pt; }
+    .sheet dt a { padding: 0; text-decoration: none; }
+}

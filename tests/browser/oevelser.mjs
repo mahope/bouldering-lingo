@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import playwright from 'playwright';
-import { serve } from './server.mjs';
+import { isMissingPicture, serve } from './server.mjs';
 
 const root = path.join(import.meta.dirname, '../..');
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -345,7 +345,7 @@ async function run(name) {
         await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }));
         context.on('page', (page) => {
             page.setDefaultTimeout(20000);
-            page.on('pageerror', (e) => problems.push(e.message));
+            page.on('pageerror', (e) => { if (!(expected?.test(e.message) && isMissingPicture(name, e.message))) problems.push(e.message); });
             page.on('console', (m) => { if (m.type() === 'error' && !expected?.test(m.text())) problems.push(m.text()); });
         });
         // The empty page a tab begins with has no storage.

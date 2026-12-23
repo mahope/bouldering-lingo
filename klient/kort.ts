@@ -92,8 +92,8 @@ function popup(place: Place, countText: string): HTMLElement {
     return box;
 }
 
-/** Laver kortet. `all` er de haller, det skal åbne med at vise; uden dem viser det hele verden. */
-export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[] | null, countText: (n: number) => string): GymMap {
+/** Laver kortet. `all` er de haller, det skal åbne med at vise; uden dem viser det hele verden. `groupName` er "{n} haller, zoom ind". */
+export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[] | null, countText: (n: number) => string, groupName: string): GymMap {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     pinClusters(L);
     holder.textContent = '';
@@ -110,11 +110,21 @@ export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[]
         maxZoom: 19, detectRetina: true,
     }).addTo(map);
 
-    const bubble = (n: number): object => {
+    // En gruppe er en knap, så den har et navn. Kun tallet kan ses, resten er til skærmlæsere. Et land har sit eget navn.
+    const bubble = (n: number, name = ''): object => {
         // Under 1.000 skrives tallet ens på alle sprog, og browserens talformat er dyrt at hente på en telefon.
         const digits = n < 1000 ? String(n) : n.toLocaleString(document.documentElement.lang);
         const size = n < 10 ? 36 : n < 100 ? 42 : 50;
-        return L.divIcon({ className: 'gym-group', html: digits, iconSize: [size, size] });
+        const text = document.createElement('div');
+        const [before = '', after = ''] = name.split('{n}');
+        for (const part of [before, digits, after]) {
+            if (!part) continue;
+            const span = document.createElement('span');
+            if (part !== digits) span.className = 'unseen';
+            span.textContent = part;
+            text.appendChild(span);
+        }
+        return L.divIcon({ className: 'gym-group', html: text, iconSize: [size, size] });
     };
     // Mærkerne kan ikke nås med Tab: listen på siden har de samme links og er hurtigere at gå igennem.
     const marker = (p: Place): Layer => L.marker([p.lat, p.lng], {
@@ -124,7 +134,7 @@ export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[]
 
     const group = L.markerClusterGroup({
         showCoverageOnHover: false, animate: !still, maxClusterRadius: SPACING, spiderfyDistanceMultiplier: 2.2,
-        iconCreateFunction: (c: Cluster) => bubble(c.getAllChildMarkers().reduce((n, m) => n + (m.options.gyms ?? 1), 0)),
+        iconCreateFunction: (c: Cluster) => bubble(c.getAllChildMarkers().reduce((n, m) => n + (m.options.gyms ?? 1), 0), groupName),
     });
     const fit = (places: readonly Place[], maxZoom: number): void => {
         // Plads til mærkerne, og til venstre også til knapperne til at zoome.

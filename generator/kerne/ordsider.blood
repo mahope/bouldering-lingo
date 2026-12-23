@@ -61,6 +61,19 @@ priv fn hold_figure(s: Site, l: Local, d: Drawing) -> Html {
     """)
 }
 
+/// Billedet af ordets sætning fra hallen. Navnet har en hash af det, der står på det, så et billede med en gammel tekst aldrig
+/// bliver brugt. `scripts/byg-ordbilleder.mjs` laver filerne og regner den samme hash ud.
+pub fn Local.picture_url(l: Local, t: Term) -> Text {
+    let d = l.text(t)
+    let hash = std.text.to_hex(std.crypto.sha256(std.bytes.of_str("${d.term.raw()}\n${d.example.raw()}\n${d.marked_as().raw()}"))[0..5].to_vec())
+    Text.of("/images/ord/${l.lang.code.raw()}/${t.id.raw()}-$hash.png")
+}
+/// `None`, indtil billedet er lavet. Så bliver sprogets fælles billede brugt.
+priv fn Local.picture(l: Local, a: Assets, t: Term) -> Option<Picture> {
+    let url = l.picture_url(t)
+    if a.version.contains_str(url.raw()) { .Some(Picture { url, alt: l.quoted(l.text(t).example) }) } else { .None }
+}
+
 /// Siden for ordet på plads `place` i sprogets alfabetiske rækkefølge.
 pub fn term_page(s: Site, a: Assets, l: Local, place: u64) -> Output fails { Missing } {
     let x: view TermUi = l.ui.term
@@ -76,7 +89,10 @@ pub fn term_page(s: Site, a: Assets, l: Local, place: u64) -> Output fails { Mis
     let sentence = Html.of("""
     <figure class="heard">
     <figcaption>${x.in_the_gym}</figcaption>
-    <blockquote$long><p>${marked(d.example, used_in(d.term, d.example))}</p></blockquote>
+    <blockquote$long><p>${marked(d.example, d.marked_as())}</p></blockquote>
+    <p class="actions live"><button class="button" type="button" id="share" data-text="${l.quoted(d.example)}" data-copy="${x.copy_link}" data-copied="${l.ui.ape_index.copied}" data-failed="${l.ui.ape_index.copy_failed}">${x.share}</button></p>
+    <p id="shareStatus" role="status"></p>
+    <input type="text" id="shareLink" readonly hidden aria-label="${x.link_label}">
     </figure>
     """)
     let drawing = s.drawing(t)
@@ -131,7 +147,7 @@ pub fn term_page(s: Site, a: Assets, l: Local, place: u64) -> Output fails { Mis
     render(s, a, l, View {
         id: Text.of("term"), active: .Terms, urls, title: fill(x.title, [("term", d.term.clone())])?
         description: truncate(fill(x.description, [("term", d.term.clone()), ("definition", d.definition.clone())])?, 158)
-        article: true, ld: [Raw.of(ld), trail], main
+        article: true, picture: l.picture(a, t), scripts: ["/del.js"], ld: [Raw.of(ld), trail], main
     })?
 }
 
@@ -164,6 +180,7 @@ pub fn terms_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     <header class="opening">
     <h1>${x.h1}</h1>
     <p>${fill(x.intro, [("count", count.clone()), ("categories", Text.num(s.terms.categories.len()))])?}</p>
+    <p class="actions"><a class="button" href="${s.url(.Print, l)}">${l.ui.print.link}</a></p>
     </header>
     <div class="finder" id="finder" data-page="terms" data-one="${c.search_results_one}" data-many="${c.search_results}">
     <label for="search" class="unseen">${x.search_label}</label>
@@ -180,6 +197,50 @@ pub fn terms_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     render(s, a, l, View {
         id: Text.of("terms"), active: .Terms, urls: [s.url(.Terms, o) for o in s.locals]
         title: fill(x.title, [("count", count.clone())])?, description: fill(x.description, [("count", count.clone())])?, ld: [Raw.of(ld)], main
+    })?
+}
+
+/// Ordlisten til print. På papir er der hverken menu eller knapper, og adressen står nederst på hver side (`print.css`).
+pub fn print_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let x: view PrintUi = l.ui.print
+    let url = s.url(.Print, l)
+    let vars: Vec<(str, Text)> = [("count", s.count()), ("categories", Text.num(s.terms.categories.len()))]
+    let sections = Html.empty()
+    for g in s.terms.categories {
+        let items = Html.empty()
+        for i in l.order {
+            let t: view Term = s.terms.terms[i]
+            if t.category != g.id { continue }
+            items.add(Html.of("<div><dt><a href=\"${s.term_url(t, l)}\">${l.text(t).term}</a></dt><dd>${l.text(t).definition}</dd></div>\n"))
+        }
+        sections.add(Html.of("""
+        <section>
+        <h2>${l.category(g.id).name}</h2>
+        <p>${l.category(g.id).description}</p>
+        <dl>
+        $items</dl>
+        </section>
+
+        """))
+    }
+    let main = Html.of("""
+    <header class="opening">
+    <h1>${x.h1}</h1>
+    <p>${fill(x.intro, vars)?}</p>
+    <p class="actions"><button class="button go live" type="button" id="print">${x.button}</button> <a class="button" href="${s.url(.Terms, l)}">${l.ui.term.all_terms}</a></p>
+    </header>
+    <div class="sheet">
+    <div class="sheet-body">
+    $sections</div>
+    <div class="sheet-foot"><p>${s.about.name}: ${Text.of(s.abs(url).raw().to_owned().replace("https://", ""))}</p></div>
+    </div>
+    """)
+    let list = s.url(.Terms, l)
+    let ld = CollectionLd { name: x.h1.clone(), in_language: l.lang.code.clone(), url: s.abs(url), is_part_of: RefLd { id: s.website() } }
+    let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Terms).to_owned(), list), (x.h1.clone(), url)])
+    render(s, a, l, View {
+        id: Text.of("print"), active: .Terms, urls: [s.url(.Print, o) for o in s.locals], styles: ["/print.css"], scripts: ["/del.js"]
+        title: fill(x.title, vars)?, description: fill(x.description, vars)?, ld: [Raw.of(ld), trail], main
     })?
 }
 
@@ -247,7 +308,7 @@ pub fn beginners_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } 
             items.add(Html.of("""
             <li>
             <h3><a href="${s.term_url(t, l)}">${d.term}</a></h3>
-            <p class="line">${marked(l.quoted(d.example), used_in(d.term, d.example))}</p>
+            <p class="line">${marked(l.quoted(d.example), d.marked_as())}</p>
             <p>${d.definition}</p>
             </li>
             """))

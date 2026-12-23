@@ -918,7 +918,8 @@ function buildNotFound(lang) {
 // hreflang alternates. Only indexed pages are listed (indexLangs; indhold/haller/indeks.json decides for the gym pages).
 // Gym pages carry lastmod from the date their country was fetched from OpenStreetMap.
 function buildSitemap() {
-    const indexable = Object.keys(PAGES).filter((id) => id !== 'notFound');
+    // The printable list is only on the new site (generator/).
+    const indexable = Object.keys(PAGES).filter((id) => id !== 'notFound' && id !== 'print');
     const groups = {
         pages: indexable.map((id) => ({ urls: alternates(id) })),
         terms: cards.map((c) => ({ urls: byLang((l) => termUrl(c, l)) })),

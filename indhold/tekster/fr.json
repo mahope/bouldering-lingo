@@ -80,7 +80,10 @@
     "prev": "Terme précédent",
     "next": "Terme suivant",
     "breadcrumb": "Fil d’Ariane",
-    "otherLangs": "Dans d’autres langues"
+    "otherLangs": "Dans d’autres langues",
+    "share": "Partager la phrase",
+    "copyLink": "Copier le lien",
+    "linkLabel": "Lien vers le terme"
   },
   "gyms": {
     "h1": "Salles d’escalade",
@@ -95,7 +98,11 @@
     "both": "Les deux",
     "website": "Site web",
     "noResults": "Aucune salle trouvée. Essaie une autre recherche.",
-    "countLabel": "{n} salles"
+    "countLabel": "{n} salles",
+    "noMatch": "Aucune salle ne correspond à ta recherche ou à ton filtre.",
+    "showAll": "Afficher toutes les salles",
+    "untyped": "Pour {n} salles, on ne sait pas si c’est du bloc ou de la voie. Retrouve-les sous « {type} ».",
+    "untypedOne": "Pour {n} salle, on ne sait pas si c’est du bloc ou de la voie. Retrouve-la sous « {type} »."
   },
   "notFound": {
     "title": "Page introuvable – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "Tous les pays",
     "dataFieldsHeading": "Champs",
     "dataFields": "nom, pays (code ISO), ville, type (boulder, rope, both ou unknown), site web, source (osm, manual ou wikidata), osm (l’objet OpenStreetMap), licence et date à laquelle la salle a été vue pour la dernière fois dans la source.",
-    "dataUpdated": "Mis à jour le {date}. Les salles sans nom ni site web, les sites d’escalade en extérieur et les lieux marqués comme fermés ne sont pas inclus."
+    "dataUpdated": "Mis à jour le {date}. Les salles sans nom ni site web, les sites d’escalade en extérieur et les lieux marqués comme fermés ne sont pas inclus.",
+    "mapGroup": "{n} salles, zoomer",
+    "nearCount": "Les {shown} plus proches sur {n} salles à moins de {km} km."
   },
   "extras": {
     "dailyHeading": "Le terme du jour",
@@ -312,5 +321,13 @@
     "holdsText": "Les quatre que tu croises en premier.",
     "gradesHeading": "Font ou V ?",
     "gradesLink": "Convertir une cotation"
+  },
+  "print": {
+    "title": "Termes d’escalade à imprimer : {count} mots | Bouldering Lingo",
+    "description": "{count} termes de bloc et d’escalade expliqués en bref et classés en {categories} catégories. Imprime la liste en A4 ou Letter et affiche-la dans ta salle.",
+    "h1": "Termes d’escalade à imprimer",
+    "intro": "{count} termes dans {categories} catégories. Chaque catégorie commence sur une nouvelle page, donc tu peux imprimer seulement celles qu’il te faut.",
+    "button": "Imprimer la liste",
+    "link": "Liste à imprimer"
   }
 }

@@ -32,7 +32,7 @@ pub struct Languages { @std.Json(rename: "default") pub main: Text, pub language
 pub struct Addresses { pub pages: Map<str, Map<str, Text>>, pub term_dir: Map<str, Text>, pub gym_dir: Map<str, Text>, pub redirects: Map<str, Text> }
 
 @derive(Copy, std.Eq)
-pub enum Page { Home, Quiz, Terms, Categories, Beginners, Gyms, Grades, ApeIndex, What, Guide, About, Data, NotFound }
+pub enum Page { Home, Quiz, Terms, Categories, Beginners, Gyms, Grades, ApeIndex, What, Guide, About, Data, NotFound, Print }
 
 /// Sidens nøgle i `sider.json` og under `nav` i teksterne.
 pub fn Page.key(p: Page) -> str {
@@ -50,13 +50,21 @@ pub fn Page.key(p: Page) -> str {
         .About => "about"
         .Data => "data"
         .NotFound => "notFound"
+        .Print => "print"
     }
 }
 
 // ---------- ord ----------
 
 @derive(std.Json)
-pub struct TermText { pub term: Text, pub definition: Text, pub example: Text }
+pub struct TermText { pub term: Text, pub definition: Text, pub example: Text, @std.Json(default: true) pub mark: Option<Text> }
+/// Ordet, som det står i eksemplet. Tom, når sætningen siger det med andre ord.
+pub fn TermText.marked_as(d: TermText) -> Text {
+    match d.mark {
+        .Some(m) => m.clone()
+        .None => used_in(d.term, d.example)
+    }
+}
 @derive(std.Json)
 pub struct CategoryText { pub name: Text, pub description: Text }
 @derive(std.Json)
@@ -121,10 +129,14 @@ pub struct FrontUi {
 pub struct TermUi {
     pub title: Text, pub description: Text, pub in_the_gym: Text, pub related: Text, pub practice: Text, pub quiz: Text
     pub all_terms: Text, pub prev: Text, pub next: Text, pub breadcrumb: Text, pub other_langs: Text
+    pub share: Text, pub copy_link: Text, pub link_label: Text
 }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 pub struct TermsUi { pub title: Text, pub description: Text, pub h1: Text, pub intro: Text, pub search_label: Text, pub search_placeholder: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct PrintUi { pub title: Text, pub description: Text, pub h1: Text, pub intro: Text, pub button: Text, pub link: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 pub struct CategoriesUi { pub title: Text, pub description: Text, pub h1: Text, pub intro: Text, pub see_terms: Text }
@@ -173,7 +185,8 @@ pub struct NotFoundUi { pub title: Text, pub description: Text, pub h1: Text, pu
 @std.Json(rename_all: "camelCase")
 pub struct GymsUi {
     pub h1: Text, pub map_label: Text, pub map_loading: Text, pub search_label: Text, pub search_placeholder: Text, pub filter_label: Text
-    pub all: Text, pub boulder: Text, pub rope: Text, pub both: Text, pub website: Text, pub no_results: Text, pub count_label: Text
+    pub all: Text, pub boulder: Text, pub rope: Text, pub both: Text, pub count_label: Text
+    pub no_match: Text, pub show_all: Text, pub untyped: Text, pub untyped_one: Text
 }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
@@ -183,7 +196,7 @@ pub struct WorldUi {
     pub km: Text, pub count_label_one: Text
     pub country_title: Text, pub country_description: Text, pub country_h1: Text, pub country_intro: Text, pub country_description_one: Text, pub country_intro_one: Text
     pub city_title: Text, pub city_description: Text, pub city_h1: Text, pub city_intro: Text, pub other_places: Text
-    pub type_not_stated: Text, pub map_touch: Text, pub directions: Text, pub report_error: Text, pub report_error_label: Text, pub all_countries: Text
+    pub type_not_stated: Text, pub map_touch: Text, pub map_group: Text, pub near_count: Text, pub directions: Text, pub report_error: Text, pub report_error_label: Text, pub all_countries: Text
     pub continents: Map<str, Text>, pub credit_html: Text, pub data_link: Text, pub fix_heading: Text, pub fix_text: Text
     pub data_title: Text, pub data_description: Text, pub data_h1: Text, pub data_intro: Text, pub data_license_heading: Text, pub data_license_html: Text
     pub data_files_heading: Text, pub data_files_text: Text, pub data_world: Text, pub data_fields_heading: Text, pub data_fields: Text, pub data_updated: Text
@@ -196,7 +209,7 @@ pub struct Ui {
     @std.Json(rename: "self") pub own: Map<str, Text>
     pub nav: Map<str, Text>
     @std.Json(default: true) pub nav_long: Map<str, Text>
-    pub home: HomeUi, pub front: FrontUi, pub term: TermUi, pub terms: TermsUi, pub categories: CategoriesUi, pub beginners: BeginnersUi
+    pub home: HomeUi, pub front: FrontUi, pub term: TermUi, pub terms: TermsUi, pub print: PrintUi, pub categories: CategoriesUi, pub beginners: BeginnersUi
     pub client: ClientUi, pub practice: PracticeUi, pub extras: ExtrasUi, pub ape_index: ApeUi, pub quiz: QuizUi, pub not_found: NotFoundUi, pub gyms: GymsUi, pub world: WorldUi
 }
 

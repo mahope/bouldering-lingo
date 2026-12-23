@@ -16,14 +16,20 @@ export function policy(dir) {
 
 const cached = (file) => (/sw\.js$|\.html$/.test(file) ? 'no-cache' : /\.(css|js)$/.test(file) ? 'public, max-age=31536000, immutable' : /\.webmanifest$/.test(file) ? 'public, max-age=86400' : 'public, max-age=2592000');
 
+// Without a net WebKit reports each picture that is not kept as two errors on the page: "Load failed" and its address.
+export const isMissingPicture = (browser, message) => browser === 'webkit' && /^TypeError: Load failed$|\/billeder\/[\w-]+\.webp/.test(message);
+
 export async function serve(dir) {
     let csp = policy(dir);
+    const moves = new Map([...readFileSync(path.join(dir, 'nginx.conf'), 'utf8').matchAll(/location = (\S+) \{ return 301 (\/\S+); \}/g)].map((m) => [m[1], m[2]]));
     const server = createServer((req, res) => {
         const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
         const isFile = (f) => f.startsWith(dir + path.sep) && existsSync(f) && statSync(f).isFile();
         const asked = path.join(dir, url.endsWith('/') ? `${url}index.html` : url);
         // Like nginx: a page that is missing gets the 404 page of its language.
         const own = path.join(dir, url.split('/')[1] ?? '', '404.html');
+        const moved = moves.get(url);
+        if (moved) return res.writeHead(301, { Location: moved }).end();
         const file = isFile(asked) ? asked : isFile(own) ? own : path.join(dir, '404.html');
         res.writeHead(file === asked ? 200 : 404, { 'Content-Type': TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream', 'Content-Security-Policy': csp, 'Cache-Control': cached(file) });
         createReadStream(file).pipe(res);

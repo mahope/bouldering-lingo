@@ -30,7 +30,8 @@
     "extras",
     "practice",
     "apeIndex",
-    "front"
+    "front",
+    "print"
   ],
   "properties": {
     "self": {
@@ -349,7 +350,10 @@
         "prev",
         "next",
         "breadcrumb",
-        "otherLangs"
+        "otherLangs",
+        "share",
+        "copyLink",
+        "linkLabel"
       ],
       "properties": {
         "title": {
@@ -394,6 +398,16 @@
         },
         "otherLangs": {
           "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "share": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "copyLink": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "linkLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst",
+          "description": "Navnet på feltet med linket, når det ikke kan kopieres."
         }
       }
     },
@@ -413,7 +427,11 @@
         "both",
         "website",
         "noResults",
-        "countLabel"
+        "countLabel",
+        "noMatch",
+        "showAll",
+        "untyped",
+        "untypedOne"
       ],
       "properties": {
         "h1": {
@@ -456,6 +474,28 @@
           "$ref": "faelles.schema.json#/$defs/skabelon",
           "x-felter": [
             "n"
+          ]
+        },
+        "noMatch": {
+          "$ref": "faelles.schema.json#/$defs/tekst",
+          "description": "Når hverken søgning eller filter giver en hal."
+        },
+        "showAll": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "untyped": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n",
+            "type"
+          ],
+          "description": "Vises, når der er valgt en type. \"type\" er typeNotStated."
+        },
+        "untypedOne": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n",
+            "type"
           ]
         }
       }
@@ -744,7 +784,9 @@
         "dataWorld",
         "dataFieldsHeading",
         "dataFields",
-        "dataUpdated"
+        "dataUpdated",
+        "mapGroup",
+        "nearCount"
       ],
       "properties": {
         "title": {
@@ -1009,6 +1051,21 @@
           "$ref": "faelles.schema.json#/$defs/skabelon",
           "x-felter": [
             "date"
+          ]
+        },
+        "mapGroup": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n"
+          ],
+          "description": "Navnet på en gruppe haller på kortet til skærmlæsere. En gruppe har altid mindst to haller."
+        },
+        "nearCount": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "shown",
+            "n",
+            "km"
           ]
         }
       }
@@ -1461,6 +1518,49 @@
           "$ref": "faelles.schema.json#/$defs/tekst"
         },
         "gradesLink": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "print": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "intro",
+        "button",
+        "link"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "categories"
+          ]
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "categories"
+          ]
+        },
+        "button": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "link": {
           "$ref": "faelles.schema.json#/$defs/tekst"
         }
       }

@@ -80,7 +80,10 @@
     "prev": "Vorige term",
     "next": "Volgende term",
     "breadcrumb": "Kruimelpad",
-    "otherLangs": "In andere talen"
+    "otherLangs": "In andere talen",
+    "share": "Deel de zin",
+    "copyLink": "Kopieer link",
+    "linkLabel": "Link naar de term"
   },
   "gyms": {
     "h1": "Klimhallen",
@@ -95,7 +98,11 @@
     "both": "Allebei",
     "website": "Website",
     "noResults": "Geen hallen gevonden. Probeer een andere zoekterm.",
-    "countLabel": "{n} hallen"
+    "countLabel": "{n} hallen",
+    "noMatch": "Geen hallen gevonden met deze zoekterm of dit filter.",
+    "showAll": "Toon alle hallen",
+    "untyped": "Van {n} hallen weten we niet of je er kunt boulderen of touwklimmen. Je vindt ze onder ‘{type}’.",
+    "untypedOne": "Van {n} hal weten we niet of je er kunt boulderen of touwklimmen. Je vindt hem onder ‘{type}’."
   },
   "notFound": {
     "title": "Pagina niet gevonden – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "Alle landen",
     "dataFieldsHeading": "Velden",
     "dataFields": "naam, land (ISO-code), stad, type (boulder, rope, both of unknown), website, bron (osm, manual of wikidata), osm (het OpenStreetMap-object), licentie en de datum waarop de hal het laatst in de bron is gezien.",
-    "dataUpdated": "Bijgewerkt op {date}. Hallen zonder naam of website, buitenrotsen en plekken die als gesloten gemarkeerd zijn, zijn weggelaten."
+    "dataUpdated": "Bijgewerkt op {date}. Hallen zonder naam of website, buitenrotsen en plekken die als gesloten gemarkeerd zijn, zijn weggelaten.",
+    "mapGroup": "{n} hallen, inzoomen",
+    "nearCount": "De {shown} dichtstbijzijnde van {n} hallen binnen {km} km."
   },
   "extras": {
     "dailyHeading": "Term van de dag",
@@ -312,5 +321,13 @@
     "holdsText": "De vier die je het eerst tegenkomt.",
     "gradesHeading": "Font of V?",
     "gradesLink": "Reken een graad om"
+  },
+  "print": {
+    "title": "Klimtermen om te printen: {count} woorden | Bouldering Lingo",
+    "description": "{count} boulder- en klimtermen kort uitgelegd, in {categories} categorieën. Print de lijst op A4 of Letter en hang hem op in de hal.",
+    "h1": "Klimtermen om te printen",
+    "intro": "{count} termen in {categories} categorieën. Elke categorie begint op een nieuwe pagina, dus je kunt ook alleen printen wat je nodig hebt.",
+    "button": "Print de lijst",
+    "link": "Lijst om te printen"
   }
 }

@@ -68,7 +68,8 @@
     "open-hand": {
       "term": "Hängend greifen",
       "definition": "Greifen mit nur leicht gebeugten Fingern, bei dem Reibung und eine lockere Hand die Arbeit machen. Auch Open Hand genannt. Die schonendste Griffhaltung und die natürliche Wahl an Slopern und runden Leisten.",
-      "example": "Nimm die Schiene hängend und lass den Arm lang."
+      "example": "Nimm die Schiene hängend und lass den Arm lang.",
+      "mark": "hängend"
     },
     "sloper": {
       "term": "Sloper",
@@ -83,7 +84,8 @@
     "pocket": {
       "term": "Loch",
       "definition": "Ein Griff mit einer Öffnung, in die du einen oder mehrere Finger steckst. Zwei- und Dreifingerlöcher sind häufig; kleine Löcher belasten die Sehnen stark.",
-      "example": "Mittel- und Ringfinger ins Zweifingerloch."
+      "example": "Mittel- und Ringfinger ins Zweifingerloch.",
+      "mark": "Zweifingerloch"
     },
     "mono": {
       "term": "Einfingerloch",
@@ -213,37 +215,44 @@
     "flag": {
       "term": "Flaggen",
       "definition": "Ein Bein zur Seite ausstrecken, ohne auf etwas zu stehen, um das Gleichgewicht zu halten und das Rausdrehen zu verhindern.",
-      "example": "Flagg mit dem linken Bein, sonst geht die Tür auf."
+      "example": "Flagg mit dem linken Bein, sonst geht die Tür auf.",
+      "mark": "Flagg"
     },
     "backstep": {
       "term": "Eindrehen",
       "definition": "Mit der Außenkante des Schuhs antreten und die Hüfte seitlich zur Wand drehen. Das bringt in steilen Wänden zusätzliche Reichweite. Auch Backstep genannt.",
-      "example": "Dreh auf dem Tritt ein, dann kommst du an den Sloper."
+      "example": "Dreh auf dem Tritt ein, dann kommst du an den Sloper.",
+      "mark": "Dreh auf dem Tritt ein"
     },
     "barn-door": {
       "term": "Offene Tür",
       "definition": "Wenn dein Körper wie eine aufschwingende Tür von der Wand wegdreht, meist weil Hände und Füße auf einer Linie sind. Man sagt dann: „Die Tür geht auf.“ Auf Englisch heißt das Barn Door.",
-      "example": "An der Schlüsselstelle ist mir dreimal die Tür aufgegangen."
+      "example": "An der Schlüsselstelle ist mir dreimal die Tür aufgegangen.",
+      "mark": "die Tür aufgegangen"
     },
     "campus": {
       "term": "Campusen",
       "definition": "Nur mit den Händen klettern, ohne die Füße an der Wand.",
-      "example": "Er hat den ganzen Boulder campust, nur um anzugeben."
+      "example": "Er hat den ganzen Boulder campust, nur um anzugeben.",
+      "mark": "campust"
     },
     "smear": {
       "term": "Reibungstritt",
       "definition": "Die Schuhsohle flach gegen die Wand drücken, wo es keinen richtigen Tritt gibt, und sich auf die Reibung verlassen. Viele sagen auch Smearen oder „auf Reibung stehen“.",
-      "example": "Hier gibt es keine Tritte – du musst einfach auf Reibung stehen."
+      "example": "Hier gibt es keine Tritte – du musst einfach auf Reibung stehen.",
+      "mark": "auf Reibung stehen"
     },
     "edging": {
       "term": "Kantentechnik",
       "definition": "Präzise mit der Innen- oder Außenkante des Schuhs auf einer kleinen Leiste antreten.",
-      "example": "Tritt den Chip mit der Innenkante am großen Zeh an."
+      "example": "Tritt den Chip mit der Innenkante am großen Zeh an.",
+      "mark": "mit der Innenkante"
     },
     "match": {
       "term": "Zusammengreifen",
       "definition": "Beide Hände – oder beide Füße – auf denselben Griff bringen. In der Halle hört man auch oft „matchen“ oder „nachsetzen“.",
-      "example": "Greif am Henkel zusammen und ruh dich vor der Schlüsselstelle aus."
+      "example": "Greif am Henkel zusammen und ruh dich vor der Schlüsselstelle aus.",
+      "mark": "Greif am Henkel zusammen"
     },
     "hand-foot-match": {
       "term": "Hand-Fuß-Match",
@@ -253,12 +262,14 @@
     "foot-swap": {
       "term": "Umsteigen",
       "definition": "Auf einem Tritt den Fuß wechseln, ohne abzusteigen, zum Beispiel indem ein Fuß rausgleitet, während der andere reinkommt.",
-      "example": "Steig auf der Leiste um und dann flaggen."
+      "example": "Steig auf der Leiste um und dann flaggen.",
+      "mark": "Steig auf der Leiste um"
     },
     "high-step": {
       "term": "Hoch antreten",
       "definition": "Einen Fuß sehr hoch setzen, oft etwa auf Hüfthöhe, damit der nächste Zug kürzer wird. Auch High Step genannt.",
-      "example": "Tritt hoch aufs Volumen an und steh dann auf."
+      "example": "Tritt hoch aufs Volumen an und steh dann auf.",
+      "mark": "Tritt hoch aufs Volumen an"
     },
     "rockover": {
       "term": "Rockover",
@@ -268,7 +279,8 @@
     "cross-through": {
       "term": "Überkreuzen",
       "definition": "Vor dem Körper vorbeigreifen, sodass eine Hand auf dem Weg zum nächsten Griff an der anderen vorbeigeht, statt zusammenzugreifen.",
-      "example": "Überkreuz zum Seitgriff, statt zusammenzugreifen."
+      "example": "Überkreuz zum Seitgriff, statt zusammenzugreifen.",
+      "mark": "Überkreuz"
     },
     "rose-move": {
       "term": "Rose Move",
@@ -288,12 +300,14 @@
     "stemming": {
       "term": "Spreizen",
       "definition": "Mit den Füßen, manchmal auch mit den Händen, nach außen gegen zwei gegenüberliegende Wände drücken, zum Beispiel in einer Verschneidung.",
-      "example": "Spreiz zwischen den beiden Volumen und gönn deinen Armen eine Pause."
+      "example": "Spreiz zwischen den beiden Volumen und gönn deinen Armen eine Pause.",
+      "mark": "Spreiz"
     },
     "layback": {
       "term": "Piazen",
       "definition": "Seitlich an einer Kante oder einem Riss ziehen und gleichzeitig mit den Füßen in die Gegenrichtung gegen die Wand drücken, sodass du dich vom Griff weglehnst. Benannt nach dem Südtiroler Kletterer Tita Piaz; auf Englisch Layback.",
-      "example": "Piaz die Kante hoch – lehn dich raus und lauf mit den Füßen mit."
+      "example": "Piaz die Kante hoch – lehn dich raus und lauf mit den Füßen mit.",
+      "mark": "Piaz"
     },
     "cut-loose": {
       "term": "Cut Loose",
@@ -318,7 +332,8 @@
     "jam": {
       "term": "Klemmen",
       "definition": "Hand, Faust oder Fuß in einen Riss stecken, sodass er durch Aufspreizen oder Verdrehen hält. Die Grundtechnik beim Rissklettern; je nach Körperteil spricht man von Handklemmer, Faustklemmer oder Fußklemmer.",
-      "example": "Schieb die Hand in den Riss und mach sie hohl, dann klemmt sie."
+      "example": "Schieb die Hand in den Riss und mach sie hohl, dann klemmt sie.",
+      "mark": "klemmt"
     },
     "spotting": {
       "term": "Spotten",
@@ -358,7 +373,8 @@
     "straight-arms": {
       "term": "Lange Arme",
       "definition": "An gestreckten Armen hängen, damit das Skelett die Last trägt und du die Kraft für die Züge sparst, die gebeugte Arme brauchen. „Lange Arme!“ ist wohl der häufigste Tipp in jeder Boulderhalle.",
-      "example": "Zwischen den schweren Zügen mit langen Armen ausruhen."
+      "example": "Zwischen den schweren Zügen mit langen Armen ausruhen.",
+      "mark": "langen Armen"
     },
     "lock-off": {
       "term": "Blockieren",
@@ -393,12 +409,14 @@
     "silent-feet": {
       "term": "Leise Füße",
       "definition": "Eine Übung, bei der du deine Füße so präzise setzt, dass man nichts hört. Auf Englisch Silent Feet. Ideal für die Fußtechnik.",
-      "example": "Wärm dich mit leisen Füßen auf – kein Getrampel."
+      "example": "Wärm dich mit leisen Füßen auf – kein Getrampel.",
+      "mark": "leisen Füßen"
     },
     "reading": {
       "term": "Boulder lesen",
       "definition": "Einen Boulder vom Boden aus anschauen und die Zugfolge planen, bevor du einsteigst.",
-      "example": "Nimm dir eine Minute zum Lesen – das spart Versuche."
+      "example": "Nimm dir eine Minute zum Lesen – das spart Versuche.",
+      "mark": "Lesen"
     },
     "ape-index": {
       "term": "Ape-Index",
@@ -413,7 +431,8 @@
     "vertical": {
       "term": "Senkrechte Wand",
       "definition": "Eine Wand mit 90 Grad, also genau senkrecht. Auch hier leisten die Füße den Großteil der Arbeit.",
-      "example": "An der senkrechten Wand kannst du nicht nur ziehen – steh auf deinen Füßen."
+      "example": "An der senkrechten Wand kannst du nicht nur ziehen – steh auf deinen Füßen.",
+      "mark": "senkrechten Wand"
     },
     "overhang": {
       "term": "Überhang",
@@ -473,7 +492,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "Ein verstellbares LED-Trainingsboard mit festem Griffbild und Bouldern in einer App. Der Winkel lässt sich ändern, typischerweise von senkrecht bis 70 Grad.",
-      "example": "Stell das Kilter auf 40 – heute will ich Maximalkraft trainieren."
+      "example": "Stell das Kilter auf 40 – heute will ich Maximalkraft trainieren.",
+      "mark": "Kilter"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -553,12 +573,14 @@
     "downgrade": {
       "term": "Abwerten",
       "definition": "Finden, dass ein Boulder einen niedrigeren Grad verdient, oder wenn der Grad gesenkt wird, nachdem mehr Leute ihn geklettert sind. Auch Downgrade genannt.",
-      "example": "Alle werten ihn ab, aber ich fand ihn schwer."
+      "example": "Alle werten ihn ab, aber ich fand ihn schwer.",
+      "mark": "werten ihn ab"
     },
     "upgrade": {
       "term": "Aufwerten",
       "definition": "Finden, dass ein Boulder einen höheren Grad verdient, zum Beispiel nachdem ein Griff ausgebrochen ist. Auch Upgrade genannt.",
-      "example": "Ein Griff ist ausgebrochen, deshalb wurde er aufgewertet."
+      "example": "Ein Griff ist ausgebrochen, deshalb wurde er aufgewertet.",
+      "mark": "aufgewertet"
     },
     "chalk": {
       "term": "Chalk",
@@ -588,7 +610,8 @@
     "climbing-shoes": {
       "term": "Kletterschuhe",
       "definition": "Eng sitzende Schuhe mit haftender Gummisohle. Flache, bequeme Schuhe passen für Anfänger; stark vorgespannte, aggressive Schuhe für steile Wände.",
-      "example": "Meine aggressiven Schuhe sind im Überhang am besten."
+      "example": "Meine aggressiven Schuhe sind im Überhang am besten.",
+      "mark": "Schuhe"
     },
     "downturned": {
       "term": "Downturned",
@@ -603,7 +626,8 @@
     "crash-pad": {
       "term": "Crashpad",
       "definition": "Eine dicke, klappbare Schaumstoffmatte, die du wie einen Rucksack trägst und draußen unter den Block legst, um darauf zu landen. Oft kurz Pad genannt.",
-      "example": "Für den Highball brauchen wir mindestens drei Pads."
+      "example": "Für den Highball brauchen wir mindestens drei Pads.",
+      "mark": "Pads"
     },
     "mats": {
       "term": "Matten",
@@ -673,7 +697,8 @@
     "spray": {
       "term": "Sprayen",
       "definition": "Angeben oder ständig über die eigenen Kletterleistungen reden.",
-      "example": "Der sprayt dauernd über seine Durchstiege."
+      "example": "Der sprayt dauernd über seine Durchstiege.",
+      "mark": "sprayt"
     },
     "project": {
       "term": "Projekt",
@@ -718,12 +743,14 @@
     "route-setter": {
       "term": "Routenschrauber",
       "definition": "Die Person, die in der Halle die Boulder plant und schraubt. Oft einfach Schrauber oder Setter genannt.",
-      "example": "Die Schrauber haben sich echt kreative Züge ausgedacht."
+      "example": "Die Schrauber haben sich echt kreative Züge ausgedacht.",
+      "mark": "Schrauber"
     },
     "reset": {
       "term": "Umschrauben",
       "definition": "Wenn die Halle alle Griffe von einer Wand abschraubt und dort neue Boulder schraubt.",
-      "example": "Sektor B wird am Montag umgeschraubt."
+      "example": "Sektor B wird am Montag umgeschraubt.",
+      "mark": "umgeschraubt"
     },
     "session": {
       "term": "Session",
@@ -748,7 +775,8 @@
     "pump": {
       "term": "Pump",
       "definition": "Wenn deine Unterarme anschwellen, hart werden und keine Kraft mehr haben, weil das Blut bei anhaltender Belastung nicht schnell genug zirkuliert. Man sagt auch, man hat „dicke Arme“ oder ist „gepumpt“. Typisch bei langen Bouldern und Routen.",
-      "example": "Ich war so gepumpt, ich konnte nicht mal mehr die Henkel halten."
+      "example": "Ich war so gepumpt, ich konnte nicht mal mehr die Henkel halten.",
+      "mark": "gepumpt"
     },
     "power-endurance": {
       "term": "Kraftausdauer",
@@ -833,7 +861,8 @@
     "allez": {
       "term": "Allez!",
       "definition": "Französisch für „los!“ – wird von Kletterern überall gerufen, um jemanden durch einen schweren Zug zu feuern. Im deutschsprachigen Raum hört man auch „Zieh!“ oder „Komm!“.",
-      "example": "Allez, allez, du schaffst das!"
+      "example": "Allez, allez, du schaffst das!",
+      "mark": "Allez, allez"
     },
     "psyched": {
       "term": "Psyched",

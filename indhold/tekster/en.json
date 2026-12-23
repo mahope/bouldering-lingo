@@ -80,7 +80,10 @@
     "prev": "Previous term",
     "next": "Next term",
     "breadcrumb": "Breadcrumb",
-    "otherLangs": "In other languages"
+    "otherLangs": "In other languages",
+    "share": "Share the line",
+    "copyLink": "Copy link",
+    "linkLabel": "Link to the term"
   },
   "gyms": {
     "h1": "Climbing gyms",
@@ -95,7 +98,11 @@
     "both": "Both",
     "website": "Website",
     "noResults": "No gyms found. Try another search.",
-    "countLabel": "{n} gyms"
+    "countLabel": "{n} gyms",
+    "noMatch": "No gyms match your search or filter.",
+    "showAll": "Show all gyms",
+    "untyped": "For {n} gyms we don’t know if it’s bouldering or ropes. Find them under “{type}”.",
+    "untypedOne": "For {n} gym we don’t know if it’s bouldering or ropes. Find it under “{type}”."
   },
   "notFound": {
     "title": "Page not found – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "All countries",
     "dataFieldsHeading": "Fields",
     "dataFields": "name, country (ISO code), city, type (boulder, rope, both or unknown), website, source (osm, manual or wikidata), osm (the OpenStreetMap object), licence and the date the gym was last seen in the source.",
-    "dataUpdated": "Updated {date}. Gyms without a name or website, outdoor crags and places marked as closed are left out."
+    "dataUpdated": "Updated {date}. Gyms without a name or website, outdoor crags and places marked as closed are left out.",
+    "mapGroup": "{n} gyms, zoom in",
+    "nearCount": "The {shown} nearest of {n} gyms within {km} km."
   },
   "extras": {
     "dailyHeading": "Term of the day",
@@ -312,5 +321,13 @@
     "holdsText": "The four you meet first.",
     "gradesHeading": "Font or V?",
     "gradesLink": "Convert a grade"
+  },
+  "print": {
+    "title": "Climbing terms to print: {count} words explained | Bouldering Lingo",
+    "description": "{count} bouldering and climbing terms with short explanations, sorted into {categories} categories. Print the list on A4 or Letter and hang it in the gym.",
+    "h1": "Climbing terms to print",
+    "intro": "{count} terms in {categories} categories. Each category starts on a new page, so you can print only the ones you need.",
+    "button": "Print the list",
+    "link": "Print the word list"
   }
 }

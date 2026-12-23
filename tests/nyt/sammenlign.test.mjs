@@ -45,7 +45,7 @@ const CASES = {
     canonical: [CRUX, 'rel="canonical" href="https://boulderlingo.com', 'rel="canonical" href="https://www.boulderlingo.com', ['missing', 'extra']],
     hreflang: [CRUX, '<link rel="alternate" hreflang="sv"', '<link rel="alternate" hreflang="no"', ['missing', 'extra']],
     robots: [CRUX, '<meta name="twitter:card"', '<meta name="robots" content="noindex"><meta name="twitter:card"', ['extra']],
-    deling: [CRUX, 'property="og:image" content="https://boulderlingo.com/images/og-da.png"', 'property="og:image" content="https://boulderlingo.com/images/og-en.png"', ['missing', 'extra']],
+    deling: [CRUX, 'property="og:image" content="https://boulderlingo.com/images/ord/da/', 'property="og:image" content="https://boulderlingo.com/images/ord/en/', ['extra']],
     data: [CRUX, '"@type":"DefinedTerm"', '"@type":"Thing"', ['missing', 'extra']],
     links: [CRUX, '<a href="/da/termer.html?category=', '<a href="/da/termer.html?kategori=', ['missing', 'extra']],
     overskrifter: [CRUX, '<h2>Relaterede termer</h2>', '<h3>Relaterede termer</h3>', ['missing', 'extra']],
@@ -54,6 +54,8 @@ const CASES = {
 for (const [column, [file, old, text, ways]] of Object.entries(CASES)) {
     test(`a mistake in ${column} is found`, () => broken(file, old, text, () => assert.deepEqual(faults(), ways.map((w) => `${column} ${w} ${file}`))));
 }
+
+test('the picture of another word is found', () => broken(CRUX, '/images/ord/da/crux-', '/images/ord/da/crimp-', () => assert.deepEqual(faults(), [`deling extra ${CRUX}`])));
 
 test('a mistake in lang is found', () => broken(CRUX, '<html lang="da"', '<html lang="en"', () => assert.deepEqual(faults().slice(0, 2), [`lang missing ${CRUX}`, `lang extra ${CRUX}`])));
 

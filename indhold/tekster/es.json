@@ -80,7 +80,10 @@
     "prev": "Término anterior",
     "next": "Término siguiente",
     "breadcrumb": "Ruta de navegación",
-    "otherLangs": "En otros idiomas"
+    "otherLangs": "En otros idiomas",
+    "share": "Compartir la frase",
+    "copyLink": "Copiar enlace",
+    "linkLabel": "Enlace al término"
   },
   "gyms": {
     "h1": "Rocódromos",
@@ -95,7 +98,11 @@
     "both": "Ambos",
     "website": "Web",
     "noResults": "No se han encontrado rocódromos. Prueba otra búsqueda.",
-    "countLabel": "{n} rocódromos"
+    "countLabel": "{n} rocódromos",
+    "noMatch": "Ningún rocódromo coincide con tu búsqueda o tu filtro.",
+    "showAll": "Mostrar todos los rocódromos",
+    "untyped": "De {n} rocódromos no sabemos si son de búlder o de cuerda. Los encuentras en «{type}».",
+    "untypedOne": "De {n} rocódromo no sabemos si es de búlder o de cuerda. Lo encuentras en «{type}»."
   },
   "notFound": {
     "title": "Página no encontrada – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "Todos los países",
     "dataFieldsHeading": "Campos",
     "dataFields": "nombre, país (código ISO), ciudad, tipo (boulder, rope, both o unknown), web, fuente (osm, manual o wikidata), osm (el objeto de OpenStreetMap), licencia y la fecha en que el rocódromo se vio por última vez en la fuente.",
-    "dataUpdated": "Actualizado el {date}. No se incluyen rocódromos sin nombre ni web, zonas de escalada al aire libre ni lugares marcados como cerrados."
+    "dataUpdated": "Actualizado el {date}. No se incluyen rocódromos sin nombre ni web, zonas de escalada al aire libre ni lugares marcados como cerrados.",
+    "mapGroup": "{n} rocódromos, acercar",
+    "nearCount": "Los {shown} más cercanos de {n} rocódromos a menos de {km} km."
   },
   "extras": {
     "dailyHeading": "Término del día",
@@ -312,5 +321,13 @@
     "holdsText": "Las cuatro que te encuentras primero.",
     "gradesHeading": "¿Font o V?",
     "gradesLink": "Convertir un grado"
+  },
+  "print": {
+    "title": "Términos de escalada para imprimir: {count} palabras | Bouldering Lingo",
+    "description": "{count} términos de búlder y escalada con explicaciones breves, en {categories} categorías. Imprime la lista en A4 o carta y cuélgala en el rocódromo.",
+    "h1": "Términos de escalada para imprimir",
+    "intro": "{count} términos en {categories} categorías. Cada categoría empieza en una página nueva, así que puedes imprimir solo las que necesites.",
+    "button": "Imprimir la lista",
+    "link": "Lista para imprimir"
   }
 }

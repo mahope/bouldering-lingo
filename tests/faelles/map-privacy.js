@@ -9,8 +9,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 /**
- * site: { dir, start(box), fit }. `dir` has the built pages, `start` runs the page's scripts in the sandbox, and `fit` is how
- * the map is fitted to the nearest gyms.
+ * site: { dir, start(box), fit, filter }. `dir` has the built pages, `start` runs the page's scripts in the sandbox, `fit` is how
+ * the map is fitted to the nearest gyms, and `filter` is a kind of gym to choose afterwards, on a site that has the choice.
  */
 module.exports = function mapPrivacyTests(site) {
 const read = (file) => fs.readFileSync(path.join(site.dir, file), 'utf8');
@@ -30,7 +30,7 @@ function sandbox(position) {
     const sent = { requests: [], fetch: [], track: [], storage: [] };
     class Element {
         constructor(tag) {
-            Object.assign(this, { tagName: tag.toUpperCase(), nodeType: 1, children: [], parentNode: null, className: '', hidden: false, attributes: {}, listeners: {}, text: '' });
+            Object.assign(this, { tagName: tag.toUpperCase(), nodeType: 1, children: [], parentNode: null, className: '', hidden: false, attributes: {}, listeners: {}, dataset: {}, text: '' });
             this.style = { setProperty() {} };
             this.clientWidth = this.offsetWidth = SIZE.width;
             this.clientHeight = this.offsetHeight = SIZE.height;
@@ -71,7 +71,9 @@ function sandbox(position) {
     }
     const document = { nodeType: 9, readyState: 'complete', listeners: {}, addEventListener() {}, removeEventListener() {}, querySelectorAll: () => [], querySelector: () => null };
     const element = (tag) => new Element(tag);
-    const ids = Object.fromEntries(['gymMap', 'placeSearch', 'placeEmpty', 'nearMe', 'nearStatus', 'nearResults', 'nearList', 'page-data'].map((id) => [id, element('div')]));
+    const ids = Object.fromEntries(['gymMap', 'placeSearch', 'placeEmpty', 'nearMe', 'nearStatus', 'nearResults', 'nearList', 'nearCount', 'nearNone', 'page-data'].map((id) => [id, element('div')]));
+    const filters = ['all', site.filter].filter(Boolean).map((category) => Object.assign(element('button'), { dataset: { category } }));
+    ids.nearResults.querySelectorAll = () => filters;
     ids['page-data'].textContent = pageJson;
     ids.nearResults.hidden = true;
     document.dispatchEvent = () => {};
@@ -120,7 +122,7 @@ function sandbox(position) {
     };
     window.window = window.self = window;
     const context = vm.createContext(window);
-    return { sent, ids, window, element, run: (file) => vm.runInContext(read(file), context) };
+    return { sent, ids, window, element, filters, run: (file) => vm.runInContext(read(file), context) };
 }
 
 // Leaflet animates pans and zooms with timers: done when nothing new has been requested for a while.
@@ -138,11 +140,16 @@ async function nearMe(position) {
     const before = box.sent.requests.length;
     box.ids.nearMe.listeners.click();
     await settle(box.sent);
-    return { ...box, world: box.sent.requests.slice(0, before), near: box.sent.requests.slice(before) };
+    const chosen = box.sent.requests.length;
+    const listed = box.ids.nearList.children.length;
+    if (site.filter) box.filters.find((b) => b.dataset.category === site.filter).listeners.click();
+    await settle(box.sent);
+    return { ...box, listed, world: box.sent.requests.slice(0, before), near: box.sent.requests.slice(before, chosen), filtered: box.sent.requests.slice(chosen) };
 }
 
-// The tiles a separate Leaflet map asks for when it goes from the world view to these gyms, with no position involved.
-async function tilesFor(gyms) {
+// The tiles a separate Leaflet map asks for when it goes from the world view to these gyms, and then to those the filter leaves,
+// with no position involved.
+async function tilesFor(gyms, left) {
     const box = sandbox(null);
     box.run('vendor/leaflet-1.9.4/leaflet.js');
     const { L } = box.window;
@@ -152,7 +159,10 @@ async function tilesFor(gyms) {
     const before = box.sent.requests.length;
     map.fitBounds(gyms.map((g) => [g.lat, g.lng]), site.fit);
     await settle(box.sent);
-    return { world: box.sent.requests.slice(0, before), near: box.sent.requests.slice(before) };
+    const chosen = box.sent.requests.length;
+    if (left.length) map.fitBounds(left.map((g) => [g.lat, g.lng]), site.fit);
+    await settle(box.sent);
+    return { world: box.sent.requests.slice(0, before), near: box.sent.requests.slice(before, chosen), filtered: box.sent.requests.slice(chosen) };
 }
 
 test.describe('near me with the real map', { concurrency: true }, () => {
@@ -161,22 +171,27 @@ for (const position of POSITIONS) {
         const { distanceKm } = await import('../../scripts/lib/osm-gyms.mjs');
         const pos = { lat: position.latitude, lng: position.longitude };
         const gyms = JSON.parse(read('data/gyms/world.geojson')).features
-            .map((f) => ({ name: f.properties.name, cc: f.properties.country, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }))
+            .map((f) => ({ name: f.properties.name, cc: f.properties.country, type: f.properties.type, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }))
             .map((g) => ({ ...g, d: distanceKm(pos, g) })).filter((g) => g.d <= pageData.nearKm).sort((a, b) => a.d - b.d);
         const nearest = gyms.slice(0, 10);
+        const left = site.filter ? gyms.filter((g) => g.type === site.filter || g.type === 'both').slice(0, 10) : [];
+        // West of Ireland no gym has a stated type, so the filter leaves none and the map stays where it is.
+        if (site.filter) assert.ok(position.outside ? left.length === 0 : left.length > 1 && left.map((g) => g.name).join() !== nearest.map((g) => g.name).join(), 'filteret skal give andre haller');
         assert.ok(nearest.length > 1);
         assert.ok(nearest[0].d > 5, 'positionen skal ligge et stykke fra hallerne');
         if (position.outside) assert.ok(nearest.every((g) => g.lng > pos.lng + 1), 'positionen skal ligge uden for hallernes udsnit');
 
-        const [{ sent, ids, world, near }, expected] = await Promise.all([nearMe(position), tilesFor(nearest)]);
+        const [{ sent, ids, listed, world, near, filtered }, expected] = await Promise.all([nearMe(position), tilesFor(nearest, left)]);
         assert.equal(ids.nearResults.hidden, false);
-        assert.equal(ids.nearList.children.length, nearest.length);
+        assert.equal(listed, nearest.length);
+        if (site.filter) assert.equal(ids.nearList.children.length, left.length);
 
         // Tiles: exactly those of a map that only knows the gyms, and nothing but z/x/y in the URL.
         assert.ok(world.length > 0 && near.length > 0, 'testen skal nå rigtige fliser både før og efter');
-        for (const url of [...world, ...near]) assert.match(String(url), TILE);
+        for (const url of [...world, ...near, ...filtered]) assert.match(String(url), TILE);
         assert.deepEqual([...world].sort(), [...expected.world].sort());
         assert.deepEqual([...near].sort(), [...expected.near].sort());
+        assert.deepEqual([...filtered].sort(), [...expected.filtered].sort());
 
         // Country files: the page's own fixed URLs, without options.
         const files = new Set(pageData.countries.map((c) => c.geo));
@@ -187,7 +202,7 @@ for (const position of POSITIONS) {
         }
 
         // Analytics: the whole call, names and values.
-        assert.deepEqual(structuredClone(sent.track), [['NearMe', { result: 'found', lang: 'en' }]]);
+        assert.deepEqual(structuredClone(sent.track), [['NearMe', { result: 'found', lang: 'en' }], ...(site.filter ? [['Filter', { category: site.filter, lang: 'en', page: 'gyms' }]] : [])]);
         assert.deepEqual(sent.storage, []);
     });
 }

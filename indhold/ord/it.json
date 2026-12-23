@@ -33,7 +33,8 @@
     "hold": {
       "term": "Presa",
       "definition": "Qualsiasi cosa sulla parete a cui puoi tenerti o su cui puoi mettere i piedi: le forme di resina e di legno avvitate ai muri della sala. Su roccia lo stesso lavoro lo fanno le forme naturali.",
-      "example": "Su questo blocco valgono solo le prese blu."
+      "example": "Su questo blocco valgono solo le prese blu.",
+      "mark": "prese"
     },
     "foothold": {
       "term": "Appoggio",
@@ -58,7 +59,8 @@
     "crimp": {
       "term": "Arcuato",
       "definition": "Il modo di tenere una tacca piccola con le dita molto piegate all'altezza della falange centrale, spesso con il pollice chiuso sopra l'indice (arcuato pieno). Molto forte, ma pesante per tendini e pulegge. In inglese si dice crimp, e anche in sala lo senti spesso.",
-      "example": "Il passo chiave sono due tacchette minuscole. Se riesci, tienile semiarcuato."
+      "example": "Il passo chiave sono due tacchette minuscole. Se riesci, tienile semiarcuato.",
+      "mark": "semiarcuato"
     },
     "half-crimp": {
       "term": "Semiarcuato",
@@ -73,7 +75,8 @@
     "sloper": {
       "term": "Svaso",
       "definition": "Una presa arrotondata senza un vero bordo. La tieni con l'attrito di tutta la mano, quindi la posizione del corpo e il peso tenuto sotto la presa contano più della forza.",
-      "example": "Sugli svasi stai basso e tieni il bacino vicino alla parete."
+      "example": "Sugli svasi stai basso e tieni il bacino vicino alla parete.",
+      "mark": "svasi"
     },
     "pinch": {
       "term": "Pinza",
@@ -108,7 +111,8 @@
     "edge": {
       "term": "Tacca",
       "definition": "Un bordo piatto su una presa o sulla roccia che puoi tenere o su cui puoi stare in piedi. Le tacche buone si dicono nette; quelle molto piccole si chiamano tacchette.",
-      "example": "Per il piede destro c'è solo una tacchetta minuscola."
+      "example": "Per il piede destro c'è solo una tacchetta minuscola.",
+      "mark": "tacchetta"
     },
     "rail": {
       "term": "Listone",
@@ -123,7 +127,8 @@
     "positive": {
       "term": "Netta",
       "definition": "Si dice di una presa facile da tenere perché il bordo è piatto o rientrante. Il contrario è una presa brutta o svasa.",
-      "example": "Dopo il passo chiave le prese diventano più nette."
+      "example": "Dopo il passo chiave le prese diventano più nette.",
+      "mark": "nette"
     },
     "wrap": {
       "term": "Avvolgere",
@@ -138,7 +143,8 @@
     "volume": {
       "term": "Volume",
       "definition": "Una grande forma cava avvitata alla parete, come un triangolo, una scatola o una cupola, che puoi usare come presa o appoggio e su cui si possono montare altre prese.",
-      "example": "Il blocco è tutto tracciato sui volumi."
+      "example": "Il blocco è tutto tracciato sui volumi.",
+      "mark": "volumi"
     },
     "macro": {
       "term": "Macro",
@@ -148,12 +154,14 @@
     "chip": {
       "term": "Puntino",
       "definition": "Una presa minuscola, di solito per i piedi, spesso fissata con le viti invece che con il bullone. Comune su placche e blocchi tecnici. In inglese chip.",
-      "example": "Sulla placca per i piedi ci sono solo puntini: serve precisione."
+      "example": "Sulla placca per i piedi ci sono solo puntini: serve precisione.",
+      "mark": "puntini"
     },
     "feature": {
       "term": "Struttura",
       "definition": "Una forma che fa parte della parete stessa, come una costola, una pancia o un angolo, e non una presa avvitata. In sala ti dicono se per un blocco le strutture sono buone, cioè se si possono usare.",
-      "example": "Qui le strutture sono buone, quindi puoi usare il bordo del pannello."
+      "example": "Qui le strutture sono buone, quindi puoi usare il bordo del pannello.",
+      "mark": "strutture"
     },
     "dyno": {
       "term": "Lancio",
@@ -193,7 +201,8 @@
     "heel-hook": {
       "term": "Tallonaggio",
       "definition": "Mettere il tallone su una presa e tirare con i muscoli posteriori della coscia, togliendo peso alle braccia. Molto efficace su strapiombi e spigoli. Si dice anche heel hook.",
-      "example": "Tallona il volume e tirati verso la parete."
+      "example": "Tallona il volume e tirati verso la parete.",
+      "mark": "Tallona"
     },
     "toe-hook": {
       "term": "Aggancio di punta",
@@ -238,12 +247,14 @@
     "edging": {
       "term": "Appoggio di taglio",
       "definition": "Stare in piedi con precisione su un bordo piccolo usando il bordo interno o esterno della scarpetta.",
-      "example": "Metti l'alluce di taglio sul puntino."
+      "example": "Metti l'alluce di taglio sul puntino.",
+      "mark": "di taglio"
     },
     "match": {
       "term": "Accoppiare",
       "definition": "Mettere entrambe le mani, o entrambi i piedi, sulla stessa presa.",
-      "example": "Accoppia sulla maniglia e riposa prima del passo chiave."
+      "example": "Accoppia sulla maniglia e riposa prima del passo chiave.",
+      "mark": "Accoppia"
     },
     "hand-foot-match": {
       "term": "Mano-piede",
@@ -253,7 +264,8 @@
     "foot-swap": {
       "term": "Cambio piede",
       "definition": "Scambiare il piede su un appoggio senza scendere, per esempio facendo scivolare via un piede mentre entra l'altro.",
-      "example": "Cambia piede sulla tacca, poi fai bandiera."
+      "example": "Cambia piede sulla tacca, poi fai bandiera.",
+      "mark": "Cambia piede"
     },
     "high-step": {
       "term": "Piede alto",
@@ -268,7 +280,8 @@
     "cross-through": {
       "term": "Incrocio",
       "definition": "Allungarti davanti al corpo così che una mano superi l'altra per arrivare alla presa successiva, invece di accoppiare.",
-      "example": "Incrocia sul laterale invece di accoppiare."
+      "example": "Incrocia sul laterale invece di accoppiare.",
+      "mark": "Incrocia"
     },
     "rose-move": {
       "term": "Rose move",
@@ -278,12 +291,14 @@
     "bump": {
       "term": "Rilancio",
       "definition": "Muovere la stessa mano due volte di fila: prima su una presa intermedia, poi su quella successiva. In inglese bump.",
-      "example": "Rilancia con la destra sulla tacca più buona."
+      "example": "Rilancia con la destra sulla tacca più buona.",
+      "mark": "Rilancia"
     },
     "palming": {
       "term": "Spinta di palmo",
       "definition": "Spingere sulla parete o su una forma con il palmo aperto invece di afferrare. Comune su placche e diedri.",
-      "example": "Non ci sono più prese: spingi di palmo sul volume e sali col piede."
+      "example": "Non ci sono più prese: spingi di palmo sul volume e sali col piede.",
+      "mark": "spingi di palmo"
     },
     "stemming": {
       "term": "Spaccata",
@@ -298,7 +313,8 @@
     "cut-loose": {
       "term": "Staccare i piedi",
       "definition": "Quando i piedi si staccano dalla parete e resti appeso alle braccia, per sbaglio oppure apposta nei movimenti ripidi. Si sente dire anche che ti partono i piedi.",
-      "example": "Tieni il core in tensione, così non stacchi i piedi."
+      "example": "Tieni il core in tensione, così non stacchi i piedi.",
+      "mark": "stacchi i piedi"
     },
     "figure-four": {
       "term": "Figure four",
@@ -323,7 +339,8 @@
     "spotting": {
       "term": "Parata",
       "definition": "Stare dietro chi arrampica con le mani alzate, pronto a guidarne la caduta sul materasso. Proteggi testa e schiena: non devi prenderlo al volo.",
-      "example": "Mi pari sull'highball?"
+      "example": "Mi pari sull'highball?",
+      "mark": "pari"
     },
     "sit-start": {
       "term": "Partenza seduta",
@@ -333,7 +350,8 @@
     "stand-start": {
       "term": "Partenza in piedi",
       "definition": "Iniziare un blocco stando in piedi: il modo normale di partire sulla maggior parte dei blocchi in sala.",
-      "example": "Da in piedi è 6A, da seduto è 6C."
+      "example": "Da in piedi è 6A, da seduto è 6C.",
+      "mark": "in piedi"
     },
     "tension": {
       "term": "Tensione",
@@ -398,7 +416,8 @@
     "reading": {
       "term": "Lettura",
       "definition": "Studiare un blocco da terra e pianificare la sequenza prima di provarlo.",
-      "example": "Prenditi un minuto per leggerlo: risparmi tentativi."
+      "example": "Prenditi un minuto per leggerlo: risparmi tentativi.",
+      "mark": "leggerlo"
     },
     "ape-index": {
       "term": "Ape index",
@@ -473,7 +492,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "Un pannello da allenamento a LED regolabile, con una disposizione di prese standard e i blocchi in un'app. L'inclinazione si può cambiare, di solito dalla verticale fino a 70 gradi.",
-      "example": "Metti la Kilter a 40: oggi voglio allenare la potenza."
+      "example": "Metti la Kilter a 40: oggi voglio allenare la potenza.",
+      "mark": "Kilter"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -513,7 +533,8 @@
     "font-scale": {
       "term": "Scala Font",
       "definition": "La scala boulder nata a Fontainebleau, in Francia, scritta con numeri, lettere e segni più (6A, 6B+, 7C). È lo standard in Europa e in gran parte del mondo; i blocchi più duri sono 9A.",
-      "example": "Nella scala Font è 7A."
+      "example": "Nella scala Font è 7A.",
+      "mark": "scala Font"
     },
     "color-grade": {
       "term": "Grado a colori",
@@ -543,7 +564,8 @@
     "stiff": {
       "term": "Stretto",
       "definition": "Si dice di gradi dati con severità, più duri di quanto ti aspetteresti. Simile a sottogradato, ma di solito in modo più lieve.",
-      "example": "Sui vecchi classici di Font i gradi sono notoriamente stretti."
+      "example": "Sui vecchi classici di Font i gradi sono notoriamente stretti.",
+      "mark": "stretti"
     },
     "benchmark": {
       "term": "Benchmark",
@@ -568,7 +590,8 @@
     "chalk-bag": {
       "term": "Sacchetto portamagnesite",
       "definition": "Un piccolo sacchetto per la magnesite, da portare in vita o da appoggiare vicino alla parete. La versione grande da terra si chiama secchiello.",
-      "example": "Mi passi il sacchetto della magnesite?"
+      "example": "Mi passi il sacchetto della magnesite?",
+      "mark": "sacchetto della magnesite"
     },
     "liquid-chalk": {
       "term": "Magnesite liquida",
@@ -578,12 +601,14 @@
     "chalk-ball": {
       "term": "Pallina di magnesite",
       "definition": "Magnesite chiusa in una pallina di tessuto poroso, che riduce la polvere. Alcune sale permettono solo la pallina o la magnesite liquida.",
-      "example": "In questa sala si può usare solo la pallina."
+      "example": "In questa sala si può usare solo la pallina.",
+      "mark": "pallina"
     },
     "brush": {
       "term": "Spazzolino",
       "definition": "Una spazzola dura per pulire le prese da magnesite e unto, così tengono meglio. Spazzolare le prese dopo il tuo tentativo è buona educazione.",
-      "example": "Spazzola le tacche: sono unte."
+      "example": "Spazzola le tacche: sono unte.",
+      "mark": "Spazzola"
     },
     "climbing-shoes": {
       "term": "Scarpette",
@@ -598,12 +623,14 @@
     "resole": {
       "term": "Risuolatura",
       "definition": "Sostituire la gomma consumata delle scarpette invece di comprarne di nuove. Va fatta prima che la gomma si consumi fino al bordino laterale (il rand).",
-      "example": "Falle risuolare prima che il buco diventi più grande."
+      "example": "Falle risuolare prima che il buco diventi più grande.",
+      "mark": "risuolare"
     },
     "crash-pad": {
       "term": "Crash pad",
       "definition": "Un materasso pieghevole di gommapiuma spessa che porti come uno zaino e metti sotto i massi all'aperto per atterrare. Spesso si dice solo pad.",
-      "example": "Per quell'highball servono almeno tre pad."
+      "example": "Per quell'highball servono almeno tre pad.",
+      "mark": "pad"
     },
     "mats": {
       "term": "Materassi",
@@ -628,7 +655,8 @@
     "campus-board": {
       "term": "Campus board",
       "definition": "Un pannello strapiombante con listelli di legno che sali senza piedi per allenare la potenza. Duro per le dita e pensato per arrampicatori esperti.",
-      "example": "I listelli del campus distruggono le dita: scaldati bene."
+      "example": "I listelli del campus distruggono le dita: scaldati bene.",
+      "mark": "campus"
     },
     "bouldering": {
       "term": "Boulder",
@@ -638,12 +666,14 @@
     "problem": {
       "term": "Blocco",
       "definition": "Un percorso boulder, l'equivalente di una via. In inglese si chiama problem perché lo risolvi come un rompicapo. Si dice anche boulder o problema.",
-      "example": "Hanno tracciato blocchi nuovi nello strapiombo."
+      "example": "Hanno tracciato blocchi nuovi nello strapiombo.",
+      "mark": "blocchi"
     },
     "send": {
       "term": "Chiudere",
       "definition": "Completare un blocco o una via dall'inizio alla fine senza cadere e senza scendere. In inglese send.",
-      "example": "Oggi finalmente ho chiuso il mio progetto!"
+      "example": "Oggi finalmente ho chiuso il mio progetto!",
+      "mark": "chiuso"
     },
     "flash": {
       "term": "Flash",
@@ -668,12 +698,14 @@
     "beta-spray": {
       "term": "Spoilerare",
       "definition": "Dare il metodo quando nessuno l'ha chiesto. In inglese beta spray. Chiedi prima: c'è chi vuole arrivarci da solo.",
-      "example": "Non spoilerarmi il metodo, per favore: voglio capirlo da solo."
+      "example": "Non spoilerarmi il metodo, per favore: voglio capirlo da solo.",
+      "mark": "spoilerarmi"
     },
     "spray": {
       "term": "Tirarsela",
       "definition": "Vantarsi o parlare tanto delle proprie salite. In inglese spray.",
-      "example": "Se la tira sempre con i blocchi che ha chiuso."
+      "example": "Se la tira sempre con i blocchi che ha chiuso.",
+      "mark": "Se la tira"
     },
     "project": {
       "term": "Progetto",
@@ -688,7 +720,8 @@
     "top-out": {
       "term": "Uscita",
       "definition": "Salire fin sopra la cima del masso, invece di toccare o accoppiare soltanto l'ultima presa. Si dice uscire, o anche fare top out.",
-      "example": "Ricordati di uscire: non è finito finché non sei in piedi in cima."
+      "example": "Ricordati di uscire: non è finito finché non sei in piedi in cima.",
+      "mark": "uscire"
     },
     "highball": {
       "term": "Highball",
@@ -718,7 +751,8 @@
     "route-setter": {
       "term": "Tracciatore",
       "definition": "La persona che progetta e monta i blocchi in una sala.",
-      "example": "I tracciatori si sono inventati dei movimenti davvero creativi."
+      "example": "I tracciatori si sono inventati dei movimenti davvero creativi.",
+      "mark": "tracciatori"
     },
     "reset": {
       "term": "Cambio blocchi",
@@ -743,7 +777,8 @@
     "rest": {
       "term": "Riposo",
       "definition": "Un punto del blocco dove puoi togliere peso alle braccia e recuperare, oppure il tempo che ti prendi tra un tentativo e l'altro.",
-      "example": "Tra un tentativo e l'altro sul progetto riposa tre minuti."
+      "example": "Tra un tentativo e l'altro sul progetto riposa tre minuti.",
+      "mark": "riposa"
     },
     "pump": {
       "term": "Ghisa",
@@ -763,7 +798,8 @@
     "downclimb": {
       "term": "Disarrampicata",
       "definition": "Scendere arrampicando invece di saltare, che è più gentile con ginocchia e caviglie.",
-      "example": "Sui blocchi alti disarrampica invece di saltare."
+      "example": "Sui blocchi alti disarrampica invece di saltare.",
+      "mark": "disarrampica"
     },
     "warm-up": {
       "term": "Riscaldamento",
@@ -778,7 +814,8 @@
     "techy": {
       "term": "Tecnico",
       "definition": "Si dice di un blocco che richiede tecnica precisa ed equilibrio più che forza.",
-      "example": "Qui le placche sono tecnicissime."
+      "example": "Qui le placche sono tecnicissime.",
+      "mark": "tecnicissime"
     },
     "reachy": {
       "term": "Lungo",
@@ -818,7 +855,8 @@
     "repeat": {
       "term": "Ripetizione",
       "definition": "Salire un blocco che qualcun altro ha già salito, soprattutto poco dopo la prima salita.",
-      "example": "Dalla prima salita ha avuto solo due ripetizioni."
+      "example": "Dalla prima salita ha avuto solo due ripetizioni.",
+      "mark": "ripetizioni"
     },
     "topo": {
       "term": "Topo",
@@ -833,12 +871,14 @@
     "allez": {
       "term": "Dai!",
       "definition": "Il grido con cui si fa il tifo per chi sta lottando su un passo duro. In sala e alle gare si sente spesso anche il francese allez!, che vuol dire «vai!».",
-      "example": "Dai, dai, ce l'hai!"
+      "example": "Dai, dai, ce l'hai!",
+      "mark": "Dai, dai"
     },
     "psyched": {
       "term": "Gasato",
       "definition": "Carico e motivato ad arrampicare. Si dice anche psyched o stoked.",
-      "example": "Sono gasatissimo per i blocchi nuovi."
+      "example": "Sono gasatissimo per i blocchi nuovi.",
+      "mark": "gasatissimo"
     },
     "gumby": {
       "term": "Pivello",

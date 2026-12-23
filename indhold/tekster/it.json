@@ -80,7 +80,10 @@
     "prev": "Termine precedente",
     "next": "Termine successivo",
     "breadcrumb": "Percorso di navigazione",
-    "otherLangs": "In altre lingue"
+    "otherLangs": "In altre lingue",
+    "share": "Condividi la frase",
+    "copyLink": "Copia il link",
+    "linkLabel": "Link al termine"
   },
   "gyms": {
     "h1": "Palestre di arrampicata",
@@ -95,7 +98,11 @@
     "both": "Entrambi",
     "website": "Sito web",
     "noResults": "Nessuna palestra trovata. Prova un’altra ricerca.",
-    "countLabel": "{n} palestre"
+    "countLabel": "{n} palestre",
+    "noMatch": "Nessuna palestra corrisponde alla tua ricerca o al filtro.",
+    "showAll": "Mostra tutte le palestre",
+    "untyped": "Di {n} palestre non sappiamo se sono di boulder o con la corda. Le trovi sotto «{type}».",
+    "untypedOne": "Di {n} palestra non sappiamo se è di boulder o con la corda. La trovi sotto «{type}»."
   },
   "notFound": {
     "title": "Pagina non trovata – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "Tutti i paesi",
     "dataFieldsHeading": "Campi",
     "dataFields": "nome, paese (codice ISO), città, tipo (boulder, rope, both o unknown), sito web, fonte (osm, manual o wikidata), osm (l’oggetto OpenStreetMap), licenza e data in cui la palestra è stata vista l’ultima volta nella fonte.",
-    "dataUpdated": "Aggiornato il {date}. Sono escluse le palestre senza nome o sito web, le falesie all’aperto e i luoghi segnati come chiusi."
+    "dataUpdated": "Aggiornato il {date}. Sono escluse le palestre senza nome o sito web, le falesie all’aperto e i luoghi segnati come chiusi.",
+    "mapGroup": "{n} palestre, ingrandisci",
+    "nearCount": "Le {shown} più vicine di {n} palestre entro {km} km."
   },
   "extras": {
     "dailyHeading": "Il termine del giorno",
@@ -312,5 +321,13 @@
     "holdsText": "Le quattro che incontri per prime.",
     "gradesHeading": "Font o V?",
     "gradesLink": "Converti un grado"
+  },
+  "print": {
+    "title": "Termini di arrampicata da stampare: {count} parole | Bouldering Lingo",
+    "description": "{count} termini di boulder e arrampicata spiegati in breve, divisi in {categories} categorie. Stampa la lista in A4 o Letter e appendila in palestra.",
+    "h1": "Termini di arrampicata da stampare",
+    "intro": "{count} termini in {categories} categorie. Ogni categoria inizia su una pagina nuova, così puoi stampare solo quelle che ti servono.",
+    "button": "Stampa la lista",
+    "link": "Lista da stampare"
   }
 }

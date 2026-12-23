@@ -129,6 +129,16 @@
       "it": "/it/data/",
       "nl": "/nl/data/",
       "sv": "/sv/data/"
+    },
+    "print": {
+      "en": "/climbing-terms-to-print.html",
+      "da": "/da/klatretermer-til-print.html",
+      "de": "/de/kletterbegriffe-zum-ausdrucken.html",
+      "fr": "/fr/termes-escalade-a-imprimer.html",
+      "es": "/es/terminos-escalada-para-imprimir.html",
+      "it": "/it/termini-arrampicata-da-stampare.html",
+      "nl": "/nl/klimtermen-om-te-printen.html",
+      "sv": "/sv/klattertermer-att-skriva-ut.html"
     }
   },
   "termDir": {

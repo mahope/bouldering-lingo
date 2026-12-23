@@ -33,12 +33,14 @@
     "hold": {
       "term": "Greep",
       "definition": "Alles op de muur waar je je aan kunt vasthouden of op kunt staan: de vormen van plastic en hout die op de wand geschroefd zijn. Op rots doen natuurlijke vormen hetzelfde werk.",
-      "example": "Bij deze tellen alleen de blauwe grepen."
+      "example": "Bij deze tellen alleen de blauwe grepen.",
+      "mark": "grepen"
     },
     "foothold": {
       "term": "Voetgreep",
       "definition": "Een greep of plekje waar je je voet op zet, vaak gewoon ‘voetje’ genoemd. In de hal hebben voetgrepen meestal dezelfde kleur als de handgrepen, tenzij de boulder zegt dat voeten vrij zijn.",
-      "example": "Zoek eerst je voetje voordat je je hand verplaatst."
+      "example": "Zoek eerst je voetje voordat je je hand verplaatst.",
+      "mark": "voetje"
     },
     "start-hold": {
       "term": "Startgreep",
@@ -83,7 +85,8 @@
     "pocket": {
       "term": "Pocket",
       "definition": "Een gat waar je één of meer vingers in steekt, ook wel ‘gaatje’ genoemd. Pockets voor twee of drie vingers komen veel voor; kleine pockets zijn zwaar voor je pezen.",
-      "example": "Middel- en ringvinger in de twee-vingerpocket."
+      "example": "Middel- en ringvinger in de twee-vingerpocket.",
+      "mark": "twee-vingerpocket"
     },
     "mono": {
       "term": "Mono",
@@ -123,7 +126,8 @@
     "positive": {
       "term": "Positief",
       "definition": "Zeg je van een greep die makkelijk vast te houden is, omdat de rand vlak of incut is. Het tegenovergestelde is een slechte of afhellende greep.",
-      "example": "Na de crux worden de grepen positiever."
+      "example": "Na de crux worden de grepen positiever.",
+      "mark": "positiever"
     },
     "wrap": {
       "term": "Wrap",
@@ -213,7 +217,8 @@
     "flag": {
       "term": "Vlaggen",
       "definition": "Een been opzij steken zonder ergens op te staan, als tegengewicht zodat je lichaam niet wegdraait. Veel klimmers zeggen ook ‘flaggen’.",
-      "example": "Vlag met je linkerbeen, anders zwaai je open als een deur."
+      "example": "Vlag met je linkerbeen, anders zwaai je open als een deur.",
+      "mark": "Vlag"
     },
     "backstep": {
       "term": "Backstep",
@@ -228,7 +233,8 @@
     "campus": {
       "term": "Campussen",
       "definition": "Klimmen met alleen je handen, voeten los van de muur.",
-      "example": "Hij heeft de hele boulder gecampust om indruk te maken."
+      "example": "Hij heeft de hele boulder gecampust om indruk te maken.",
+      "mark": "gecampust"
     },
     "smear": {
       "term": "Smeren",
@@ -238,12 +244,14 @@
     "edging": {
       "term": "Edgen",
       "definition": "Precies op een klein randje staan met de binnen- of buitenkant van je schoen.",
-      "example": "Edge op de chip met je grote teen."
+      "example": "Edge op de chip met je grote teen.",
+      "mark": "Edge"
     },
     "match": {
       "term": "Matchen",
       "definition": "Beide handen of beide voeten op dezelfde greep zetten.",
-      "example": "Match de bak en rust uit voor de crux."
+      "example": "Match de bak en rust uit voor de crux.",
+      "mark": "Match"
     },
     "hand-foot-match": {
       "term": "Hand-voet-match",
@@ -253,7 +261,8 @@
     "foot-swap": {
       "term": "Voetwissel",
       "definition": "Van voet wisselen op een voetgreep zonder eraf te stappen, bijvoorbeeld door de ene voet eruit te schuiven terwijl de andere erin komt.",
-      "example": "Wissel je voeten op het randje en vlag dan."
+      "example": "Wissel je voeten op het randje en vlag dan.",
+      "mark": "Wissel je voeten"
     },
     "high-step": {
       "term": "Hoge voet",
@@ -268,7 +277,8 @@
     "cross-through": {
       "term": "Kruisen",
       "definition": "Voor je lichaam langs reiken zodat de ene hand de andere passeert op weg naar de volgende greep, in plaats van te matchen. Ook wel ‘cross-through’ genoemd.",
-      "example": "Kruis naar de sidepull in plaats van te matchen."
+      "example": "Kruis naar de sidepull in plaats van te matchen.",
+      "mark": "Kruis"
     },
     "rose-move": {
       "term": "Rose move",
@@ -283,17 +293,20 @@
     "palming": {
       "term": "Palmen",
       "definition": "Met je open handpalm tegen de muur of een structuur duwen in plaats van iets vast te pakken. Veel gebruikt op slabs en in hoeken.",
-      "example": "Geen grepen meer: palm het volume en stap op."
+      "example": "Geen grepen meer: palm het volume en stap op.",
+      "mark": "palm"
     },
     "stemming": {
       "term": "Spreiden",
       "definition": "Met je voeten, en soms je handen, naar buiten duwen tegen twee tegenover elkaar liggende wanden, zoals in een dièdre. Ook wel ‘stemmen’ genoemd.",
-      "example": "Spreid tussen de twee volumes en laat je armen rusten."
+      "example": "Spreid tussen de twee volumes en laat je armen rusten.",
+      "mark": "Spreid"
     },
     "layback": {
       "term": "Dülferen",
       "definition": "Zijwaarts aan een rand of scheur trekken terwijl je je voeten de andere kant op tegen de muur duwt, achteroverhangend van de greep. Veel klimmers zeggen ook ‘layback’.",
-      "example": "Dülfer de ribbe op: hang eraan en loop met je voeten omhoog."
+      "example": "Dülfer de ribbe op: hang eraan en loop met je voeten omhoog.",
+      "mark": "Dülfer"
     },
     "cut-loose": {
       "term": "Cut loose",
@@ -413,7 +426,8 @@
     "vertical": {
       "term": "Verticaal",
       "definition": "Een muur van 90 graden, recht omhoog. Ook hier doet je voetenwerk het meeste werk.",
-      "example": "Op de verticale muur kun je niet alleen trekken: sta op je voeten."
+      "example": "Op de verticale muur kun je niet alleen trekken: sta op je voeten.",
+      "mark": "verticale"
     },
     "overhang": {
       "term": "Overhang",
@@ -473,7 +487,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "Een verstelbaar trainingsboard met leds, een vaste greepindeling en boulders in een app. De hoek kun je aanpassen, meestal van verticaal tot 70 graden.",
-      "example": "Zet de Kilter op 40, ik wil vandaag power trainen."
+      "example": "Zet de Kilter op 40, ik wil vandaag power trainen.",
+      "mark": "Kilter"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -588,7 +603,8 @@
     "climbing-shoes": {
       "term": "Klimschoenen",
       "definition": "Strak zittende schoenen met plakkerige rubberen zolen. Vlakke, comfortabele schoenen passen bij beginners; downturned, agressieve schoenen bij steile muren.",
-      "example": "Mijn agressieve schoenen werken het best in overhangen."
+      "example": "Mijn agressieve schoenen werken het best in overhangen.",
+      "mark": "schoenen"
     },
     "downturned": {
       "term": "Downturned",
@@ -603,7 +619,8 @@
     "crash-pad": {
       "term": "Crashpad",
       "definition": "Een dikke, opvouwbare schuimmat die je als rugzak meedraagt en onder boulders buiten legt om op te landen. Vaak gewoon ‘pad’ genoemd.",
-      "example": "Voor die highball hebben we minstens drie pads nodig."
+      "example": "Voor die highball hebben we minstens drie pads nodig.",
+      "mark": "pads"
     },
     "mats": {
       "term": "Matten",
@@ -628,7 +645,8 @@
     "campus-board": {
       "term": "Campusbord",
       "definition": "Een overhangend bord met houten latjes dat je zonder voeten beklimt om explosieve kracht te trainen. Zwaar voor je vingers en bedoeld voor ervaren klimmers.",
-      "example": "Campuslatjes slopen je vingers, warm dus goed op."
+      "example": "Campuslatjes slopen je vingers, warm dus goed op.",
+      "mark": "Campuslatjes"
     },
     "bouldering": {
       "term": "Boulderen",
@@ -643,7 +661,8 @@
     "send": {
       "term": "Toppen",
       "definition": "Een boulder of route van begin tot eind klimmen zonder te vallen of eraf te stappen. Veel klimmers zeggen ook ‘senden’ of ‘een send’.",
-      "example": "Eindelijk mijn project getopt vandaag!"
+      "example": "Eindelijk mijn project getopt vandaag!",
+      "mark": "getopt"
     },
     "flash": {
       "term": "Flash",
@@ -658,7 +677,8 @@
     "redpoint": {
       "term": "Redpoint",
       "definition": "Een route of boulder toppen nadat je hem in eerdere pogingen hebt uitgewerkt. De meeste zware tops zijn redpoints.",
-      "example": "Ik heb hem na twintig pogingen geredpoint."
+      "example": "Ik heb hem na twintig pogingen geredpoint.",
+      "mark": "geredpoint"
     },
     "beta": {
       "term": "Beta",
@@ -688,7 +708,8 @@
     "top-out": {
       "term": "Top-out",
       "definition": "Helemaal tot bovenop een blok klimmen, in plaats van alleen de laatste greep aan te tikken of te matchen. Als werkwoord: ‘uittoppen’.",
-      "example": "Vergeet niet uit te toppen: hij is pas klaar als je bovenop staat."
+      "example": "Vergeet niet uit te toppen: hij is pas klaar als je bovenop staat.",
+      "mark": "uit te toppen"
     },
     "highball": {
       "term": "Highball",
@@ -723,7 +744,8 @@
     "reset": {
       "term": "Omschroeven",
       "definition": "Wanneer een hal alle grepen van een wand haalt en er nieuwe boulders op schroeft. Ook wel ‘ombouw’ of ‘reset’ genoemd.",
-      "example": "Sectie B wordt maandag omgeschroefd."
+      "example": "Sectie B wordt maandag omgeschroefd.",
+      "mark": "omgeschroefd"
     },
     "session": {
       "term": "Sessie",
@@ -748,7 +770,8 @@
     "pump": {
       "term": "Verzuring",
       "definition": "Wanneer je onderarmen opzwellen, hard worden en hun grip verliezen omdat het bloed niet snel genoeg rondgepompt kan worden bij langdurige inspanning. Klimmers zeggen ‘verzuurd’ of ‘gepompt’, of in het Engels ‘pump’. Komt veel voor bij lange boulders en routes.",
-      "example": "Ik was zo verzuurd dat ik de bakken niet meer kon vasthouden."
+      "example": "Ik was zo verzuurd dat ik de bakken niet meer kon vasthouden.",
+      "mark": "verzuurd"
     },
     "power-endurance": {
       "term": "Krachtuithoudingsvermogen",
@@ -763,7 +786,8 @@
     "downclimb": {
       "term": "Afklimmen",
       "definition": "Naar beneden klimmen in plaats van te springen, wat beter is voor je knieën en enkels.",
-      "example": "Klim de hoge boulders af in plaats van te springen."
+      "example": "Klim de hoge boulders af in plaats van te springen.",
+      "mark": "Klim de hoge boulders af"
     },
     "warm-up": {
       "term": "Warming-up",
@@ -778,7 +802,8 @@
     "techy": {
       "term": "Technisch",
       "definition": "Zeg je van een boulder waar je precieze techniek en balans voor nodig hebt in plaats van kracht. Ook wel ‘techy’.",
-      "example": "De slabs hier zijn supertechnisch."
+      "example": "De slabs hier zijn supertechnisch.",
+      "mark": "supertechnisch"
     },
     "reachy": {
       "term": "Reachy",
@@ -833,7 +858,8 @@
     "allez": {
       "term": "Allez!",
       "definition": "Frans voor ‘kom op!’: wordt overal door klimmers geroepen om iemand door een zware move heen te schreeuwen. In Nederland en Vlaanderen hoor je ook vaak ‘Kom op!’ of ‘Hup!’.",
-      "example": "Allez, allez, je kunt het!"
+      "example": "Allez, allez, je kunt het!",
+      "mark": "Allez, allez"
     },
     "psyched": {
       "term": "Psyched",

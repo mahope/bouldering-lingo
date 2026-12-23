@@ -14,6 +14,7 @@
     "nyt:sammenlign": "node scripts/sammenlign.mjs",
     "nyt:html": "node tests/drift/html.mjs",
     "nyt:nginx": "node tests/drift/nginx.mjs",
+    "nyt:ordbilleder": "node scripts/byg-ordbilleder.mjs",
     "nyt:billeder": "node scripts/byg-billeder.mjs && node scripts/byg-deling.mjs"
   },
   "devDependencies": {

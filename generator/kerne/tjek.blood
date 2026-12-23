@@ -238,6 +238,14 @@ priv fn check_terms(d: Data, mut out: Vec<Problem>) {
     for l in d.languages {
         same_ids(d, term_file(l), "categories", categories, "kategorien", mut out)
         same_ids(d, term_file(l), "terms", ids, "ordet", mut out)
+        if d.part(term_file(l), "terms") is .Some(texts) {
+            for t in texts.members {
+                let mark = t.value.text_at("mark")
+                let example = t.value.text_at("example")
+                let times = example.count(mark)
+                if !mark.is_empty() && !example.is_empty() && times != 1 { report(mut out, term_file(l), "terms.${t.key}.mark", .NotOnce { value: mark, text: example, times }) }
+            }
+        }
     }
 }
 

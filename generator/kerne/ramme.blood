@@ -37,9 +37,12 @@ pub struct View {
     pub data: Option<Html> = .None
     /// Det efter `#` i adressen er den besøgendes egne tal, så statistikken må aldrig se det.
     pub private_hash: bool = false
+    /// Billedet, der vises, når siden bliver delt. Uden et er det sprogets eget.
+    pub picture: Option<Picture> = .None
     pub ld: Vec<Raw>
     pub main: Html
 }
+pub struct Picture { pub url: Text, pub alt: Text }
 /// En færdig fil på sitet.
 pub struct Output { pub url: Text, pub html: Html }
 
@@ -133,6 +136,7 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     let pages: Vec<Page> = [.Home, .Quiz, .Terms, .Categories, .Beginners, .Gyms, .Grades, .ApeIndex, .What, .Guide, .About]
     for p in pages { footer.add(Html.of("<li><a href=\"${s.url(p, l)}\">${l.long_label(p)}</a></li>")) }
     let links = language_links(s, l, v.urls)
+    let picture = v.picture ?? Picture { url: Text.of("/images/og-${code.raw()}.png"), alt: name.to_owned() }
     let kind = Text.of(if v.article { "article" } else { "website" })
 
     let html = Html.of("""
@@ -150,10 +154,10 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <meta property="og:description" content="${v.description}">
     <meta property="og:url" content="$canonical">
     <meta property="og:locale" content="${l.lang.og_locale}">$og_alternates
-    <meta property="og:image" content="${s.abs(Text.of("/images/og-${code.raw()}.png"))}">
+    <meta property="og:image" content="${s.abs(picture.url)}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="$name">
+    <meta property="og:image:alt" content="${picture.alt}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0a3b30" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#061a15" media="(prefers-color-scheme: dark)">

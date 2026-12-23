@@ -48,7 +48,8 @@
     "top-hold": {
       "term": "Presa de top",
       "definition": "La última presa marcada de un bloque del rocódromo, también llamada simplemente el top. Normalmente tienes que juntar las dos manos en ella y aguantarla bajo control para que el bloque cuente como encadenado.",
-      "example": "Junta manos en el top un segundo antes de saltar."
+      "example": "Junta manos en el top un segundo antes de saltar.",
+      "mark": "top"
     },
     "jug": {
       "term": "Cazo",
@@ -123,7 +124,8 @@
     "positive": {
       "term": "Positivo",
       "definition": "Se dice de una presa fácil de coger porque el canto es plano o va hacia dentro. Lo contrario es una presa mala o roma.",
-      "example": "Después del paso clave las presas son más positivas."
+      "example": "Después del paso clave las presas son más positivas.",
+      "mark": "positivas"
     },
     "wrap": {
       "term": "Abrazar",
@@ -138,7 +140,8 @@
     "volume": {
       "term": "Volumen",
       "definition": "Una forma grande y hueca atornillada a la pared (un triángulo, una caja o una cúpula) que puedes usar como presa de mano o de pie, y sobre la que se pueden atornillar otras presas.",
-      "example": "Todo el bloque está montado en volúmenes."
+      "example": "Todo el bloque está montado en volúmenes.",
+      "mark": "volúmenes"
     },
     "macro": {
       "term": "Macro",
@@ -228,7 +231,8 @@
     "campus": {
       "term": "Campusear",
       "definition": "Escalar solo con las manos, sin apoyar los pies en la pared.",
-      "example": "Campuseó todo el bloque para fardar."
+      "example": "Campuseó todo el bloque para fardar.",
+      "mark": "Campuseó"
     },
     "smear": {
       "term": "Adherencia",
@@ -238,12 +242,14 @@
     "edging": {
       "term": "Cantear",
       "definition": "Apoyar el pie con precisión en un canto pequeño con el borde interior o exterior del pie de gato.",
-      "example": "Cantea la pipa con el dedo gordo."
+      "example": "Cantea la pipa con el dedo gordo.",
+      "mark": "Cantea"
     },
     "match": {
       "term": "Juntar",
       "definition": "Poner las dos manos, o los dos pies, en la misma presa. Se dice «juntar manos».",
-      "example": "Junta manos en el cazo y descansa antes del paso clave."
+      "example": "Junta manos en el cazo y descansa antes del paso clave.",
+      "mark": "Junta"
     },
     "hand-foot-match": {
       "term": "Mano-pie",
@@ -268,7 +274,8 @@
     "cross-through": {
       "term": "Cruce",
       "definition": "Llevar una mano por delante del cuerpo de modo que pase por encima de la otra camino de la siguiente presa, en lugar de juntar. Se dice «cruzar».",
-      "example": "Cruza al lateral en vez de juntar."
+      "example": "Cruza al lateral en vez de juntar.",
+      "mark": "Cruza"
     },
     "rose-move": {
       "term": "Rose move",
@@ -288,7 +295,8 @@
     "stemming": {
       "term": "Oposición en diedro",
       "definition": "Empujar hacia fuera con los pies, y a veces con las manos, contra dos paredes enfrentadas, como en un diedro. Se dice «abrirse en oposición».",
-      "example": "Ábrete en oposición entre los dos volúmenes y descansa los brazos."
+      "example": "Ábrete en oposición entre los dos volúmenes y descansa los brazos.",
+      "mark": "en oposición"
     },
     "layback": {
       "term": "Bavaresa",
@@ -318,12 +326,14 @@
     "jam": {
       "term": "Empotramiento",
       "definition": "Meter la mano, el puño o el pie en una fisura para que aguante al expandirlo o girarlo. Es la técnica básica de la escalada de fisuras. Se dice «empotrar».",
-      "example": "Mete la mano en la fisura y ahuécala para empotrar."
+      "example": "Mete la mano en la fisura y ahuécala para empotrar.",
+      "mark": "empotrar"
     },
     "spotting": {
       "term": "Porteo",
       "definition": "Ponerte detrás de quien escala con las manos arriba, listo para guiar su caída hacia la colchoneta. Proteges la cabeza y la espalda; no se trata de cogerle. Se dice «portear»; en Latinoamérica también «spotear».",
-      "example": "¿Me porteas en el highball?"
+      "example": "¿Me porteas en el highball?",
+      "mark": "porteas"
     },
     "sit-start": {
       "term": "Salida sentado",
@@ -333,7 +343,8 @@
     "stand-start": {
       "term": "Salida de pie",
       "definition": "Empezar un bloque de pie: la forma normal de empezar casi todos los bloques del rocódromo.",
-      "example": "De pie es 6A, sentado es 6C."
+      "example": "De pie es 6A, sentado es 6C.",
+      "mark": "De pie"
     },
     "tension": {
       "term": "Tensión",
@@ -353,7 +364,8 @@
     "hips-in": {
       "term": "Cadera pegada",
       "definition": "Mantener la cadera cerca de la pared para que el peso quede sobre los pies y los brazos trabajen menos.",
-      "example": "Pega la cadera, que estás muy separado de la pared."
+      "example": "Pega la cadera, que estás muy separado de la pared.",
+      "mark": "Pega la cadera"
     },
     "straight-arms": {
       "term": "Brazos estirados",
@@ -398,7 +410,8 @@
     "reading": {
       "term": "Lectura",
       "definition": "Estudiar un bloque desde el suelo y planear la secuencia antes de probarlo. Se dice «leer el bloque».",
-      "example": "Dedica un minuto a leerlo: te ahorras pegues."
+      "example": "Dedica un minuto a leerlo: te ahorras pegues.",
+      "mark": "leerlo"
     },
     "ape-index": {
       "term": "Índice de envergadura",
@@ -473,7 +486,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "Una tabla de entrenamiento con LED y ángulo regulable, con una disposición de presas estándar y bloques en una app. El ángulo se puede cambiar, normalmente desde vertical hasta 70 grados.",
-      "example": "Pon la Kilter a 40: hoy quiero entrenar potencia."
+      "example": "Pon la Kilter a 40: hoy quiero entrenar potencia.",
+      "mark": "Kilter"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -513,7 +527,8 @@
     "font-scale": {
       "term": "Escala Font",
       "definition": "La escala de bloque de Fontainebleau (Francia), que combina números, letras y signos más (6A, 6B+, 7C). Es la estándar en Europa y en buena parte del mundo; los bloques más duros son 9A.",
-      "example": "Es 7A en escala Font."
+      "example": "Es 7A en escala Font.",
+      "mark": "escala Font"
     },
     "color-grade": {
       "term": "Grado por colores",
@@ -553,12 +568,14 @@
     "downgrade": {
       "term": "Bajada de grado",
       "definition": "Proponer que un bloque merece un grado más bajo, o que se le baje el grado cuando más gente lo ha escalado. Se dice «bajarle el grado».",
-      "example": "Todo el mundo le baja el grado, pero a mí se me hizo duro."
+      "example": "Todo el mundo le baja el grado, pero a mí se me hizo duro.",
+      "mark": "baja el grado"
     },
     "upgrade": {
       "term": "Subida de grado",
       "definition": "Proponer que un bloque merece un grado más alto, por ejemplo después de que se rompa una presa. Se dice «subirle el grado».",
-      "example": "Se rompió una presa, así que le han subido el grado."
+      "example": "Se rompió una presa, así que le han subido el grado.",
+      "mark": "subido el grado"
     },
     "chalk": {
       "term": "Magnesio",
@@ -583,7 +600,8 @@
     "brush": {
       "term": "Cepillo",
       "definition": "Un cepillo de cerdas duras para quitar el magnesio y la grasa de las presas y que agarren mejor. Cepillar las presas después de tu pegue es de buena educación.",
-      "example": "Cepilla las regletas, que están grasientas."
+      "example": "Cepilla las regletas, que están grasientas.",
+      "mark": "Cepilla"
     },
     "climbing-shoes": {
       "term": "Pies de gato",
@@ -603,7 +621,8 @@
     "crash-pad": {
       "term": "Crash pad",
       "definition": "Una colchoneta gruesa y plegable que se lleva como una mochila y se pone debajo de los bloques en roca para caer encima. Muchos dicen simplemente «pad».",
-      "example": "Para ese highball necesitamos por lo menos tres pads."
+      "example": "Para ese highball necesitamos por lo menos tres pads.",
+      "mark": "pads"
     },
     "mats": {
       "term": "Colchoneta",
@@ -643,7 +662,8 @@
     "send": {
       "term": "Encadenar",
       "definition": "Completar un bloque o una vía de principio a fin sin caerte ni apoyarte fuera. El logro en sí es un encadene.",
-      "example": "¡Por fin he encadenado mi proyecto!"
+      "example": "¡Por fin he encadenado mi proyecto!",
+      "mark": "encadenado"
     },
     "flash": {
       "term": "Flash",
@@ -673,7 +693,8 @@
     "spray": {
       "term": "Fardar",
       "definition": "Presumir o hablar mucho de lo que escalas tú. En inglés, spray; en Latinoamérica se dice más «alardear» o «echarse flores».",
-      "example": "Siempre está fardando de sus encadenes."
+      "example": "Siempre está fardando de sus encadenes.",
+      "mark": "fardando"
     },
     "project": {
       "term": "Proyecto",
@@ -763,7 +784,8 @@
     "downclimb": {
       "term": "Destrepar",
       "definition": "Bajar escalando en lugar de saltar, que es mucho más suave para rodillas y tobillos.",
-      "example": "En los bloques altos, destrepa en vez de saltar."
+      "example": "En los bloques altos, destrepa en vez de saltar.",
+      "mark": "destrepa"
     },
     "warm-up": {
       "term": "Calentamiento",
@@ -778,7 +800,8 @@
     "techy": {
       "term": "Técnico",
       "definition": "Se dice de un bloque que pide técnica precisa y equilibrio más que fuerza.",
-      "example": "Las placas de aquí son técnicas a tope."
+      "example": "Las placas de aquí son técnicas a tope.",
+      "mark": "técnicas"
     },
     "reachy": {
       "term": "Largo",
@@ -818,7 +841,8 @@
     "repeat": {
       "term": "Repetición",
       "definition": "Escalar un bloque que otra persona ya ha escalado, sobre todo poco después de la primera ascensión.",
-      "example": "Desde la primera ascensión solo ha tenido dos repeticiones."
+      "example": "Desde la primera ascensión solo ha tenido dos repeticiones.",
+      "mark": "repeticiones"
     },
     "topo": {
       "term": "Croquis",
@@ -833,12 +857,14 @@
     "allez": {
       "term": "¡Allez!",
       "definition": "Es francés y significa «¡vamos!». Lo gritan escaladores de todo el mundo para animar a alguien en un paso duro. En España se oye igual de a menudo «¡venga!» o «¡vamos!».",
-      "example": "¡Allez, allez, que lo tienes!"
+      "example": "¡Allez, allez, que lo tienes!",
+      "mark": "Allez, allez"
     },
     "psyched": {
       "term": "Motivado",
       "definition": "Con muchas ganas de escalar. También se dice «estar a tope» o, tomado del inglés, «estar psyched».",
-      "example": "Estoy motivadísimo con los bloques nuevos."
+      "example": "Estoy motivadísimo con los bloques nuevos.",
+      "mark": "motivadísimo"
     },
     "gumby": {
       "term": "Novato",

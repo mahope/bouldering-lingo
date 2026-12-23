@@ -252,8 +252,10 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
 .places { padding: 1rem var(--luft) 3rem; }
 .places section + section { margin-top: 1.2rem; padding-top: 2.4rem; border-top: 2px solid var(--maatte); }
 .places h2 a { display: inline-block; }
-.gyms { columns: 19rem; column-gap: 3rem; margin-top: 1.4rem; }
-.gyms > li { break-inside: avoid; padding-bottom: 1.7rem; }
+/* Et stort land har over 400 haller. Browseren springer dem uden for skærmen over, til de er på vej, og 7.4rem er højden på en af
+   dem. Luften til siderne og for oven gør plads til fokusrammen, som ellers ville blive klippet. */
+.gyms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); column-gap: calc(3rem - 16px); margin: calc(1.4rem - 8px) -8px 0; }
+.gyms > li { padding: 8px 8px calc(1.7rem - 8px); content-visibility: auto; contain-intrinsic-size: auto 7.4rem; }
 .gyms h3 { font-size: 1.2rem; letter-spacing: 0; }
 .gyms h3 a { display: inline-block; padding: .1rem 0; }
 .links a { display: inline-block; margin-right: 1.1rem; padding: .25rem 0; }

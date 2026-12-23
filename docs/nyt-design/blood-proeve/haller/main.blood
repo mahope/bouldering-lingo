@@ -1,0 +1,152 @@
+/// `haller DATA UD`: samme sammenfletning som `mergeGyms` og `isShown` i `scripts/lib/osm-gyms.mjs`.
+/// DATA har `manuel.json` (de håndtjekkede haller), `bogstaver.json` (bogstav uden accent) og `osm/<LAND>.json`.
+namespace haller
+
+@derive(std.Json)
+pub struct Hall {
+    id: str
+    @std.Json(default: true) osm: Option<str>
+    name: Option<str>
+    country: str
+    city: Option<str>
+    lat: f64
+    lng: f64
+    @std.Json(rename: "type") kind: str
+    indoor: Option<bool>
+    website: Option<str>
+    source: str
+    flags: Vec<str>
+}
+@derive(std.Json)
+struct Cache { gyms: Vec<Hall> }
+struct BadFile { path: str }
+
+pub fn Hall.shown(h: Hall) -> bool { h.indoor == .Some(true) && !h.flags.any({ f => f == "disused" || f == "no-name" || f == "no-website" }) }
+
+pub fn distance_km(a: Hall, b: Hall) -> f64 {
+    let rad = std.f64.PI / 180.0
+    let x = ((b.lat - a.lat) * rad / 2.0).sin()
+    let y = ((b.lng - a.lng) * rad / 2.0).sin()
+    let h = x * x + (a.lat * rad).cos() * (b.lat * rad).cos() * y * y
+    2.0 * 6371.0 * h.sqrt().asin()
+}
+
+const NOISE: str = " the climbing gym gmbh ltd inc ev club centre center kletterhalle boulderhalle klatreklub klatring escalade escalada arrampicata "
+
+priv fn word(c: std.text.Char) -> bool { (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' }
+
+/// Navnet uden accenter, mellemrum og ord som "climbing", så to skrivemåder kan sammenlignes.
+pub fn name_key(name: str, plain: Map<str, str>) -> str {
+    let text = ""
+    for c in bl.js_lower(name).chars() {
+        let s = std.text.from_scalar(c)
+        match plain.get_view_str(s) {
+            .Some(p) => text.push(p)
+            .None => text.push(s)
+        }
+    }
+    let chars: Vec<std.text.Char> = [c for c in text.chars()]
+    let out = ""
+    let i: u64 = 0
+    while i < chars.len() {
+        if !word(chars[i]) {
+            if std.text.is_alphabetic(chars[i]) { out.push_char(chars[i]) }
+            i += 1
+            continue
+        }
+        let end = run_end(chars, i)
+        let run = ""
+        for k in i..end { run.push_char(chars[k]) }
+        if run == "e" {
+            let next = end
+            if next < chars.len() && chars[next] == '.' { next += 1 }
+            if next < chars.len() && std.text.is_whitespace(chars[next]) { next += 1 }
+            if next < chars.len() && chars[next] == 'v' && run_end(chars, next) == next + 1 {
+                i = next + 1
+                continue
+            }
+        }
+        if !NOISE.contains(" $run ") { out.push(run.replace("_", "")) }
+        i = end
+    }
+    out
+}
+priv fn run_end(chars: Vec<std.text.Char>, from: u64) -> u64 {
+    let i = from
+    while i < chars.len() && word(chars[i]) { i += 1 }
+    i
+}
+
+priv fn usable(key: str) -> bool {
+    let units: u64 = 0
+    for c in key.chars() { units += if c > 0xFFFF { 2 } else { 1 } }
+    units > if key.len() == units { 2 } else { 1 }
+}
+pub fn same_name(a: str, b: str) -> bool { usable(a) && usable(b) && (a.contains(b) || b.contains(a)) }
+
+/// De håndtjekkede haller først, så OpenStreetMaps haller, der ikke er dubletter.
+pub fn merge(move manual: Vec<Hall>, lists: Vec<Vec<Hall>>, plain: Map<str, str>) -> Vec<Hall> {
+    let merged = manual
+    let keys: Vec<str> = [name_key(h.name ?? "", plain) for h in merged]
+    let seen: Set<str> = Set.new()
+    for list in lists {
+        for g in list {
+            let id = g.osm.clone() ?? ""
+            if !seen.insert(id) { continue }
+            let key = name_key(g.name ?? "", plain)
+            let dup: Option<u64> = .None
+            for i in 0..merged.len() {
+                if (merged[i].lat - g.lat).abs() >= 0.02 || (merged[i].lng - g.lng).abs() >= 0.03 { continue }
+                let d = distance_km(merged[i], g)
+                if d <= 0.15 || (d <= 1.0 && same_name(keys[i], key)) {
+                    dup = .Some(i)
+                    break
+                }
+            }
+            match dup {
+                .Some(i) => if merged[i].source == "osm" {
+                    if !merged[i].shown() && g.shown() {
+                        merged[i] = g.clone()
+                        keys[i] = key
+                    }
+                } else if merged[i].osm is .None {
+                    merged[i].osm = g.osm.clone()
+                }
+                .None => {
+                    merged.push(g.clone())
+                    keys.push(key)
+                }
+            }
+        }
+    }
+    merged
+}
+
+priv fn load<T: std.Json>(path: str) -> T needs { std.sys.Fs } fails { BadFile, std.sys.IoError } {
+    let bytes = std.sys.Fs.read(path)?
+    try { std.json.decode_bytes<T>(bytes)? } catch { std.json.Bad { .. } => fail BadFile { path: path.clone() } }
+}
+
+priv fn run(data: str, out: str) -> u64 needs { std.sys.Fs } fails { BadFile, std.sys.IoError } {
+    let names: Vec<str> = [e.name.clone() for e in std.sys.Fs.list("$data/osm")?]
+    names.sort()
+    let lists: Vec<Vec<Hall>> = []
+    for n in names { let cache = load<Cache>("$data/osm/$n")?
+        lists.push(cache.gyms.clone()) }
+    let merged = merge(load<Vec<Hall>>("$data/manuel.json")?, lists, load<Map<str, str>>("$data/bogstaver.json")?)
+    let shown: Vec<Hall> = [h.clone() for h in merged if h.shown()]
+    std.sys.Fs.write_atomic(out, std.json.encode(shown))?
+    shown.len()
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    let args = std.os.args()
+    if args.len() != 2 { return 2 }
+    try {
+        std.sys.Stdio.eprintln("${run(args[0], args[1])?} haller")
+        0
+    } catch {
+        BadFile { path } => { std.sys.Stdio.eprintln("ugyldig fil: $path"); 1 }
+        std.sys.IoError { path, .. } => { std.sys.Stdio.eprintln("kan ikke læse $path"); 1 }
+    }
+}

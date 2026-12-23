@@ -1,0 +1,7 @@
+Package {
+    name: "bl_cli"
+    version: "0.1.0"
+    entry: "bl_cli.main"
+    caps: [.Env, .Fs, .Stdio]
+    deps: [Dep { name: "bl", source: .Path { path: "../site" }, caps: [] }]
+}

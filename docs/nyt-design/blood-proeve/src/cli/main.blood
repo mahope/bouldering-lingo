@@ -1,0 +1,95 @@
+/// `bl DATA STATISK UD`: læser og kontrollerer data, kopierer de statiske filer og skriver hele sitet.
+namespace bl_cli
+
+struct BadFile { path: str, why: str }
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    let args = std.os.args()
+    if args.len() != 3 {
+        std.sys.Stdio.eprintln("brug: bl DATA STATISK UD")
+        return 2
+    }
+    try {
+        let n = bl_cli.build(args[0], args[1], args[2])?
+        std.sys.Stdio.eprintln("$n filer")
+        0
+    } catch {
+        BadFile { path, why } => stop(["$path: $why"])
+        bl.Invalid { errors } => stop(errors)
+        bl.Missing { what } => stop(["mangler $what"])
+        std.sys.IoError { kind, path } => stop(["$path: ${kind.message()}"])
+    }
+}
+
+priv fn stop(lines: Vec<str>) -> u8 needs { std.sys.Stdio } {
+    for line in lines { std.sys.Stdio.eprintln(line) }
+    1
+}
+
+priv fn read_json<T: std.Json>(dir: str, name: str) -> T needs { std.sys.Fs } fails { BadFile, std.sys.IoError } {
+    let path = std.path.join(dir, name)
+    let bytes = std.sys.Fs.read(path)?
+    try { std.json.decode_bytes<T>(bytes)? } catch {
+        std.json.Bad { at, field, expected, found } => fail BadFile { path, why: std.json.Bad { at, field, expected, found }.format_in(bytes) }
+    }
+}
+
+pub fn build(data: str, static_dir: str, out: str) -> u64 needs { std.sys.Fs } fails { BadFile, bl.Invalid, bl.Missing, std.sys.IoError } {
+    let site = bl.Site.new(
+        read_json<bl.Config>(data, "site.json")?, read_json<bl.Terms>(data, "terms.json")?, read_json<bl.Gyms>(data, "gyms.json")?,
+        read_json<Map<str, bl.Ui>>(data, "ui.json")?, read_json<Map<str, bl.Strings>>(data, "ui.json")?)?
+    let assets = bl.Assets { version: Map.new(), sri: Map.new() }
+    let written: u64 = 0
+    copy_tree(static_dir, out, "", mut assets, mut written)?
+    for f in bl.map_files() {
+        let digest = std.crypto.sha384(std.sys.Fs.read("$static_dir${f.1}")?)
+        assets.sri.insert(f.1.clone(), "sha384-${std.enc.base64_str(digest, std.enc.Base64.Standard)}")
+    }
+    for l in site.langs {
+        let path = "/terms-data/${l.code}.js"
+        let js = bl.term_data(site, l)
+        assets.version.insert(path.clone(), version(js))
+        write(out, path, js, mut written)?
+    }
+    for l in site.langs {
+        write(out, bl.Page.Home.url(l), bl.home(site, assets, l)?, mut written)?
+        for i in 0..site.terms.cards.len() {
+            let page = bl.term(site, assets, l, i)?
+            write(out, page.0, page.1, mut written)?
+        }
+        for c in site.gyms.countries {
+            let page = bl.country(site, assets, l, c)?
+            write(out, page.0, page.1, mut written)?
+            for b in c.big_cities {
+                let city = bl.city(site, assets, l, c, b)?
+                write(out, city.0, city.1, mut written)?
+            }
+        }
+    }
+    for f in bl.sitemaps(site) { write(out, f.0, f.1, mut written)? }
+    written
+}
+
+priv fn version(content: [u8]) -> str { std.text.to_hex(std.crypto.sha256(content)[0..5].to_vec()) }
+
+priv fn write(out: str, url: str, content: str, mut written: u64) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let path = if url.ends_with("/") { "$out${url}index.html" } else { "$out$url" }
+    std.sys.Fs.make_dir_all(std.path.parent(path) ?? out)?
+    std.sys.Fs.write_atomic(path, content)?
+    written += 1
+}
+
+priv fn copy_tree(from: str, to: str, rel: str, mut assets: bl.Assets, mut written: u64) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$to$rel")?
+    for e in std.sys.Fs.list("$from$rel")? {
+        let path = "$rel/${e.name}"
+        if e.kind is .Dir {
+            copy_tree(from, to, path, mut assets, mut written)?
+        } else {
+            let bytes = std.sys.Fs.read("$from$path")?
+            assets.version.insert(path.clone(), version(bytes))
+            std.sys.Fs.write_atomic("$to$path", bytes)?
+            written += 1
+        }
+    }
+}

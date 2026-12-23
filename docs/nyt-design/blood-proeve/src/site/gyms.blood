@@ -1,0 +1,234 @@
+/// Lande- og bysider med haller.
+namespace bl
+
+pub fn Country.url(c: Country, l: Lang) -> str { "${l.gym_dir}${at(c.slug, l.code)}.html" }
+pub fn City.url(b: City, c: Country, l: Lang) -> str { "${l.gym_dir}${at(c.slug, l.code)}/${b.slug}.html" }
+
+/// Kortets filer: navnet i browserens data og stien.
+pub fn map_files() -> Vec<(str, str)> {
+    [("css", "/vendor/leaflet-1.9.4/leaflet.css"), ("js", "/vendor/leaflet-1.9.4/leaflet.js"),
+        ("clusterCss", "/vendor/leaflet.markercluster-1.5.3/MarkerCluster.css"), ("clusterJs", "/vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js")]
+}
+
+@derive(std.Json)
+struct MapFile { url: str, sri: str }
+@derive(std.Json)
+struct Labels { boulder: Text, rope: Text, both: Text, unknown: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct Words {
+    directions: Text, report_error: Text, website: Text, km: Text, count_label: Text, count_label_one: Text
+    near_me_loading: Text, near_me_denied: Text, near_me_failed: Text, near_me_none: Text
+}
+@derive(std.Json)
+struct GymClient {
+    lang: str, quote: Vec<str>, strings: Map<str, Text>, urls: Urls
+    map: Map<str, MapFile>, labels: Labels, words: Words
+    mode: str, geo: str
+    @std.Json(omit_empty: true) ids: Vec<str>
+    @std.Json(omit_empty: true) bbox: Vec<Degrees>
+}
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct AddressLd {
+    @std.Json(rename: "@type") kind: str = "PostalAddress"
+    address_country: str
+    @std.Json(omit_empty: true) address_locality: Option<Text>
+    @std.Json(omit_empty: true) street_address: Option<Text>
+}
+@derive(std.Json)
+struct GeoLd { @std.Json(rename: "@type") kind: str = "GeoCoordinates", latitude: Degrees, longitude: Degrees }
+@derive(std.Json)
+struct GymLd { @std.Json(rename: "@type") kind: str = "SportsActivityLocation", name: Text, url: Text, address: AddressLd, geo: GeoLd }
+@derive(std.Json)
+struct GymItemLd { @std.Json(rename: "@type") kind: str = "ListItem", position: u64, item: GymLd }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct GymListLd { @std.Json(rename: "@type") kind: str = "ItemList", name: Text, url: str, number_of_items: u64, item_list_element: Vec<GymItemLd> }
+
+/// Adressen uden ", Danmark", eller ingenting når den bare gentager byen.
+priv fn Gym.street(g: Gym) -> Option<Text> {
+    match g.address {
+        .Some(address) => {
+            if g.city is .Some(city) && city == address { return .None }
+            let raw = address.raw()
+            .Some(Text.of(raw.strip_suffix(", Danmark") ?? raw.to_owned()))
+        }
+        .None => .None
+    }
+}
+
+priv fn Gym.ld(g: Gym, position: u64) -> GymItemLd {
+    GymItemLd {
+        position,
+        item: GymLd {
+            name: g.name.clone(), url: g.website.clone(),
+            address: AddressLd { address_country: g.country.clone(), address_locality: g.city.clone(), street_address: g.street() },
+            geo: GeoLd { latitude: g.lat, longitude: g.lng }
+        }
+    }
+}
+
+priv fn Gym.card(g: Gym, ui: Ui, show_city: bool) -> str fails { Missing } {
+    let w: view WorldUi = ui.world
+    let place = ""
+    if show_city && g.city is .Some(city) { place.push("$city") }
+    if g.street() is .Some(street) {
+        if !place.is_empty() { place.push(" · ") }
+        place.push("$street")
+    }
+    if !place.is_empty() { place = "<p class=\"muted small\">$place</p>" }
+    let search = g.name.raw().to_owned()
+    search.push(" ")
+    if g.city is .Some(city) { search.push(city.raw()) }
+    let kind = g.kind.key()
+    """
+    <li class="gym-card" data-id="${g.id}" data-discipline="$kind" data-search="${Text.of(js_lower(search))}">
+        <h3><a href="${g.website}" rel="noopener">${g.name}</a></h3>
+        $place
+        <p class="gym-tags"><span class="badge badge-$kind">${ui.gym_type(g.kind)}</span></p>
+        <p class="gym-links small"><a href="https://www.openstreetmap.org/directions?to=${g.lat}%2C${g.lng}" rel="noopener">${w.directions}</a> <a href="https://www.openstreetmap.org/note/new?lat=${g.lat}&amp;lon=${g.lng}#map=19/${g.lat}/${g.lng}" rel="noopener nofollow" aria-label="${fill(w.report_error_label, [("name", g.name.clone())])?}">${w.report_error}</a></p>
+    </li>
+    """
+}
+
+/// Det, lande- og bysider har fælles, når overskrift, søgefelt og liste er givet.
+struct GymPage { crumb: str, h1: Text, intro: Text, search: str, count: u64, list: str }
+
+priv fn GymPage.html(p: GymPage, ui: Ui, l: Lang) -> str fails { Missing } {
+    let g: view GymsUi = ui.gyms
+    let w: view WorldUi = ui.world
+    let legend = ""
+    let kinds: Vec<GymType> = [.Boulder, .Rope, .Both, .Unknown]
+    for k in kinds { legend.push("<li><span class=\"legend-dot legend-${k.key()}\" aria-hidden=\"true\"></span>${ui.gym_type(k)}</li>") }
+    let count = fill(if p.count == 1 { w.count_label_one.clone() } else { g.count_label.clone() }, [("n", number(p.count, l.code))])?
+    """
+    <div class="container">
+        <nav class="crumbs small" aria-label="${ui.term.breadcrumb}"><a href="${Page.Gyms.url(l)}">${w.all_countries}</a>${p.crumb}</nav>
+        <section class="hero">
+            <h1>${p.h1}</h1>
+            <p class="lead">${p.intro}</p>
+        </section>
+        <div class="map js-only" id="gymMap" role="region" aria-label="${g.map_label}"><p class="map-loading">${g.map_loading}</p></div>
+        <ul class="map-legend js-only">$legend</ul>
+        <div class="term-tools js-only">
+            ${p.search}
+            ${choices("discipline", g.filter_label, "chips", [("all", g.all.clone()), ("boulder", g.boulder.clone()), ("rope", g.rope.clone())])}
+            <p class="muted small" id="gymCount" aria-live="polite">$count</p>
+        </div>
+        <div id="gymList">
+    ${p.list}
+        </div>
+        <p class="notice" id="gymEmpty" hidden>${g.no_results}</p>
+        <p class="muted small data-credit">${w.credit_html} <a href="${Page.Data.url(l)}">${w.data_link}</a></p>
+        <section class="cta-panel">
+            <h2>${w.fix_heading}</h2>
+            <p>${w.fix_text}</p>
+        </section>
+    </div>
+    """
+}
+
+priv fn gym_client(s: Site, a: Assets, l: Lang, mode: str, cc: str, move ids: Vec<str>, move bbox: Vec<Degrees>) -> Html fails { Missing } {
+    let ui = at(s.ui, l.code)
+    let g: view GymsUi = ui.gyms
+    let w: view WorldUi = ui.world
+    let map: Map<str, MapFile> = Map.new()
+    for f in map_files() { map.insert(f.0.clone(), MapFile { url: a.url(f.1)?, sri: at(a.sri, f.1).to_owned() }) }
+    script_json(GymClient {
+        lang: l.code.clone(), quote: l.quote.clone(), strings: at(s.strings, l.code).client.clone(), urls: Urls.of(l), map,
+        labels: Labels { boulder: g.boulder.clone(), rope: g.rope.clone(), both: g.both.clone(), unknown: w.unknown_type.clone() },
+        words: Words {
+            directions: w.directions.clone(), report_error: w.report_error.clone(), website: g.website.clone(), km: w.km.clone(),
+            count_label: g.count_label.clone(), count_label_one: w.count_label_one.clone(), near_me_loading: w.near_me_loading.clone(),
+            near_me_denied: w.near_me_denied.clone(), near_me_failed: w.near_me_failed.clone(), near_me_none: w.near_me_none.clone()
+        },
+        mode: mode.clone(), geo: a.url("/data/gyms/$cc.geojson")?, ids, bbox
+    })
+}
+
+pub fn city(s: Site, a: Assets, l: Lang, c: Country, b: City) -> (str, str) fails { Missing } {
+    let ui = at(s.ui, l.code)
+    let w: view WorldUi = ui.world
+    let country = at(c.name, l.code)
+    let url = b.url(c, l)
+    let vars: Vec<(str, Text)> = [("city", b.name.clone()), ("country", country.to_owned()), ("count", number(b.gym_ids.len(), l.code))]
+    let by_id = c.index()
+    let cards = ""
+    let items: Vec<GymItemLd> = []
+    for id in b.gym_ids {
+        let gym: view Gym = c.gyms[index(by_id, id)]
+        cards.push(gym.card(ui, false)?)
+        items.push(gym.ld(items.len() + 1))
+    }
+    let h1 = fill(w.city_h1, vars)?
+    let page = GymPage {
+        crumb: " › <a href=\"${c.url(l)}\">$country</a>", h1: h1.clone(), intro: fill(w.city_intro, vars)?, search: "", count: b.gym_ids.len(),
+        list: "<section class=\"gym-region\"><h2 class=\"visually-hidden\">${ui.gyms.h1}</h2><ul class=\"gym-grid\">\n$cards</ul></section>"
+    }
+    let list = GymListLd { name: h1, url: abs(url), number_of_items: items.len(), item_list_element: items }
+    let html = render(s, a, l, View {
+        id: "gymCity", active: .Gyms, urls: [b.url(c, o) for o in s.langs],
+        title: fill(w.city_title, vars)?, description: fill(w.city_description, vars)?,
+        ld: [Raw.of(list), crumbs([(site_name(), Page.Home.url(l)), (ui.nav.gyms.clone(), Page.Gyms.url(l)), (country.to_owned(), c.url(l)), (b.name.clone(), url.clone())])],
+        scripts: ["/gyms-page.js"],
+        client: .Some(gym_client(s, a, l, "city", c.cc, b.gym_ids.clone(), [])?),
+        main: page.html(ui, l)?
+    })?
+    (url, html)
+}
+
+priv fn Country.index(c: Country) -> Map<str, u64> {
+    let out: Map<str, u64> = Map.new()
+    for i in 0..c.gyms.len() { out.insert(c.gyms[i].id.clone(), i) }
+    out
+}
+
+pub fn country(s: Site, a: Assets, l: Lang, c: Country) -> (str, str) fails { Missing } {
+    let ui = at(s.ui, l.code)
+    let w: view WorldUi = ui.world
+    let g: view GymsUi = ui.gyms
+    let name = at(c.name, l.code)
+    let url = c.url(l)
+    let by_id = c.index()
+
+    let list = ""
+    for slug in at(c.city_order, l.code).view_of() {
+        for b in c.big_cities {
+            if b.slug != slug { continue }
+            list.push("<section class=\"gym-region\"><h2><a href=\"${b.url(c, l)}\">${b.name}</a> <span class=\"muted small\">(${number(b.gym_ids.len(), l.code)})</span></h2><ul class=\"gym-grid\">\n")
+            for id in b.gym_ids { list.push(c.gyms[index(by_id, id)].card(ui, false)?) }
+            list.push("</ul></section>\n")
+        }
+    }
+    let rest = at(c.rest_order, l.code)
+    if rest.len() > 0 {
+        let heading = if c.big_cities.len() > 0 { "<h2>${w.other_places} <span class=\"muted small\">(${number(rest.len(), l.code)})</span></h2>" } else { "<h2 class=\"visually-hidden\">${g.h1}</h2>" }
+        list.push("<section class=\"gym-region\">$heading<ul class=\"gym-grid\">\n")
+        for id in rest.view_of() { list.push(c.gyms[index(by_id, id)].card(ui, true)?) }
+        list.push("</ul></section>\n")
+    }
+
+    let one = c.gyms.len() == 1
+    let vars: Vec<(str, Text)> = [("country", name.to_owned()), ("inCountry", at(c.in_country, l.code).to_owned()), ("count", number(c.gyms.len(), l.code))]
+    let h1 = fill(w.country_h1, vars)?
+    let search = """
+    <label class="search-field"><span class="visually-hidden">${g.search_label}</span>
+        <input type="search" id="gymSearch" placeholder="${g.search_placeholder}" autocomplete="off" spellcheck="false">
+    </label>
+    """
+    let page = GymPage { crumb: "", h1: h1.clone(), intro: fill(if one { w.country_intro_one.clone() } else { w.country_intro.clone() }, vars)?, search, count: c.gyms.len(), list }
+    let items: Vec<GymItemLd> = []
+    for gym in c.gyms { items.push(gym.ld(items.len() + 1)) }
+    let ld = GymListLd { name: h1, url: abs(url), number_of_items: items.len(), item_list_element: items }
+    let html = render(s, a, l, View {
+        id: "gymCountry", active: .Gyms, urls: [c.url(o) for o in s.langs], noindex: c.thin,
+        title: fill(w.country_title, vars)?, description: fill(if one { w.country_description_one.clone() } else { w.country_description.clone() }, vars)?,
+        ld: [Raw.of(ld), crumbs([(site_name(), Page.Home.url(l)), (ui.nav.gyms.clone(), Page.Gyms.url(l)), (name.to_owned(), url.clone())])],
+        scripts: ["/gyms-page.js"],
+        client: .Some(gym_client(s, a, l, "country", c.cc, [], c.bbox.clone())?),
+        main: page.html(ui, l)?
+    })?
+    (url, html)
+}

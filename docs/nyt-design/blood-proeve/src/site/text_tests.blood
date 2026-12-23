@@ -1,0 +1,54 @@
+namespace bl
+
+const NASTY: str = "</script><b a='1' b=\"2\"> & æøå ß é 東京 Москва \u{2028} \\ \n"
+
+test "Text escapes i indhold og attributter" {
+    let t = Text.of(NASTY.clone())
+    assert "<p title=\"$t\">$t</p>" == "<p title=\"&lt;/script&gt;&lt;b a='1' b=&quot;2&quot;&gt; &amp; æøå ß é 東京 Москва \u{2028} \\ \n\">&lt;/script&gt;&lt;b a='1' b=&quot;2&quot;&gt; &amp; æøå ß é 東京 Москва \u{2028} \\ \n</p>"
+}
+
+test "script_json kan ikke lukke script-elementet og kan læses igen" {
+    let json = "${script_json(Text.of(NASTY.clone()))}"
+    assert !json.contains("<")
+    assert !json.contains("\u{2028}")
+    assert json.contains("\\u003c/script>")
+    assert std.json.decode<str>(json)? == NASTY
+}
+
+test "fill sætter ind én gang og afviser ukendte navne" {
+    let t = Text.of("{a} og {b}")
+    assert fill(t, [("a", Text.of("{b}")), ("b", Text.of("<"))])?.raw() == "{b} og <"
+    assert (try fill(t, [("a", Text.num(1))])) is .Err(_)
+    assert (try fill(Text.of("{a"), [("a", Text.num(1))])) is .Err(_)
+}
+
+test "truncate tæller som JavaScript" {
+    assert truncate(Text.of("kort"), 10).raw() == "kort"
+    assert truncate(Text.of("en to, tre fire"), 9).raw() == "en to…"
+    assert truncate(Text.of("🩸🩸 🩸🩸 🩸"), 9).raw() == "🩸🩸…"
+}
+
+test "slugify på de otte sprog" {
+    assert slugify("Rødgrød på Åen", "da") == "roedgroed-paa-aaen"
+    assert slugify("Größe & Füße", "de") == "groesse-fuesse"
+    assert slugify("Överhäng på väggen", "sv") == "overhang-pa-vaggen"
+    assert slugify("À l'œil, ça va?", "fr") == "a-l-oeil-ca-va"
+    assert slugify("東京", "en") == ""
+}
+
+test "js_lower har de to særtilfælde" {
+    assert js_lower("Ε.Π.Ο.Σ. Φυλής ΣΟΦΙΑΣ") == "ε.π.ο.ς. φυλής σοφιας"
+    assert js_lower("İSTANBUL ÆØÅ МОСКВА") == "i̇stanbul æøå москва"
+}
+
+test "number grupperer som Intl" {
+    assert number(1234, "en").raw() == "1,234"
+    assert number(1234, "es").raw() == "1234"
+    assert number(12345, "da").raw() == "12.345"
+    assert number(1234567, "fr").raw() == "1\u{202F}234\u{202F}567"
+}
+
+test "koordinater skrives som i JavaScript og kontrolleres" {
+    assert std.json.encode(std.json.decode<Vec<Degrees>>("[12.0,55.6761,-0.5,100]")?) == "[12,55.6761,-0.5,100]"
+    assert (try std.json.decode<Degrees>("181")) is .Err(_)
+}

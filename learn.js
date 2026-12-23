@@ -105,7 +105,7 @@
             save();
         }
 
-        return { answer: answer, queue: queue, progress: progress, reset: reset, get: get, isDue: isDue, today: today };
+        return { answer: answer, queue: queue, progress: progress, reset: reset, get: get, isDue: isDue };
     }
 
     function shuffle(list) {

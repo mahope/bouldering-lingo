@@ -35,9 +35,9 @@ function setup(start, storage = fakeStorage()) {
 
 test('a first visit has no round and no streak; a finished round gives a streak of one', () => {
     const { daily, play } = setup('2026-12-22T10:00:00');
-    assert.deepEqual(daily.status(), { state: 'new', total: 10, answered: 0, knew: 0, streak: 0, best: 0, doneToday: false });
+    assert.deepEqual(daily.status(), { state: 'new', total: 10, answered: 0, knew: 0, streak: 0, best: 0 });
     assert.deepEqual(play(7), { state: 'done', knew: 7, total: 10 });
-    assert.deepEqual(daily.status(), { state: 'done', total: 10, answered: 10, knew: 7, streak: 1, best: 1, doneToday: true });
+    assert.deepEqual(daily.status(), { state: 'done', total: 10, answered: 10, knew: 7, streak: 1, best: 1 });
 });
 
 test('the day changes at local midnight: a round at 23:59 and one at 00:01 are two days', () => {

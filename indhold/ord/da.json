@@ -32,7 +32,7 @@
   "terms": {
     "hold": {
       "term": "Greb",
-      "definition": "Alt på væggen, du kan holde i eller stå på – plastik- og træformerne, der er skruet på væggene i hallen. På klippen gør naturlige former det samme.",
+      "definition": "Alt på væggen, du kan holde i eller stå på: plastik- og træformerne, der er skruet på væggene i hallen. På klippen gør naturlige former det samme.",
       "example": "Det er kun de blå greb, der gælder på den her."
     },
     "foothold": {
@@ -63,7 +63,7 @@
     "half-crimp": {
       "term": "Half crimp",
       "definition": "En crimp, hvor fingrene er bøjet ca. 90° i mellemleddet, og tommelen ikke er med. Mere skånsom end full crimp og standardgrebet på de fleste lister.",
-      "example": "Tag den i half crimp – det siger dine fingre tak for."
+      "example": "Tag den i half crimp. Det siger dine fingre tak for."
     },
     "open-hand": {
       "term": "Open hand",
@@ -87,7 +87,7 @@
     },
     "mono": {
       "term": "Mono",
-      "definition": "En pocket med plads til kun én finger. Meget krævende og et af de greb, der oftest giver fingerskader – vent med dem, til du har klatret et stykke tid.",
+      "definition": "En pocket med plads til kun én finger. Meget krævende og et af de greb, der oftest giver fingerskader. Vent med dem, til du har klatret et stykke tid.",
       "example": "Træk ikke hårdt i den mono uden at være varmet op."
     },
     "undercling": {
@@ -142,13 +142,13 @@
     },
     "macro": {
       "term": "Makro",
-      "definition": "Et meget stort greb – større end et normalt greb, men mindre end et volumen. Det modsatte af en chip.",
+      "definition": "Et meget stort greb. Større end et normalt greb, men mindre end et volumen. Det modsatte af en chip.",
       "example": "Starten er to store makroer. Klem dem bare."
     },
     "chip": {
       "term": "Chip",
       "definition": "Et meget lille greb, som regel til fødderne, ofte skruet fast i stedet for boltet. Almindeligt på slab og tekniske problemer.",
-      "example": "Der er kun chips til fødderne på slabben – det kræver præcist fodarbejde."
+      "example": "Der er kun chips til fødderne på slabben. Det kræver præcist fodarbejde."
     },
     "feature": {
       "term": "Feature",
@@ -157,7 +157,7 @@
     },
     "dyno": {
       "term": "Dyno",
-      "definition": "Et dynamisk spring, hvor du slipper væggen helt – begge hænder og ofte fødderne – for at fange et greb, der er uden for rækkevidde.",
+      "definition": "Et dynamisk spring, hvor du slipper væggen helt med begge hænder og ofte også fødderne for at fange et greb, der er uden for rækkevidde.",
       "example": "Toppen er en stor dyno til jugen."
     },
     "double-dyno": {
@@ -167,7 +167,7 @@
     },
     "deadpoint": {
       "term": "Deadpoint",
-      "definition": "En kontrolleret dynamisk bevægelse, hvor du griber næste greb øverst i bevægelsen – det døde punkt, hvor du et øjeblik er vægtløs. Modsat en dyno bliver mindst én hånd eller fod på væggen.",
+      "definition": "En kontrolleret dynamisk bevægelse, hvor du griber næste greb øverst i bevægelsen: det døde punkt, hvor du et øjeblik er vægtløs. Modsat en dyno bliver mindst én hånd eller fod på væggen.",
       "example": "Time deadpointet: grib, når du holder op med at stige."
     },
     "paddle-dyno": {
@@ -182,7 +182,7 @@
     },
     "static": {
       "term": "Statisk",
-      "definition": "At bevæge sig langsomt og kontrolleret med tre kontaktpunkter – det modsatte af dynamisk. God statisk klatring sparer kræfter.",
+      "definition": "At bevæge sig langsomt og kontrolleret med tre kontaktpunkter. Det modsatte af dynamisk. God statisk klatring sparer kræfter.",
       "example": "Kan du tage den statisk, eller skal du springe?"
     },
     "mantle": {
@@ -233,16 +233,16 @@
     "smear": {
       "term": "Smear",
       "definition": "At presse skosålen fladt mod væggen, hvor der ikke er noget egentligt fodtrin, og stole på friktionen.",
-      "example": "Der er ingen fodtrin her – du skal bare smeare."
+      "example": "Der er ingen fodtrin her. Du skal bare smeare."
     },
     "edging": {
       "term": "Edging",
       "definition": "At stå præcist på en lille liste med inder- eller ydersiden af skoen.",
-      "example": "Stå på chippen med storetåen – ren edging."
+      "example": "Stå på chippen med storetåen. Ren edging."
     },
     "match": {
       "term": "Match",
-      "definition": "At sætte begge hænder – eller begge fødder – på samme greb.",
+      "definition": "At sætte begge hænder eller begge fødder på samme greb.",
       "example": "Match på jugen, og hvil inden cruxet."
     },
     "hand-foot-match": {
@@ -277,13 +277,13 @@
     },
     "bump": {
       "term": "Bump",
-      "definition": "At flytte den samme hånd to gange i træk – først til et mellemgreb og så videre op til det næste.",
+      "definition": "At flytte den samme hånd to gange i træk: først til et mellemgreb og så videre op til det næste.",
       "example": "Bump højre hånd op til den bedre liste."
     },
     "palming": {
       "term": "Palming",
       "definition": "At presse på væggen eller en form med den åbne håndflade i stedet for at gribe. Almindeligt på slab og i hjørner.",
-      "example": "Der er ikke flere greb – palm volumen, og træd op."
+      "example": "Der er ikke flere greb. Palm volumen, og træd op."
     },
     "stemming": {
       "term": "Stemming",
@@ -293,11 +293,11 @@
     "layback": {
       "term": "Layback",
       "definition": "At trække sidelæns i en kant eller revne, mens fødderne presser mod væggen i den modsatte retning, så du læner dig ud fra grebet.",
-      "example": "Lav en layback op ad arêten – læn dig ud, og gå med fødderne."
+      "example": "Lav en layback op ad arêten. Læn dig ud, og gå med fødderne."
     },
     "cut-loose": {
       "term": "Cut loose",
-      "definition": "Når fødderne slipper væggen, og du hænger og svinger i armene – ved et uheld eller med vilje på stejle træk.",
+      "definition": "Når fødderne slipper væggen, og du hænger og svinger i armene. Det sker ved et uheld eller med vilje på stejle træk.",
       "example": "Hold spændingen i core, så fødderne ikke ryger."
     },
     "figure-four": {
@@ -322,17 +322,17 @@
     },
     "spotting": {
       "term": "Spotte",
-      "definition": "At stå bag en klatrer med hænderne oppe, klar til at styre faldet ned på måtten. Du beskytter hoved og ryg – du griber ikke.",
+      "definition": "At stå bag en klatrer med hænderne oppe, klar til at styre faldet ned på måtten. Du beskytter hoved og ryg. Du griber ikke.",
       "example": "Kan du spotte mig på den høje?"
     },
     "sit-start": {
       "term": "Siddestart",
       "definition": "At starte et problem siddende på måtten, hvilket giver ekstra træk i bunden. Skrives også SDS (sit-down start) eller 'assis' på fransk.",
-      "example": "Det er en siddestart – numsen forlader måtten til sidst."
+      "example": "Det er en siddestart. Numsen forlader måtten til sidst."
     },
     "stand-start": {
       "term": "Ståstart",
-      "definition": "At starte et problem stående – den normale måde at starte de fleste problemer på.",
+      "definition": "At starte et problem stående. Det er den normale måde at starte de fleste problemer på.",
       "example": "Ståstarten er 6A, men siddestarten er 6C."
     },
     "tension": {
@@ -347,13 +347,13 @@
     },
     "body-position": {
       "term": "Kropsposition",
-      "definition": "Hvor kroppen er placeret i forhold til grebene og væggen. Små ændringer – hofterne ind, en drejet hofte, en lavere position – betyder ofte mere end styrke.",
+      "definition": "Hvor kroppen er placeret i forhold til grebene og væggen. Små ændringer betyder ofte mere end styrke: hofterne ind, en drejet hofte eller en lavere position.",
       "example": "Dårlig kropsposition er grunden til, at du ikke kan holde den sloper."
     },
     "hips-in": {
       "term": "Hofterne ind",
       "definition": "At holde hofterne tæt på væggen, så vægten er over fødderne, og armene arbejder mindre.",
-      "example": "Få hofterne ind – du hænger for langt ude."
+      "example": "Få hofterne ind. Du hænger for langt ude."
     },
     "straight-arms": {
       "term": "Strakte arme",
@@ -382,8 +382,8 @@
     },
     "opposition": {
       "term": "Modtryk",
-      "definition": "At presse eller trække i hver sin retning – med to hænder eller en hånd og en fod – så kræfterne holder dig på væggen.",
-      "example": "Træk i sidepullen, og pres ud med foden – det handler om modtryk."
+      "definition": "At presse eller trække i hver sin retning med to hænder eller en hånd og en fod, så kræfterne holder dig på væggen.",
+      "example": "Træk i sidepullen, og pres ud med foden. Det handler om modtryk."
     },
     "three-points": {
       "term": "Tre kontaktpunkter",
@@ -393,12 +393,12 @@
     "silent-feet": {
       "term": "Silent feet",
       "definition": "En øvelse, hvor du placerer fødderne så præcist, at de ikke siger en lyd. Glimrende til fodteknikken.",
-      "example": "Varm op med silent feet – ingen stampen."
+      "example": "Varm op med silent feet. Ingen stampen."
     },
     "reading": {
       "term": "Rutelæsning",
       "definition": "At studere et problem fra gulvet og planlægge sekvensen, før du prøver.",
-      "example": "Brug et minut på rutelæsning – det sparer forsøg."
+      "example": "Brug et minut på rutelæsning. Det sparer forsøg."
     },
     "ape-index": {
       "term": "Ape index",
@@ -413,7 +413,7 @@
     "vertical": {
       "term": "Lodret",
       "definition": "En væg på 90 grader, helt lodret. Fodarbejdet gør stadig det meste af arbejdet.",
-      "example": "På den lodrette væg kan du ikke bare trække – stå på fødderne."
+      "example": "På den lodrette væg kan du ikke bare trække. Stå på fødderne."
     },
     "overhang": {
       "term": "Overhæng",
@@ -423,7 +423,7 @@
     "roof": {
       "term": "Tag",
       "definition": "En vægsektion, der er vandret eller næsten vandret, og som du klatrer på undersiden af. Hårdt for core og arme.",
-      "example": "Tagsektionen er brutal – der er ingen hvil."
+      "example": "Tagsektionen er brutal. Der er ingen hvil."
     },
     "lip": {
       "term": "Lip",
@@ -453,12 +453,12 @@
     "cave": {
       "term": "Cave",
       "definition": "En meget stejl, hul del af væggen, ofte med tag. Kræver styrke og tension.",
-      "example": "Caven er stejl hele vejen – tag din core med."
+      "example": "Caven er stejl hele vejen. Tag din core med."
     },
     "crack": {
       "term": "Revne",
       "definition": "En sprække i klippen eller væggen, som du klatrer ved at kile hænder, fingre og fødder ind i.",
-      "example": "Revnen er for bred til håndjam – prøv med knytnæven."
+      "example": "Revnen er for bred til håndjam. Prøv med knytnæven."
     },
     "spray-wall": {
       "term": "Spray wall",
@@ -473,7 +473,7 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "Et justerbart LED-træningsboard med fast greblayout og problemer i en app. Vinklen kan ændres, typisk fra lodret op til 70 grader.",
-      "example": "Sæt Kilteren på 40 – jeg vil træne power i dag."
+      "example": "Sæt Kilteren på 40. Jeg vil træne power i dag."
     },
     "tension-board": {
       "term": "Tension Board",
@@ -518,7 +518,7 @@
     "color-grade": {
       "term": "Farvegrad",
       "definition": "Når hallen markerer problemer med en farve, der dækker et interval af sværhedsgrader i stedet for en præcis grad. Hver hal har sin egen farveoversigt.",
-      "example": "Tjek hallens oversigt – gul her kan være blå et andet sted."
+      "example": "Tjek hallens oversigt. Gul her kan være blå et andet sted."
     },
     "french-grade": {
       "term": "Fransk gradering",
@@ -533,16 +533,16 @@
     "soft": {
       "term": "Soft",
       "definition": "Når et problem føles lettere end sin grad.",
-      "example": "Den 6B er soft – den føles mere som 6A."
+      "example": "Den 6B er soft. Den føles mere som 6A."
     },
     "sandbagged": {
       "term": "Sandbagget",
-      "definition": "Når et problem er sværere, end graden antyder – det modsatte af soft. Old school-områder er kendt for det.",
+      "definition": "Når et problem er sværere, end graden antyder. Det modsatte af soft. Old school-områder er kendt for det.",
       "example": "Den V4 er sandbagget. Det er en solid V5."
     },
     "stiff": {
       "term": "Stiff",
-      "definition": "Hårdt graderet – sværere, end man forventer for graden. Tæt på sandbagget, men som regel mildere.",
+      "definition": "Hårdt graderet. Sværere, end man forventer for graden. Tæt på sandbagget, men som regel mildere.",
       "example": "Graderne på de gamle klassikere i Fontainebleau er kendt for at være stiff."
     },
     "benchmark": {
@@ -562,8 +562,8 @@
     },
     "chalk": {
       "term": "Kalk",
-      "definition": "Magnesiumkarbonat – det hvide pulver, der tørrer sveden på hænderne, så du får bedre greb. Fås løst, i en kalkbold eller som flydende kalk.",
-      "example": "Jeg skal have mere kalk på – mine hænder sveder."
+      "definition": "Magnesiumkarbonat, det hvide pulver, der tørrer sveden på hænderne, så du får bedre greb. Fås løst, i en kalkbold eller som flydende kalk.",
+      "example": "Jeg skal have mere kalk på. Mine hænder sveder."
     },
     "chalk-bag": {
       "term": "Kalkpose",
@@ -583,7 +583,7 @@
     "brush": {
       "term": "Børste",
       "definition": "En stiv børste til at fjerne kalk og fedt fra grebene, så de holder bedre. Det er god skik at børste grebene efter dit forsøg.",
-      "example": "Børst lige crimpsene – de er helt fedtede."
+      "example": "Børst lige crimpsene. De er helt fedtede."
     },
     "climbing-shoes": {
       "term": "Klatresko",
@@ -628,7 +628,7 @@
     "campus-board": {
       "term": "Campusboard",
       "definition": "Et overhængende board med trælister, som du klatrer uden fødder for at træne power. Hårdt for fingrene og beregnet til erfarne klatrere.",
-      "example": "Campusboardet er hårdt for fingrene – varm ordentligt op først."
+      "example": "Campusboardet er hårdt for fingrene. Varm ordentligt op først."
     },
     "bouldering": {
       "term": "Bouldering",
@@ -637,7 +637,7 @@
     },
     "problem": {
       "term": "Problem",
-      "definition": "En boulderrute – den kaldes et problem, fordi du løser den som et puslespil. Kaldes også bare en boulder.",
+      "definition": "En boulderrute. Den kaldes et problem, fordi du løser den som et puslespil. Kaldes også bare en boulder.",
       "example": "Der er sat nye problemer i overhænget."
     },
     "send": {
@@ -647,13 +647,13 @@
     },
     "flash": {
       "term": "Flash",
-      "definition": "At sende et problem i første forsøg med beta – du har måske set andre klatre det eller fået det forklaret.",
-      "example": "Flot flash – den er svær."
+      "definition": "At sende et problem i første forsøg med beta. Du har måske set andre klatre det eller fået det forklaret.",
+      "example": "Flot flash. Den er svær."
     },
     "onsight": {
       "term": "Onsight",
-      "definition": "At sende i første forsøg helt uden beta – du har ikke set nogen klatre det eller fået det forklaret. Bruges mest i rebklatring.",
-      "example": "Et onsight er sværere end et flash – ingen beta."
+      "definition": "At sende i første forsøg helt uden beta. Du har ikke set nogen klatre det eller fået det forklaret. Bruges mest i rebklatring.",
+      "example": "Et onsight er sværere end et flash. Man har ingen beta."
     },
     "redpoint": {
       "term": "Redpoint",
@@ -667,8 +667,8 @@
     },
     "beta-spray": {
       "term": "Beta spray",
-      "definition": "At give beta, som ingen har bedt om. Spørg først – nogle klatrere vil selv finde ud af det.",
-      "example": "Ingen beta spray, tak – jeg vil selv finde ud af det."
+      "definition": "At give beta, som ingen har bedt om. Spørg først. Nogle klatrere vil selv finde ud af det.",
+      "example": "Ingen beta spray, tak. Jeg vil selv finde ud af det."
     },
     "spray": {
       "term": "Spray",
@@ -688,7 +688,7 @@
     "top-out": {
       "term": "Top out",
       "definition": "At klatre helt op på toppen af en boulder i stedet for bare at røre eller matche det sidste greb.",
-      "example": "Husk at toppe ud – den er ikke færdig, før du står oppe."
+      "example": "Husk at toppe ud. Den er ikke færdig, før du står oppe."
     },
     "highball": {
       "term": "Highball",
@@ -698,7 +698,7 @@
     "lowball": {
       "term": "Lowball",
       "definition": "Et problem helt nede ved jorden, ofte en siddestart under et lavt tag.",
-      "example": "Det er en lowball – numsen er tæt på at skrabe måtten."
+      "example": "Det er en lowball. Numsen er tæt på at skrabe måtten."
     },
     "traverse": {
       "term": "Travers",
@@ -708,7 +708,7 @@
     "eliminate": {
       "term": "Eliminate",
       "definition": "Et problem med regler, der udelukker bestemte greb, fx ingen arête eller kun markerede greb.",
-      "example": "Det er en eliminate – ingen arête og ingen venstre fodtrin."
+      "example": "Det er en eliminate: ingen arête og ingen venstre fodtrin."
     },
     "link-up": {
       "term": "Link-up",
@@ -727,13 +727,13 @@
     },
     "session": {
       "term": "Session",
-      "definition": "Et klatrebesøg eller et træningspas – eller, som verbum, at arbejde på et problem sammen med andre.",
-      "example": "God session i dag – vi arbejdede alle på vores projekter."
+      "definition": "Et klatrebesøg eller et træningspas. Som verbum: at arbejde på et problem sammen med andre.",
+      "example": "God session i dag. Vi arbejdede alle på vores projekter."
     },
     "send-train": {
       "term": "Send train",
       "definition": "Når flere klatrere sender det samme problem efter hinanden, og den ene inspirerer den næste.",
-      "example": "Vi fik et send train i gang – alle toppede den."
+      "example": "Vi fik et send train i gang. Alle toppede den."
     },
     "burn": {
       "term": "Forsøg",
@@ -742,7 +742,7 @@
     },
     "rest": {
       "term": "Hvil",
-      "definition": "Et sted på et problem, hvor du kan aflaste armene og komme dig – eller pausen mellem dine forsøg.",
+      "definition": "Et sted på et problem, hvor du kan aflaste armene og komme dig. Også pausen mellem dine forsøg.",
       "example": "Hvil tre minutter mellem forsøgene på dit projekt."
     },
     "pump": {
@@ -758,7 +758,7 @@
     "dab": {
       "term": "Dab",
       "definition": "At røre jorden, en crash pad eller en spotter ved et uheld under et forsøg. Strengt taget tæller sendet så ikke.",
-      "example": "Det tæller ikke – du dabbede på måtten."
+      "example": "Det tæller ikke. Du dabbede på måtten."
     },
     "downclimb": {
       "term": "Nedklatring",
@@ -767,13 +767,13 @@
     },
     "warm-up": {
       "term": "Opvarmning",
-      "definition": "Let klatring og bevægelse, før du prøver noget svært, for at undgå skader – især i fingrene.",
-      "example": "Spring aldrig opvarmningen over – det siger dine fingre tak for."
+      "definition": "Let klatring og bevægelse, før du prøver noget svært, for at undgå skader, især i fingrene.",
+      "example": "Spring aldrig opvarmningen over. Det siger dine fingre tak for."
     },
     "burly": {
       "term": "Burly",
       "definition": "Beskriver et problem, der kræver rå styrke, ofte stejlt med store træk.",
-      "example": "Den er burly – ren power."
+      "example": "Den er burly. Ren power."
     },
     "techy": {
       "term": "Techy",
@@ -783,22 +783,22 @@
     "reachy": {
       "term": "Reachy",
       "definition": "Beskriver træk, der ligger langt fra hinanden og favoriserer høje klatrere eller et langt armspænd.",
-      "example": "Den er reachy – jeg må springe til den."
+      "example": "Den er reachy. Jeg må springe til den."
     },
     "morpho": {
       "term": "Morpho",
       "definition": "Kort for morfologisk: et problem, der er meget lettere eller sværere afhængigt af din højde eller kropsbygning.",
-      "example": "Den er ret morpho – hård, hvis man er lav."
+      "example": "Den er ret morpho. Hård, hvis man er lav."
     },
     "conditions": {
       "term": "Conditions",
       "definition": "Vejr, temperatur og luftfugtighed, der påvirker friktionen. Koldt og tørt er som regel bedst. Forkortes ofte 'conds'.",
-      "example": "Vi venter på bedre conditions – det er for fugtigt."
+      "example": "Vi venter på bedre conditions. Det er for fugtigt."
     },
     "skin": {
       "term": "Hud",
       "definition": "Tilstanden af huden på fingerspidserne. God hud giver bedre friktion, og slidt eller flækket hud kan afslutte en session.",
-      "example": "Jeg må stoppe – huden er helt slidt."
+      "example": "Jeg må stoppe. Huden er helt slidt."
     },
     "flapper": {
       "term": "Flapper",
@@ -823,7 +823,7 @@
     "topo": {
       "term": "Topo",
       "definition": "En tegning eller et foto i en klatrefører, der viser, hvor problemer og ruter går, med navne og grader.",
-      "example": "Tjek topoen – problemet starter til venstre."
+      "example": "Tjek topoen. Problemet starter til venstre."
     },
     "tick-list": {
       "term": "Tick list",
@@ -832,8 +832,8 @@
     },
     "allez": {
       "term": "Allez!",
-      "definition": "Fransk for 'kom så!' – råbes af klatrere overalt for at heppe nogen gennem et svært træk.",
-      "example": "Allez, allez – du kan godt!"
+      "definition": "Fransk for 'kom så!' og råbes af klatrere overalt for at heppe nogen gennem et svært træk.",
+      "example": "Allez, allez! Du kan godt!"
     },
     "psyched": {
       "term": "Psyched",

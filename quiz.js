@@ -181,6 +181,6 @@
     });
 
     var wanted = new URLSearchParams(location.search).get('category');
-    selectCategory(wanted && data.categories[wanted] ? wanted : 'all');
+    selectCategory(Object.prototype.hasOwnProperty.call(data.categories, wanted) ? wanted : 'all');
     show('setup');
 })();

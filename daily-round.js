@@ -90,8 +90,7 @@
                 answered: answered,
                 knew: round ? round.answers.filter(Boolean).length : 0,
                 streak: liveStreak(state),
-                best: state.best,
-                doneToday: state.lastDay !== null && isCurrent(state.lastDay)
+                best: state.best
             };
         }
 
@@ -134,7 +133,7 @@
             save(empty());
         }
 
-        return { status: status, start: start, answer: answer, reset: reset, today: today };
+        return { status: status, start: start, answer: answer, reset: reset };
     }
 
     // The cards of a daily round: due first, then new terms (easy before hard), then anything else. Mixed at the end.

@@ -178,6 +178,8 @@
     "citiesHeading": "Cities",
     "otherPlaces": "Other places",
     "unknownType": "Climbing gym",
+    "typeNotStated": "Type not listed",
+    "mapTouch": "Use two fingers to move the map.",
     "directions": "Directions",
     "reportError": "Report an error",
     "reportErrorLabel": "Report an error about {name} on OpenStreetMap",

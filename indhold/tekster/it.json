@@ -178,6 +178,8 @@
     "citiesHeading": "Città",
     "otherPlaces": "Altri luoghi",
     "unknownType": "Palestra di arrampicata",
+    "typeNotStated": "Tipo non indicato",
+    "mapTouch": "Usa due dita per spostare la mappa.",
     "directions": "Indicazioni",
     "reportError": "Segnala un errore",
     "reportErrorLabel": "Segnala un errore su {name} in OpenStreetMap",

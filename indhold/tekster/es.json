@@ -178,6 +178,8 @@
     "citiesHeading": "Ciudades",
     "otherPlaces": "Otros lugares",
     "unknownType": "Rocódromo",
+    "typeNotStated": "Tipo sin especificar",
+    "mapTouch": "Usa dos dedos para mover el mapa.",
     "directions": "Cómo llegar",
     "reportError": "Avisar de un error",
     "reportErrorLabel": "Avisar de un error sobre {name} en OpenStreetMap",

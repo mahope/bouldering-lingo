@@ -178,6 +178,8 @@
     "citiesHeading": "Villes",
     "otherPlaces": "Autres lieux",
     "unknownType": "Salle d’escalade",
+    "typeNotStated": "Type non précisé",
+    "mapTouch": "Utilise deux doigts pour déplacer la carte.",
     "directions": "Itinéraire",
     "reportError": "Signaler une erreur",
     "reportErrorLabel": "Signaler une erreur sur {name} dans OpenStreetMap",

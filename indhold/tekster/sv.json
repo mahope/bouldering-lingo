@@ -178,6 +178,8 @@
     "citiesHeading": "Städer",
     "otherPlaces": "Andra orter",
     "unknownType": "Klätterhall",
+    "typeNotStated": "Typ ej angiven",
+    "mapTouch": "Använd två fingrar för att flytta kartan.",
     "directions": "Vägbeskrivning",
     "reportError": "Rapportera fel",
     "reportErrorLabel": "Rapportera fel om {name} på OpenStreetMap",

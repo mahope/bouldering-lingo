@@ -9,9 +9,14 @@ PATH="$("$root/scripts/install-blood.sh"):$PATH"
 cd "$root"
 
 node_modules/.bin/tsc -p klient
+node_modules/.bin/tsc -p klient/sw
 rm -rf klient/build
-node_modules/.bin/esbuild klient/side.ts klient/haller.ts klient/stil.css --bundle --minify --target=es2020,chrome111,firefox113,safari16.2 \
-    --external:/billeder/* --external:/skrift/* --outdir=klient/build --log-level=warning
+bundle=(node_modules/.bin/esbuild --bundle --minify --target=es2020,chrome111,firefox113,safari16.2 --log-level=warning)
+# The files the site serves as they are.
+"${bundle[@]}" klient/side.ts klient/haller.ts klient/grader.ts klient/ape-index.ts klient/stil.css \
+    --external:/billeder/* --external:/skrift/* --outdir=klient/build/filer
+# The generator completes this one: it knows what to keep offline.
+"${bundle[@]}" klient/sw/sw.ts --outdir=klient/build
 
 mkdir -p generator/build
 (cd generator/program && blood build -o ../build/bl >&2)

@@ -9,7 +9,7 @@ priv fn gym(id: str, name: str, lat: f64, lng: f64) -> bl.Gym {
         website_source: .None, osm: .Some(bl.Text.of("node/$id")), wikidata: .None, license: bl.Text.of("ODbL-1.0"), last_seen: .None, flags: []
     }
 }
-priv fn fetched(gyms: Vec<bl.Gym>) -> bl.Fetched { bl.Fetched { fetched: "2026-12-21T10:00:00Z", gyms: gyms.clone() } }
+priv fn fetched(gyms: Vec<bl.Gym>) -> bl.Fetched { bl.Fetched { country: .None, fetched: "2026-12-21T10:00:00Z", gyms: gyms.clone() } }
 priv fn ids(gyms: Vec<bl.Gym>) -> str {
     let out = ""
     for g in gyms { out.push(" ${g.id.raw()}") }

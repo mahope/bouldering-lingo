@@ -156,6 +156,14 @@ priv fn read_article(s: Source, mut d: Data, mut out: Vec<Problem>) {
     d.articles.insert(s.path.clone(), Article { page, lang, head, body: text[end + 5..].clone() })
 }
 
+/// Kun artiklerne, til siderne. Fejl i dem er meldt af `check`.
+pub fn read_articles(sources: Vec<Source>) -> Map<str, Article> {
+    let d = Data {}
+    let ignored: Vec<Problem> = []
+    for s in sources { if s.path.ends_with(".html") { read_article(s, mut d, mut ignored) } }
+    d.articles
+}
+
 /// Hver fast fil skal være der, og filer pr. sprog og land skal passe til sproglisten og landelisten.
 priv fn check_files(d: Data, sources: Vec<Source>, mut out: Vec<Problem>) {
     let paths: Set<str> = Set.new()

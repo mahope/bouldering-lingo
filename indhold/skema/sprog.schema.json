@@ -28,6 +28,7 @@
           "quote",
           "thousands",
           "thousandsFrom",
+          "decimal",
           "date",
           "months"
         ],
@@ -82,6 +83,12 @@
             "minimum": 4,
             "maximum": 5,
             "description": "Så mange cifre skal et tal have, før tegnet kommer med. Spansk og italiensk skriver 1234, men 12.345."
+          },
+          "decimal": {
+            "title": "ét tegn",
+            "type": "string",
+            "pattern": "^[^0-9]$",
+            "description": "Tegnet før decimaler: 1,03 på dansk og 1.03 på engelsk."
           },
           "date": {
             "$ref": "faelles.schema.json#/$defs/skabelon",

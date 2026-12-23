@@ -2,20 +2,20 @@
   "default": "en",
   "languages": [
     {"code": "en", "prefix": "", "ogLocale": "en_US", "name": "English", "short": "EN", "quote": ["“", "”"], "inCountry": "in {country}",
-      "thousands": ",", "thousandsFrom": 4, "date": "{month} {day}, {year}", "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]},
+      "thousands": ",", "thousandsFrom": 4, "decimal": ".", "date": "{month} {day}, {year}", "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]},
     {"code": "da", "prefix": "/da", "ogLocale": "da_DK", "name": "Dansk", "short": "DA", "quote": ["»", "«"], "inCountry": "i {country}",
-      "thousands": ".", "thousandsFrom": 4, "date": "{day}. {month} {year}", "months": ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"]},
+      "thousands": ".", "thousandsFrom": 4, "decimal": ",", "date": "{day}. {month} {year}", "months": ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"]},
     {"code": "de", "prefix": "/de", "ogLocale": "de_DE", "name": "Deutsch", "short": "DE", "quote": ["„", "“"],
-      "thousands": ".", "thousandsFrom": 4, "date": "{day}. {month} {year}", "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]},
+      "thousands": ".", "thousandsFrom": 4, "decimal": ",", "date": "{day}. {month} {year}", "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]},
     {"code": "fr", "prefix": "/fr", "ogLocale": "fr_FR", "name": "Français", "short": "FR", "quote": ["« ", " »"],
-      "thousands": " ", "thousandsFrom": 4, "date": "{day} {month} {year}", "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]},
+      "thousands": " ", "thousandsFrom": 4, "decimal": ",", "date": "{day} {month} {year}", "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]},
     {"code": "es", "prefix": "/es", "ogLocale": "es_ES", "name": "Español", "short": "ES", "quote": ["«", "»"], "inCountry": "en {country}",
-      "thousands": ".", "thousandsFrom": 5, "date": "{day} de {month} de {year}", "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]},
+      "thousands": ".", "thousandsFrom": 5, "decimal": ",", "date": "{day} de {month} de {year}", "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]},
     {"code": "it", "prefix": "/it", "ogLocale": "it_IT", "name": "Italiano", "short": "IT", "quote": ["«", "»"], "inCountry": "in {country}",
-      "thousands": ".", "thousandsFrom": 5, "date": "{day} {month} {year}", "months": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]},
+      "thousands": ".", "thousandsFrom": 5, "decimal": ",", "date": "{day} {month} {year}", "months": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]},
     {"code": "nl", "prefix": "/nl", "ogLocale": "nl_NL", "name": "Nederlands", "short": "NL", "quote": ["‘", "’"], "inCountry": "in {country}",
-      "thousands": ".", "thousandsFrom": 4, "date": "{day} {month} {year}", "months": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]},
+      "thousands": ".", "thousandsFrom": 4, "decimal": ",", "date": "{day} {month} {year}", "months": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]},
     {"code": "sv", "prefix": "/sv", "ogLocale": "sv_SE", "name": "Svenska", "short": "SV", "quote": ["”", "”"], "inCountry": "i {country}",
-      "thousands": " ", "thousandsFrom": 4, "date": "{day} {month} {year}", "months": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"]}
+      "thousands": " ", "thousandsFrom": 4, "decimal": ",", "date": "{day} {month} {year}", "months": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"]}
   ]
 }

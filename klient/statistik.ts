@@ -16,6 +16,10 @@ export interface Events {
     Search: { page: 'terms' | 'gyms'; lang: string; results: 'some' | 'none' };
     /** Kun hvordan det gik. Positionen er aldrig med. */
     NearMe: { result: 'found' | 'none' | 'failed' | 'denied'; lang: string };
+    /** Hvilken tabel, aldrig hvilken grad. */
+    Grade: { category: 'boulder' | 'route'; lang: string };
+    /** Aldrig tallene eller resultatet. */
+    ApeIndex: { action: 'calculate' | 'share'; unit: 'cm' | 'in'; lang: string };
     'Outbound Link: Click': { url: string };
 }
 

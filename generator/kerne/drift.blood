@@ -1,0 +1,229 @@
+/// Filerne rundt om siderne: sitemaps, robots.txt, manifester, service worker, nginx.conf og security.txt. Domænet kommer fra
+/// `indhold/site.json` som i resten af sitet.
+namespace bl
+
+/// Alle filer ud over siderne og de statiske. `worker` er den pakkede `klient/sw/sw.ts`.
+pub fn support_files(s: Site, a: Assets, pages: Vec<Output>, worker: str) -> Vec<DataFile> fails { Missing } {
+    let out = sitemaps(s)
+    let host = s.host()
+    out.push(DataFile { url: "/robots.txt", text: "User-agent: *\nAllow: /\n\nSitemap: ${s.abs(Text.of("/sitemap.xml")).raw()}\n" })
+    out.push(DataFile { url: "/CNAME", text: "$host\n" })
+    out.push(DataFile { url: "/.well-known/security.txt", text: security(s)? })
+    out.push(DataFile { url: "/nginx.conf", text: nginx(s) })
+    let manifests: Vec<DataFile> = []
+    for l in s.locals { manifests.push(DataFile { url: manifest_url(l), text: manifest(s, l)? }) }
+    out.push(DataFile { url: "/sw.js", text: service_worker(s, a, pages, manifests, worker)? })
+    for m in manifests { out.push(DataFile { url: m.url.clone(), text: m.text.clone() }) }
+    out
+}
+
+priv fn Site.host(s: Site) -> str { s.about.url.raw().to_owned().replace("https://", "") }
+
+// ---------- sitemaps ----------
+
+/// En side på alle sprog. Kun sprogene i `indexed` må stå i et sitemap.
+priv struct Entry { urls: Vec<Text>, indexed: Vec<str>, changed: str }
+
+priv fn sitemap(s: Site, entries: Vec<Entry>, at: u64) -> str {
+    let out = ""
+    let code = s.locals[at].lang.code.raw().to_owned()
+    for e in entries {
+        if !e.indexed.contains(code) { continue }
+        out.push("  <url>\n    <loc>${s.abs(e.urls[at])}</loc>\n")
+        if !e.changed.is_empty() { out.push("    <lastmod>${e.changed}</lastmod>\n") }
+        if e.indexed.len() > 1 {
+            let standard = ""
+            for i in 0..s.locals.len() {
+                let o: view Lang = s.locals[i].lang
+                if !e.indexed.contains(o.code.raw()) { continue }
+                out.push("    <xhtml:link rel=\"alternate\" hreflang=\"${o.code}\" href=\"${s.abs(e.urls[i])}\"/>\n")
+                if o.prefix.is_empty() { standard = "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"${s.abs(e.urls[i])}\"/>\n" }
+            }
+            out.push(standard)
+        }
+        out.push("  </url>\n")
+    }
+    out
+}
+
+/// Et sitemap pr. sprog og slags side og et indeks over dem. Et sprog uden sider af en slags har ikke noget.
+priv fn sitemaps(s: Site) -> Vec<DataFile> {
+    let every = [l.lang.code.raw().to_owned() for l in s.locals]
+    let pages: Vec<Entry> = []
+    for key in s.addresses.pages.keys_view() {
+        if key == Page.NotFound.key() { continue }
+        let urls = at(s.addresses.pages, key)
+        pages.push(Entry { urls: [at(urls, l.lang.code.raw()).to_owned() for l in s.locals], indexed: every.clone(), changed: "" })
+    }
+    let terms = [Entry { urls: [s.term_url(t, l) for l in s.locals], indexed: every.clone(), changed: "" } for t in s.terms.terms]
+    let gyms: Vec<Entry> = []
+    let main = s.main_language()
+    for c in s.world.countries {
+        gyms.push(Entry { urls: [s.country_url(c, l) for l in s.locals], indexed: s.gym_index.country(c, main), changed: c.fetched.clone() })
+        for city in c.cities { if city.big() { gyms.push(Entry { urls: [s.city_url(c, city, l) for l in s.locals], indexed: s.gym_index.city(c, city, main), changed: c.fetched.clone() }) } }
+    }
+    let out: Vec<DataFile> = []
+    let index = ""
+    let kinds: Vec<(str, Vec<Entry>)> = [("pages", pages), ("terms", terms), ("gyms", gyms)]
+    for kind in kinds {
+        for i in 0..s.locals.len() {
+            let code = s.locals[i].lang.code.raw().to_owned()
+            let body = sitemap(s, kind.1, i)
+            if body.is_empty() { continue }
+            let newest = ""
+            for e in kind.1 { if e.indexed.contains(code) && e.changed > newest { newest = e.changed.clone() } }
+            let url = "/sitemaps/$code-${kind.0}.xml"
+            index.push("  <sitemap>\n    <loc>${s.abs(Text.of(url.clone()))}</loc>\n")
+            if !newest.is_empty() { index.push("    <lastmod>$newest</lastmod>\n") }
+            index.push("  </sitemap>\n")
+            out.push(DataFile { url, text: "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n$body</urlset>\n" })
+        }
+    }
+    out.push(DataFile { url: "/sitemap.xml", text: "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n$index</sitemapindex>\n" })
+    out
+}
+
+// ---------- security.txt ----------
+
+/// RFC 9116. Udløber 360 dage efter de nyeste haldata og ikke efter uret, så to byg af de samme filer er ens, og hver
+/// hentning af haller fornyer den.
+priv fn security(s: Site) -> str fails { Missing } {
+    let day = try { std.time.parse_date(s.world.updated)? } catch { std.Malformed {} => fail Missing { what: "en dato i data/haller/, men der står \"${s.world.updated}\"" } }
+    let end = std.time.format_date(std.time.add_days(day, 360))
+    "Contact: mailto:${s.about.security_mail.raw()}\nExpires: ${end}T00:00:00Z\nPreferred-Languages: da, en\nCanonical: ${s.abs(Text.of("/.well-known/security.txt")).raw()}\n"
+}
+
+// ---------- manifester ----------
+
+@derive(std.Json)
+priv struct Icon { src: str, sizes: str, @std.Json(rename: "type") kind: str = "image/png", @std.Json(omit_empty: true) purpose: Option<str> = .None }
+@derive(std.Json)
+priv struct Shortcut { name: Text, url: Text }
+@derive(std.Json)
+priv struct Manifest {
+    id: Text, name: Text, short_name: str = "Lingo", description: Text, lang: Text, dir: str = "ltr", start_url: Text, scope: str = "/", display: str = "standalone"
+    background_color: str = "#0a3b30", theme_color: str = "#0a3b30"
+    categories: Vec<str>, icons: Vec<Icon>, shortcuts: Vec<Shortcut>
+}
+pub fn manifest_url(l: Local) -> str { "${l.lang.prefix.raw()}/manifest.webmanifest" }
+priv fn manifest(s: Site, l: Local) -> str fails { Missing } {
+    let home = s.url(.Home, l)
+    let m = Manifest {
+        id: home.clone(), name: s.about.name.clone(), description: fill(l.ui.home.description, [("count", s.count())])?, lang: l.lang.code.clone(), start_url: home
+        categories: ["education", "sports"]
+        icons: [
+            Icon { src: "/images/icon-192.png", sizes: "192x192" }
+            Icon { src: "/images/icon-512.png", sizes: "512x512" }
+            Icon { src: "/images/icon-maskable-512.png", sizes: "512x512", purpose: .Some("maskable") }
+        ]
+        shortcuts: [Shortcut { name: l.label(.Quiz).to_owned(), url: s.url(.Quiz, l) }, Shortcut { name: l.label(.Terms).to_owned(), url: s.url(.Terms, l) }]
+    }
+    "${std.json.encode_pretty(m)}\n"
+}
+
+// ---------- service worker ----------
+
+/// Det, der skal til for at bruge sitet uden net: forsiden, quizzen, ordlisten, ape index og 404 på alle sprog med stil,
+/// kode, skrift og ikoner. Alle andre sider bliver gemt, når man besøger dem.
+priv fn service_worker(s: Site, a: Assets, pages: Vec<Output>, manifests: Vec<DataFile>, worker: str) -> str fails { Missing } {
+    let core: Vec<Text> = []
+    let homes: Map<str, Text> = Map.new()
+    let kept: Vec<Page> = [.Home, .Quiz, .Terms, .ApeIndex, .NotFound]
+    for l in s.locals {
+        for p in kept { core.push(s.url(p, l)) }
+        homes.insert("${l.lang.prefix.raw()}/", s.url(.Home, l))
+    }
+    for file in ["/stil.css", "/side.js", "/haller.js", "/grader.js", "/ape-index.js"] { core.push(a.url(file)?) }
+    for file in a.version.keys_view() { if file.starts_with("/vendor/") && a.linked(file) { core.push(a.url(file)?) } }
+    // Skriften og ikonerne har ingen version i adressen, så lageret skiftes, når de ændrer sig.
+    for file in ["/skrift/lexend.woff2", "/images/favicon.svg", "/images/favicon-32x32.png", "/images/apple-touch-icon.png", "/images/icon-192.png", "/images/icon-512.png", "/images/mads-profile.webp"] {
+        if !a.version.contains_str(file) { fail Missing { what: "den statiske fil $file" } }
+        core.push(Text.of(file.clone()))
+    }
+    for m in manifests { core.push(Text.of(m.url.clone())) }
+
+    let h = std.crypto.Sha256.new()
+    h.update(std.bytes.of_str(worker))
+    for p in pages { h.update(p.html.bytes()) }
+    for m in manifests { h.update(std.bytes.of_str(m.text)) }
+    for file in sorted([f.clone() for f in a.version.keys_view()], { f => f.clone() }) { h.update(std.bytes.of_str("$file ${at(a.version, file)}\n")) }
+    let version = std.text.to_hex(h.finish()[0..6].to_vec())
+    "const VERSION=\"$version\",CORE=${std.json.encode(core)},HOMES=${std.json.encode(homes)};\n$worker"
+}
+/// Kortets filer er dem, siderne selv henter. Resten af `vendor/` er licenser og kildekoden.
+priv fn Assets.linked(a: Assets, file: str) -> bool { MAP_FILES.any({ f => file == "/vendor/$f" }) && a.integrity.contains_str(file) }
+
+// ---------- nginx ----------
+
+/// `add_header` i en `location` erstatter dem fra serveren, så hver af dem skriver alle hoveder igen.
+priv fn headers(s: Site, indent: str, cache: str) -> str {
+    let stats = s.about.statistics.src.raw().to_owned()
+    let origin = stats[0..stats.find_from("/", 8) ?? stats.len()].clone()
+    let boot = std.enc.base64_str(std.crypto.sha256(std.bytes.of_str(THEME_BOOT)), .Standard)
+    // Ingen stil står i HTML: siderne bruger klasser, og Leaflet sætter sin gennem CSSOM, som reglen tillader.
+    let csp = "default-src 'self'; script-src 'self' 'sha256-$boot' $origin; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' $origin; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    let list: Vec<(str, str)> = [
+        ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"), ("Referrer-Policy", "strict-origin-when-cross-origin")
+        // Positionen kun til sitet selv ("nær mig"). Den forlader aldrig browseren.
+        ("Permissions-Policy", "interest-cohort=(), camera=(), microphone=(), payment=(), usb=(), geolocation=(self)")
+        ("Strict-Transport-Security", "max-age=31536000"), ("Cross-Origin-Opener-Policy", "same-origin"), ("Content-Security-Policy", csp)
+    ]
+    if !cache.is_empty() { list.push(("Cache-Control", cache.clone())) }
+    let out = ""
+    for x in list { out.push("${indent}add_header ${x.0} \"${x.1}\" always;\n") }
+    out
+}
+priv struct Place { path: str, before: str = "", cache: str, after: str = "        try_files $$uri =404;\n" }
+
+pub fn nginx(s: Site) -> str {
+    let host = s.host()
+    let names = host.clone()
+    for h in s.about.legacy_hosts { names.push(" ${h.raw()}") }
+    let out = """
+    # Written by the generator from indhold/site.json and indhold/sider.json. Do not edit by hand.
+    # TLS ends in front of this container, so nginx only listens on port 80.
+
+    server {
+        listen 80;
+        server_name www.$host;
+        return 301 https://$host$$request_uri;
+    }
+
+    server {
+        listen 80 default_server;
+        server_name $names _;
+
+        root /usr/share/nginx/html;
+        index index.html;
+        absolute_redirect off;
+        server_tokens off;
+
+        gzip on;
+        gzip_types text/plain text/css text/xml application/xml application/javascript application/json application/manifest+json application/geo+json image/svg+xml;
+        gzip_min_length 1024;
+        gzip_comp_level 5;
+
+        error_page 404 /404.html;
+
+
+    """
+    out.push(headers(s, "    ", ""))
+    out.push("\n    # Old Danish URLs from before the site had more than one language.\n")
+    for from in s.addresses.redirects.keys_view() { out.push("    location = $from { return 301 ${at(s.addresses.redirects, from).raw()}; }\n") }
+    let rules: Vec<Place> = []
+    for l in s.locals {
+        if l.lang.prefix.is_empty() { continue }
+        let prefix = l.lang.prefix.raw()
+        rules.push(Place { path: "$prefix/", before: "        error_page 404 $prefix/404.html;\n        try_files $$uri $$uri/ =404;\n", cache: "no-cache", after: "" })
+    }
+    rules.push(Place { path: "~* \\.(?:css|js)$$", before: "        access_log off;\n", cache: "public, max-age=31536000, immutable" })
+    rules.push(Place { path: "~* \\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2)$$", before: "        access_log off;\n", cache: "public, max-age=2592000" })
+    rules.push(Place { path: "= /sw.js", cache: "no-cache" })
+    rules.push(Place { path: "~* \\.webmanifest$$", before: "        types { }\n        default_type application/manifest+json;\n", cache: "public, max-age=86400" })
+    rules.push(Place { path: "~* \\.geojson$$", before: "        types { }\n        default_type application/geo+json;\n", cache: "public, max-age=86400" })
+    rules.push(Place { path: "~* \\.(?:xml|txt)$$", cache: "public, max-age=3600" })
+    rules.push(Place { path: "/", cache: "no-cache", after: "        try_files $$uri $$uri/ =404;\n" })
+    for r in rules { out.push("\n    location ${r.path} {\n${r.before}${headers(s, "        ", r.cache)}${r.after}    }\n") }
+    out.push("}\n")
+    out
+}

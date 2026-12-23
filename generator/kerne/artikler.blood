@@ -1,0 +1,367 @@
+/// Artiklerne fra `indhold/artikler/`, omregneren af grader, ape index, quizzens side og siden for en adresse, der ikke findes.
+namespace bl
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct PieceLd { @std.Json(rename: "@type") kind: str, headline: Text, description: Text, in_language: Text, url: Text, author: PersonLd, is_part_of: RefLd }
+@derive(std.Json)
+priv struct AnswerLd { @std.Json(rename: "@type") kind: str = "Answer", text: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct QuestionLd { @std.Json(rename: "@type") kind: str = "Question", name: Text, accepted_answer: AnswerLd }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct FaqLd { @std.Json(rename: "@type") kind: str = "FAQPage", @std.Json(rename: "@id") id: Text, main_entity: Vec<QuestionLd> }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct CalculatorLd {
+    @std.Json(rename: "@type") kind: str = "WebApplication"
+    @std.Json(rename: "@id") id: Text
+    name: Text, description: Text, url: Text, in_language: Text
+    application_category: str = "SportsApplication"
+    operating_system: str = "Any"
+    browser_requirements: str = "Requires JavaScript"
+    is_accessible_for_free: bool = true
+    offers: OfferLd, author: PersonLd, is_part_of: RefLd
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct QuizLd { @std.Json(rename: "@type") kind: str = "Quiz", name: Text, description: Text, in_language: Text, url: Text, educational_level: str = "beginner", is_part_of: RefLd }
+
+// ---------- artiklens tekst ----------
+
+/// Navnene på klasser i artiklerne og dem, det nye design bruger. Artiklerne er fælles med det gamle site indtil skiftet.
+const MARKUP: [(str, str); 11] = [
+    ("class=\"btn btn-primary\"", "class=\"button go\"")
+    ("class=\"btn btn-secondary\"", "class=\"button\"")
+    ("class=\"visually-hidden\"", "class=\"unseen\"")
+    ("class=\"cta-row\"", "class=\"actions\"")
+    ("class=\"cta-panel\"", "class=\"onward\"")
+    ("class=\"muted small\"", "class=\"fine\"")
+    ("<details>", "<details class=\"shout\">")
+    ("<summary>", "<summary><span>")
+    ("</summary>", "</span></summary><div class=\"answer\">")
+    ("</details>", "</div></details>")
+    ("class=\"table-wrap\"", "class=\"scroll\" tabindex=\"0\"")
+]
+
+/// Artiklen med alle pladsholdere sat ind. Den er vores egen markup og bliver ikke escapet.
+priv fn filled(s: Site, l: Local, body: str) -> str fails { Missing } {
+    let parts = body.split("{{")
+    let out = parts[0].clone()
+    for i in 1..parts.len() {
+        let end = parts[i].find("}}") ?? parts[i].len()
+        let tag = parts[i][0..end].clone()
+        let colon = tag.find(":") ?? tag.len()
+        let id = Text.of(tag[std.num.min(colon + 1, tag.len())..].clone())
+        let put = match tag[0..colon].clone() {
+            "url" => Html.of("${at(at(s.addresses.pages, id.raw()), l.lang.code.raw())}")
+            "term" => Html.of("${s.term_url(s.term(id), l)}")
+            "source" => Html.of("${s.source(id)?.url}")
+            "count" => Html.of("${s.count()}")
+            "categories" => Html.of("${s.terms.categories.len()}")
+            "calculator" => calculator(l)
+            "averages" => averages(s, l)?
+            "sources" => sources_list(s)
+            _ => fail Missing { what: "pladsholderen {{$tag}}" }
+        }
+        out.push("$put")
+        out.push(parts[i][std.num.min(end + 2, parts[i].len())..])
+    }
+    out
+}
+
+/// Teksten mellem to mærker, eller en tom tekst.
+priv fn between(text: str, from: str, to: str) -> str {
+    let start = text.find(from) ?? text.len()
+    if start == text.len() { return "" }
+    let end = text.find_from(to, start + from.len()) ?? text.len()
+    text[start + from.len()..end].clone()
+}
+
+/// Overskriften og indledningen kommer op på måtten, og resten får det nye designs klasser.
+priv fn dressed(text: str, trail: Html) -> Html {
+    let h1 = between(text, "<h1>", "</h1>")
+    let lead = between(text, "<p class=\"lead\">", "</p>")
+    let from = text.find("</h1>") ?? 0
+    if !lead.is_empty() { from = text.find_from("</p>", from) ?? from }
+    let rest = text[(text.find_from(">", from) ?? from) + 1..(text.rfind("</article>") ?? text.len())].clone()
+    for m in MARKUP { rest = rest.replace(m.0, m.1) }
+    // En tabel, der kan rulles til siden, skal kunne nås med tastaturet og have et navn. Det er tabellens egen titel.
+    let tables = rest.split("class=\"scroll\" tabindex=\"0\">")
+    let body = tables[0].clone()
+    for i in 1..tables.len() {
+        let caption = between(between(tables[i], "<caption", "/caption>"), ">", "<")
+        body.push("class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"${caption.trim()}\">")
+        body.push(tables[i])
+    }
+    let intro = if lead.is_empty() { Html.empty() } else { Html.of("\n<p>$lead</p>") }
+    Html.of("""
+    <article class="prose">
+    <header class="opening">$trail
+    <h1>$h1</h1>$intro
+    </header>
+    $body</article>
+    """)
+}
+
+/// Teksten uden tags og med enkelte mellemrum, som søgemaskinerne får den.
+priv fn stripped(html: str) -> Text {
+    let out = ""
+    let inside = false
+    let gap = false
+    for c in html.chars() {
+        if c == '<' { inside = true }
+        if !inside {
+            let blank = c == ' ' || c == '\n' || c == '\t' || c == 0xA0 || c == 0x202F
+            if !blank {
+                if gap && !out.is_empty() { out.push(" ") }
+                out.push_char(c)
+            }
+            gap = blank
+        }
+        if c == '>' { inside = false }
+    }
+    Text.of(out)
+}
+priv fn questions(s: Site, url: Text, text: str) -> Option<Raw> {
+    let parts = text.split("<details>")
+    let list: Vec<QuestionLd> = []
+    for i in 1..parts.len() { list.push(QuestionLd { name: stripped(between(parts[i], "<summary>", "</summary>")), accepted_answer: AnswerLd { text: stripped(between(parts[i], "<p>", "</p>")) } }) }
+    if list.is_empty() { return .None }
+    .Some(Raw.of(FaqLd { id: Text.of("${s.abs(url).raw()}#faq"), main_entity: list }))
+}
+
+pub fn article_page(s: Site, a: Assets, l: Local, page: Page) -> Output fails { Missing } {
+    let source = s.article(page, l)?
+    let title = Text.of(source.head.text_at("title"))
+    let description = Text.of(source.head.text_at("description"))
+    let url = s.url(page, l)
+    let text = filled(s, l, source.body)?
+    let about = page is .About
+    let ld: Vec<Raw> = [Raw.of(PieceLd {
+        kind: if about { "AboutPage" } else { "Article" }, headline: title.clone(), description: description.clone(), in_language: l.lang.code.clone()
+        url: s.abs(url), author: s.person(), is_part_of: RefLd { id: s.website() }
+    })]
+    if questions(s, url, text) is .Some(faq) { ld.push(faq) }
+    let main = dressed(text, Html.empty())
+    let scripts: Vec<str> = []
+    if page is .Grades {
+        main.add(converter(s, l)?)
+        scripts.push("/grader.js")
+    }
+    render(s, a, l, View { id: Text.of(page.key()), active: page, urls: [s.url(page, o) for o in s.locals], title, description, article: !about, ld, scripts, main })?
+}
+
+// ---------- omregneren af grader ----------
+
+/// Begge tabeller står færdige på siden. `grader.js` læser dem og svarer på et valg i listen.
+priv fn grade_table(l: Local, name: str, caption: Text, t: GradeTable) -> Html {
+    let head = Html.empty()
+    for scale in t.scales { head.add(Html.of("<th scope=\"col\">${at(l.ui.extras.scales, scale.raw())}</th>")) }
+    let rows = Html.empty()
+    for r in t.rows {
+        rows.add(Html.of("\n<tr>"))
+        for i in 0..r.len() { rows.add(Html.of(if i == 0 { "<th scope=\"row\">${r[i]}</th>" } else if r[i].is_empty() { "<td>–</td>" } else { "<td>${r[i]}</td>" })) }
+        rows.add(Html.of("</tr>"))
+    }
+    Html.of("""
+    <div class="scroll" tabindex="0" role="region" aria-label="$caption">
+    <table id="grades-$name"><caption>$caption</caption>
+    <thead><tr>$head</tr></thead>
+    <tbody>$rows
+    </tbody></table>
+    </div>
+    """)
+}
+priv fn grade_options(l: Local, name: str, t: GradeTable) -> Html {
+    let out = Html.empty()
+    for i in 0..t.scales.len() {
+        let scale = at(l.ui.extras.scales, t.scales[i].raw())
+        out.add(Html.of("\n<optgroup label=\"$scale\">"))
+        let seen: Vec<Text> = []
+        for r in t.rows {
+            if r[i].is_empty() || seen.contains(r[i]) { continue }
+            seen.push(r[i].clone())
+            out.add(Html.of("<option value=\"$name:$i:${r[i]}\">${r[i]} ($scale)</option>"))
+        }
+        out.add(Html.of("</optgroup>"))
+    }
+    out
+}
+priv fn converter(s: Site, l: Local) -> Html fails { Missing } {
+    let x: view ExtrasUi = l.ui.extras
+    Html.of("""
+    <section class="converter" id="converter" data-result="${x.converter_result}">
+    <h2>${x.converter_heading}</h2>
+    <p>${x.converter_intro}</p>
+    <div class="live pick">
+    <label for="gradePick">${x.converter_label}</label>
+    <select id="gradePick" autocomplete="off"><option value="">${x.converter_choose}</option>${grade_options(l, "boulder", s.grades.boulder)}${grade_options(l, "route", s.grades.route)}
+    </select>
+    <p class="says" id="gradeResult" role="status"></p>
+    </div>
+    <div class="pair">
+    ${grade_table(l, "boulder", x.boulder_caption, s.grades.boulder)}
+    ${grade_table(l, "route", x.route_caption, s.grades.route)}
+    </div>
+    <p class="fine">${x.caveat} ${with_links(x.source_html)}</p>
+    </section>
+    """)
+}
+
+// ---------- ape index ----------
+
+pub fn Site.source(s: Site, id: Text) -> ApeSource fails { Missing } {
+    for x in s.ape.sources { if x.id == id { return x.clone() } }
+    fail Missing { what: "kilden ${id.raw()}" }
+}
+priv fn sources_list(s: Site) -> Html {
+    let out = Html.of("<ul class=\"sources\">")
+    for x in s.ape.sources { out.add(Html.of("\n<li>${x.authors} (${x.year}). <a href=\"${x.url}\" lang=\"en\">${x.title}</a>. ${x.container}.</li>")) }
+    out.add(Html.of("\n</ul>"))
+    out
+}
+
+/// Tal i hundrededele, så et gennemsnit bliver regnet og rundet præcist: 162,85 er 16285.
+priv fn hundredths(cm: f64) -> i64 { (cm * 100.0).round().to_i64() }
+/// `n` hundrededele med mindst `least` decimaler: 17790 er "177,9" og 17562 er "175,62".
+priv fn Local.decimal(l: Local, n: i64, least: u64) -> Text {
+    let whole = n / 100
+    let rest = n % 100
+    if least < 2 && rest % 10 == 0 { return Text.of("$whole${l.lang.decimal.raw()}${rest / 10}") }
+    Text.of("$whole${l.lang.decimal.raw()}${rest / 10}${rest % 10}")
+}
+/// Tabellens række: højde, armspænd, forskel med én decimal og forhold med to. Halve rundes væk fra nul.
+pub fn Local.average(l: Local, height_cm: f64, span_cm: f64) -> Vec<Text> {
+    let height = hundredths(height_cm)
+    let span = hundredths(span_cm)
+    let apart = if span < height { height - span } else { span - height }
+    let shown = (apart + 5) / 10 * 10
+    let sign = if shown == 0 { "" } else if span < height { "−" } else { "+" }
+    [l.decimal(height, 1), l.decimal(span, 1), Text.of("$sign${l.decimal(shown, 1).raw()}"), l.decimal((200 * span + height) / (2 * height), 2)]
+}
+priv fn averages(s: Site, l: Local) -> Html fails { Missing } {
+    let x: view ApeUi = l.ui.ape_index
+    let rows = Html.empty()
+    for g in s.ape.averages {
+        rows.add(Html.of("\n<tr><th scope=\"row\">${at(x.groups, g.group.raw())}</th>"))
+        for cell in l.average(g.height.v, g.span.v) { rows.add(Html.of("<td>$cell</td>")) }
+        rows.add(Html.of("</tr>"))
+    }
+    Html.of("""
+    <div class="table-wrap">
+    <table><caption>${x.table_caption}</caption>
+    <thead><tr><th scope="col">${x.table_group}</th><th scope="col">${x.height}</th><th scope="col">${x.span}</th><th scope="col">${x.table_difference}</th><th scope="col">${x.table_ratio}</th></tr></thead>
+    <tbody>$rows
+    </tbody></table>
+    </div>
+    """)
+}
+
+priv fn length_input(id: str, part: str, mode: str) -> Html {
+    Html.of("<input type=\"text\" id=\"$id$part\" inputmode=\"$mode\" autocomplete=\"off\" maxlength=\"8\" aria-describedby=\"${id}Error\">")
+}
+/// Et mål i centimeter og det samme i fod og tommer. Felterne har ingen `name`, så tallene aldrig kan ende i adressen.
+priv fn length_field(x: ApeUi, id: str, label: Text) -> Html {
+    Html.of("""
+    <div class="length">
+    <div data-unit-fields="cm"><label for="${id}Cm">$label (${x.unit_cm})</label>${length_input(id, "Cm", "decimal")}</div>
+    <fieldset data-unit-fields="in" hidden><legend>$label</legend>
+    <span>${length_input(id, "Ft", "numeric")}<label for="${id}Ft">${x.feet}</label></span>
+    <span>${length_input(id, "In", "decimal")}<label for="${id}In">${x.inches}</label></span>
+    </fieldset>
+    <p class="wrong" id="${id}Error" hidden></p>
+    </div>
+    """)
+}
+priv fn calculator(l: Local) -> Html {
+    let x: view ApeUi = l.ui.ape_index
+    Html.of("""
+    <section class="calculator" id="calculator" aria-label="${x.calculator_label}">
+    <noscript><p>${x.noscript}</p></noscript>
+    <form class="live" id="apeForm" novalidate autocomplete="off">
+    <div class="filters" role="group" aria-label="${x.unit_label}"><button type="button" data-unit="cm" aria-pressed="true">${x.unit_cm}</button><button type="button" data-unit="in" aria-pressed="false">${x.unit_in}</button></div>
+    ${length_field(x, "height", x.height)}
+    ${length_field(x, "span", x.span)}
+    <p><button type="submit" class="button go">${x.calculate}</button></p>
+    </form>
+    <div class="live says" id="apeResult" role="status" aria-atomic="true"><p class="value" id="apeValue"></p><p id="apeMeaning"></p></div>
+    <div class="live share" id="apeShare" hidden>
+    <p><button type="button" class="button" id="apeShareButton">${x.copy_link}</button></p>
+    <p class="fine">${x.share_note}</p>
+    <input type="text" id="apeShareLink" readonly hidden aria-label="${x.share_link_label}">
+    <p id="apeShareStatus" role="status"></p>
+    </div>
+    </section>
+    """)
+}
+
+/// De tekster, `ape-index.js` skriver. Resten står færdig på siden.
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct ApeWords {
+    result: Text, unit_cm: Text, inches_short: Text, longer: Text, equal: Text, shorter: Text, error_empty: Text, error_number: Text
+    error_range_cm: Text, error_range_in: Text, error_apart: Text, share: Text, copy_link: Text, share_text: Text, copied: Text, copy_failed: Text
+}
+
+pub fn ape_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let source = s.article(.ApeIndex, l)?
+    let title = Text.of(source.head.text_at("title"))
+    let description = Text.of(source.head.text_at("description"))
+    let url = s.url(.ApeIndex, l)
+    let name = l.label(.ApeIndex).to_owned()
+    let x: view ApeUi = l.ui.ape_index
+    let trail = Html.of("\n<nav class=\"trail\" aria-label=\"${l.ui.term.breadcrumb}\"><ol><li><a href=\"${s.url(.Home, l)}\">${s.about.name}</a></li><li aria-current=\"page\">$name</li></ol></nav>")
+    let ld = CalculatorLd {
+        id: Text.of("${s.abs(url).raw()}#calculator"), name: name.clone(), description: description.clone(), url: s.abs(url), in_language: l.lang.code.clone()
+        offers: OfferLd {}, author: s.person(), is_part_of: RefLd { id: s.website() }
+    }
+    let words = ApeWords {
+        result: x.result.clone(), unit_cm: x.unit_cm.clone(), inches_short: x.inches_short.clone(), longer: x.longer.clone(), equal: x.equal.clone(), shorter: x.shorter.clone()
+        error_empty: x.error_empty.clone(), error_number: x.error_number.clone(), error_range_cm: x.error_range_cm.clone(), error_range_in: x.error_range_in.clone(), error_apart: x.error_apart.clone()
+        share: x.share.clone(), copy_link: x.copy_link.clone(), share_text: x.share_text.clone(), copied: x.copied.clone(), copy_failed: x.copy_failed.clone()
+    }
+    render(s, a, l, View {
+        id: Text.of("ape-index"), active: .ApeIndex, urls: [s.url(.ApeIndex, o) for o in s.locals], title, description
+        ld: [Raw.of(ld), s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (name, url.clone())])]
+        scripts: ["/ape-index.js"], data: .Some(script_json(words)), private_hash: true, main: dressed(filled(s, l, source.body)?, trail)
+    })?
+}
+
+// ---------- quizzen og 404 ----------
+
+/// Rammen om quizzen. Selve spillet kommer i trin 5.
+pub fn quiz_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let x: view QuizUi = l.ui.quiz
+    let url = s.url(.Quiz, l)
+    let description = fill(x.description, [("count", s.count())])?
+    let main = Html.of("""
+    <header class="opening">
+    <h1>${x.h1}</h1>
+    <p>${x.intro}</p>
+    <noscript><p>${x.noscript} <a href="${s.url(.Terms, l)}">${l.label(.Terms)}</a></p></noscript>
+    </header>
+    """)
+    let ld = QuizLd { name: x.h1.clone(), description: description.clone(), in_language: l.lang.code.clone(), url: s.abs(url), is_part_of: RefLd { id: s.website() } }
+    render(s, a, l, View { id: Text.of("quiz"), active: .Quiz, urls: [s.url(.Quiz, o) for o in s.locals], title: x.title.clone(), description, ld: [Raw.of(ld)], main })?
+}
+
+pub fn not_found_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let x: view NotFoundUi = l.ui.not_found
+    let links = Html.empty()
+    let pages: Vec<Page> = [.Home, .Terms, .Quiz, .Gyms, .Guide]
+    for p in pages { links.add(Html.of("\n<li><a href=\"${s.url(p, l)}\">${l.long_label(p)}</a></li>")) }
+    let main = Html.of("""
+    <header class="opening">
+    <h1>${x.h1}</h1>
+    <p>${x.text}</p>
+    <ul class="ways">$links
+    </ul>
+    </header>
+    """)
+    render(s, a, l, View {
+        id: Text.of("notFound"), active: .NotFound, urls: [s.url(.NotFound, o) for o in s.locals], title: x.title.clone(), description: x.description.clone()
+        indexed: .Some([]), ld: [], main
+    })?
+}

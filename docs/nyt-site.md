@@ -61,7 +61,7 @@ Målt i en ren container med 4 kerner og 8 GB:
 | Hent den låste pakke | 3 s | |
 | `blood test`, 31 tests | 17 s | 500 MB |
 | Byg og kør `tjek` | 12 s | 371 MB |
-| Heraf `tjek` alene på 326 filer | 0,2 s processortid | 45 MB |
+| Heraf `tjek` alene på 327 filer | 0,2 s processortid | 45 MB |
 
 ## Næste skridt
 

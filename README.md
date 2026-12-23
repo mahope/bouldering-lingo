@@ -321,6 +321,10 @@ npm run nyt:sammenlign       # every address against the old site; wanted differ
 npm run nyt:browser          # Chromium, Firefox and WebKit
 ```
 
+The gyms are merged in Blood into the same GeoJSON files as today. Blood cannot sort by language, so the order comes from
+`indhold/alfabet.json`. Run `node scripts/lav-alfabet.mjs` when `scripts/tjek.sh` reports an unknown character, usually
+after new gyms are fetched.
+
 See [docs/nyt-site.md](docs/nyt-site.md) (Danish) for the plan, the status and the wanted differences.
 
 ## Docker and deploy

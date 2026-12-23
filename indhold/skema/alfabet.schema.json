@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "alfabet.json",
+  "description": "Sortering og bogstaver uden accent. Skrives af scripts/lav-alfabet.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "about",
+    "letters",
+    "own",
+    "pairs",
+    "silent",
+    "marks",
+    "plain"
+  ],
+  "properties": {
+    "about": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "letters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Én liste pr. bogstav i sorteret rækkefølge, én tekst pr. accent."
+    },
+    "own": {
+      "type": "object",
+      "x-sprog": "nogle",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additionalProperties": {
+          "type": [
+            "array",
+            "string"
+          ]
+        }
+      },
+      "description": "Bogstaver, som sproget sætter et andet sted: [bogstav, pladser efter det] eller to bogstaver."
+    },
+    "pairs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Bogstaver, der sorteres som to."
+    },
+    "silent": {
+      "type": "string",
+      "description": "Tegn, der ikke tæller."
+    },
+    "marks": {
+      "type": "string",
+      "description": "Tegn, der skrives på et bogstav."
+    },
+    "plain": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Bogstavet uden accent."
+    }
+  }
+}

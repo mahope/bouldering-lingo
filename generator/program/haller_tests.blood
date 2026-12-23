@@ -1,0 +1,108 @@
+/// Fletningen af haller. At resultatet er det samme som på det gamle site, prøver `npm run nyt:sammenlign` på alle rigtige
+/// haller. Her står reglerne hver for sig.
+namespace bl_program
+
+priv fn gym(id: str, name: str, lat: f64, lng: f64) -> bl.Gym {
+    bl.Gym {
+        id: bl.Text.of(id.clone()), name: .Some(bl.Text.of(name.clone())), country: bl.Text.of("DE"), city: .Some(bl.Text.of("Köln")), city_id: .None, address: .None
+        lat: bl.Degrees { v: lat }, lng: bl.Degrees { v: lng }, kind: .Unknown, indoor: .Some(true), website: .Some(bl.Text.of("https://$id.example/")), source: .Osm
+        website_source: .None, osm: .Some(bl.Text.of("node/$id")), wikidata: .None, license: bl.Text.of("ODbL-1.0"), last_seen: .None, flags: []
+    }
+}
+priv fn fetched(gyms: Vec<bl.Gym>) -> bl.Fetched { bl.Fetched { fetched: "2026-12-21T10:00:00Z", gyms: gyms.clone() } }
+priv fn ids(gyms: Vec<bl.Gym>) -> str {
+    let out = ""
+    for g in gyms { out.push(" ${g.id.raw()}") }
+    out.trim().clone()
+}
+
+test "to haller er den samme, når de ligger tæt eller har samme navn" {
+    provide { std.sys.Host } {
+        let a = alphabet()?
+        // Sted og navn på den anden hal, og om den er den samme som "Boulderhalle Alpine e.V." på 50, 7.
+        let cases: Vec<(str, f64, bool)> = [
+            ("Noget andet", 50.001, true), ("Noget andet", 50.002, false), ("Alpine", 50.005, true), ("Alpine", 50.0095, false), ("ALPINE Climbing", 50.005, true)
+            ("Climbing Gym", 50.005, false), ("東京", 50.005, false)
+        ]
+        for c in cases {
+            let found = bl.merge(a, [], [fetched([gym("a", "Boulderhalle Alpine e.V.", 50.0, 7.0), gym("b", c.0, c.1, 7.0)])], []).gyms
+            std.r#test.assert_eq("${c.0} ${c.1}", found.len() == 1, c.2)
+        }
+        assert bl.same_name(bl.name_key(a, "Скалодром Токио"), bl.name_key(a, "СКАЛОДРОМ ТОКИО"))
+        assert bl.same_name(bl.name_key(a, "東京"), bl.name_key(a, "東京 Climbing Gym"))
+        assert !bl.same_name(bl.name_key(a, "東"), bl.name_key(a, "東京"))
+        std.r#test.assert_eq("navnets nøgle", bl.name_key(a, "The Señor Übung, e. V. & Größe"), "senorubunggrosse")
+    }
+}
+
+test "af to dubletter beholdes den, der kan vises" {
+    provide { std.sys.Host } {
+        let a = alphabet()?
+        let hidden = gym("skjult", "Alpine", 50.0, 7.0)
+        hidden.website = .None
+        hidden.flags = ["no-website"]
+        assert ids(bl.merge(a, [], [fetched([hidden.clone(), gym("vist", "Alpine", 50.0, 7.0)])], []).gyms) == "vist"
+        assert ids(bl.merge(a, [], [fetched([gym("vist", "Alpine", 50.0, 7.0), hidden.clone()])], []).gyms) == "vist"
+    }
+}
+
+test "Wikidata udfylder en hjemmeside, der mangler, og retter ellers intet" {
+    provide { std.sys.Host } {
+        let a = alphabet()?
+        let bare = gym("a", "Klimzaal Bleau", 50.0, 7.0)
+        bare.website = .None
+        bare.flags = ["no-website"]
+        let m = bl.merge(a, [], [fetched([bare, gym("b", "Blok Noord", 50.2, 7.0), gym("c", "Hal Tre", 50.4, 7.0)])], [])
+        let from: Vec<bl.Gym> = [gym("q1", "Bleau", 50.0001, 7.0), gym("q2", "Blok Noord", 50.2, 7.0), gym("q3", "Et andet navn", 50.4001, 7.0), gym("q4", "Ny hal", 50.03, 7.0)]
+        for i in 0..from.len() {
+            from[i].source = .Wikidata
+            from[i].osm = .None
+            from[i].wikidata = .Some(from[i].id.clone())
+            from[i].city = .None
+        }
+        bl.supplement(a, mut m, fetched(from), bl.CityNames { variants: Map.new(), regions: Map.new() })
+        std.r#test.assert_eq("haller", ids(m.gyms), "a b c q4")
+        assert m.gyms[0].shown() && m.gyms[0].link().raw() == "https://q1.example/" && m.gyms[0].website_source == .Some(.Wikidata)
+        assert m.gyms[1].link().raw() == "https://b.example/" && m.gyms[1].website_source is .None && m.gyms[1].wikidata is .Some(_)
+        // Den nærmeste hal inden for 6 km ligger i Köln.
+        assert m.gyms[3].city == .Some(bl.Text.of("Köln"))
+    }
+}
+
+test "byernes adresser er de samme som altid" {
+    provide { std.sys.Host } {
+        let site = bl.Site.read(bl_program.read(root())?)?
+        let letters = std.json.decode_bytes<bl.Letters>(std.sys.Fs.read(std.path.join(root(), "indhold/haller/bogstaver.json"))?)?
+        let cases: Vec<(str, str)> = [
+            ("Köln", "koln"), ("São Paulo", "sao-paulo"), ("Москва", "moskva"), ("Санкт-Петербург", "sankt-peterburg"), ("София", "sofiya"), ("Мінск", "minsk"), ("Αθήνα", "athina")
+            ("თბილისი", "tbilisi"), ("元朗 Yuen Long", "yuen-long"), ("København", "koebenhavn"), ("東京", "city-${std.text.to_hex(std.crypto.sha256(std.bytes.of_str("東京"))[0..4].to_vec())}")
+        ]
+        for c in cases { std.r#test.assert_eq(c.0, bl.city_slug(site.alphabet, letters, c.0), c.1) }
+    }
+}
+
+test "Google må kun vise en halside på engelsk og landets egne sprog" {
+    provide { std.sys.Host } {
+        let site = bl.Site.read(bl_program.read(root())?)?
+        for c in site.world.countries {
+            let langs = site.gym_index.country(c, "en")
+            if c.cc == "DK" { std.r#test.assert_eq("Danmark", langs, ["en", "da"]) }
+            if c.cc == "JP" { std.r#test.assert_eq("Japan", langs, ["en"]) }
+            if c.thin() { std.r#test.assert_eq(c.cc, langs, []) }
+            for city in c.cities {
+                let shown = site.gym_index.city(c, city, "en")
+                if shown.contains("en") != (city.gyms.len() >= 5 && !c.thin()) { std.r#test.fail_msg("${c.cc} ${city.slug}") }
+                if c.cc == "DK" && !shown.contains("da") { std.r#test.fail_msg("Danmark ${city.slug}") }
+            }
+        }
+    }
+}
+
+test "haller: et tegn, alfabetet ikke kender, bliver fundet" {
+    provide { std.sys.Host } {
+        expect([
+            Case { file: "data/haller/osm/DK.json", old: "\"name\": \"Boulders\"", new: "\"name\": \"Boulders ᚠ\"", want: ["data/haller/osm/DK.json: gyms[osm-n10059083734].name: \"ᚠ\" i \"Boulders ᚠ\" har ingen plads i alfabetet, kør node scripts/lav-alfabet.mjs"] }
+            Case { file: "indhold/ord/da.json", old: "\"term\": \"Crux\"", new: "\"term\": \"Crux ᚠ\"", want: ["indhold/ord/da.json: terms.crux.term: \"ᚠ\" i \"Crux ᚠ\" har ingen plads i alfabetet, kør node scripts/lav-alfabet.mjs"] }
+        ])?
+    }
+}

@@ -1,0 +1,35 @@
+/// Sortering og accenter med den rigtige `indhold/alfabet.json`.
+namespace bl_program
+
+priv fn alphabet() -> bl.Alphabet needs { std.sys.Fs } fails { std.sys.IoError, std.json.Bad } { bl.Alphabet.of(bl.Json.parse(std.sys.Fs.read(std.path.join(root(), "indhold/alfabet.json"))?)?) }
+
+test "alfabetet følger sproget" {
+    provide { std.sys.Host } {
+        let a = alphabet()?
+        let sorted: Vec<(str, Vec<str>)> = [
+            ("da", ["Allez!", "Arête", "Bat hang", "Beta", "Vægtyper", "Zone", "Æg", "Øse", "Ål"])
+            ("sv", ["Arête", "Zon", "Ås", "Ägg", "Ös"])
+            ("de", ["Überhang", "Umgreifen", "Zange"])
+            ("es", ["¡Allez!", "Árbol", "Canto", "Ñu", "Oposición"])
+            ("en", ["Foot swap", "Foothold", "Łódź", "Zürich", "Москва", "東京"])
+        ]
+        for s in sorted {
+            for i in 1..s.1.len() {
+                if a.sort_key(s.1[i - 1], s.0) >= a.sort_key(s.1[i], s.0) { std.r#test.fail_msg("${s.0}: ${s.1[i - 1]} skal stå før ${s.1[i]}") }
+            }
+        }
+        assert a.sort_key("Aabne", "da") == a.sort_key("åbne", "da")
+        assert a.sort_key("Resume", "en") == a.sort_key("résumé", "en")
+        assert a.full_key("resume", "en") < a.full_key("Resume", "en")
+        assert a.full_key("Resume", "en") < a.full_key("résumé", "en")
+    }
+}
+
+test "accenter tages af, og bogstaver uden accent bliver stående" {
+    provide { std.sys.Host } {
+        let a = alphabet()?
+        std.r#test.assert_eq("tekst", a.without_accents("Málaga Ålesund Łódź Øst Zu\u{308}rich ệ"), "Malaga Alesund Łodz Øst Zurich e")
+        assert a.unknown("Zürich 東京") is .None
+        assert a.unknown("a\u{1F9D7}") is .Some(_)
+    }
+}

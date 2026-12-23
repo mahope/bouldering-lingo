@@ -1,0 +1,476 @@
+/// Halsiderne: hele verden, et land, en by og siden med åbne data.
+///
+/// Listen er selve siden. Kortet er en ekstra vej til det samme: `haller.js` læser hallerne i listen og sætter dem på kortet.
+namespace bl
+
+/// Hvor langt væk "nær mig" leder.
+const NEAR_KM: u64 = 300
+
+// ---------- data til kortet ----------
+
+@derive(std.Json)
+priv struct MapFile { url: Text, sri: str }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct MapFiles { css: MapFile, js: MapFile, cluster_css: MapFile, cluster_js: MapFile }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct ListData { map: MapFiles, map_unavailable: Text }
+@derive(std.Json)
+priv struct Labels { boulder: Text, rope: Text, both: Text, unknown: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct MapWords {
+    website: Text, directions: Text, report_error: Text, report_error_label: Text, km: Text, count_label: Text, count_label_one: Text
+    near_me_loading: Text, near_me_denied: Text, near_me_failed: Text, near_me_none: Text
+}
+@derive(std.Json)
+priv struct CountryPoint { cc: str, n: u64, lat: Degrees, lng: Degrees, bbox: Vec<Degrees>, name: Text, url: Text, geo: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct WorldData { map: MapFiles, map_unavailable: Text, labels: Labels, words: MapWords, near_km: u64, countries: Vec<CountryPoint> }
+
+priv fn vendored(a: Assets, name: str) -> MapFile fails { Missing } {
+    let path = "/vendor/$name"
+    let .Some(sri) = a.integrity.get_view_str(path) else { fail Missing { what: "kontrolsummen for $path" } }
+    MapFile { url: a.url(path)?, sri: sri.to_owned() }
+}
+priv fn map_files(a: Assets) -> MapFiles fails { Missing } {
+    MapFiles {
+        css: vendored(a, "leaflet-1.9.4/leaflet.css")?, js: vendored(a, "leaflet-1.9.4/leaflet.js")?
+        cluster_css: vendored(a, "leaflet.markercluster-1.5.3/MarkerCluster.css")?, cluster_js: vendored(a, "leaflet.markercluster-1.5.3/leaflet.markercluster.js")?
+    }
+}
+
+// ---------- strukturerede data ----------
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct AddressLd {
+    @std.Json(rename: "@type") kind: str = "PostalAddress"
+    address_country: Text
+    @std.Json(omit_empty: true) address_locality: Option<Text>
+    @std.Json(omit_empty: true) street_address: Option<Text>
+}
+@derive(std.Json)
+priv struct GeoLd { @std.Json(rename: "@type") kind: str = "GeoCoordinates", latitude: Degrees, longitude: Degrees }
+@derive(std.Json)
+priv struct GymLd { @std.Json(rename: "@type") kind: str = "SportsActivityLocation", name: Text, url: Text, address: AddressLd, geo: GeoLd }
+@derive(std.Json)
+priv struct GymItemLd { @std.Json(rename: "@type") kind: str = "ListItem", position: u64, item: GymLd }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct GymListLd { @std.Json(rename: "@type") kind: str = "ItemList", name: Text, url: Text, number_of_items: u64, item_list_element: Vec<GymItemLd> }
+@derive(std.Json)
+priv struct SiteLd { @std.Json(rename: "@type") kind: str = "WebSite", name: Text, url: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct WorldLd { @std.Json(rename: "@type") kind: str = "CollectionPage", name: Text, url: Text, in_language: Text, is_part_of: SiteLd }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct DownloadLd { @std.Json(rename: "@type") kind: str = "DataDownload", encoding_format: str = "application/geo+json", content_url: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct DatasetLd {
+    @std.Json(rename: "@type") kind: str = "Dataset"
+    name: Text, description: Text, url: Text, in_language: Text
+    license: str = "https://opendatacommons.org/licenses/odbl/1-0/"
+    is_based_on: str = "https://www.openstreetmap.org/"
+    creator: PersonLd, date_modified: str, distribution: Vec<DownloadLd>
+}
+
+priv fn gym_list_ld(s: Site, name: Text, url: Text, gyms: Vec<Gym>) -> Raw {
+    let items: Vec<GymItemLd> = []
+    for i in 0..gyms.len() {
+        let g: view Gym = gyms[i]
+        items.push(GymItemLd { position: i + 1, item: GymLd {
+            name: g.title(), url: g.link(), address: AddressLd { address_country: g.country.clone(), address_locality: g.city.clone(), street_address: g.street() }
+            geo: GeoLd { latitude: g.lat, longitude: g.lng }
+        } })
+    }
+    Raw.of(GymListLd { name: name.clone(), url: s.abs(url), number_of_items: gyms.len(), item_list_element: items })
+}
+
+// ---------- navne og adresser ----------
+
+priv fn Site.land(s: Site, cc: str) -> view Land from { s } { at(s.lands.countries, cc) }
+priv fn Site.country_name(s: Site, cc: str, l: Local) -> Text { at(s.land(cc).name, l.lang.code.raw()).to_owned() }
+priv fn Site.country_url(s: Site, c: Country, l: Local) -> Text {
+    let code = l.lang.code.raw()
+    Text.of("${at(s.addresses.gym_dir, code).raw()}${at(s.land(c.cc).slug, code).raw()}.html")
+}
+priv fn Site.city_url(s: Site, c: Country, city: City, l: Local) -> Text {
+    let code = l.lang.code.raw()
+    Text.of("${at(s.addresses.gym_dir, code).raw()}${at(s.land(c.cc).slug, code).raw()}/${city.slug}.html")
+}
+/// "i Danmark" eller landets egen form: "in the United States". Tomt på sprog, der ikke bruger den.
+priv fn Site.in_country(s: Site, cc: str, l: Local) -> Vec<(str, Text)> fails { Missing } {
+    if s.land(cc).in_country is .Some(own) && own.get_view_str(l.lang.code.raw()) is .Some(phrase) { return [("inCountry", phrase.to_owned())] }
+    if l.lang.in_country is .Some(form) { return [("inCountry", fill(form, [("country", s.country_name(cc, l))])?)] }
+    []
+}
+/// Landene efter navn på sproget.
+priv fn Site.by_name(s: Site, l: Local) -> Vec<Country> { sorted(s.world.countries, { c => s.alphabet.full_key(s.country_name(c.cc, l).raw(), l.lang.code.raw()) }) }
+
+/// Sprogene, Google må vise landets side på: engelsk og landets egne. Et land med få haller vises ikke på noget sprog.
+pub fn GymIndex.country(x: GymIndex, c: Country, main: str) -> Vec<str> {
+    let out: Vec<str> = []
+    if c.thin() { return out }
+    out.push(main.clone())
+    for of_lang in x.countries.keys_view() { if at(x.countries, of_lang).any({ cc => cc.raw() == c.cc }) { out.push(of_lang.clone()) } }
+    out
+}
+/// Som landets, men den engelske side kræver flere haller i byen.
+pub fn GymIndex.city(x: GymIndex, c: Country, city: City, main: str) -> Vec<str> { [l.clone() for l in x.country(c, main) if l != main || city.gyms.len() >= x.english_city_min_gyms] }
+
+/// Gaden, når adressen siger mere end byens navn. De danske har landet til sidst, og det står på siden i forvejen.
+priv fn Gym.street(g: Gym) -> Option<Text> {
+    let .Some(address) = g.address else { return .None }
+    if address.is_empty() || g.city == .Some(address.clone()) { return .None }
+    let text = address.raw().to_owned()
+    .Some(Text.of(if text.ends_with(", Danmark") { text[0..text.len() - 9].clone() } else { text }))
+}
+priv fn Gym.directions(g: Gym) -> Text { Text.of("https://www.openstreetmap.org/directions?to=${g.lat}%2C${g.lng}") }
+/// En note på kortet på hallens sted. Den kræver ingen konto.
+priv fn Gym.report(g: Gym) -> Text { Text.of("https://www.openstreetmap.org/note/new?lat=${g.lat}&lon=${g.lng}#map=19/${g.lat}/${g.lng}") }
+
+/// Typens navn i klassen og i data til kortet.
+priv fn Kind.key(k: Kind) -> str {
+    match k {
+        .Boulder => "boulder"
+        .Rope => "rope"
+        .Both => "both"
+        .Unknown => "unknown"
+    }
+}
+/// De filtre, hallen hører under. Ved vi ikke hvilke, hører den ikke under nogen.
+priv fn Kind.filters(k: Kind) -> str {
+    match k {
+        .Both => "boulder rope"
+        .Unknown => ""
+        _ => k.key()
+    }
+}
+priv fn Local.kind(l: Local, k: Kind) -> Text {
+    match k {
+        .Boulder => l.ui.gyms.boulder.clone()
+        .Rope => l.ui.gyms.rope.clone()
+        .Both => l.ui.gyms.both.clone()
+        .Unknown => l.ui.world.type_not_stated.clone()
+    }
+}
+priv fn Local.gym_count(l: Local, n: u64) -> Text fails { Missing } { fill(if n == 1 { l.ui.world.count_label_one.clone() } else { l.ui.gyms.count_label.clone() }, [("n", l.num(n))])? }
+
+// ---------- dele af siderne ----------
+
+/// En hal på listen. `city` er byen, når den står i overskriften: så kan søgningen finde den alligevel.
+priv fn gym_entry(l: Local, g: Gym, city: Option<Text>) -> Html fails { Missing } {
+    let w: view WorldUi = l.ui.world
+    let place = ""
+    if city is .None && g.city is .Some(c) { place.push(c.raw()) }
+    if g.street() is .Some(street) { place.push(if place.is_empty() { street.raw().to_owned() } else { ", ${street.raw()}" }) }
+    let line = if place.is_empty() { Html.empty() } else { Html.of("\n<p>${Text.of(place)}</p>") }
+    let names = match city {
+        .Some(c) => Html.of(" data-names=\"$c\"")
+        .None => Html.empty()
+    }
+    let label = fill(w.report_error_label, [("name", g.title())])?
+    Html.of("""
+    <li data-category="${Text.of(g.kind.filters())}"$names>
+    <h3><a href="${g.link()}" rel="noopener">${g.title()}</a></h3>$line
+    <p class="kind kind-${Text.of(g.kind.key())}">${l.kind(g.kind)}</p>
+    <p class="links"><a href="${g.directions()}" rel="noopener">${w.directions}</a> <a href="${g.report()}" rel="noopener nofollow" aria-label="$label">${w.report_error}</a></p>
+    </li>
+
+    """)
+}
+
+priv fn map_box(l: Local) -> Html {
+    Html.of("""
+    <div class="map" id="gymMap" role="region" aria-label="${l.ui.gyms.map_label}"><p class="map-text">${l.ui.gyms.map_loading}</p></div>
+    <p class="map-credit">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>
+    <p class="map-touch">${l.ui.world.map_touch}</p>
+    """)
+}
+priv fn legend(l: Local) -> Html {
+    let out = Html.empty()
+    let kinds: Vec<Kind> = [.Boulder, .Rope, .Both, .Unknown]
+    for k in kinds { out.add(Html.of("<li class=\"kind kind-${Text.of(k.key())}\">${l.kind(k)}</li>")) }
+    Html.of("<ul class=\"legend\">$out</ul>")
+}
+priv fn kind_filters(l: Local) -> Html {
+    let g: view GymsUi = l.ui.gyms
+    Html.of("""
+    <div class="filters" role="group" aria-label="${g.filter_label}"><button type="button" data-category="all" aria-pressed="true">${g.all}</button>
+    <button type="button" data-category="boulder" aria-pressed="false">${g.boulder}</button>
+    <button type="button" data-category="rope" aria-pressed="false">${g.rope}</button></div>
+    """)
+}
+priv fn credit(s: Site, l: Local) -> Html {
+    let w: view WorldUi = l.ui.world
+    Html.of("""
+    <p class="credit">${with_links(w.credit_html)} <a href="${s.url(.Data, l)}">${w.data_link}</a></p>
+    <section class="onward">
+    <h2>${w.fix_heading}</h2>
+    <p>${w.fix_text}</p>
+    </section>
+    """)
+}
+/// Toppen af et land og en by. Billedet er kun til pynt på store skærme.
+priv fn gym_opening(l: Local, trail: Html, h1: Text, intro: Text) -> Html {
+    Html.of("""
+    <header class="opening gym-top">
+    <div>
+    <nav class="trail" aria-label="${l.ui.term.breadcrumb}"><ol>$trail</ol></nav>
+    <h1>$h1</h1>
+    <p>$intro</p>
+    </div>
+    <img src="/billeder/sko.webp" width="480" height="362" alt="" loading="lazy">
+    </header>
+    """)
+}
+
+// ---------- siderne ----------
+
+pub fn world_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let w: view WorldUi = l.ui.world
+    let url = s.url(.Gyms, l)
+    let count = l.num(s.world.gyms.len())
+    let vars: Vec<(str, Text)> = [("count", count), ("countries", l.num(s.world.countries.len()))]
+    let countries = s.by_name(l)
+    let sections = Html.empty()
+    for continent in s.lands.continents {
+        let items = Html.empty()
+        let total: u64 = 0
+        for c in countries {
+            if s.land(c.cc).continent != continent { continue }
+            total += c.gyms.len()
+            let big = Html.empty()
+            // Alle byer i alle stavemåder, så en søgning på en by med én hal også finder landet. Adressens navn gør byer
+            // med andre bogstaver mulige at søge efter: Москва og moskva.
+            let names = c.cc.clone()
+            for city in c.cities {
+                for spelling in city.spellings { if !city.big() || spelling != city.name { names.push(" ${spelling.raw()}") } }
+                if !city.slug.starts_with("city-") { names.push(" ${city.slug.replace("-", " ")}") }
+                if city.big() { big.add(Html.of("<li><a href=\"${s.city_url(c, city, l)}\">${city.name}</a> <span>${l.num(city.gyms.len())}</span></li>")) }
+            }
+            if !big.is_empty() { big = Html.of("\n<ul class=\"cities\">$big</ul>") }
+            items.add(Html.of("\n<li data-names=\"${Text.of(names)}\"><a href=\"${s.country_url(c, l)}\">${s.country_name(c.cc, l)}</a> <span>${l.gym_count(c.gyms.len())?}</span>$big</li>"))
+        }
+        if items.is_empty() { continue }
+        sections.add(Html.of("""
+        <section>
+        <h3>${at(w.continents, continent.raw())} <span>(${l.num(total)})</span></h3>
+        <ul class="countries" data-find>$items
+        </ul>
+        </section>
+
+        """))
+    }
+    let main = Html.of("""
+    <header class="opening gym-top">
+    <div>
+    <h1>${w.h1}</h1>
+    <p>${fill(w.intro, vars)?}</p>
+    <div class="near-me">
+    <button class="button go" type="button" id="nearMe">${w.near_me}</button>
+    <p>${w.near_me_note}</p>
+    <p id="nearStatus" role="status"></p>
+    </div>
+    </div>
+    <img src="/billeder/sko.webp" width="480" height="362" alt="" loading="lazy">
+    </header>
+    <section class="nearest" id="nearResults" hidden>
+    <h2>${w.near_me_heading}</h2>
+    <ol class="gyms" id="nearList"></ol>
+    </section>
+    ${map_box(l)}
+    <section class="lands">
+    <h2>${w.countries_heading}</h2>
+    <div class="finder" id="finder" data-page="gyms">
+    <label for="search" class="unseen">${w.search_label}</label>
+    <input type="search" id="search" placeholder="${w.search_placeholder}" autocomplete="off" spellcheck="false">
+    <p id="found" class="unseen" role="status"></p>
+    </div>
+    $sections
+    <p class="none" id="none" hidden>${w.no_results}</p>
+    </section>
+    ${credit(s, l)}
+    """)
+    let points: Vec<CountryPoint> = []
+    for c in s.world.countries {
+        let lat: f64 = 0.0
+        let lng: f64 = 0.0
+        for g in c.gyms {
+            lat += g.lat.v
+            lng += g.lng.v
+        }
+        let n = c.gyms.len().to_f64()
+        points.push(CountryPoint {
+            cc: c.cc.clone(), n: c.gyms.len(), lat: Degrees { v: lat / n }, lng: Degrees { v: lng / n }, bbox: c.box.clone()
+            name: s.country_name(c.cc, l), url: s.country_url(c, l), geo: a.url("$GEO_DIR${c.cc}.geojson")?
+        })
+    }
+    let g: view GymsUi = l.ui.gyms
+    let data = WorldData {
+        map: map_files(a)?, map_unavailable: l.ui.client.map_unavailable.clone(), near_km: NEAR_KM, countries: points
+        labels: Labels { boulder: l.kind(.Boulder), rope: l.kind(.Rope), both: l.kind(.Both), unknown: l.kind(.Unknown) }
+        words: MapWords {
+            website: g.website.clone(), directions: w.directions.clone(), report_error: w.report_error.clone(), report_error_label: w.report_error_label.clone()
+            km: w.km.clone(), count_label: g.count_label.clone(), count_label_one: w.count_label_one.clone()
+            near_me_loading: w.near_me_loading.clone(), near_me_denied: w.near_me_denied.clone(), near_me_failed: w.near_me_failed.clone(), near_me_none: w.near_me_none.clone()
+        }
+    }
+    let ld = WorldLd { name: w.h1.clone(), url: s.abs(url), in_language: l.lang.code.clone(), is_part_of: SiteLd { name: s.about.name.clone(), url: s.abs(s.url(.Home, l)) } }
+    let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Gyms).to_owned(), url.clone())])
+    render(s, a, l, View {
+        id: Text.of("gyms"), active: .Gyms, urls: [s.url(.Gyms, o) for o in s.locals]
+        title: fill(w.title, vars)?, description: fill(w.description, vars)?, ld: [Raw.of(ld), trail], map: .Some(script_json(data)), main
+    })?
+}
+
+priv fn list_data(a: Assets, l: Local) -> Html fails { Missing } { script_json(ListData { map: map_files(a)?, map_unavailable: l.ui.client.map_unavailable.clone() }) }
+
+pub fn country_page(s: Site, a: Assets, l: Local, c: Country) -> Output fails { Missing } {
+    let w: view WorldUi = l.ui.world
+    let g: view GymsUi = l.ui.gyms
+    let code = l.lang.code.raw()
+    let name = s.country_name(c.cc, l)
+    let url = s.country_url(c, l)
+    let one = c.gyms.len() == 1
+    let vars: Vec<(str, Text)> = [("country", name.clone()), ("count", l.num(c.gyms.len()))]
+    for v in s.in_country(c.cc, l)? { vars.push(v.clone()) }
+    let h1 = fill(w.country_h1, vars)?
+    let intro = fill(if one { w.country_intro_one.clone() } else { w.country_intro.clone() }, vars)?
+
+    let sections = Html.empty()
+    let placed: Set<u64> = Set.new()
+    let big = [city.clone() for city in c.cities if city.big()]
+    // De største byer først. Et tal under 100.000 trukket fra 100.000 sorterer som tekst.
+    for city in sorted(big, { x => "${100000 - x.gyms.len()} ${s.alphabet.full_key(x.name.raw(), code)}" }) {
+        let items = Html.empty()
+        for i in city.gyms {
+            placed.insert(i)
+            items.add(gym_entry(l, c.gyms[i], .Some(city.name.clone()))?)
+        }
+        sections.add(Html.of("""
+        <section>
+        <h2><a href="${s.city_url(c, city, l)}">${city.name}</a> <span>(${l.num(city.gyms.len())})</span></h2>
+        <ul class="gyms" data-find>
+        $items</ul>
+        </section>
+
+        """))
+    }
+    let rest: Vec<Gym> = []
+    for i in 0..c.gyms.len() { if !placed.contains(i) { rest.push(c.gyms[i].clone()) } }
+    if rest.len() > 0 {
+        let items = Html.empty()
+        for x in sorted(rest, { x => "${s.alphabet.full_key(x.city_or("~"), code)}\u{1}${s.alphabet.full_key(x.title().raw(), code)}" }) { items.add(gym_entry(l, x, .None)?) }
+        let heading = if big.len() > 0 { Html.of("<h2>${w.other_places} <span>(${l.num(rest.len())})</span></h2>") } else { Html.of("<h2 class=\"unseen\">${g.h1}</h2>") }
+        sections.add(Html.of("""
+        <section>
+        $heading
+        <ul class="gyms" data-find>
+        $items</ul>
+        </section>
+
+        """))
+    }
+    let main = Html.of("""
+    ${gym_opening(l, Html.of("<li><a href=\"${s.url(.Gyms, l)}\">${w.all_countries}</a></li>"), h1, intro)}
+    ${map_box(l)}
+    ${legend(l)}
+    <div class="finder" id="finder" data-page="gyms" data-one="${w.count_label_one}" data-many="${g.count_label}">
+    <label for="search" class="unseen">${g.search_label}</label>
+    <input type="search" id="search" placeholder="${g.search_placeholder}" autocomplete="off" spellcheck="false">
+    ${kind_filters(l)}
+    <p id="found" role="status">${l.gym_count(c.gyms.len())?}</p>
+    </div>
+    <div class="places">
+    $sections</div>
+    <p class="none" id="none" hidden>${g.no_results}</p>
+    ${credit(s, l)}
+    """)
+    let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Gyms).to_owned(), s.url(.Gyms, l)), (name.clone(), url.clone())])
+    render(s, a, l, View {
+        id: Text.of("gymCountry"), active: .Gyms, urls: [s.country_url(c, o) for o in s.locals], indexed: .Some(s.gym_index.country(c, s.main_language()))
+        title: fill(w.country_title, vars)?, description: fill(if one { w.country_description_one.clone() } else { w.country_description.clone() }, vars)?
+        ld: [gym_list_ld(s, h1, url, c.gyms), trail], map: .Some(list_data(a, l)?), main
+    })?
+}
+priv fn Gym.city_or(g: Gym, other: str) -> str {
+    match g.city {
+        .Some(c) => c.raw().to_owned()
+        .None => other.clone()
+    }
+}
+
+pub fn city_page(s: Site, a: Assets, l: Local, c: Country, city: City) -> Output fails { Missing } {
+    let w: view WorldUi = l.ui.world
+    let g: view GymsUi = l.ui.gyms
+    let country = s.country_name(c.cc, l)
+    let url = s.city_url(c, city, l)
+    let gyms = [c.gyms[i].clone() for i in city.gyms]
+    let vars: Vec<(str, Text)> = [("city", city.name.clone()), ("country", country.clone()), ("count", l.num(gyms.len()))]
+    let h1 = fill(w.city_h1, vars)?
+    let items = Html.empty()
+    for x in gyms { items.add(gym_entry(l, x, .Some(city.name.clone()))?) }
+    let up = Html.of("<li><a href=\"${s.url(.Gyms, l)}\">${w.all_countries}</a></li><li><a href=\"${s.country_url(c, l)}\">$country</a></li>")
+    let main = Html.of("""
+    ${gym_opening(l, up, h1, fill(w.city_intro, vars)?)}
+    ${map_box(l)}
+    ${legend(l)}
+    <div class="finder" id="finder" data-page="gyms" data-one="${w.count_label_one}" data-many="${g.count_label}">
+    ${kind_filters(l)}
+    <p id="found" role="status">${l.gym_count(gyms.len())?}</p>
+    </div>
+    <div class="places">
+    <section>
+    <h2 class="unseen">${g.h1}</h2>
+    <ul class="gyms" data-find>
+    $items</ul>
+    </section>
+    </div>
+    <p class="none" id="none" hidden>${g.no_results}</p>
+    ${credit(s, l)}
+    """)
+    let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Gyms).to_owned(), s.url(.Gyms, l)), (country.clone(), s.country_url(c, l)), (city.name.clone(), url.clone())])
+    render(s, a, l, View {
+        id: Text.of("gymCity"), active: .Gyms, urls: [s.city_url(c, city, o) for o in s.locals], indexed: .Some(s.gym_index.city(c, city, s.main_language()))
+        title: fill(w.city_title, vars)?, description: fill(w.city_description, vars)?, ld: [gym_list_ld(s, h1, url, gyms), trail], map: .Some(list_data(a, l)?), main
+    })?
+}
+
+pub fn data_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let w: view WorldUi = l.ui.world
+    let url = s.url(.Data, l)
+    let all = s.world.gyms.len()
+    let vars: Vec<(str, Text)> = [("count", l.num(all)), ("countries", l.num(s.world.countries.len()))]
+    let files = Html.empty()
+    for c in s.by_name(l) { files.add(Html.of("\n<li><a href=\"${Text.of("$GEO_DIR${c.cc}.geojson")}\" download>${s.country_name(c.cc, l)}</a> <span>${l.gym_count(c.gyms.len())?}</span></li>")) }
+    let whole = Text.of("${GEO_DIR}world.geojson")
+    let main = Html.of("""
+    <header class="opening">
+    <h1>${w.data_h1}</h1>
+    <p>${w.data_intro}</p>
+    </header>
+    <div class="reading">
+    <h2>${w.data_license_heading}</h2>
+    <p>${with_links(w.data_license_html)}</p>
+    <h2>${w.data_files_heading}</h2>
+    <p>${w.data_files_text} ${fill(w.data_updated, [("date", l.date(s.world.updated)?)])?}</p>
+    <p class="actions"><a class="button go" href="$whole" download>${w.data_world} (GeoJSON)</a> <span>${l.gym_count(all)?}</span></p>
+    <ul class="countries">$files
+    </ul>
+    <h2>${w.data_fields_heading}</h2>
+    <p>${w.data_fields}</p>
+    </div>
+    """)
+    let description = fill(w.data_description, vars)?
+    let ld = DatasetLd {
+        name: w.data_title.clone(), description: description.clone(), url: s.abs(url), in_language: l.lang.code.clone(), creator: s.person()
+        date_modified: s.world.updated.clone(), distribution: [DownloadLd { content_url: s.abs(whole) }]
+    }
+    render(s, a, l, View { id: Text.of("data"), active: .Data, urls: [s.url(.Data, o) for o in s.locals], title: w.data_title.clone(), description, ld: [Raw.of(ld)], main })?
+}

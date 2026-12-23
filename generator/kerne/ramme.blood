@@ -8,7 +8,11 @@ const THEME_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-
 const MENU_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>"#
 
 /// Statiske filer med indholdets hash, så en ny version får en ny adresse.
-pub struct Assets { pub version: Map<str, str> }
+pub struct Assets {
+    pub version: Map<str, str>
+    /// Kontrolsummen, browseren skal se, før den kører en fil fra `vendor/`.
+    pub integrity: Map<str, str>
+}
 pub fn Assets.url(a: Assets, path: str) -> Text fails { Missing } {
     match a.version.get_view_str(path) {
         .Some(v) => Text.of("$path?v=$v")
@@ -25,6 +29,10 @@ pub struct View {
     pub title: Text
     pub description: Text
     pub article: bool = false
+    /// Sprogene, Google må vise siden på. Uden en liste er det alle.
+    pub indexed: Option<Vec<str>> = .None
+    /// Siden har et kort, så den skal også have `haller.js` og data til den.
+    pub map: Option<Html> = .None
     pub ld: Vec<Raw>
     pub main: Html
 }
@@ -89,17 +97,31 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     let alternates = Html.empty()
     let og_alternates = Html.empty()
     let own: Map<str, Map<str, Text>> = Map.new()
-    let root: u64 = 0
+    let standard = Html.empty()
+    let indexed = v.indexed ?? [o.lang.code.raw().to_owned() for o in s.locals]
+    // hreflang er kun mellem sider, Google må vise, og giver først mening, når der er to.
+    let linked = indexed.contains(code.raw()) && indexed.len() > 1
     for i in 0..s.locals.len() {
         let o: view Lang = s.locals[i].lang
         if o.code == code { here = i }
-        if o.prefix.is_empty() { root = i }
-        alternates.add(Html.of("\n<link rel=\"alternate\" hreflang=\"${o.code}\" href=\"${s.abs(v.urls[i])}\">"))
+        if linked && indexed.contains(o.code.raw()) {
+            alternates.add(Html.of("\n<link rel=\"alternate\" hreflang=\"${o.code}\" href=\"${s.abs(v.urls[i])}\">"))
+            // Den engelske side er den, man får på et sprog, sitet ikke har.
+            if o.prefix.is_empty() { standard = Html.of("\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"${s.abs(v.urls[i])}\">") }
+        }
         if o.code != code { og_alternates.add(Html.of("\n<meta property=\"og:locale:alternate\" content=\"${o.og_locale}\">")) }
         own.insert(o.code.raw().to_owned(), s.locals[i].ui.own.clone())
     }
+    alternates.add(standard)
     let url = v.urls[here].clone()
     let canonical = s.abs(url)
+    let search = Html.of(if indexed.contains(code.raw()) { "<link rel=\"canonical\" href=\"$canonical\">" } else { "<meta name=\"robots\" content=\"noindex\">" })
+    let map_script = Html.empty()
+    let map_data = Html.empty()
+    if v.map is .Some(data) {
+        map_script = Html.of("\n<script defer src=\"${a.url("/haller.js")?}\"></script>")
+        map_data = Html.of("\n<script type=\"application/json\" id=\"page-data\">$data</script>")
+    }
     let hosts = s.about.url.raw().to_owned().replace("https://", "")
     for h in s.about.legacy_hosts { hosts.push(",${h.raw()}") }
     let footer = Html.empty()
@@ -116,8 +138,7 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${v.title}</title>
     <meta name="description" content="${v.description}">
-    <link rel="canonical" href="$canonical">$alternates
-    <link rel="alternate" hreflang="x-default" href="${s.abs(v.urls[root])}">
+    $search$alternates
     <meta property="og:type" content="$kind">
     <meta property="og:site_name" content="$name">
     <meta property="og:title" content="${v.title}">
@@ -140,7 +161,7 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <link rel="preload" href="/skrift/lexend.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${a.url("/stil.css")?}">
     <script type="application/ld+json">${structured(v.ld)}</script>
-    <script defer src="${a.url("/side.js")?}"></script>
+    <script defer src="${a.url("/side.js")?}"></script>$map_script
     <script defer src="${s.about.statistics.src}" data-website-id="${s.about.statistics.website_id}" data-domains="${Text.of(hosts)}" data-before-send="umamiBeforeSend"></script>
     </head>
     <body data-page="${v.id}">
@@ -165,7 +186,7 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <nav aria-label="${ui.lang_menu}"><ul class="foot-languages">$links</ul></nav>
     <p>${ui.made_by} <a href="${s.about.author.url}">${s.about.author.company}</a></p>
     </footer>
-    <script type="application/json" id="lang-data">${script_json(own)}</script>
+    <script type="application/json" id="lang-data">${script_json(own)}</script>$map_data
     </body>
     </html>
 

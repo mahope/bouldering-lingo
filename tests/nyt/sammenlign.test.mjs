@@ -82,6 +82,14 @@ test('the front page may only miss the texts of the old practice, and only have 
     for (const text of ['Noget helt andet', 'Læs mere om Noget andet']) broken(front, '</main>', `<p>${text}</p></main>`, () => assert.deepEqual(faults().filter((f) => f.startsWith('brødtekst')), [`brødtekst extra ${front}`], text));
 });
 
+test('a GeoJSON file with one other byte is found', () => {
+    for (const dir of [oldDir(), newDir()]) { mkdirSync(path.join(dir, 'data/gyms'), { recursive: true }); cpSync(path.join(root, 'data/gyms/DK.geojson'), path.join(dir, 'data/gyms/DK.geojson')); }
+    try {
+        assert.deepEqual(faults(), []);
+        broken('data/gyms/DK.geojson', '55.661064', '55.661065', () => assert.deepEqual(faults(), ['brødtekst missing data/gyms/DK.geojson']));
+    } finally { for (const dir of [oldDir(), newDir()]) rmSync(path.join(dir, 'data'), { recursive: true }); }
+});
+
 test('a page only one of the sites has is found, and so is a page that is built but still listed as later', () => {
     writeFileSync(path.join(newDir(), 'da/ny.html'), readFileSync(path.join(newDir(), CRUX)));
     assert.deepEqual(faults(), ['adresse extra da/ny.html']);

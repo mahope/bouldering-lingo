@@ -92,6 +92,23 @@ pub fn fill(t: Text, vars: Vec<(str, Text)>) -> Text fails { Missing } {
     Text { s: out }
 }
 
+/// Tekst fra `indhold/`, der har links i sig. Kun `<a href="https://…">` bliver til markup; alt andet bliver escapet.
+pub fn with_links(t: Text) -> Html {
+    let parts = t.s.split("<a href=\"https://")
+    let out = Html.of("${Text.of(parts[0].clone())}")
+    for i in 1..parts.len() {
+        let quote = parts[i].find("\">") ?? parts[i].len()
+        let end = parts[i].find("</a>") ?? parts[i].len()
+        if quote >= end || end == parts[i].len() {
+            out.add(Html.of("${Text.of(parts[i].clone())}"))
+            continue
+        }
+        let link = Text.of("https://${parts[i][0..quote]}")
+        out.add(Html.of("<a href=\"$link\">${Text.of(parts[i][quote + 2..end].clone())}</a>${Text.of(parts[i][end + 4..].clone())}"))
+    }
+    out
+}
+
 /// Afkorter ved et ordskel. Længden tælles i UTF-16-enheder som i JavaScript, så sidernes beskrivelser ikke ændrer sig.
 pub fn truncate(t: Text, max: u64) -> Text {
     let units: u64 = 0

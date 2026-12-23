@@ -1,10 +1,16 @@
 /// De færdige sider, bygget af de rigtige data.
 namespace bl_program
 
-priv fn assets() -> bl.Assets {
+priv fn assets(site: bl.Site) -> bl.Assets {
     let version: Map<str, str> = Map.new()
-    for f in ["/stil.css", "/side.js", "/skrift/lexend.woff2"] { version.insert(f.clone(), "0123456789") }
-    bl.Assets { version }
+    for f in ["/stil.css", "/side.js", "/haller.js", "/skrift/lexend.woff2"] { version.insert(f.clone(), "0123456789") }
+    let integrity: Map<str, str> = Map.new()
+    for f in ["leaflet-1.9.4/leaflet.css", "leaflet-1.9.4/leaflet.js", "leaflet.markercluster-1.5.3/MarkerCluster.css", "leaflet.markercluster-1.5.3/leaflet.markercluster.js"] {
+        version.insert("/vendor/$f", "0123456789")
+        integrity.insert("/vendor/$f", "sha384-x")
+    }
+    for f in bl.geo_files(site.world) { version.insert(f.url.clone(), "0123456789") }
+    bl.Assets { version, integrity }
 }
 
 test "alt fra data bliver escapet på alle sider" {
@@ -16,10 +22,15 @@ test "alt fra data bliver escapet på alle sider" {
                 // Hver værdi får en hale. Et navn på et felt følges af kolon og bliver ikke rørt.
                 let text = std.text.from_utf8_slice(sources[i].bytes) ?? ""
                 sources[i].bytes = std.bytes.of_str(text.replace("\",", "<x \\\"&\","))
+            } else if path.starts_with("data/haller/") {
+                // Alle kan rette navne og hjemmesider i OpenStreetMap.
+                let text = std.text.from_utf8_slice(sources[i].bytes) ?? ""
+                sources[i].bytes = std.bytes.of_str(text.replace("\"name\": \"", "\"name\": \"<x \\\"&").replace("\"city\": \"", "\"city\": \"<x \\\"&").replace("\"website\": \"", "\"website\": \"https://<x \\\"&"))
             }
         }
-        let pages = bl.pages(bl.Site.read(sources)?, assets())?
-        assert pages.len() > 1300
+        let site = bl.Site.read(sources)?
+        let pages = bl.pages(site, assets(site))?
+        assert pages.len() > 3000
         let escaped: u64 = 0
         for p in pages {
             if p.html.contains("<x") { std.r#test.fail_msg("${p.url.raw()}: tekst fra data er ikke escapet") }

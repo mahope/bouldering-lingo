@@ -167,13 +167,13 @@ pub fn terms_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     <h1>${x.h1}</h1>
     <p>${fill(x.intro, [("count", count.clone()), ("categories", Text.num(s.terms.categories.len()))])?}</p>
     </header>
-    <div class="finder" id="finder" data-one="${c.search_results_one}" data-many="${c.search_results}">
+    <div class="finder" id="finder" data-page="terms" data-one="${c.search_results_one}" data-many="${c.search_results}">
     <label for="search" class="unseen">${x.search_label}</label>
     <input type="search" id="search" placeholder="${x.search_placeholder}" autocomplete="off" spellcheck="false">
     <div class="filters" role="group" aria-label="${c.category}">$filters</div>
     <p id="found" role="status">${fill(c.search_results, [("n", count.clone())])?}</p>
     </div>
-    <ul class="dictionary" id="dictionary">
+    <ul class="dictionary" id="dictionary" data-find>
     $list
     </ul>
     <p class="none" id="none" hidden>${c.no_results}</p>

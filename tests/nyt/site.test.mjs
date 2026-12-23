@@ -9,6 +9,8 @@ import { test } from 'node:test';
 import zlib from 'node:zlib';
 import { THEME_BOOT } from '../../scripts/lib/layout.mjs';
 import { parsePage } from '../../scripts/lib/laes-side.mjs';
+import { loadGyms } from '../../scripts/lib/site.mjs';
+import { buildWorld, readNotDuplicates, readOsmCache, readWikidata } from '../../scripts/lib/world-gyms.mjs';
 import { fontCharacters } from './font.mjs';
 
 const root = path.join(import.meta.dirname, '../..');
@@ -18,11 +20,14 @@ const names = files(dist);
 const pages = new Map(names.filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(path.join(dist, f), 'utf8')]));
 const css = readFileSync(path.join(dist, 'stil.css'), 'utf8');
 const source = readFileSync(path.join(root, 'klient/stil.css'), 'utf8');
+const world = buildWorld(loadGyms().gyms, readOsmCache(root), readWikidata(root), readNotDuplicates());
+/** Pages with links out of the site and names in every script. */
+const GYMS = new Set(['gyms', 'gymCountry', 'gymCity', 'data']);
 const packed = (data) => zlib.gzipSync(data, { level: 9 }).length;
 
-test('the site has 163 words and four other pages in eight languages', () => {
+test('the site has every page in eight languages', () => {
     const types = Map.groupBy(pages, ([, html]) => parsePage(html).type);
-    assert.deepEqual(Object.fromEntries([...types].map(([t, list]) => [t, list.length])), { home: 8, terms: 8, categories: 8, beginners: 8, term: 8 * 163 });
+    assert.deepEqual(Object.fromEntries([...types].map(([t, list]) => [t, list.length])), { home: 8, terms: 8, categories: 8, beginners: 8, term: 8 * 163, gyms: 8, data: 8, gymCountry: 8 * world.countries.length, gymCity: 8 * world.countries.flatMap((c) => c.bigCities).length });
 });
 
 test('the front page has the six sentences from indhold/forside.json, each with its own word and explanation', () => {
@@ -72,7 +77,8 @@ test('links between the pages lead to a page and to a place on it', () => {
         assert.equal(new Set(page.ids).size, page.ids.length, `${file}: an id is used twice`);
         for (const m of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g)) assert.ok(ids.get(file).has(m[1]), `${file}: ${m[1]}`);
         for (const href of page.links) {
-            if (!href.startsWith('/')) { assert.match(href, /^https:\/\/mahoje\.dk$|^#main$/, file); continue; }
+            if (!href.startsWith('/')) { if (!GYMS.has(page.type)) assert.match(href, /^https:\/\/mahoje\.dk$|^#main$/, file); continue; }
+            if (/\.geojson$/.test(href)) { assert.ok(names.includes(href.slice(1)), `${file}: ${href}`); continue; }
             const url = new URL(href, 'http://x');
             const target = `${url.pathname.slice(1)}${url.pathname.endsWith('/') ? 'index.html' : ''}`;
             // The other page types are built in later steps, and scripts/sammenlign.mjs knows their addresses.
@@ -89,11 +95,21 @@ test('the font has every character on every page', () => {
     assert.ok(have.has('å'.codePointAt(0)) && !have.has('ж'.codePointAt(0)));
     const missing = new Map();
     for (const [file, html] of pages) {
+        // Names of gyms and cities can be in any script, and the reader's own font draws them.
+        if (GYMS.has(parsePage(html).type)) continue;
         const body = html.slice(html.indexOf('<body')).replace(/<[^>]*>/g, (tag) => (tag.match(/(?:placeholder|data-text|data-one|data-many)="[^"]*"/g) ?? []).join(''));
         // A space has no shape, so it may come from another font (French has a narrow one before ! and ?).
         for (const c of new Set(body)) if (/\S/.test(c) && !have.has(c.codePointAt(0)) && !missing.has(c)) missing.set(c, file);
     }
     assert.deepEqual([...missing], []);
+});
+
+test('the fixed texts on the gym pages are in the font too', () => {
+    const have = fontCharacters(readFileSync(path.join(dist, 'skrift/lexend.woff2')));
+    for (const lang of ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv']) {
+        const { world: w, gyms: g } = JSON.parse(readFileSync(path.join(root, 'indhold/tekster', `${lang}.json`), 'utf8'));
+        assert.deepEqual([...new Set(JSON.stringify([w, g]))].filter((c) => /\S/.test(c) && !have.has(c.codePointAt(0))), [], lang);
+    }
 });
 
 test('the pages, the styles and the script weigh less than on the old site', () => {
@@ -105,6 +121,54 @@ test('the pages, the styles and the script weigh less than on the old site', () 
     // A word with a drawing has it in the page itself, so the page is weighed with its styles and script.
     const [shared, sharedBefore] = [packed(css) + script, packed(old('styles.css')) + before];
     for (const [file, html] of pages) assert.ok(packed(html) + shared < packed(old(file)) + sharedBefore, file);
+});
+
+// ---------- gyms ----------
+
+test('the tables made by scripts/lav-alfabet.mjs fit the names and the sort order in this Node', () => {
+    execFileSync(process.execPath, [path.join(root, 'scripts/lav-alfabet.mjs'), '--check'], { stdio: 'pipe' });
+});
+
+test('numbers and dates are written as the language writes them', () => {
+    const text = (html) => html.replace(/<[^>]*>/g, ' ');
+    const total = world.gyms.length;
+    for (const { code, prefix } of JSON.parse(readFileSync(path.join(root, 'indhold/sprog.json'), 'utf8')).languages) {
+        const data = text(pages.get(`${prefix.slice(1)}${prefix && '/'}data/index.html`));
+        const number = new Intl.NumberFormat(code).format(total);
+        const date = new Intl.DateTimeFormat(code, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${world.updated}T00:00:00Z`));
+        for (const wanted of [number, date]) assert.ok(data.includes(wanted), `${code}: ${wanted}`);
+    }
+});
+
+test('every page with gyms credits OpenStreetMap and links to the data', () => {
+    for (const [file, html] of pages) {
+        if (!GYMS.has(parsePage(html).type)) continue;
+        const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+        assert.ok(main.includes('<a href="https://www.openstreetmap.org/copyright">'), file);
+        assert.match(main, /href="[^"]*\/data\/(?:gyms\/world\.geojson)?"/, file);
+    }
+});
+
+test('a gym without a stated type says so and is under neither filter', () => {
+    const w = (lang) => JSON.parse(readFileSync(path.join(root, 'indhold/tekster', `${lang}.json`), 'utf8')).world;
+    for (const [file, lang] of [['gyms/germany.html', 'en'], ['da/haller/tyskland.html', 'da'], ['de/kletterhallen/deutschland.html', 'de']]) {
+        const gyms = [...pages.get(file).matchAll(/<li data-category="([^"]*)"[^>]*>[\s\S]*?<p class="kind kind-(\w+)">([^<]*)/g)];
+        assert.equal(gyms.length, world.byCode.get('DE').gyms.length);
+        const unknown = gyms.filter((g) => g[2] === 'unknown');
+        assert.equal(unknown.length, world.byCode.get('DE').gyms.filter((g) => g.type === 'unknown').length);
+        for (const g of unknown) assert.deepEqual([g[1], g[3]], ['', w(lang).typeNotStated]);
+        for (const g of gyms) if (g[2] !== 'unknown') assert.equal(g[1], g[2] === 'both' ? 'boulder rope' : g[2]);
+    }
+});
+
+test('the map files are the ones in vendor/, with the checksum the browser needs', () => {
+    const { map } = JSON.parse(pages.get('gyms.html').match(/id="page-data">(.*?)<\/script>/)[1]);
+    assert.equal(Object.keys(map).length, 4);
+    for (const { url, sri } of Object.values(map)) {
+        const data = readFileSync(path.join(root, url.slice(1).split('?')[0]));
+        assert.equal(sri, `sha384-${crypto.createHash('sha384').update(data).digest('base64')}`);
+        assert.ok(data.equals(readFileSync(path.join(dist, url.slice(1).split('?')[0]))));
+    }
 });
 
 // ---------- colours ----------

@@ -1,0 +1,451 @@
+/// Alle haller, sitet viser: de håndtjekkede, OpenStreetMaps og Wikidatas, flettet uden dubletter og samlet pr. land og by.
+/// Reglerne er de samme som i `scripts/lib/osm-gyms.mjs`, `world-gyms.mjs` og `city-slug.mjs`.
+namespace bl
+
+/// En koordinat i grader, skrevet som JavaScript skriver tal: `12` og ikke `12.0`.
+@derive(Copy, std.Eq)
+pub struct Degrees { pub v: f64 }
+impl std.Show for Degrees {
+    fn show(x: Self, mut s: str) { std.text.push_f64_shortest_compact(mut s, x.v) }
+}
+impl std.Json for Degrees {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { std.json.put(mut out, mut at, "$x") }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } { Degrees { v: std.Json.from_json(bytes, mut at)? } }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Self fails { std.json.Bad } { Degrees { v: std.Json.from_json(bytes, mut at)? } }
+    fn absent() -> Self fails { std.json.Bad } { fail std.json.Bad { at: 0, field: .None, expected: "grader", found: .Missing } }
+}
+
+@derive(std.Json, Copy, std.Eq)
+@std.Json(rename_all: "lowercase")
+pub enum Kind { Boulder, Rope, Both, Unknown }
+@derive(std.Json, Copy, std.Eq)
+@std.Json(rename_all: "lowercase")
+pub enum Origin { Manual, Osm, Wikidata }
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct Gym {
+    pub id: Text
+    pub name: Option<Text>
+    pub country: Text
+    pub city: Option<Text>
+    @std.Json(default: true) pub city_id: Option<str>
+    @std.Json(default: true) pub address: Option<Text>
+    pub lat: Degrees
+    pub lng: Degrees
+    @std.Json(rename: "type") pub kind: Kind
+    pub indoor: Option<bool>
+    pub website: Option<Text>
+    pub source: Origin
+    @std.Json(default: true) pub website_source: Option<Origin>
+    @std.Json(default: true) pub osm: Option<Text>
+    @std.Json(default: true) pub wikidata: Option<Text>
+    pub license: Text
+    pub last_seen: Option<Text>
+    pub flags: Vec<str>
+}
+/// En hal fra `manuelle.json`.
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct Manual {
+    id: Text, name: Text, country: Text, city: Text
+    @std.Json(default: true) address: Option<Text>
+    lat: Degrees, lng: Degrees, website: Text, disciplines: Vec<Kind>
+    @std.Json(default: true) last_seen: Option<Text>
+}
+@derive(std.Json)
+pub struct Manuals { gyms: Vec<Manual> }
+@derive(std.Json)
+pub struct Fetched { fetched: str, gyms: Vec<Gym> }
+/// To haller, der ligner hinanden, men er to steder.
+@derive(std.Json)
+pub struct Pair { manual: Text, other: Text }
+@derive(std.Json)
+pub struct Pairs { pairs: Vec<Pair> }
+@derive(std.Json)
+pub struct CityNames { variants: Map<str, Map<str, Text>>, regions: Map<str, Map<str, Text>> }
+@derive(std.Json)
+pub struct Letters { latin: Map<str, str> }
+
+pub struct City {
+    pub slug: str
+    /// Den almindeligste stavemåde.
+    pub name: Text
+    pub spellings: Vec<Text>
+    /// Hallernes plads i `Country.gyms`.
+    pub gyms: Vec<u64>
+}
+pub struct Country {
+    pub cc: str
+    pub gyms: Vec<Gym>
+    pub cities: Vec<City>
+    /// Vest, syd, øst og nord.
+    pub box: Vec<Degrees>
+}
+pub struct World {
+    /// Alle viste haller i den rækkefølge, de blev flettet.
+    pub gyms: Vec<Gym>
+    /// Flest haller først.
+    pub countries: Vec<Country>
+    /// Datoen for den seneste hentning, `2026-12-21`.
+    pub updated: str
+}
+
+/// Så mange haller skal en by have for at få sin egen side. Et land med færre har en side, som Google ikke skal vise.
+const MIN_GYMS: u64 = 3
+pub fn Country.thin(c: Country) -> bool { c.gyms.len() < MIN_GYMS }
+pub fn City.big(c: City) -> bool { c.gyms.len() >= MIN_GYMS }
+
+// ---------- to haller, der er den samme ----------
+
+/// Afstanden i km langs jordens overflade.
+pub fn distance_km(a: Gym, b: Gym) -> f64 {
+    let rad = std.f64.PI / 180.0
+    let x = ((b.lat.v - a.lat.v) * rad / 2.0).sin()
+    let y = ((b.lng.v - a.lng.v) * rad / 2.0).sin()
+    let h = x * x + (a.lat.v * rad).cos() * (b.lat.v * rad).cos() * y * y
+    2.0 * 6371.0 * h.sqrt().asin()
+}
+
+const NOISE: str = " the climbing gym gmbh ltd inc ev club centre center kletterhalle boulderhalle klatreklub klatring escalade escalada arrampicata "
+
+/// Tegnene i et ord, som `\w` i JavaScript ser dem.
+priv fn in_word(c: std.text.Char) -> bool { (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' }
+
+/// Navnet uden accenter, tegn og ord som "climbing", så to skrivemåder kan sammenlignes.
+pub fn name_key(a: Alphabet, name: str) -> str {
+    let plain = a.without_accents(name.lower()).replace("ø", "o").replace("æ", "ae").replace("ß", "ss")
+    let chars: Vec<std.text.Char> = [c for c in plain.chars()]
+    let out = ""
+    let i: u64 = 0
+    while i < chars.len() {
+        if !in_word(chars[i]) {
+            if a.is_letter(chars[i]) { out.push_char(chars[i]) }
+            i += 1
+            continue
+        }
+        let end = word_end(chars, i)
+        let word = ""
+        for k in i..end { word.push_char(chars[k]) }
+        // "e.V.", "e. V." og "e V" er ét ord ligesom "ev".
+        if word == "e" {
+            let next = end
+            if next < chars.len() && chars[next] == '.' { next += 1 }
+            if next < chars.len() && std.text.is_whitespace(chars[next]) { next += 1 }
+            if next < chars.len() && chars[next] == 'v' && word_end(chars, next) == next + 1 {
+                i = next + 1
+                continue
+            }
+        }
+        if !NOISE.contains(" $word ") { out.push(word.replace("_", "")) }
+        i = end
+    }
+    out
+}
+priv fn word_end(chars: Vec<std.text.Char>, from: u64) -> u64 {
+    let i = from
+    while i < chars.len() && in_word(chars[i]) { i += 1 }
+    i
+}
+
+/// En meget kort nøgle siger intet: mindst 3 latinske tegn eller 2 fra andre skrifter (東京 er et helt navn).
+priv fn usable(key: str) -> bool {
+    let units: u64 = 0
+    for c in key.chars() { units += if c > 0xFFFF { 2 } else { 1 } }
+    units > if key.len() == units { 2 } else { 1 }
+}
+pub fn same_name(a: str, b: str) -> bool { usable(a) && usable(b) && (a.contains(b) || b.contains(a)) }
+
+/// Samme hal: højst 150 m fra hinanden eller højst 1 km med samme navn. `key` er navnenes nøgler.
+priv fn same_gym(a: Gym, key_a: str, b: Gym, key_b: str) -> bool {
+    let d = distance_km(a, b)
+    d <= 0.15 || (d <= 1.0 && same_name(key_a, key_b))
+}
+
+pub fn Gym.has(g: Gym, flag: str) -> bool { g.flags.any({ f => f == flag }) }
+/// Kun haller, der er indendørs, har et navn og en hjemmeside og ikke er lukket. Ved vi ikke, om den er indendørs, er det
+/// som regel en klippe.
+pub fn Gym.shown(g: Gym) -> bool { g.indoor == .Some(true) && !g.has("disused") && !g.has("no-name") && !g.has("no-website") }
+
+priv fn Manual.gym(m: Manual) -> Gym {
+    Gym {
+        id: m.id.clone(), name: .Some(m.name.clone()), country: m.country.clone(), city: .Some(m.city.clone()), city_id: .None, address: m.address.clone()
+        lat: m.lat, lng: m.lng, kind: if m.disciplines.len() > 1 { .Both } else { m.disciplines[0] }, indoor: .Some(true), website: .Some(m.website.clone())
+        source: .Manual, website_source: .None, osm: .None, wikidata: .None, license: Text.of("ODbL-1.0"), last_seen: m.last_seen.clone(), flags: []
+    }
+}
+
+// ---------- fletningen ----------
+
+/// Haller med nøglerne til deres navne, så hver nøgle kun laves én gang.
+pub struct Merged { pub gyms: Vec<Gym>, priv keys: Vec<str> }
+
+priv fn Merged.add(mut m: Merged, move g: Gym, move key: str) {
+    m.gyms.push(g)
+    m.keys.push(key)
+}
+priv fn Gym.key(g: Gym, a: Alphabet) -> str {
+    match g.name {
+        .Some(n) => name_key(a, n.raw())
+        .None => ""
+    }
+}
+
+/// De håndtjekkede først og så OpenStreetMaps, der ikke er dubletter. En håndtjekket hal vinder og husker kun id'et.
+pub fn merge(a: Alphabet, manual: Vec<Manual>, lists: Vec<Fetched>, two_places: Vec<Pair>) -> Merged {
+    let out = Merged { gyms: [], keys: [] }
+    for m in manual {
+        let g = m.gym()
+        let key = g.key(a)
+        out.add(move g, move key)
+    }
+    let seen: Set<str> = Set.new()
+    for list in lists {
+        for g in list.gyms {
+            if g.osm is .Some(id) && !seen.insert(id.raw().to_owned()) { continue }
+            let key = g.key(a)
+            let twin: Option<u64> = .None
+            for i in 0..out.gyms.len() {
+                if (out.gyms[i].lat.v - g.lat.v).abs() >= 0.02 || (out.gyms[i].lng.v - g.lng.v).abs() >= 0.03 { continue }
+                if two_places.any({ p => p.manual == out.gyms[i].id && p.other == g.id }) { continue }
+                if same_gym(out.gyms[i], out.keys[i], g, key) {
+                    twin = .Some(i)
+                    break
+                }
+            }
+            match twin {
+                .Some(i) => if out.gyms[i].source == .Osm {
+                    // Af to dubletter fra OpenStreetMap beholdes den, der kan vises.
+                    if !out.gyms[i].shown() && g.shown() {
+                        out.gyms[i] = g.clone()
+                        out.keys[i] = key
+                    }
+                } else if out.gyms[i].osm is .None {
+                    out.gyms[i].osm = g.osm.clone()
+                }
+                .None => out.add(g.clone(), move key)
+            }
+        }
+    }
+    out
+}
+
+/// En hjemmeside uden `https://`, `www.` og skråstreg til sidst, kun til at sammenligne.
+priv fn site_key(website: Option<Text>) -> str {
+    let .Some(w) = website else { return "" }
+    let s = w.raw().to_owned().lower()
+    let from: u64 = if s.starts_with("https://") { 8 } else if s.starts_with("http://") { 7 } else { 0 }
+    let host = s[from..].clone()
+    let rest = if from > 0 && host.starts_with("www.") { host[4..].clone() } else { host }
+    while rest.ends_with("/") { rest = rest[0..rest.len() - 1].clone() }
+    rest
+}
+/// Wikidata runder ofte af, så en hal kan stå mere end 1 km forkert. Op til 2 km er den samme, når hjemmesiden også er.
+priv fn same_rounded(g: Gym, key: str, w: Gym, w_key: str, w_site: str) -> bool {
+    distance_km(g, w) <= 2.0 && !w_site.is_empty() && site_key(g.website) == w_site && same_name(key, w_key)
+}
+
+/// Wikidata udfylder huller og retter aldrig noget: en hjemmeside, der mangler, og haller, ingen af de andre har.
+pub fn supplement(a: Alphabet, mut m: Merged, wikidata: Fetched, names: CityNames) {
+    for w in wikidata.gyms {
+        let key = w.key(a)
+        let site = site_key(w.website)
+        let near: Vec<u64> = []
+        for i in 0..m.gyms.len() { if (m.gyms[i].lat.v - w.lat.v).abs() < 0.02 && distance_km(m.gyms[i], w) <= 1.0 { near.push(i) } }
+        let same: Option<u64> = .None
+        for i in near { if same is .None && same_name(m.keys[i], key) { same = .Some(i) } }
+        if same is .None {
+            for i in 0..m.gyms.len() {
+                if same_rounded(m.gyms[i], m.keys[i], w, key, site) {
+                    same = .Some(i)
+                    break
+                }
+            }
+        }
+        if same is .Some(i) {
+            m.gyms[i].wikidata = w.wikidata.clone()
+            if w.has("disused") { continue }
+            if m.gyms[i].website is .None && w.website is .Some(_) {
+                m.gyms[i].website = w.website.clone()
+                m.gyms[i].website_source = .Some(.Wikidata)
+                m.gyms[i].flags = [f.clone() for f in m.gyms[i].flags if f != "no-website"]
+            }
+            if m.gyms[i].indoor is .None { m.gyms[i].indoor = .Some(true) }
+            continue
+        }
+        if near.any({ i => same_gym(m.gyms[i], m.keys[i], w, key) && (m.gyms[i].shown() || m.gyms[i].has("disused")) }) { continue }
+        let added = w.clone()
+        added.city = match names.city(w) {
+            .Some(c) => .Some(c)
+            .None => nearest_city(m.gyms, w)
+        }
+        m.add(move added, move key)
+    }
+}
+/// Byen, Wikidata nævner, som resten af sitet staver den. Ingen, når stedet er en delstat eller provins.
+priv fn CityNames.city(n: CityNames, w: Gym) -> Option<Text> {
+    let .Some(place) = w.city else { return .None }
+    if w.city_id is .Some(id) { for r in n.regions.values_view() { if r.contains_str(id) { return .None } } }
+    if n.variants.get_view_str(w.country.raw()) is .Some(own) && own.get_view_str(place.raw()) is .Some(name) { return .Some(name.to_owned()) }
+    .Some(place.clone())
+}
+/// Byen for den nærmeste hal inden for 6 km.
+priv fn nearest_city(gyms: Vec<Gym>, w: Gym) -> Option<Text> {
+    let best: Option<Text> = .None
+    let least: f64 = 6.0
+    for g in gyms {
+        if g.city is .None || g.country != w.country { continue }
+        let d = distance_km(g, w)
+        if d < least || (d == least && best is .None) {
+            least = d
+            best = g.city.clone()
+        }
+    }
+    best
+}
+
+// ---------- byernes adresser ----------
+
+priv fn is_latin(c: std.text.Char) -> bool {
+    (c >= 'a' && c <= 'z') || c == 0xAA || c == 0xBA || (c >= 0xC0 && c <= 0x2B8 && c != 0xD7 && c != 0xF7) || (c >= 0x1E00 && c <= 0x1EFF)
+}
+
+/// Byens del af adressen. Den er ens på alle sprog og må ikke ændre sig: det er offentlige adresser.
+///   latinske navne          som sitets andre adresser: Köln er koln
+///   blandede navne          det latinske, når det er et navn i sig selv: 元朗 Yuen Long er yuen-long
+///   kyrillisk, græsk, georgisk  bogstav for bogstav med `haller/bogstaver.json`: Москва er moskva
+///   andre skrifter          `city-` og et stykke af navnets hash: 東京
+pub fn city_slug(a: Alphabet, letters: Letters, city: str) -> str {
+    let name = city.lower()
+    let latin: u64 = 0
+    let other: u64 = 0
+    for c in name.chars() { if a.is_letter(c) { if is_latin(c) { latin += 1 } else { other += 1 } } }
+    let text = ""
+    if other == 0 || latin >= 3 {
+        for c in name.chars() {
+            let s = std.text.from_scalar(c)
+            text.push(if slugify(s, "en").is_empty() { a.without_accents(s) } else { s })
+        }
+    } else {
+        for c in name.chars() {
+            let s = std.text.from_scalar(c)
+            match letters.latin.lookup_str(s) {
+                .Some(l) => text.push(l)
+                .None => match letters.latin.lookup_str(a.without_accents(s)) {
+                    .Some(l) => text.push(l)
+                    .None => {
+                        if a.is_letter(c) {
+                            text = ""
+                            break
+                        }
+                        text.push(s)
+                    }
+                }
+            }
+        }
+    }
+    let slug = slugify(text, "en")
+    if slug.is_empty() { "city-${std.text.to_hex(std.crypto.sha256(std.bytes.of_str(name))[0..4].to_vec())}" } else { slug }
+}
+
+// ---------- samlet ----------
+
+pub fn World.of(a: Alphabet, letters: Letters, move all: Vec<Gym>, fetched: Vec<Fetched>) -> World {
+    let updated = ""
+    for f in fetched { if f.fetched > updated { updated = f.fetched.clone() } }
+    let gyms: Vec<Gym> = [g.clone() for g in all if g.shown()]
+    let groups: Map<str, Vec<Gym>> = Map.new()
+    for g in gyms { groups.push_entry(g.country.raw().to_owned(), g.clone()) }
+    let countries: Vec<Country> = []
+    for cc in groups.keys_view() { countries.push(country(a, letters, cc, at(groups, cc))) }
+    countries.sort_by { x, y => if x.gyms.len() == y.gyms.len() { x.cc.cmp(y.cc) } else { y.gyms.len().cmp(x.gyms.len()) } }
+    World { gyms, countries, updated: updated[0..std.num.min(updated.len(), 10)].clone() }
+}
+
+priv fn country(a: Alphabet, letters: Letters, cc: str, unsorted: Vec<Gym>) -> Country {
+    let gyms = sorted(unsorted, { g => "${a.full_key(g.title().raw(), "en")}\u{1}${a.full_key(g.id.raw(), "en")}" })
+    let cities: Map<str, City> = Map.new()
+    let edge: (f64, f64, f64, f64) = (180.0, 90.0, -180.0, -90.0)
+    for i in 0..gyms.len() {
+        let g: view Gym = gyms[i]
+        edge = (std.num.min(edge.0, g.lng.v), std.num.min(edge.1, g.lat.v), std.num.max(edge.2, g.lng.v), std.num.max(edge.3, g.lat.v))
+        let .Some(name) = g.city else { continue }
+        if name.is_empty() { continue }
+        let slug = city_slug(a, letters, name.raw())
+        let at = cities.ensure(slug.clone(), City { slug, name: name.clone(), spellings: [], gyms: [] })
+        cities.with_value_mut(at) { c => {
+            c.gyms.push(i)
+            if !c.spellings.contains(name) { c.spellings.push(name.clone()) }
+        } }
+    }
+    let list: Vec<City> = []
+    for c in cities.values_view() {
+        let best: u64 = 0
+        let picked = c.clone()
+        for s in sorted(c.spellings, { s => a.full_key(s.raw(), "en") }) {
+            let n = c.gyms.count { i => gyms[i].city == .Some(s.clone()) }
+            if n > best {
+                best = n
+                picked.name = s.clone()
+            }
+        }
+        list.push(picked)
+    }
+    Country { cc: cc.clone(), cities: sorted(list, { c => a.full_key(c.name.raw(), "en") }), gyms, box: [Degrees { v: edge.0 }, Degrees { v: edge.1 }, Degrees { v: edge.2 }, Degrees { v: edge.3 }] }
+}
+
+/// En sorteret kopi. Står to lige, bliver de i den rækkefølge, de havde.
+pub fn sorted<T: std.Clone>(list: Vec<T>, key: T -> str) -> Vec<T> {
+    let order: Vec<(str, u64)> = []
+    for i in 0..list.len() { order.push((key(list[i]), i)) }
+    order.sort_by { a, b => if a.0 == b.0 { a.1.cmp(b.1) } else { a.0.cmp(b.0) } }
+    [list[o.1].clone() for o in order]
+}
+
+/// Navnet på en hal, der vises. De har alle et.
+pub fn Gym.title(g: Gym) -> Text { g.name.clone() ?? Text.of("") }
+pub fn Gym.link(g: Gym) -> Text { g.website.clone() ?? Text.of("") }
+
+// ---------- GeoJSON ----------
+
+@derive(std.Json)
+priv struct PointGeo { @std.Json(rename: "type") kind: str = "Point", coordinates: Vec<Degrees> }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct Properties {
+    name: Text, country: Text, city: Option<Text>, @std.Json(rename: "type") kind: Kind, website: Text, source: Origin
+    @std.Json(omit_empty: true) website_source: Option<Origin>
+    osm: Option<Text>
+    @std.Json(omit_empty: true) wikidata: Option<Text>
+    license: Text, last_seen: Option<Text>
+}
+@derive(std.Json)
+priv struct Feature { @std.Json(rename: "type") kind: str = "Feature", id: Text, geometry: PointGeo, properties: Properties }
+@derive(std.Json)
+priv struct Collection {
+    @std.Json(rename: "type") kind: str = "FeatureCollection"
+    license: str = "ODbL-1.0"
+    attribution: str = "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+    features: Vec<Feature>
+}
+
+/// Hallerne som GeoJSON til kortet og til alle, der vil bruge dem.
+pub fn geo_json(gyms: Vec<Gym>) -> str {
+    let features = [Feature {
+        id: g.id.clone(), geometry: PointGeo { coordinates: [g.lng, g.lat] }
+        properties: Properties {
+            name: g.title(), country: g.country.clone(), city: g.city.clone(), kind: g.kind, website: g.link(), source: g.source, website_source: g.website_source
+            osm: g.osm.clone(), wikidata: g.wikidata.clone(), license: g.license.clone(), last_seen: g.last_seen.clone()
+        }
+    } for g in gyms]
+    "${std.json.encode(Collection { features })}\n"
+}
+
+pub struct DataFile { pub url: str, pub text: str }
+pub const GEO_DIR: str = "/data/gyms/"
+/// Én fil pr. land og én med det hele.
+pub fn geo_files(w: World) -> Vec<DataFile> {
+    let out = [DataFile { url: "$GEO_DIR${c.cc}.geojson", text: geo_json(c.gyms) } for c in w.countries]
+    out.push(DataFile { url: "${GEO_DIR}world.geojson", text: geo_json(w.gyms) })
+    out
+}

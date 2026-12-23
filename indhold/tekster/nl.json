@@ -178,6 +178,8 @@
     "citiesHeading": "Steden",
     "otherPlaces": "Andere plaatsen",
     "unknownType": "Klimhal",
+    "typeNotStated": "Soort niet vermeld",
+    "mapTouch": "Verschuif de kaart met twee vingers.",
     "directions": "Route",
     "reportError": "Fout melden",
     "reportErrorLabel": "Fout melden: {name} op OpenStreetMap",

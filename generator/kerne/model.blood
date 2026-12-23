@@ -13,16 +13,24 @@ pub struct About { pub url: Text, pub name: Text, pub author: Author, pub legacy
 
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct Lang { pub code: Text, pub prefix: Text, pub og_locale: Text, pub name: Text, pub short: Text, pub quote: Vec<Text> }
+pub struct Lang {
+    pub code: Text, pub prefix: Text, pub og_locale: Text, pub name: Text, pub short: Text, pub quote: Vec<Text>
+    /// "i {country}". Tysk og fransk har ingen, for deres tekster siger landets navn alene.
+    @std.Json(default: true) pub in_country: Option<Text>
+    /// Skilletegnet i 2.717, og hvor mange cifre et tal skal have for at få det.
+    pub thousands: Text, pub thousands_from: u64
+    /// "{day}. {month} {year}" og månedernes navne.
+    pub date: Text, pub months: Vec<Text>
+}
 @derive(std.Json)
 pub struct Languages { @std.Json(rename: "default") pub main: Text, pub languages: Vec<Lang> }
 
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct Addresses { pub pages: Map<str, Map<str, Text>>, pub term_dir: Map<str, Text> }
+pub struct Addresses { pub pages: Map<str, Map<str, Text>>, pub term_dir: Map<str, Text>, pub gym_dir: Map<str, Text> }
 
 @derive(Copy, std.Eq)
-pub enum Page { Home, Quiz, Terms, Categories, Beginners, Gyms, Grades, ApeIndex, What, Guide, About }
+pub enum Page { Home, Quiz, Terms, Categories, Beginners, Gyms, Grades, ApeIndex, What, Guide, About, Data }
 
 /// Sidens nøgle i `sider.json` og under `nav` i teksterne.
 pub fn Page.key(p: Page) -> str {
@@ -38,6 +46,7 @@ pub fn Page.key(p: Page) -> str {
         .What => "what"
         .Guide => "guide"
         .About => "about"
+        .Data => "data"
     }
 }
 
@@ -71,6 +80,18 @@ pub struct GradeTable { pub rows: Vec<Vec<Text>> }
 @derive(std.Json)
 pub struct Grades { pub boulder: GradeTable }
 
+// ---------- lande ----------
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct Land { pub continent: Text, pub name: Map<str, Text>, pub slug: Map<str, Text>, @std.Json(default: true) pub in_country: Option<Map<str, Text>> }
+@derive(std.Json)
+pub struct Lands { pub continents: Vec<Text>, pub countries: Map<str, Land> }
+/// Hvilke halsider Google må vise.
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct GymIndex { pub english_city_min_gyms: u64, pub countries: Map<str, Vec<Text>> }
+
 // ---------- tekster ----------
 
 @derive(std.Json)
@@ -99,7 +120,7 @@ pub struct CategoriesUi { pub title: Text, pub description: Text, pub h1: Text, 
 pub struct BeginnersUi { pub title: Text, pub description: Text, pub h1: Text, pub intro: Text, pub cta_heading: Text, pub cta_text: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct ClientUi { pub category: Text, pub all: Text, pub read_more: Text, pub learned: Text, pub search_results: Text, pub search_results_one: Text, pub no_results: Text }
+pub struct ClientUi { pub category: Text, pub all: Text, pub read_more: Text, pub learned: Text, pub search_results: Text, pub search_results_one: Text, pub no_results: Text, pub map_unavailable: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 pub struct PracticeUi { pub daily_start: Text }
@@ -111,6 +132,25 @@ pub struct ExtrasUi { pub boulder_caption: Text, pub scales: Map<str, Text> }
 pub struct ApeUi { pub term_link: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
+pub struct GymsUi {
+    pub h1: Text, pub map_label: Text, pub map_loading: Text, pub search_label: Text, pub search_placeholder: Text, pub filter_label: Text
+    pub all: Text, pub boulder: Text, pub rope: Text, pub both: Text, pub website: Text, pub no_results: Text, pub count_label: Text
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct WorldUi {
+    pub title: Text, pub description: Text, pub h1: Text, pub intro: Text, pub countries_heading: Text, pub search_label: Text, pub search_placeholder: Text, pub no_results: Text
+    pub near_me: Text, pub near_me_note: Text, pub near_me_loading: Text, pub near_me_denied: Text, pub near_me_failed: Text, pub near_me_none: Text, pub near_me_heading: Text
+    pub km: Text, pub count_label_one: Text
+    pub country_title: Text, pub country_description: Text, pub country_h1: Text, pub country_intro: Text, pub country_description_one: Text, pub country_intro_one: Text
+    pub city_title: Text, pub city_description: Text, pub city_h1: Text, pub city_intro: Text, pub other_places: Text
+    pub type_not_stated: Text, pub map_touch: Text, pub directions: Text, pub report_error: Text, pub report_error_label: Text, pub all_countries: Text
+    pub continents: Map<str, Text>, pub credit_html: Text, pub data_link: Text, pub fix_heading: Text, pub fix_text: Text
+    pub data_title: Text, pub data_description: Text, pub data_h1: Text, pub data_intro: Text, pub data_license_heading: Text, pub data_license_html: Text
+    pub data_files_heading: Text, pub data_files_text: Text, pub data_world: Text, pub data_fields_heading: Text, pub data_fields: Text, pub data_updated: Text
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
 pub struct Ui {
     pub tagline: Text, pub skip: Text, pub main_nav: Text, pub open_menu: Text, pub dark_theme: Text, pub lang_menu: Text, pub footer_nav: Text, pub made_by: Text
     /// Forslaget om at skifte sprog, skrevet på sproget selv. Browseren får det, som det står.
@@ -118,7 +158,7 @@ pub struct Ui {
     pub nav: Map<str, Text>
     @std.Json(default: true) pub nav_long: Map<str, Text>
     pub home: HomeUi, pub front: FrontUi, pub term: TermUi, pub terms: TermsUi, pub categories: CategoriesUi, pub beginners: BeginnersUi
-    pub client: ClientUi, pub practice: PracticeUi, pub extras: ExtrasUi, pub ape_index: ApeUi
+    pub client: ClientUi, pub practice: PracticeUi, pub extras: ExtrasUi, pub ape_index: ApeUi, pub gyms: GymsUi, pub world: WorldUi
 }
 
 // ---------- samlet ----------
@@ -139,6 +179,11 @@ pub struct Site {
     pub holds: Holds
     pub grades: Grades
     pub locals: Vec<Local>
+    priv main: str
+    pub alphabet: Alphabet
+    pub world: World
+    pub lands: Lands
+    pub gym_index: GymIndex
     priv term_at: Map<str, u64>
 }
 
@@ -166,26 +211,44 @@ pub fn Site.read(sources: Vec<Source>) -> Site fails { BadFile } {
     let terms = read_as<Terms>(sources, TERMS)?
     let term_at: Map<str, u64> = Map.new()
     for i in 0..terms.terms.len() { term_at.insert(terms.terms[i].id.raw().to_owned(), i) }
+    let alphabet = Alphabet.of(tree_of(sources, ALPHABET)?)
     let locals: Vec<Local> = []
     let languages = read_as<Languages>(sources, LANGUAGES)?
     for lang in languages.languages {
-        let words = read_as<Words>(sources, term_file(lang.code.raw()))?
-        let ui = read_as<Ui>(sources, text_file(lang.code.raw()))?
-        let order = alphabetical(terms, words, lang.code.raw())
+        let code = lang.code.raw().to_owned()
+        let words = read_as<Words>(sources, term_file(code))?
+        let ui = read_as<Ui>(sources, text_file(code))?
+        let order = alphabetical(alphabet, terms, words, code)
         locals.push(Local { lang: lang.clone(), ui, words, order })
     }
     Site {
         about: read_as<About>(sources, SITE)?, addresses: read_as<Addresses>(sources, PAGES)?, terms, front: read_as<Front>(sources, FRONT)?
-        holds: read_as<Holds>(sources, HOLDS)?, grades: read_as<Grades>(sources, GRADES)?, locals, term_at
+        holds: read_as<Holds>(sources, HOLDS)?, grades: read_as<Grades>(sources, GRADES)?, world: read_world(sources, alphabet)?, lands: read_as<Lands>(sources, COUNTRIES)?, gym_index: read_as<GymIndex>(sources, GYM_INDEX)?, alphabet, main: languages.main.raw().to_owned(), locals, term_at
     }
 }
 
-priv fn alphabetical(terms: Terms, words: Words, lang: str) -> Vec<u64> {
-    let keys: Vec<(str, u64)> = []
-    for i in 0..terms.terms.len() { keys.push((sort_key(at(words.terms, terms.terms[i].id.raw()).term.raw(), lang), i)) }
-    // To ord med samme nøgle står i samme rækkefølge som i ord.json.
-    keys.sort_by { a, b => if a.0 == b.0 { a.1.cmp(b.1) } else { a.0.cmp(b.0) } }
-    [k.1 for k in keys]
+priv fn alphabetical(a: Alphabet, terms: Terms, words: Words, lang: str) -> Vec<u64> {
+    let all: Vec<u64> = [i for i in 0..terms.terms.len()]
+    sorted(all, { i => a.sort_key(at(words.terms, terms.terms[i].id.raw()).term.raw(), lang) })
+}
+
+priv fn tree_of(sources: Vec<Source>, path: str) -> Json fails { BadFile } {
+    for s in sources {
+        if s.path == path {
+            return try { Json.parse(s.bytes)? } catch {
+                std.json.Bad { at, field, expected, found } => fail BadFile { path: path.clone(), why: std.json.Bad { at, field, expected, found }.format_in(s.bytes) }
+            }
+        }
+    }
+    fail BadFile { path: path.clone(), why: "filen mangler" }
+}
+priv fn read_world(sources: Vec<Source>, a: Alphabet) -> World fails { BadFile } {
+    let fetched: Vec<Fetched> = []
+    for s in sources { if s.path.starts_with("data/haller/osm/") { fetched.push(read_as<Fetched>(sources, s.path)?) } }
+    let wikidata = read_as<Fetched>(sources, WIKIDATA)?
+    let merged = merge(a, read_as<Manuals>(sources, GYMS)?.gyms, fetched, read_as<Pairs>(sources, NOT_DUPLICATES)?.pairs)
+    supplement(a, mut merged, wikidata, read_as<CityNames>(sources, CITY_NAMES)?)
+    World.of(a, read_as<Letters>(sources, LETTERS)?, merged.gyms, fetched)
 }
 
 pub fn Site.term(s: Site, id: Text) -> view Term from { s } { s.terms.terms[s.term_at.get(id.raw()) ?? std.u64.MAX] }
@@ -200,6 +263,8 @@ pub fn Site.drawing(s: Site, t: Term) -> Option<view Drawing> from { s } {
     for i in 0..s.holds.drawings.len() { if s.holds.drawings[i].id == t.id { return .Some(s.holds.drawings[i]) } }
     .None
 }
+/// Sproget uden mappe foran adresserne.
+pub fn Site.main_language(s: Site) -> str { s.main.clone() }
 pub fn Site.count(s: Site) -> Text { Text.num(s.terms.terms.len()) }
 
 pub fn Local.text(l: Local, t: Term) -> view TermText from { l } { at(l.words.terms, t.id.raw()) }
@@ -211,6 +276,23 @@ pub fn Local.long_label(l: Local, p: Page) -> view Text from { l } {
         .Some(long) => long
         .None => l.label(p)
     }
+}
+/// Et tal, som sproget skriver det: 2.717 på dansk, 2,717 på engelsk og 2717 på spansk.
+pub fn Local.num(l: Local, n: u64) -> Text {
+    let digits = "$n"
+    if digits.len() < l.lang.thousands_from { return Text.of(digits) }
+    let out = ""
+    for i in 0..digits.len() {
+        if i > 0 && (digits.len() - i) % 3 == 0 { out.push(l.lang.thousands.raw()) }
+        out.push(digits[i..i + 1])
+    }
+    Text.of(out)
+}
+/// `2026-12-21` som "21. december 2026".
+pub fn Local.date(l: Local, iso: str) -> Text fails { Missing } {
+    let month = std.text.parse_u64(iso[5..7]) ?? 0
+    if month == 0 || month > l.lang.months.len() { fail Missing { what: "måneden i datoen $iso" } }
+    fill(l.lang.date, [("day", Text.num(std.text.parse_u64(iso[8..10]) ?? 0)), ("month", l.lang.months[month - 1].clone()), ("year", Text.of(iso[0..4].clone()))])?
 }
 /// En sætning i sprogets citationstegn.
 pub fn Local.quoted(l: Local, t: Text) -> Text { Text.of("${l.lang.quote[0].raw()}${t.raw()}${l.lang.quote[1].raw()}") }

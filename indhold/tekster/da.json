@@ -178,6 +178,8 @@
     "citiesHeading": "Byer",
     "otherPlaces": "Andre steder",
     "unknownType": "Klatrehal",
+    "typeNotStated": "Type ikke oplyst",
+    "mapTouch": "Brug to fingre til at flytte kortet.",
     "directions": "Rutevejledning",
     "reportError": "Ret en fejl",
     "reportErrorLabel": "Ret en fejl om {name} på OpenStreetMap",

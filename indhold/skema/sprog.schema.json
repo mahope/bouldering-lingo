@@ -25,7 +25,11 @@
           "ogLocale",
           "name",
           "short",
-          "quote"
+          "quote",
+          "thousands",
+          "thousandsFrom",
+          "date",
+          "months"
         ],
         "properties": {
           "code": {
@@ -66,6 +70,36 @@
               "country"
             ],
             "description": "\"i <land>\". Udelades, når sproget kræver artikel og køn pr. land; så må teksterne ikke bruge {inCountry}."
+          },
+          "thousands": {
+            "title": "ét tegn",
+            "type": "string",
+            "pattern": "^[^0-9]$",
+            "description": "Tegnet mellem tusinder."
+          },
+          "thousandsFrom": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 5,
+            "description": "Så mange cifre skal et tal have, før tegnet kommer med. Spansk og italiensk skriver 1234, men 12.345."
+          },
+          "date": {
+            "$ref": "faelles.schema.json#/$defs/skabelon",
+            "x-felter": [
+              "day",
+              "month",
+              "year"
+            ],
+            "description": "En hel dato."
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "minItems": 12,
+            "maxItems": 12,
+            "description": "Månederne, som de skrives i en dato."
           }
         }
       },

@@ -178,6 +178,8 @@
     "citiesHeading": "Städte",
     "otherPlaces": "Weitere Orte",
     "unknownType": "Kletterhalle",
+    "typeNotStated": "Art nicht angegeben",
+    "mapTouch": "Verschiebe die Karte mit zwei Fingern.",
     "directions": "Route",
     "reportError": "Fehler melden",
     "reportErrorLabel": "Fehler melden: {name} auf OpenStreetMap",

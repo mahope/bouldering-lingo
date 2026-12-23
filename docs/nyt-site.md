@@ -20,7 +20,7 @@ Blood bruges kun, når sitet bygges. Serveren får færdige filer.
 |---|---|---|---|
 | 1 | `nyt/data` | Data i `indhold/`, skemaer og `tjek` | Færdig, klar til PR |
 | 2 | `nyt/ord` | Designet, forsiden, ordsiderne, ordlisten, kategorierne og begyndernes ordliste | Færdig, klar til PR |
-| 3 | `nyt/haller` | Halsiderne | |
+| 3 | `nyt/haller` | Halsiderne, kortet, "nær mig" og de åbne data | Færdig, klar til PR |
 | 4 | `nyt/sider` | Artiklerne og resten af siderne | |
 | 5 | `nyt/oevelser` | Øvelserne | |
 | 6 | `nyt/deling` | Deling | |
@@ -95,12 +95,55 @@ Alt, der er anderledes, får den til at fejle, medmindre det står i `scripts/af
 | Ordsider | Forklaringen kommer lige efter ordet, og sætningen fra hallen kommer senere eller ved siden af | Det valgte design |
 | Syv ordsider pr. sprog | Tegning med tekst | Se [nyt-design/greb.md](nyt-design/greb.md) |
 | Begyndernes ordliste | Kategorien gentages ikke på hvert ord, og sætningen står før forklaringen | Kategorien er overskriften lige over |
+| Halsider | "Type ikke oplyst", når kilden ikke siger, om det er bouldering eller reb. Før stod der bare "Klatrehal" | Det lignede et svar |
+| Landesider | By og adresse er skilt med et komma i stedet for en midterprik | Sådan skriver man en adresse |
+| Bysider | Pilen mellem links i stien er væk fra teksten | Den sættes af stilen, så en skærmlæser ikke læser den op |
+| Halsider | "Brug to fingre til at flytte kortet" og krediteringen "© OpenStreetMap" står under kortet | Én finger ruller siden, og krediteringen kan ikke dække et mærke |
 | Kategorier og begyndere | Ingen emoji foran kategorien. De var skjult for skærmlæsere, så sammenligneren ser dem ikke | De ser forskellige ud på hver telefon og passer ikke til tegningerne |
+
+## Hallerne
+
+`generator/kerne/flet.blood` samler de tre kilder (manuelle, OpenStreetMap og Wikidata) efter de samme regler som `scripts/lib/world-gyms.mjs` og `osm-gyms.mjs`. De 82 GeoJSON-filer er ens byte for byte, og sammenligneren fejler, hvis de ikke er det. `halsider.blood` laver verdensoversigten, lande- og bysiderne og siden med åbne data.
+
+Blood 0.0.19 kan hverken sortere efter sprog eller fjerne accenter. Det slås op i to tabeller, som er lavet på forhånd:
+
+| Fil | Indhold | Laves af |
+|---|---|---|
+| `indhold/alfabet.json` | Bogstavernes rækkefølge på hvert sprog og bogstavet uden accent | `node scripts/lav-alfabet.mjs` |
+| `indhold/haller/bogstaver.json` | Kyrilliske, græske og georgiske bogstaver med latinske, til byernes adresser | I hånden |
+
+Får en ny hal et tegn, som ikke er i tabellen, stopper `tjek` og siger, hvad man skal køre. `lav-alfabet.mjs --check` kører i `nyt:test` og sammenligner rækkefølgen med browserens egen for alle navne på sitet.
+
+### Hvad Google må se
+
+En side om et land eller en by må kun vises på de sprog, der står i `indhold/haller/indeks.json` for landet, og på engelsk. En by skal have mindst fem haller for at blive vist på engelsk. Lande med under tre haller vises slet ikke. De andre sider har `noindex` og hverken canonical eller hreflang, og hreflang nævner kun de sprog, der må vises. Reglen er den samme som på det gamle site.
+
+### Kortet
+
+`klient/haller.ts` og `kort.ts` bruges kun på halsiderne. Kortet læser hallerne i listen på siden, så de to altid er enige. Det hentes først, når det er ved at komme frem på skærmen. Uden JavaScript, uden kort og uden position kan listen det samme.
+
+Positionen fra "Nær mig" bruges kun til at regne afstande i browseren. Prøverne i `tests/faelles/` kører mod begge sites og kontrollerer hentninger, kort, statistik og lager.
+
+### Målt på Tyskland (438 haller)
+
+| | Gammel | Ny |
+|---|---|---|
+| HTML | 490 kB, 61 kB pakket | 392 kB, 50 kB pakket |
+| Alt, siden henter på en telefon, uden kortbilleder | 167 kB | 143 kB |
+| Forespørgsler på en telefon | 34 | 25 |
+| Lighthouse, telefon: hastighed / tilgængelighed / god praksis / SEO | 100 / 100 / 100 / 100 | 98 / 100 / 100 / 100 |
+| Lighthouse, computer | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Største indhold vist, telefon | 1,1 s | 1,1 s |
+| Blokeret tid (TBT), telefon | 55 ms | 166 ms |
+| Flytning af indhold (CLS) | 0,002 | 0 |
+
+Tallene er medianen af fem kørsler på telefon og to på computer med Lighthouse 13.9.1 mod en lokal server. Kortbilleder og statistik var slået fra. Den nye side er lettere, men blokerer længere, fordi browseren bruger mere tid på at stille den lange liste op i spalter. Det svinger mellem kørsler, men forskellen var der hver gang.
 
 ## Næste skridt
 
 - **Trin 5** skal få forsiden til at åbne øvelsen på `/?mode=daily#practice`, `/?category=<kategori>` og `/?level=<niveau>`. Links fra ordsider, kategorier og menuen peger allerede dertil, og afsnittet med `id="practice"` er pladsen til den.
-- **Trin 7** skal have service worker, manifester, sitemap, robots.txt og `nginx.conf` med. `/skrift/` og `/billeder/` skal have en cache-regel dér: uden den bliver de spurgt efter ved hvert besøg. Farverne i manifesterne skal passe til det nye design.
-- Browserprøverne kører ikke i CI, fordi runneren ikke har browserne. Kør dem lokalt ved ændringer i `klient/` eller i sidernes opbygning.
+- **Trin 7** skal have service worker, manifester, sitemap, robots.txt og `nginx.conf` med. GeoJSON-filerne bliver ikke pakket, fordi `application/geo+json` mangler i `gzip_types`. `/skrift/` og `/billeder/` skal have en cache-regel dér: uden den bliver de spurgt efter ved hvert besøg. Farverne i manifesterne skal passe til det nye design.
+- Browserprøverne kører ikke i CI, fordi runneren ikke har browserne. Kør dem lokalt ved ændringer i `klient/` eller i sidernes opbygning. `only=kort` kører kun de prøver, hvis navn indeholder ordet.
+- Bliver store landesider for tunge på en telefon, er listens layout stedet at begynde (`.gyms` i `stil.css`). `content-visibility` er ikke prøvet.
 - Testen "slugify giver de samme adresser som den gamle generator" læser de gamle ordsider i git. Den skal skiftes ud, når de sider forsvinder i trin 7. Det samme gælder prøverne af vægt og af gemt fremgang i `tests/nyt/`, som læser de gamle filer.
 - `tjek` kender ikke `format`, `oneOf` og andre dele af JSON Schema, som vores skemaer ikke bruger. Et ukendt nøgleord er en fejl, så intet krav bliver sprunget over.

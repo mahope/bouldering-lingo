@@ -214,6 +214,67 @@ progress::-moz-progress-bar { background: var(--h); }
 .onward p { margin-top: .8rem; }
 .onward .actions { margin-top: 1.5rem; }
 
+/* Haller */
+.gym-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 2rem; align-items: center; }
+.gym-top h1 { margin-top: .6rem; }
+.gym-top .near-me p { font-size: 1rem; }
+.gym-top .near-me > :first-child { margin-top: 1.4rem; }
+html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: none; }
+#nearStatus:not(:empty) { font-weight: 600; }
+.map { position: relative; z-index: 0; height: clamp(300px, 56vh, 480px); background: var(--maatte); font: inherit; }
+/* Leaflet beder om alle bevægelser med fingeren. Her beholder siden sin rulning, også når kortet kan trækkes med en mus. */
+#gymMap { touch-action: pan-x pan-y; }
+/* Leaflet beder om en blanding af farver, som axe ikke kan regne med, så den springer kontrasten på hele siden over. */
+#gymMap .leaflet-tile { mix-blend-mode: normal; }
+.map-credit { max-width: none; padding: .3rem var(--luft); background: var(--maatte); font-size: .9rem; text-align: right; }
+.map-credit a { display: inline-block; padding: .15rem 0; }
+.map-text { padding: 1.5rem var(--luft); }
+.map-touch { display: none; padding: .8rem var(--luft) 0; max-width: none; color: var(--svag); }
+@media (any-pointer: coarse) { .map-touch { display: block; } }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: 1rem var(--luft) 0; }
+.map ~ .finder { padding-top: 1.6rem; background: none; }
+.lands { padding: 2.8rem var(--luft) 3rem; }
+.lands .finder { margin-top: 1.2rem; padding: 0; background: none; }
+.lands .none { padding: 1.5rem 0 0; }
+.lands section { margin-top: 2.4rem; }
+.lands h3 { font-size: 1.4rem; }
+.lands :is(h3, li) span, .places h2 span, .reading li span { color: var(--svag); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.countries { columns: 17rem; column-gap: 3rem; margin-top: 1rem; }
+.countries > li { break-inside: avoid; padding: .3rem 0; }
+.countries > li > a { display: inline-block; padding: .1rem 0; font-size: 1.1rem; font-weight: 600; }
+.cities { display: flex; flex-wrap: wrap; gap: 0 1rem; padding-bottom: .6rem; }
+.cities a { display: inline-block; padding: .15rem 0; }
+.places { padding: 1rem var(--luft) 3rem; }
+.places section + section { margin-top: 1.2rem; padding-top: 2.4rem; border-top: 2px solid var(--maatte); }
+.places h2 a { display: inline-block; }
+.gyms { columns: 19rem; column-gap: 3rem; margin-top: 1.4rem; }
+.gyms > li { break-inside: avoid; padding-bottom: 1.7rem; }
+.gyms h3 { font-size: 1.2rem; letter-spacing: 0; }
+.gyms h3 a { display: inline-block; padding: .1rem 0; }
+.links a { display: inline-block; margin-right: 1.1rem; padding: .25rem 0; }
+.nearest { padding: 2.8rem var(--luft) 1rem; }
+.credit { max-width: none; padding: 1.6rem var(--luft); background: var(--maatte); }
+.reading { padding: 1rem var(--luft) 3.5rem; }
+.reading h2 { margin: 2.2rem 0 .8rem; font-size: 1.5rem; }
+.reading .actions { align-items: center; margin: 1.5rem 0; }
+/* Hver type har både sin egen form og sin egen farve, i listen og på kortet. */
+.kind-boulder { --slags: #ffc83d; }
+.kind-rope { --slags: #7a55c7; --form: 20%; }
+.kind-both { --slags: linear-gradient(#ffc83d 50%, #7a55c7 50%); --form: 50% 50% 20% 20%; }
+[class*="kind-"]:not(.gym-mark)::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: .5rem; vertical-align: -1px; border: 2px solid var(--blaek); border-radius: var(--form, 50%); background: var(--slags, #fff); }
+/* Kortets billeder er lyse i begge temaer, så mærkerne er de samme. */
+.gym-mark { border: 3px solid #0a2d25; border-radius: var(--form, 50%); background: var(--slags, #fff); box-shadow: 0 0 0 2px #fff; }
+#gymMap .gym-group { display: grid; place-items: center; border-radius: 50%; background: #0a3b30; color: #fff; font: 700 .95rem Lexend, system-ui, sans-serif; box-shadow: 0 0 0 2px #fff; }
+#gymMap .gym-group:hover, .gym-mark:hover { box-shadow: 0 0 0 4px #ffc83d; }
+#gymMap .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 1.5rem; }
+#gymMap .leaflet-popup-content-wrapper { border-radius: 20px 20px 20px 4px; color: #0a2d25; background: #fff; }
+#gymMap .leaflet-popup-content { margin: 1rem 2.4rem 1rem 1.2rem; font: 1rem/1.5 Lexend, system-ui, sans-serif; }
+#gymMap .leaflet-popup-content p { margin: .2rem 0 0; }
+#gymMap .leaflet-popup-content a { color: inherit; }
+#gymMap .leaflet-popup-content .kind { color: inherit; }
+#gymMap .leaflet-popup-content .kind::before { border-color: #0a2d25; }
+#gymMap .leaflet-popup-close-button { width: 40px; height: 40px; font-size: 1.5rem; line-height: 40px; color: #0a2d25; }
+
 /* Bund */
 .foot { --fokus: var(--gul); padding: 2.4rem var(--luft) 3rem; background: var(--top); color: #d5e8e0; }
 .foot-line { font-size: 1.15rem; font-weight: 600; color: #fff; }
@@ -250,6 +311,9 @@ progress::-moz-progress-bar { background: var(--h); }
     .shelves img { max-width: 220px; }
     .shelves img + .shelf-links { grid-area: auto; }
     .opening { padding-block: 2rem 2.4rem; }
+    .gym-top { grid-template-columns: minmax(0, 1fr); }
+    .gym-top img { display: none; }
+    .map { height: 320px; }
     .dictionary li { grid-template: "ord" "slags" "forklaring" / minmax(0, 1fr); }
     .dictionary li > :last-child { margin-top: .4rem; }
     table { font-size: 1.05rem; }

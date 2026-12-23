@@ -51,18 +51,10 @@ test "marked streger under og escaper alle tre dele" {
     assert "${marked(Text.of("a<b"), Text.of("x"))}" == "a&lt;b"
 }
 
-test "alfabetet følger sproget" {
-    let sorted: Vec<(str, Vec<str>)> = [
-        ("da", ["Allez!", "Arête", "Bat hang", "Beta", "Vægtyper", "Zone", "Æg", "Øse", "Ål"])
-        ("sv", ["Arête", "Zon", "Ås", "Ägg", "Ös"])
-        ("de", ["Überhang", "Umgreifen", "Zange"])
-        ("es", ["¡Allez!", "Árbol", "Canto", "Ñu", "Oposición"])
-        ("en", ["Foot swap", "Foothold"])
-    ]
-    for s in sorted {
-        for i in 1..s.1.len() {
-            if sort_key(s.1[i - 1], s.0) >= sort_key(s.1[i], s.0) { std.r#test.fail_msg("${s.0}: ${s.1[i - 1]} skal stå før ${s.1[i]}") }
-        }
+test "links i en tekst bliver til links, og alt andet bliver escapet" {
+    assert "${with_links(Text.of("© <a href=\"https://x.dk/a\">X & Y</a>, og <b>fed</b>"))}" == "© <a href=\"https://x.dk/a\">X &amp; Y</a>, og &lt;b&gt;fed&lt;/b&gt;"
+    for bad in ["<a href=\"javascript:x\">x</a>", "<a href=\"https://x.dk\" onclick=\"x\">x</a>", "<a href=\"https://x.dk\">x", "<a href=\"https://x.dk"] {
+        let html = with_links(Text.of(bad.clone()))
+        if html.contains("<a href=\"javascript") || html.contains(" onclick=\"") || (html.contains("<a") && !html.contains("</a>")) { std.r#test.fail_msg("$bad blev til $html") }
     }
-    assert sort_key("Aabne", "da") == sort_key("åbne", "da")
 }

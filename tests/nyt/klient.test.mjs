@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
-import { normalize, progress } from '../../klient/ord.ts';
+import { boxDistance, distanceKm } from '../../klient/afstand.ts';
+import { normalize } from '../../klient/liste.ts';
+import { progress } from '../../klient/ord.ts';
 import { pickLanguage } from '../../klient/sprog.ts';
 import { cleaner, outbound } from '../../klient/statistik.ts';
 
@@ -61,4 +63,16 @@ test('saved progress from the old site is read as it is', () => {
     assert.equal(LEARNED_BOX, 4);
     assert.deepEqual(progress(memory.get(KEY), ids), { seen, learned, total });
     for (const saved of [null, '', '{', 'null', '[]', '{"cards":null}', '7']) assert.deepEqual(progress(saved, ids), { seen: 0, learned: 0, total: 4 }, String(saved));
+});
+
+test('the distance to a country is never longer than the distance to a place in it', () => {
+    const box = [8, 54.5, 15.2, 57.8];
+    assert.equal(boxDistance({ lat: 55.7, lng: 12.5 }, box), 0);
+    assert.ok(Math.abs(distanceKm({ lat: 55.676, lng: 12.568 }, { lat: 56.162, lng: 10.203 }) - 157) < 1, 'København til Aarhus');
+    for (const p of [{ lat: 65, lng: 25 }, { lat: 40, lng: 11 }, { lat: 56, lng: -20 }, { lat: 80, lng: 170 }, { lat: -30, lng: 10 }]) {
+        let nearest = Infinity;
+        for (let lat = box[1]; lat <= box[3]; lat += 0.1) for (let lng = box[0]; lng <= box[2]; lng += 0.1) nearest = Math.min(nearest, distanceKm(p, { lat, lng }));
+        const d = boxDistance(p, box);
+        assert.ok(d <= nearest + 0.01 && nearest - d < 15, `${JSON.stringify(p)}: ${d} ${nearest}`);
+    }
 });

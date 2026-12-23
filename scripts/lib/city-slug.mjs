@@ -1,21 +1,13 @@
 // URL slugs for city names in any script. City names are not translated, so a city has the same slug in every language.
 //   Latin names            the site's normal slug (Köln -> koln, unchanged since the first version)
 //   mixed names            the Latin part, when it is a name in itself (元朗 Yuen Long -> yuen-long)
-//   Cyrillic/Greek/Georgian  transliterated letter by letter (Москва -> moskva)
+//   Cyrillic/Greek/Georgian  letter by letter with indhold/haller/bogstaver.json (Москва -> moskva)
 //   every other script     "city-" plus a hash of the name (東京 -> city-xxxxxxxx): stable, and never empty
-// Slugs are public URLs: changing a letter in the tables moves pages.
+// Slugs are public URLs: changing a letter in indhold/haller/bogstaver.json moves pages.
 import { slugify, hashContent } from './site.mjs';
+import { readContent } from './indhold.mjs';
 
-const table = (letters, latin) => {
-    const to = latin.split(' ').map((s) => (s === '-' ? '' : s));
-    return [...letters].map((c, i) => [c, to[i]]);
-};
-const LETTERS = new Map([
-    ...table('абвгґдеёєжзиіїйклмнопрстуўфхцчшщъыьэюяђјљњћџѓќѕ',
-        'a b v g g d e e ye zh z i i i y k l m n o p r s t u u f kh ts ch sh shch - y - e yu ya dj j lj nj c dz g k dz'),
-    ...table('αβγδεζηθικλμνξοπρσςτυφχψω', 'a v g d e z i th i k l m n x o p r s s t y f ch ps o'),
-    ...table('აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ', 'a b g d e v z t i k l m n o p zh r s t u p k gh q sh ch ts dz ts ch kh j h')
-]);
+const LETTERS = new Map(Object.entries(readContent('haller', 'bogstaver.json').latin));
 
 export function citySlug(city) {
     if (!city) return '';

@@ -12,8 +12,10 @@ declare global {
 }
 
 export interface Events {
-    Filter: { category: string; lang: string; page: 'terms' };
-    Search: { page: 'terms'; lang: string; results: 'some' | 'none' };
+    Filter: { category: string; lang: string; page: 'terms' | 'gyms' };
+    Search: { page: 'terms' | 'gyms'; lang: string; results: 'some' | 'none' };
+    /** Kun hvordan det gik. Positionen er aldrig med. */
+    NearMe: { result: 'found' | 'none' | 'failed' | 'denied'; lang: string };
     'Outbound Link: Click': { url: string };
 }
 

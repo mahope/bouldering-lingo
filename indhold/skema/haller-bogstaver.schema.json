@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "haller/bogstaver.json",
+  "description": "Bogstaver fra andre alfabeter skrevet med latinske, til adresser på bysider.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "about",
+    "latin"
+  ],
+  "properties": {
+    "about": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "latin": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "title": "små bogstaver fra a til z, eller tom",
+        "type": "string",
+        "pattern": "^[a-z]*$"
+      }
+    }
+  }
+}

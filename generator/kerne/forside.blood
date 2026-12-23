@@ -101,6 +101,7 @@ pub fn pages(s: Site, a: Assets) -> Vec<Output> fails { Missing } {
     for l in s.locals {
         out.push(home_page(s, a, l)?)
         out.push(terms_page(s, a, l)?)
+        out.push(print_page(s, a, l)?)
         out.push(categories_page(s, a, l)?)
         out.push(beginners_page(s, a, l)?)
         let articles: Vec<Page> = [.What, .Guide, .Grades, .About]

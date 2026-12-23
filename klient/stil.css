@@ -158,6 +158,9 @@ td { padding: .6rem .5rem .6rem 0; font-weight: 600; }
 .heard figcaption { margin-bottom: .8rem; font-weight: 600; }
 .heard blockquote { padding: clamp(1.3rem, 3vw, 2.2rem) clamp(1.4rem, 3.4vw, 2.6rem); background: var(--boble); border-radius: 34px 34px 34px 6px; font-size: clamp(1.4rem, 2.9vw, 2.2rem); font-weight: 500; line-height: 1.35; }
 .heard .long { font-size: clamp(1.15rem, 2.6vw, 2rem); hyphens: auto; }
+.heard .actions { margin-top: 1rem; }
+.heard [role="status"]:not(:empty) { margin-top: .6rem; font-weight: 600; }
+.heard input { width: 100%; max-width: 40rem; margin-top: .8rem; padding: .8rem 1.2rem; background: var(--boble); border: 2px solid var(--kant); border-radius: 20px; }
 .entry .heard { padding: 2.5rem var(--luft) 3rem 0; }
 .band { padding: 2.8rem var(--luft) 0; }
 .band blockquote { max-width: 46rem; padding: 0; background: none; border-radius: 0; }
@@ -178,7 +181,7 @@ td { padding: .6rem .5rem .6rem 0; font-weight: 600; }
 /* Lister */
 .opening { padding: 3rem var(--luft); background: var(--maatte); }
 .opening p { margin-top: .9rem; font-size: 1.15rem; }
-html:not(.js) .finder { display: none; }
+html:not(.js) :is(.finder, .live) { display: none; }
 .finder { padding: 0 var(--luft); background: linear-gradient(var(--maatte) 1.8rem, transparent 0); }
 #search { width: 100%; max-width: 34rem; }
 #search::placeholder { color: var(--svag); opacity: 1; }
@@ -188,7 +191,8 @@ html:not(.js) .finder { display: none; }
 .filters button:hover { background: var(--maatte); }
 .filters [aria-pressed="true"], .filters [aria-pressed="true"]:hover { background: var(--gul); border-color: var(--gul); color: #0a2d25; font-weight: 600; }
 .filters [aria-pressed="true"] span { color: inherit; }
-#found { margin-top: 1rem; color: var(--svag); }
+:is(#found, #nearCount) { margin-top: 1rem; color: var(--svag); }
+.untyped { margin-top: 1rem; }
 .dictionary { padding: .5rem var(--luft) 3.5rem; }
 .dictionary li { display: grid; grid-template: "ord forklaring" auto "slags forklaring" 1fr / minmax(0, 17rem) minmax(0, 1fr); gap: .1rem 2.5rem; padding: 1.3rem 0; border-bottom: 2px solid var(--maatte); }
 .dictionary h2 { font-size: 1.3rem; }
@@ -277,7 +281,6 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
 #gymMap .leaflet-popup-close-button { width: 40px; height: 40px; font-size: 1.5rem; line-height: 40px; color: #0a2d25; }
 
 /* Artikler */
-html:not(.js) .live { display: none; }
 .prose > section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); column-gap: clamp(2rem, 5vw, 5rem); padding: 2.8rem var(--luft) 0; }
 .prose > section > * { grid-column: 2; }
 /* Overskriften har sin egen spalte og fylder ikke mellem afsnittene. */

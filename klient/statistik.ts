@@ -21,6 +21,8 @@ export interface Events {
     Grade: { category: 'boulder' | 'route'; lang: string };
     /** Aldrig tallene eller resultatet. */
     ApeIndex: { action: 'calculate' | 'share'; unit: 'cm' | 'in'; lang: string };
+    /** Sætningen på et ords side, men aldrig hvilket ord. */
+    Share: { action: 'share' | 'copy'; lang: string };
     /** Et svar på et kort: ordets nye kasse, men aldrig hvilket ord. */
     Flashcard: { action: 'knew' | 'again'; box: '1' | '2' | '3' | '4' | '5' } & Practice;
     'Flashcards Done': Practice;

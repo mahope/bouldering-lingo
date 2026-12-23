@@ -3,6 +3,7 @@
  * `#`, som browseren aldrig sender til en server.
  */
 import { calculate, cmToFeetInches, fromFragment, readCm, readFeetInches, toFragment, type Fault, type Length, type Unit } from './armspaend.ts';
+import { initShare } from './deling.ts';
 import { get, pageWords } from './dom.ts';
 import { track } from './statistik.ts';
 import { fill } from './tekst.ts';
@@ -156,33 +157,9 @@ form.addEventListener('submit', (e) => {
     else track('ApeIndex', { action: 'calculate', unit, lang });
 });
 
-// Deling: telefonens egen menu, ellers en kopi af linket, og ellers selve linket i et felt.
-const canShare = typeof navigator.share === 'function';
-shareButton.textContent = canShare ? words.share : words.copyLink;
-
-async function copyLink(url: string): Promise<void> {
-    try {
-        await navigator.clipboard.writeText(url);
-        shareStatus.textContent = words.copied;
-    } catch {
-        shareLink.value = url;
-        shareLink.hidden = false;
-        shareLink.focus();
-        shareLink.select();
-        shareStatus.textContent = words.copyFailed;
-    }
-}
-shareButton.addEventListener('click', async () => {
-    if (current === null || height.cm === null || span.cm === null) return;
-    const url = location.origin + location.pathname + toFragment(height.cm, span.cm, unit);
-    shareStatus.textContent = '';
-    track('ApeIndex', { action: 'share', unit, lang });
-    if (!canShare) return copyLink(url);
-    try { await navigator.share({ title: document.title, text: fill(words.shareText, { result: current }), url }); } catch (error) {
-        // AbortError er, at man selv lukkede menuen.
-        if (!(error instanceof Error && error.name === 'AbortError')) await copyLink(url);
-    }
-});
+initShare({ button: shareButton, status: shareStatus, link: shareLink }, words, () => (current === null || height.cm === null || span.cm === null ? null : {
+    title: document.title, text: fill(words.shareText, { result: current }), url: location.origin + location.pathname + toFragment(height.cm, span.cm, unit),
+}), () => track('ApeIndex', { action: 'share', unit, lang }));
 
 /** Et delt link viser resultatet med det samme. */
 function openShared(): boolean {

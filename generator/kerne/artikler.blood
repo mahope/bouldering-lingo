@@ -94,7 +94,7 @@ priv fn dressed(text: str, trail: Html) -> Html {
     let body = tables[0].clone()
     for i in 1..tables.len() {
         let caption = between(between(tables[i], "<caption", "/caption>"), ">", "<")
-        body.push("class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"${caption.trim()}\">")
+        body.push("class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"${caption.trim().replace("\"", "&quot;")}\">")
         body.push(tables[i])
     }
     let intro = if lead.is_empty() { Html.empty() } else { Html.of("\n<p>$lead</p>") }

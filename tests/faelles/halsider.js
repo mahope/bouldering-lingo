@@ -126,7 +126,7 @@ test('country pages read naturally: articles where the language needs them and n
     for (const lang of config.LANGS) {
         const dir = GYM_DIR[lang].slice(1);
         for (const f of fs.readdirSync(path.join(site.dir, dir)).filter((x) => x.endsWith('.html'))) {
-            assert.ok(!/\{\w+\}/.test(read(dir + f).replace(/<script[\s\S]*?<\/script>|\sdata-\w+="[^"]*"/g, '')), `${dir}${f}: uerstattet {pladsholder}`);
+            assert.ok(!/\{\w+\}/.test(read(dir + f).replace(/<script[\s\S]*?<\/script>|\sdata-(?:one|many)="[^"]*"/g, '')), `${dir}${f}: uerstattet {pladsholder}`);
         }
     }
 });

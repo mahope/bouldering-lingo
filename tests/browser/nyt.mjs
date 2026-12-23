@@ -452,16 +452,16 @@ async function run(name) {
             }
         }],
         // Playwright can only take the net away from a service worker in Chromium, so here the server really stops.
-        ['uden net: sider, man har set, øvelsens side og ens eget sprog', '/da/', { serviceWorkers: 'allow', ownServer: true, expected: /.*/ }, async (page, own) => {
+        ['uden net: sider, man har set, øvelsens side og ens eget sprog', '/da/termer/crux.html', { serviceWorkers: 'allow', ownServer: true, expected: /.*/ }, async (page, own) => {
             await page.evaluate(async () => { await navigator.serviceWorker.ready; });
             await page.waitForFunction(() => navigator.serviceWorker.controller);
             await page.goto(`${own.url}/da/termer/crimp.html`);
             const seen = await page.locator('h1').textContent();
             await own.close();
-            for (const [url, title] of [['/da/termer/crimp.html', seen], ['/da/ape-index-beregner.html', 'Ape index-beregner'], ['/da/termer.html?category=grip', null], ['/da/quiz.html', 'Quiz om klatretermer']]) {
+            for (const [url, title] of [['/da/termer/crux.html', 'Crux'], ['/da/termer/crimp.html', seen], ['/da/ape-index-beregner.html', 'Ape index-beregner'], ['/da/termer.html?category=grip', null], ['/da/quiz.html', 'Quiz om klatretermer']]) {
                 await page.goto(own.url + url);
                 if (title) assert.equal(await page.locator('h1').textContent(), title);
-                assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.top')).display !== 'block' || document.styleSheets.length > 0), true);
+                assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.top')).display), 'flex');
             }
             const home = await page.goto(`${own.url}/da/termer/jug.html`);
             assert.equal(home.ok(), true);

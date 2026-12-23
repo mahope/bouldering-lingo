@@ -219,6 +219,8 @@ test('the icons and the shared pictures have the size the pages and the manifest
 test('the app opens in its own language, and the pages a climber needs without a net are kept from the first visit', () => {
     const { pages: addresses } = json('sider.json');
     const core = JSON.parse(readFileSync(path.join(dist, 'sw.js'), 'utf8').match(/CORE=(\[.*?\])/)[1]);
+    // The icons keep their addresses, so a new version must ask past the browser's own cache.
+    assert.match(readFileSync(path.join(dist, 'sw.js'), 'utf8'), /cache: ?"reload"/);
     for (const { code, prefix } of json('sprog.json').languages) {
         assert.equal(JSON.parse(readFileSync(path.join(dist, prefix, 'manifest.webmanifest'), 'utf8')).start_url, addresses.home[code]);
         for (const id of ['home', 'quiz', 'terms', 'ape-index']) assert.ok(core.includes(addresses[id][code]), `${code} ${id}`);
@@ -298,6 +300,8 @@ test('a gym without a stated type says so and is under neither filter', () => {
 });
 
 test('the map files are the ones in vendor/, with the checksum the browser needs', () => {
+    // The page has the checksums, and the script must hand them to the browser: one for the styles and one for the code.
+    assert.equal(readFileSync(path.join(root, 'klient/kort.ts'), 'utf8').match(/\.integrity = file\.sri/g)?.length, 2);
     const { map } = JSON.parse(pages.get('gyms.html').match(/id="page-data">(.*?)<\/script>/)[1]);
     assert.equal(Object.keys(map).length, 4);
     for (const { url, sri } of Object.values(map)) {

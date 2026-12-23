@@ -4,7 +4,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-out=${1:-$root/dist}
+out=$(realpath -m "${1:-$root/dist}")
 PATH="$("$root/scripts/install-blood.sh"):$PATH"
 cd "$root"
 

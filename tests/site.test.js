@@ -17,7 +17,7 @@ function htmlFiles(dir = root, base = '') {
     });
 }
 
-// 404 pages and countries with one or two gyms (tests/gyms-world.test.js checks which) are not for search engines.
+// 404 pages and most gym pages (tests/gym-index.test.js checks which) are not for search engines.
 const isNoindex = (html) => html.includes('<meta name="robots" content="noindex">');
 const read = (file, dir = root) => fs.readFileSync(path.join(dir, file), 'utf8');
 const urlToFile = (url) => {
@@ -25,9 +25,10 @@ const urlToFile = (url) => {
     return p === '' || p.endsWith('/') ? p + 'index.html' : p;
 };
 
-let config;
+let config, GYM_DIR;
 test.before(async () => {
     config = await import('../scripts/config.mjs');
+    ({ GYM_DIR } = await import('../scripts/lib/site.mjs'));
 });
 
 test('generated files are up to date with data.js, src/pages and SITE_URL', () => {
@@ -126,28 +127,47 @@ const langOf = (file) => {
     return config.LANGS.includes(first) && first !== 'en' ? first : 'en';
 };
 
-test('every page has the right lang attribute, one canonical to itself and reciprocal hreflang for every language', () => {
+// The same page in every language, from the language picker in the header: { en: file, da: file, ... }.
+function versionsOf(html) {
+    const list = html.match(/<ul class="lang-menu-list">([\s\S]*?)<\/ul>/)[1];
+    return Object.fromEntries([...list.matchAll(/<a href="([^"]+)"[^>]*? lang="(\w+)"/g)].map((m) => [m[2], urlToFile(m[1])]));
+}
+const hreflangs = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
+
+test('every page has the right lang attribute, one canonical to itself and reciprocal hreflang between its indexed versions', () => {
+    const gymDirs = Object.values(GYM_DIR).map((d) => d.slice(1));
     for (const file of htmlFiles()) {
         const html = read(file);
         const lang = langOf(file);
         assert.match(html, new RegExp(`<html lang="${lang}">`), `${file}: forkert lang`);
         if (isNoindex(html)) {
             assert.ok(!html.includes('rel="canonical"'), `${file}: noindex må ikke have canonical`);
+            assert.deepEqual(hreflangs(html), {}, `${file}: noindex må ikke have hreflang`);
             continue;
         }
         const self = config.SITE_URL + '/' + file.replace(/(^|\/)index\.html$/, '$1');
         const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]);
         assert.deepEqual(canonicals, [self], `${file}: canonical skal være præcis én og pege på siden selv`);
-        const alts = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
-        assert.deepEqual(Object.keys(alts).sort(), [...config.LANGS, 'x-default'].sort(), `${file}: hreflang`);
+        const alts = hreflangs(html);
+        const versions = versionsOf(html);
+        assert.deepEqual(Object.keys(versions).sort(), [...config.LANGS].sort(), `${file}: sprogvælgeren`);
+        const indexed = config.LANGS.filter((l) => !isNoindex(read(versions[l])));
+        // Only country and city gym pages may leave languages out of the index.
+        if (!gymDirs.some((d) => file.startsWith(d))) assert.deepEqual(indexed, config.LANGS, `${file}: skal være indekseret på alle sprog`);
+        if (indexed.length === 1) {
+            assert.deepEqual(alts, {}, `${file}: én indekseret version skal ikke have hreflang`);
+            continue;
+        }
+        assert.deepEqual(Object.keys(alts).sort(), [...indexed, ...(indexed.includes('en') ? ['x-default'] : [])].sort(), `${file}: hreflang`);
         assert.equal(alts[lang], self, `${file}: hreflang peger ikke på siden selv`);
         assert.equal(alts['x-default'], alts.en, `${file}: x-default skal være engelsk`);
-        for (const other of config.LANGS) {
+        for (const other of indexed) {
             if (other === lang) continue;
             const otherFile = urlToFile(alts[other].slice(config.SITE_URL.length));
             assert.equal(langOf(otherFile), other, `${file}: hreflang=${other} peger ind i et andet sprog (${otherFile})`);
+            assert.equal(otherFile, versions[other], `${file}: hreflang=${other} er en anden side end i sprogvælgeren`);
             assert.ok(fs.existsSync(path.join(root, otherFile)), `${file}: ${otherFile} findes ikke`);
-            assert.ok(read(otherFile).includes(`hreflang="${lang}" href="${self}"`), `${otherFile} linker ikke tilbage til ${file}`);
+            assert.equal(hreflangs(read(otherFile))[lang], self, `${otherFile} linker ikke tilbage til ${file}`);
         }
     }
 });
@@ -179,16 +199,21 @@ test('the sitemap index lists one sitemap per language and type, which together 
             locs.push(m[1]);
             assert.equal(langOf(urlToFile(m[1].slice(config.SITE_URL.length))), lang, `${m[1]} ligger i forkert sprogs sitemap`);
         }
-        for (const m of xml.matchAll(/href="([^"]+)"/g)) assert.ok(m[1].startsWith(config.SITE_URL + '/'), m[1]);
+        for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+            const loc = entry.match(/<loc>([^<]+)<\/loc>/)[1];
+            const alts = Object.fromEntries([...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([\w-]+)" href="([^"]+)"\/>/g)].map((m) => [m[1], m[2]]));
+            assert.deepEqual(alts, hreflangs(read(urlToFile(loc.slice(config.SITE_URL.length)))), `${map}: hreflang for ${loc} er ikke som på siden`);
+        }
         for (const m of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) assert.match(m[1], /^\d{4}-\d{2}-\d{2}$/);
     }
     const pages = htmlFiles().filter((f) => !isNoindex(read(f)));
     assert.equal(new Set(locs).size, locs.length, 'en side står i sitemappet to gange');
-    assert.equal(locs.length, pages.length);
-    for (const loc of locs) {
-        assert.ok(loc.startsWith(config.SITE_URL + '/'), loc);
-        assert.ok(fs.existsSync(path.join(root, urlToFile(loc.slice(config.SITE_URL.length)))), `${loc} findes ikke`);
-    }
+    for (const loc of locs) assert.ok(loc.startsWith(config.SITE_URL + '/'), loc);
+    const listed = locs.map((loc) => urlToFile(loc.slice(config.SITE_URL.length)));
+    assert.deepEqual(listed.filter((f) => !fs.existsSync(path.join(root, f))), [], 'findes ikke');
+    assert.deepEqual(listed.filter((f) => isNoindex(read(f))), [], 'noindex-sider i sitemappet');
+    const inSitemap = new Set(listed);
+    assert.deepEqual(pages.filter((f) => !inSitemap.has(f)), [], 'indekserede sider, som sitemappet mangler');
 });
 
 test('the service worker precaches every asset the pages load plus each language\'s core pages', () => {

@@ -66,7 +66,7 @@ Kun haller, der er kendt indendørs, har navn og website og ikke er markeret `di
 ## Visning
 
 - Verdensoversigt (`/gyms.html` og sprogvarianter): kort med én markør pr. land, søgning i lande og byer, "haller nær mig" og lande grupperet pr. kontinent.
-- Landeside for hvert land med haller, på alle 8 sprog. Med en eller to haller er siden `noindex` og ikke i sitemappet. Byer med mindst 3 haller får egen byside; resten står under "Andre steder" på landesiden.
+- Landeside for hvert land med haller, på alle 8 sprog. Med en eller to haller er siden `noindex` og ikke i sitemappet. Resten er kun indekseret på landets egne sprog og engelsk (`content/gym-index.json`). Byer med mindst 3 haller får egen byside; resten står under "Andre steder" på landesiden.
 - Kortet på lande- og bysider henter kun landets GeoJSON (`/data/gyms/<CC>.geojson`) og klynger markører med Leaflet.markercluster. Leaflet og markercluster ligger i `vendor/` og indlæses med SRI.
 - "Nær mig": positionen fra browserens geolocation bruges kun lokalt til at vælge lande og regne afstand; den gemmes og sendes ikke, og analytics får kun `found`/`none`/`failed`/`denied`.
 - `/data/`: licens, felter og downloads (pr. land og hele verden) under ODbL.

@@ -41,6 +41,9 @@ Tekniske og designmæssige valg truffet undervejs, med begrundelse. Nyeste neder
 ## SEO
 
 - **Sitemap-indeks** (`/sitemap.xml`) med én sitemap pr. sprog og type (`/sitemaps/<sprog>-pages|terms|gyms.xml`). `lastmod` sættes kun, hvor vi har en rigtig dato (hal-siderne: datoen landet blev hentet); termer og artikler får ingen opdigtet dato.
+- **Google ser kun lande- og bysider på landets egne sprog og på engelsk.** De 8 sprogversioner har næsten samme indhold (samme haller, andre overskrifter), så 1.640 af dem var indekseret. Nu er det 214: 101 på engelsk og 113 på de lokale sprog. Tabellen og tærsklen for engelske bysider (mindst 5 haller) ligger i `content/gym-index.json`, uden for koden, så en anden generator kan læse den samme fil. Et land med flere sprog står under hvert af dem (Schweiz under tysk, fransk og italiensk).
+- **Sider uden for indekset er almindelige sider med `noindex`**, ikke redirects: menu, sprogvælger og delte links virker som før. Ikke `nofollow`, så links på siden stadig følges. De har hverken canonical eller hreflang.
+- **Ingen hreflang ved kun én indekseret version** og ingen x-default uden en indekseret engelsk side. En dansk side om Odense (4 haller) har derfor kun canonical. Sprogvælgeren linker stadig til alle 8.
 - **Strukturerede data:** `SportsActivityLocation` i `ItemList` på lande- og bysider, `BreadcrumbList` på alle hal-sider, `Dataset` på `/data/`.
 
 ## Nye funktioner

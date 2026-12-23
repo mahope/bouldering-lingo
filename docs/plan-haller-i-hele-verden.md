@@ -187,18 +187,17 @@ som "Åbner 2027" og skal først på kortet, når den er åbnet.
 
 Fem haller blev vist to gange og vises nu én gang: Amager, Hvidovre, Aarhus Nord, Blocs & Walls og Sydhavn, som også
 stod under sit gamle navn "Copenhagen Boulders" (node/5339458622; hjemmesiden i den post sender videre til
-boulders.dk/gyms). Danmark har derfor 73 viste haller mod 78 før.
+boulders.dk/gyms). Danmark har derfor 74 viste haller mod 78 før.
 
 De 64 manuelle haller er holdt op mod alle viste danske OSM-haller. `tests/gym-duplicates.test.js` holder øje fremover.
+**Rettet bagefter:** DBKK Sundholm ligger på Sundholmsvej 28B ([dbkk.dk/sundholm](https://www.dbkk.dk/sundholm)); positionen er
+OSM's adressepunkt node/340552545. Beta Boulders Vanløse (Kastanie Allé 8) blev slået sammen med Boulders Vanløse og vises nu,
+fordi parret står i `content/gym-not-duplicates.json`.
+
 **Stadig åbent**, fordi hallens egen side ikke afgør det, eller fordi det er en anden fejltype:
 
 - **Esbjerg Boulderklub** (Strandby Kirkevej 36, bekræftet på klubbens side) og OSM's **Esbjerg Klatrehal**
   (node/4142852928) ligger 2,9 km fra hinanden. Linket i OSM-posten svarer 404, så det er uvist, om den hal findes endnu.
-- **DBKK Sundholm** står i `gyms.js` på Skotlands Plads 6, men [dbkk.dk/sundholm](https://www.dbkk.dk/sundholm) siger
-  Sundholmsvej 28B, 2300 København S. Hallen vises kun én gang, og OSM har ingen navngiven post at tage positionen fra.
-- **Beta Boulders Vanløse** (Kastanie Allé 8, node/6413895871) er en rigtig hal, men vises ikke: Den ligger under 1 km fra
-  Boulders Vanløse, og "Beta Boulders Vanløse" indeholder det navn, så `sameName` tager dem for samme hal. Det kræver
-  en ændring af matchreglen.
 - Adresserne på de øvrige klubber er ikke læst igennem på klubbernes egne sider.
 
 ## Postpass og drosling

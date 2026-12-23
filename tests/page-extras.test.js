@@ -53,7 +53,8 @@ test('tracking goes through one guarded helper, so a blocked helper file cannot 
 // Every custom event may only carry values from a fixed set (no free text, no term names).
 test('quiz and spaced repetition events only send enum values', () => {
     const ENUMS = {
-        action: ['knew', 'again', 'start', 'complete'],
+        action: ['knew', 'again', 'start', 'complete', 'calculate', 'share'],
+        unit: ['cm', 'in'],
         box: ['1', '2', '3', '4', '5'],
         lang: ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'],
         mode: ['practice', 'review', 'daily'],
@@ -67,7 +68,7 @@ test('quiz and spaced repetition events only send enum values', () => {
     // The literal objects passed to BL.track in the source may only use known keys and values.
     // `category` holds a category id or a gym discipline, both fixed lists from the data files.
     let checked = 0;
-    for (const file of ['app.js', 'quiz.js', 'terms-page.js', 'gyms-page.js', 'grades-page.js']) {
+    for (const file of ['app.js', 'quiz.js', 'terms-page.js', 'gyms-page.js', 'grades-page.js', 'ape-index-page.js']) {
         const text = read(file);
         for (const m of text.matchAll(/BL\.track\('([^']+)', \{([^}]*)\}\)/g)) {
             checked++;

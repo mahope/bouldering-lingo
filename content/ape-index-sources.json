@@ -1,0 +1,74 @@
+{
+    "sources": [
+        {
+            "id": "mortensen-2026",
+            "authors": "Mortensen J, Kristensen L, Munkholm M, et al.",
+            "year": 2026,
+            "title": "Adult reference values for spirometry, body plethysmography and diffusing capacity adjusted for sex, age, weight, height or arm span - the Danish lung function material (DALFUMAT) study",
+            "container": "European Clinical Respiratory Journal 13(1)",
+            "url": "https://doi.org/10.1080/20018525.2025.2606556"
+        },
+        {
+            "id": "ansur-2012",
+            "authors": "Gordon CC, Blackwell CL, Bradtmiller B, et al.",
+            "year": 2014,
+            "title": "2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics",
+            "container": "NATICK/TR-15/007",
+            "url": "https://archive.org/details/DTIC_ADA611869"
+        },
+        {
+            "id": "magiera-2013",
+            "authors": "Magiera A, Roczniok R, Maszczyk A, et al.",
+            "year": 2013,
+            "title": "The structure of performance of a sport rock climber",
+            "container": "Journal of Human Kinetics 36",
+            "url": "https://doi.org/10.2478/hukin-2013-0011"
+        },
+        {
+            "id": "mermier-2000",
+            "authors": "Mermier CM, Janot JM, Parker DL, Swan JG",
+            "year": 2000,
+            "title": "Physiological and anthropometric determinants of sport climbing performance",
+            "container": "British Journal of Sports Medicine 34(5)",
+            "url": "https://doi.org/10.1136/bjsm.34.5.359"
+        },
+        {
+            "id": "laffaye-2016",
+            "authors": "Laffaye G, Levernier G, Collin JM",
+            "year": 2016,
+            "title": "Determinant factors in climbing ability: Influence of strength, anthropometry, and neuromuscular fatigue",
+            "container": "Scandinavian Journal of Medicine & Science in Sports",
+            "url": "https://doi.org/10.1111/sms.12558"
+        },
+        {
+            "id": "tomaszewski-2011",
+            "authors": "Tomaszewski P, Gajewski J, Lewandowska J",
+            "year": 2011,
+            "title": "Somatic profile of competitive sport climbers",
+            "container": "Journal of Human Kinetics 29",
+            "url": "https://doi.org/10.2478/v10078-011-0044-7"
+        },
+        {
+            "id": "ginszt-2023",
+            "authors": "Ginszt M, Saito M, Zięba E, Majcher P, Kikuchi N",
+            "year": 2023,
+            "title": "Body Composition, Anthropometric Parameters, and Strength-Endurance Characteristics of Sport Climbers: A Systematic Review",
+            "container": "Journal of Strength and Conditioning Research 37(6)",
+            "url": "https://doi.org/10.1519/JSC.0000000000004464"
+        },
+        {
+            "id": "saul-2019",
+            "authors": "Saul D, Steinmetz G, Lehmann W, Schilling AF",
+            "year": 2019,
+            "title": "Determinants for success in climbing: A systematic review",
+            "container": "Journal of Exercise Science & Fitness 17(3)",
+            "url": "https://doi.org/10.1016/j.jesf.2019.04.002"
+        }
+    ],
+    "averages": [
+        { "group": "danishMen", "source": "mortensen-2026", "height": 177.9, "span": 180.7 },
+        { "group": "danishWomen", "source": "mortensen-2026", "height": 166.4, "span": 166.4 },
+        { "group": "usArmyMen", "source": "ansur-2012", "height": 175.62, "span": 181.42 },
+        { "group": "usArmyWomen", "source": "ansur-2012", "height": 162.85, "span": 166.03 }
+    ]
+}

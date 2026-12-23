@@ -1,7 +1,7 @@
 # Bouldering Lingo
 
 Climbing terms explained for beginners, in eight languages: flashcards with spaced repetition, a quiz,
-one page per term, guides to grades and getting started, and a map of climbing gyms.
+one page per term, guides to grades and getting started, an ape index calculator, and a map of climbing gyms.
 
 Live: <https://boulderlingo.com> (the old host <https://boulder.holstjensen.nu> serves the same site; canonical
 URLs point to boulderlingo.com).
@@ -74,7 +74,9 @@ Sources:
 | `gyms.js` | Climbing gyms (see "Gym data") |
 | `content/country-slugs.json` | The URL slug of every country in every language (see "Gym data") |
 | `content/gym-index.json` | Which country and city gym pages search engines may index (see "Gym data") |
-| `src/pages/<id>.<lang>.html` | Article pages (what is bouldering, guide, grades, about) with front matter |
+| `src/pages/<id>.<lang>.html` | Article pages (what is bouldering, guide, grades, ape index, about) with front matter |
+| `content/ape-index.json` | Texts of the ape index calculator in every language |
+| `content/ape-index-sources.json` | The studies the ape index page cites, and the averages in its table |
 | `scripts/lib/i18n/<lang>.mjs` | Every UI string, one file per language (`i18n.mjs` collects them) |
 | `scripts/lib/layout.mjs` | Page shell: head, meta, hreflang, header, footer |
 | `src/sw.js` | Service worker template |
@@ -84,7 +86,8 @@ Generated: every `.html` file, `terms/`, the language folders (`da/`, `de/`, …
 for the browser, one language per file, so a page never downloads all eight), `sitemap.xml` (an index of `sitemaps/<lang>-pages|terms|gyms.xml`), `robots.txt`, `CNAME`,
 every `manifest.webmanifest`, `sw.js` and `nginx.conf`.
 
-In article pages you can use `{{url:<page-id>}}`, `{{term:<term-id>}}`, `{{count}}` and `{{categories}}`. The build
+In article pages you can use `{{url:<page-id>}}`, `{{term:<term-id>}}`, `{{count}}` and `{{categories}}`. The ape index
+page also uses `{{calculator}}`, `{{averages}}`, `{{sources}}` and `{{source:<study-id>}}`. The build
 fails on unknown placeholders, so links between pages and terms never break.
 
 ### Changing the domain (SITE_URL)
@@ -128,8 +131,8 @@ logo or the OG text changes; commit the PNG files.
 
 ## Offline and installable (PWA)
 
-`sw.js` precaches all scripts, styles, term data and icons plus each language's home (flashcards), quiz, term list and
-404 page. Every other page is cached the first time it is visited; offline without a cached copy you get the home page
+`sw.js` precaches all scripts, styles, term data and icons plus each language's home (flashcards), quiz, term list,
+ape index calculator and 404 page. Every other page is cached the first time it is visited; offline without a cached copy you get the home page
 of the language you are in. Pages are served network-first
 (new content shows up right away, the cached copy is the offline fallback); versioned assets are served cache-first.
 
@@ -173,6 +176,18 @@ The texts are in `scripts/lib/i18n/practice.mjs`.
   UIAA, YDS and British technical, from `scripts/lib/grades.mjs`) plus a picker (`grades-page.js`) that shows the
   rough equivalents and highlights the rows. Boulder and route grades are never converted into each other.
 
+## Ape index calculator
+
+`/ape-index-calculator.html` and its seven translations (`ape-index` in `PAGE_SLUGS`). `ape-index.js` holds the arithmetic
+(no DOM; the build uses it for the table of averages too), `ape-index-page.js` draws the calculator.
+
+- Accepts cm or feet and inches, comma or point. Lengths are kept exact in cm, so switching units never adds up rounding.
+- Shows the difference in the chosen unit and the ratio (arm span divided by height). The numbers must be 80–250 cm.
+- A shared link holds the numbers in the fragment (`#h=180&s=185&u=cm`), which browsers never send to a server.
+  Nothing is stored, and statistics only get the unit. `page-extras.js` strips the fragment, and the page also sets Umami's
+  own `data-exclude-hash` (`excludeHash` in `renderPage`), so the numbers stay out even if `page-extras.js` fails to load.
+- Without JavaScript the page shows the formula and a worked example.
+
 ## Gym data
 
 Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` at build time:
@@ -180,7 +195,7 @@ Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` a
 - `gyms.js`: hand-checked Danish gyms. They win over an OpenStreetMap duplicate (same place within 150 m, or the
   same simplified name within 1 km) and keep their own details. With a wrong position the gym is not recognised and is
   shown twice; `tests/gym-duplicates.test.js` fails when that happens. Two real gyms with similar names in the same city
-  go in `content/gym-not-duplicates.json` with a reason.
+  go in `content/gym-not-duplicates.json` with a reason, which also stops the build from merging them.
 - `data/haller/osm/<CC>.json`: OpenStreetMap data (ODbL), one cached file per country, fetched by
   `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, stops on 401/403/429, resumable;
   `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). Every call goes to the next public Overpass instance, also
@@ -267,6 +282,7 @@ carry values from fixed lists:
 | `Quiz` | `action` (start/complete), `category`, `lang`, `score_band` (0-49/50-79/80-99/100, on complete) |
 | `NearMe` | `result` (found/none/failed/denied), `lang` (never the position) |
 | `Grade` | `category` (boulder/route), `lang` (never the grade) |
+| `ApeIndex` | `action` (calculate/share), `unit` (cm/in), `lang` (never the numbers or the result) |
 | `Category`, `Filter` | `category` (category id or gym discipline), `lang`, `page` |
 | `Search` | `page`, `lang`, `results` (some/none) – never the search text |
 | `Progress Reset` | `lang` |
@@ -278,6 +294,18 @@ python3 -m http.server 8000      # then open http://localhost:8000
 ```
 
 The service worker only registers on https or localhost.
+
+## Browser test
+
+`npm test` needs no packages. The ape index calculator also has a test in a real browser (every network call, keyboard, live
+region, sharing, axe in 390 and 1366 px, light and dark):
+
+```bash
+npm install --no-save --ignore-scripts playwright axe-core   # and a Chromium for Playwright
+npm run test:browser
+```
+
+It serves the repo as boulderlingo.com inside the browser and records the statistics calls without sending them.
 
 ## Docker and deploy
 

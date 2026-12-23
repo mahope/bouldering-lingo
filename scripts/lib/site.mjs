@@ -37,17 +37,17 @@ export function loadGyms() {
 // Page ids and their path per language. English at the root, every other language under /<lang>/.
 // en and da keep the URLs they have had since the site went bilingual.
 const PAGE_SLUGS = {
-    //            quiz        terms            categories          beginners                                 gyms                 grades                   what                          guide                 about
-    en: ['quiz.html', 'terms.html', 'categories.html', 'climbing-terms-for-beginners.html', 'gyms.html', 'grades.html', 'what-is-bouldering.html', 'beginners-guide.html', 'about.html'],
-    da: ['quiz.html', 'termer.html', 'kategorier.html', 'klatretermer-for-begyndere.html', 'haller.html', 'gradering.html', 'hvad-er-bouldering.html', 'begynderguide.html', 'om.html'],
-    de: ['quiz.html', 'begriffe.html', 'kategorien.html', 'kletterbegriffe-fuer-anfaenger.html', 'kletterhallen.html', 'schwierigkeitsgrade.html', 'was-ist-bouldern.html', 'anfaenger-guide.html', 'ueber.html'],
-    fr: ['quiz.html', 'termes.html', 'categories.html', 'termes-escalade-debutants.html', 'salles-escalade.html', 'cotations.html', 'qu-est-ce-que-le-bloc.html', 'guide-debutant.html', 'a-propos.html'],
-    es: ['quiz.html', 'terminos.html', 'categorias.html', 'terminos-escalada-principiantes.html', 'rocodromos.html', 'grados.html', 'que-es-el-boulder.html', 'guia-principiantes.html', 'acerca-de.html'],
-    it: ['quiz.html', 'termini.html', 'categorie.html', 'termini-arrampicata-principianti.html', 'palestre.html', 'gradi.html', 'cos-e-il-bouldering.html', 'guida-principianti.html', 'chi-siamo.html'],
-    nl: ['quiz.html', 'termen.html', 'categorieen.html', 'klimtermen-voor-beginners.html', 'klimhallen.html', 'graderingen.html', 'wat-is-boulderen.html', 'beginnersgids.html', 'over.html'],
-    sv: ['quiz.html', 'termer.html', 'kategorier.html', 'klattertermer-for-nyborjare.html', 'klatterhallar.html', 'gradering.html', 'vad-ar-bouldering.html', 'nyborjarguide.html', 'om.html']
+    //            quiz        terms            categories          beginners                                 gyms                 grades                   what                          guide                 about         ape-index
+    en: ['quiz.html', 'terms.html', 'categories.html', 'climbing-terms-for-beginners.html', 'gyms.html', 'grades.html', 'what-is-bouldering.html', 'beginners-guide.html', 'about.html', 'ape-index-calculator.html'],
+    da: ['quiz.html', 'termer.html', 'kategorier.html', 'klatretermer-for-begyndere.html', 'haller.html', 'gradering.html', 'hvad-er-bouldering.html', 'begynderguide.html', 'om.html', 'ape-index-beregner.html'],
+    de: ['quiz.html', 'begriffe.html', 'kategorien.html', 'kletterbegriffe-fuer-anfaenger.html', 'kletterhallen.html', 'schwierigkeitsgrade.html', 'was-ist-bouldern.html', 'anfaenger-guide.html', 'ueber.html', 'ape-index-rechner.html'],
+    fr: ['quiz.html', 'termes.html', 'categories.html', 'termes-escalade-debutants.html', 'salles-escalade.html', 'cotations.html', 'qu-est-ce-que-le-bloc.html', 'guide-debutant.html', 'a-propos.html', 'calculateur-ape-index.html'],
+    es: ['quiz.html', 'terminos.html', 'categorias.html', 'terminos-escalada-principiantes.html', 'rocodromos.html', 'grados.html', 'que-es-el-boulder.html', 'guia-principiantes.html', 'acerca-de.html', 'calculadora-ape-index.html'],
+    it: ['quiz.html', 'termini.html', 'categorie.html', 'termini-arrampicata-principianti.html', 'palestre.html', 'gradi.html', 'cos-e-il-bouldering.html', 'guida-principianti.html', 'chi-siamo.html', 'calcolatore-ape-index.html'],
+    nl: ['quiz.html', 'termen.html', 'categorieen.html', 'klimtermen-voor-beginners.html', 'klimhallen.html', 'graderingen.html', 'wat-is-boulderen.html', 'beginnersgids.html', 'over.html', 'ape-index-berekenen.html'],
+    sv: ['quiz.html', 'termer.html', 'kategorier.html', 'klattertermer-for-nyborjare.html', 'klatterhallar.html', 'gradering.html', 'vad-ar-bouldering.html', 'nyborjarguide.html', 'om.html', 'ape-index-kalkylator.html']
 };
-const PAGE_IDS = ['quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'what', 'guide', 'about'];
+const PAGE_IDS = ['quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'what', 'guide', 'about', 'ape-index'];
 
 export const PAGES = { home: {}, ...Object.fromEntries(PAGE_IDS.map((id) => [id, {}])), notFound: {} };
 for (const lang of LANGS) {

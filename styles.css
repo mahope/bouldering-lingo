@@ -798,6 +798,20 @@ thead th { background: var(--surface-2); border-top: 0; }
 .converter-form label { font-weight: 600; }
 .converter-form select { min-height: 44px; padding: 0.5rem 0.7rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
 .converter-result { min-height: 1.5em; font-weight: 600; }
+.ape-calculator { max-width: 26rem; margin: 0 0 2rem; }
+.ape-form .chips { margin-bottom: 0.75rem; }
+.ape-field { margin-bottom: 0.75rem; }
+.ape-field label, .ape-field legend { font-weight: 600; }
+.ape-field [data-unit-fields="cm"] label { display: block; margin-bottom: 0.3rem; }
+.ape-field fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 0.9rem; }
+.ape-field legend { padding: 0; margin-bottom: 0.3rem; }
+.ape-part { display: flex; align-items: center; gap: 0.4rem; flex: 1 1 0; }
+.ape-calculator input { width: 100%; min-width: 0; min-height: 44px; padding: 0.5rem 0.7rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--muted); border-radius: var(--radius-sm); }
+.ape-calculator input[aria-invalid="true"] { border-color: var(--danger); }
+.ape-error { margin: 0.3rem 0 0; color: var(--danger); font-weight: 600; }
+.ape-result p { margin: 0 0 0.5rem; }
+.ape-value { font-size: 1.5rem; font-weight: 750; }
+.source-list li { overflow-wrap: anywhere; }
 .daily-term { margin: 2rem 0; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--accent); border-radius: var(--radius-sm); }
 .daily-term h2 { font-size: 1rem; margin: 0 0 0.3rem; color: var(--muted); }
 .daily-term-name { font-size: 1.5rem; font-weight: 750; margin: 0 0 0.3rem; }

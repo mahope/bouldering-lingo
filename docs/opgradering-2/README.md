@@ -32,3 +32,7 @@ Taget 22/12-2026 med Playwright (Chromium) mod Docker-imaget på en, da og de. A
 Efter reviewet: `fr-daglig-i-gang-390-light` og `it-daglig-i-gang-390-light` viser panelet, når runden genoptages efter ét kort. Taget mod en statisk kopi, ikke Docker-imaget.
 
 Taget 23/12-2026 med Playwright (Chromium) mod Docker-imaget: `omvendt`, `daglig-start` og `daglig-faerdig` på es, it, nl og sv i 390 px lyst. Samme kørsel kørte axe (WCAG 2.2 AA) på alle syv tilstande på da, es, it, nl og sv i 390 og 1366 px, lyst og mørkt: 140 målinger uden fund. En tidligere kørsel gav ét kontrastfund på knappen "Forklaring først" (da, 1366 px, mørkt), målt lige efter et klik; det kunne ikke genskabes i 72 målrettede målinger.
+
+## ape-index/
+
+Taget 23/12-2026 med Playwright (Chrome) mod repoets filer, serveret med CSP'en fra `nginx.conf`: beregneren med et resultat på en, da og de i 390 og 1366 px, lyst og mørkt, og hele siden i lyst tema (`-hele`). Samme kørsel (`npm run test:browser`) kørte axe (WCAG 2.2 AA) på fejl, resultat og fod/tommer på alle 8 sprog i 390 og 1366 px, lyst og mørkt: 96 målinger uden fund.

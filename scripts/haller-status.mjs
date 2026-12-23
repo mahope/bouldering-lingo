@@ -4,11 +4,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadGyms } from './lib/site.mjs';
-import { buildWorld, readOsmCache, readWikidata } from './lib/world-gyms.mjs';
+import { buildWorld, readOsmCache, readWikidata, readNotDuplicates } from './lib/world-gyms.mjs';
 import { CONTINENTS, NOT_FETCHED, countryName } from './lib/countries.mjs';
 
 const caches = readOsmCache(ROOT);
-const world = buildWorld(loadGyms().gyms, caches, readWikidata(ROOT));
+const world = buildWorld(loadGyms().gyms, caches, readWikidata(ROOT), readNotDuplicates(ROOT));
 const fetched = new Map(caches.map((c) => [c.country, c]));
 const allCodes = Object.values(CONTINENTS).flat();
 const lines = [

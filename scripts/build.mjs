@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { createRequire } from 'node:module';
 import { SITE_URL, SITE_HOST, SITE_NAME, AUTHOR, LANGS, LANG_META, THEME_COLORS } from './config.mjs';
 import { UI, t } from './lib/i18n.mjs';
 import { renderPage, manifestUrl, hreflangLangs } from './lib/layout.mjs';
@@ -15,10 +16,13 @@ import {
     hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, localeCompare
 } from './lib/site.mjs';
 import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
-import { buildWorld, readOsmCache, readWikidata, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
+import { buildWorld, readOsmCache, readWikidata, readNotDuplicates, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
 import { inCountry, countryName } from './lib/countries.mjs';
 import { countrySlug } from './lib/country-slugs.mjs';
 import { countryIndexLangs, cityIndexLangs } from './lib/gym-index.mjs';
+
+// The table of averages uses the calculator's own arithmetic.
+const ape = createRequire(import.meta.url)('../ape-index.js');
 
 const data = loadData();
 const gymsData = loadGyms();
@@ -133,6 +137,10 @@ function readFragment(id, lang) {
             if (!card) throw new Error(`${file}: unknown term ${arg}`);
             return termUrl(card, lang);
         }
+        if (kind === 'source') return esc(apeSource(arg).url);
+        if (all === '{{calculator}}') return apeCalculator(lang);
+        if (all === '{{averages}}') return apeAverages(lang);
+        if (all === '{{sources}}') return apeSources();
         if (kind === 'count') return String(COUNT);
         if (kind === 'categories') return String(CATEGORY_COUNT);
         throw new Error(`${file}: unknown placeholder ${all}`);
@@ -176,6 +184,92 @@ function gradeConverter(lang) {
 `;
 }
 
+// ---------- ape index calculator ----------
+// The texts are in content/ape-index.json and src/pages/ape-index.<lang>.html, the studies in content/ape-index-sources.json.
+
+const apeData = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'ape-index-sources.json'), 'utf8'));
+
+function apeSource(id) {
+    const source = apeData.sources.find((s) => s.id === id);
+    if (!source) throw new Error(`content/ape-index-sources.json: unknown source ${id}`);
+    return source;
+}
+
+function apeSources() {
+    return `<ul class="source-list">
+${apeData.sources.map((s) => `            <li>${esc(s.authors)} (${s.year}). <a href="${esc(s.url)}" rel="noopener" lang="en">${esc(s.title)}</a>. ${esc(s.container)}.</li>`).join('\n')}
+        </ul>`;
+}
+
+function apeAverages(lang) {
+    const x = UI[lang].apeIndex;
+    const number = (n, min, max = min) => new Intl.NumberFormat(lang, { minimumFractionDigits: min, maximumFractionDigits: max }).format(n);
+    const rows = apeData.averages.map((a) => {
+        const r = ape.calculate(a.height, a.span, 'cm');
+        apeSource(a.source);
+        return `<tr><th scope="row">${esc(x.groups[a.group])}</th><td>${number(a.height, 1, 2)}</td><td>${number(a.span, 1, 2)}</td><td>${r.sign > 0 ? '+' : r.sign < 0 ? '−' : ''}${number(Math.abs(r.difference), 1)}</td><td>${number(r.ratio, 2)}</td></tr>`;
+    }).join('');
+    return `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(x.tableCaption)}"><table>
+            <caption>${esc(x.tableCaption)}</caption>
+            <thead><tr>${[x.tableGroup, x.height, x.span, x.tableDifference, x.tableRatio].map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+            <tbody>${rows}</tbody>
+        </table></div>`;
+}
+
+// The inputs have no name attribute, so the numbers can never end up in the address through a form submit.
+function apeCalculator(lang) {
+    const x = UI[lang].apeIndex;
+    const input = (id, mode, error) => `<input type="text" id="${id}" inputmode="${mode}" autocomplete="off" maxlength="8" aria-describedby="${error}">`;
+    const field = (name) => `<div class="ape-field">
+            <div data-unit-fields="cm"><label for="${name}Cm">${esc(x[name])} (${esc(x.unitCm)})</label>${input(name + 'Cm', 'decimal', name + 'Error')}</div>
+            <fieldset data-unit-fields="in" hidden><legend>${esc(x[name])}</legend>
+                <span class="ape-part">${input(name + 'Ft', 'numeric', name + 'Error')}<label for="${name}Ft">${esc(x.feet)}</label></span>
+                <span class="ape-part">${input(name + 'In', 'decimal', name + 'Error')}<label for="${name}In">${esc(x.inches)}</label></span>
+            </fieldset>
+            <p class="ape-error" id="${name}Error" hidden></p>
+        </div>`;
+    return `<section class="ape-calculator" id="calculator" aria-label="${esc(x.calculatorLabel)}">
+        <noscript><p class="notice">${esc(x.noscript)}</p></noscript>
+        <form class="js-only ape-form" id="apeForm" novalidate autocomplete="off">
+        <div class="chips" role="group" aria-label="${esc(x.unitLabel)}"><button type="button" class="chip" data-unit="cm" aria-pressed="true">${esc(x.unitCm)}</button><button type="button" class="chip" data-unit="in" aria-pressed="false">${esc(x.unitIn)}</button></div>
+        ${field('height')}
+        ${field('span')}
+        <p><button type="submit" class="btn btn-primary btn-wide">${esc(x.calculate)}</button></p>
+        </form>
+        <div class="js-only ape-result" id="apeResult" role="status" aria-live="polite" aria-atomic="true"><p class="ape-value" id="apeValue"></p><p id="apeMeaning"></p></div>
+        <div class="js-only ape-share" id="apeShare" hidden>
+            <p><button type="button" class="btn btn-secondary btn-small" id="apeShareBtn">${esc(x.copyLink)}</button></p>
+            <p class="muted small">${esc(x.shareNote)}</p>
+            <input type="text" id="apeShareLink" readonly hidden aria-label="${esc(x.shareLinkLabel)}">
+            <p class="small" id="apeShareStatus" role="status"></p>
+        </div>
+    </section>`;
+}
+
+function buildApeIndex(lang) {
+    const { meta, html } = readFragment('ape-index', lang);
+    const ui = UI[lang];
+    const url = pageUrl('ape-index', lang);
+    const name = ui.nav['ape-index'];
+    // Only the texts ape-index-page.js uses; the rest is already in the HTML.
+    const strings = Object.fromEntries(['result', 'unitCm', 'inchesShort', 'longer', 'equal', 'shorter', 'errorEmpty', 'errorNumber', 'errorRangeCm',
+        'errorRangeIn', 'errorApart', 'share', 'copyLink', 'shareText', 'copied', 'copyFailed'].map((key) => [key, ui.apeIndex[key]]));
+    const main = `<div class="container">
+<nav class="breadcrumb" aria-label="${esc(ui.term.breadcrumb)}"><ol><li><a href="${pageUrl('home', lang)}">${SITE_NAME}</a></li><li aria-current="page">${esc(name)}</li></ol></nav>
+${html}</div>`;
+    out(url, renderPage({
+        id: 'ape-index', lang, path: url, alternates: alternates('ape-index'), title: meta.title, description: meta.description, active: 'ape-index',
+        excludeHash: true, // a shared link has the visitor's numbers in the fragment; this holds even if page-extras.js fails to load
+        jsonLd: [{
+            '@type': 'WebApplication', '@id': abs(url) + '#calculator', name, description: meta.description, url: abs(url), inLanguage: lang,
+            applicationCategory: 'SportsApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+            author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url }, isPartOf: { '@id': abs('/#website') }
+        }, breadcrumbLd([{ name: SITE_NAME, url: pageUrl('home', lang) }, { name, url }])],
+        main, scripts: ['/ape-index.js', '/ape-index-page.js'], clientData: { lang, strings }
+    }));
+}
+
 function buildFragmentPage(id, lang, ogType = 'article') {
     const { meta, html } = readFragment(id, lang);
     const url = pageUrl(id, lang);
@@ -205,7 +299,7 @@ function buildHome(lang) {
     const ui = UI[lang];
     const p = ui.practice;
     const url = pageUrl('home', lang);
-    const more = ['what', 'guide', 'beginners', 'grades', 'gyms'].map((id) => `<li><a href="${pageUrl(id, lang)}">${esc((ui.navLong && ui.navLong[id]) || ui.nav[id])}</a></li>`).join('');
+    const more = ['what', 'guide', 'beginners', 'grades', 'ape-index', 'gyms'].map((id) => `<li><a href="${pageUrl(id, lang)}">${esc((ui.navLong && ui.navLong[id]) || ui.nav[id])}</a></li>`).join('');
     const main = `<div class="container">
     <section class="hero">
         <h1>${esc(ui.home.h1)}</h1>
@@ -463,7 +557,8 @@ ${related.map((r) => `                <li class="term-card"><h3 class="term-card
             <h1>${esc(d.term)}</h1>
             <p class="term-meta"><a class="badge" href="${pageUrl('terms', lang)}?category=${card.category}">${esc(categoryName(card.category, lang))}</a> </p>
         </header>
-        <p class="lead">${esc(d.definition)}</p>
+        <p class="lead">${esc(d.definition)}</p>${card.id === 'ape-index' ? `
+        <p><a href="${pageUrl('ape-index', lang)}">${esc(ui.apeIndex.termLink)}</a></p>` : ''}
         <figure class="in-the-gym">
             <figcaption>${esc(ui.term.inTheGym)}</figcaption>
             <blockquote><p>${esc(d.example)}</p></blockquote>
@@ -501,7 +596,7 @@ ${otherLangs(lang).map((l) => `                <li><span class="muted small">${e
 
 // ---------- climbing gyms worldwide ----------
 
-const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT));
+const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT), readNotDuplicates(ROOT));
 const sri = (urlPath) => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(ROOT, urlPath.slice(1)))).digest('base64');
 const MAP_ASSETS = {
     css: '/vendor/leaflet-1.9.4/leaflet.css',
@@ -909,14 +1004,14 @@ function buildManifests() {
 function buildServiceWorker() {
     const staticAssets = [
         '/styles.css', '/page-scripts.js', '/page-extras.js', ...LANGS.map(termDataUrl), '/learn.js', '/daily-round.js', '/app.js', '/quiz.js',
-        '/terms-page.js', '/categories-page.js', '/gyms-page.js', '/grades-page.js', '/daily-term.js', ...Object.values(MAP_ASSETS)
+        '/terms-page.js', '/categories-page.js', '/gyms-page.js', '/grades-page.js', '/daily-term.js', '/ape-index.js', '/ape-index-page.js', ...Object.values(MAP_ASSETS)
     ].map(asset);
     const images = ['/images/favicon.svg', '/images/favicon-32x32.png', '/images/apple-touch-icon.png', '/images/icon-192.png', '/images/icon-512.png', '/images/mads-profile.webp'];
     const htmlFiles = [...outputs.keys()].filter((f) => f.endsWith('.html'));
     const toUrl = (f) => '/' + f.replace(/(^|\/)index\.html$/, '$1');
-    // Precache only what makes the app usable offline in every language: home (flashcards), quiz, the term list and
-    // the 404 page. Every other page is cached the first time it is visited (network first, cache fallback).
-    const corePages = LANGS.flatMap((l) => ['home', 'quiz', 'terms', 'notFound'].map((id) => pageUrl(id, l)));
+    // Precache only what makes the app usable offline in every language: home (flashcards), quiz, the term list,
+    // the ape index calculator (handy in a gym without signal) and the 404 page. Every other page is cached the first time it is visited (network first, cache fallback).
+    const corePages = LANGS.flatMap((l) => ['home', 'quiz', 'terms', 'ape-index', 'notFound'].map((id) => pageUrl(id, l)));
     const core = [...corePages, ...staticAssets, ...images, ...LANGS.map(manifestUrl)];
     const offline = Object.fromEntries(LANGS.map((l) => [LANG_META[l].prefix + '/', pageUrl('home', l)]));
 
@@ -950,6 +1045,7 @@ for (const lang of LANGS) {
     buildFragmentPage('what', lang);
     buildFragmentPage('guide', lang);
     buildFragmentPage('grades', lang);
+    buildApeIndex(lang);
     buildFragmentPage('about', lang, 'website');
     buildNotFound(lang);
     buildTermPages(lang);

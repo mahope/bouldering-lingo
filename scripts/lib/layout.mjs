@@ -4,7 +4,7 @@ import { UI, t } from './i18n.mjs';
 import { PAGES, pageUrl, abs, esc, asset, otherLangs } from './site.mjs';
 
 const NAV = ['home', 'quiz', 'terms', 'gyms', 'grades', 'guide'];
-const FOOTER = ['home', 'quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'what', 'guide', 'about'];
+const FOOTER = ['home', 'quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'ape-index', 'what', 'guide', 'about'];
 
 // Sets the saved theme and the `js` class before first paint (no flash of the wrong theme).
 export const THEME_BOOT = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();";
@@ -102,7 +102,7 @@ export function renderPage(page) {
     <script>${THEME_BOOT}</script>
     ${styles}${jsonLd && `\n    ${jsonLd}`}
     <script defer src="${asset('/page-extras.js')}"></script>
-    <script defer src="${UMAMI.src}" data-website-id="${UMAMI.websiteId}" data-domains="${UMAMI.domains.join(',')}" data-before-send="umamiBeforeSend"></script>
+    <script defer src="${UMAMI.src}" data-website-id="${UMAMI.websiteId}" data-domains="${UMAMI.domains.join(',')}" data-before-send="umamiBeforeSend"${page.excludeHash ? ' data-exclude-hash="true"' : ''}></script>
 </head>
 <body data-page="${page.id}">
 <a class="skip-link" href="#main">${esc(ui.skip)}</a>

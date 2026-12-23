@@ -24,7 +24,8 @@ export default {
         grades: "Grados",
         what: "¿Qué es el búlder?",
         guide: "Guía",
-        about: "Acerca de"
+        about: "Acerca de",
+        "ape-index": "Calculadora de ape index"
     },
     navLong: {
         guide: "Guía para principiantes"

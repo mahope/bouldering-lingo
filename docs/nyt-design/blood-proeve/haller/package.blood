@@ -1,0 +1,7 @@
+Package {
+    name: "haller"
+    version: "0.1.0"
+    entry: "haller.main"
+    caps: [.Env, .Fs, .Stdio]
+    deps: [Dep { name: "bl", source: .Path { path: "../site" }, caps: [] }]
+}

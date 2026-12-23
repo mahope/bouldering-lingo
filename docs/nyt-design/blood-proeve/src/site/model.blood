@@ -1,0 +1,306 @@
+/// Datafilernes form og kontrollen af dem. Felter med fritekst er `Text`, så de altid escapes.
+namespace bl
+
+pub const SITE_URL: str = "https://boulderlingo.com"
+pub const SITE_NAME: str = "Bouldering Lingo"
+
+// ---------- site.json ----------
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct Lang {
+    code: str
+    prefix: str
+    og_locale: str
+    name: str
+    short: str
+    quote: Vec<str>
+    term_dir: str
+    gym_dir: str
+    pages: Map<str, str>
+}
+@derive(std.Json)
+pub struct Config { langs: Vec<Lang> }
+
+@derive(Copy, std.Eq)
+pub enum Page { Home, Quiz, Terms, Categories, Beginners, Gyms, Grades, What, Guide, About, Data }
+
+pub fn Page.key(p: Page) -> str {
+    match p {
+        .Home => "home"
+        .Quiz => "quiz"
+        .Terms => "terms"
+        .Categories => "categories"
+        .Beginners => "beginners"
+        .Gyms => "gyms"
+        .Grades => "grades"
+        .What => "what"
+        .Guide => "guide"
+        .About => "about"
+        .Data => "data"
+    }
+}
+pub fn Page.all() -> Vec<Page> { [.Home, .Quiz, .Terms, .Categories, .Beginners, .Gyms, .Grades, .What, .Guide, .About, .Data] }
+pub fn Page.url(p: Page, lang: Lang) -> str { at(lang.pages, p.key()).to_owned() }
+
+// ---------- terms.json ----------
+
+@derive(std.Json)
+pub struct TermText { term: Text, definition: Text, example: Text }
+@derive(std.Json)
+pub struct CategoryText { name: Text, description: Text }
+@derive(std.Json)
+pub struct Category { id: str, icon: str, text: Map<str, CategoryText> }
+@derive(std.Json)
+pub struct Card {
+    id: str
+    category: str
+    level: u8
+    @std.Json(default: true) beginner: bool
+    related: Vec<str>
+    text: Map<str, TermText>
+}
+@derive(std.Json)
+pub struct Terms { categories: Vec<Category>, cards: Vec<Card>, order: Map<str, Vec<str>> }
+
+// ---------- gyms.json ----------
+
+/// En koordinat i grader, skrevet som JavaScript skriver tal (`12`, ikke `12.0`).
+@derive(Copy, std.Eq)
+pub struct Degrees { v: f64 }
+impl std.Show for Degrees {
+    fn show(x: Self, mut s: str) { std.text.push_f64_shortest_compact(mut s, x.v) }
+}
+impl std.Json for Degrees {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { std.json.put(mut out, mut at, "$x") }
+    fn from_json(bytes: [u8], mut at: u64) -> Self fails { std.json.Bad } { Degrees.checked(at, std.Json.from_json(bytes, mut at)?)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Self fails { std.json.Bad } { Degrees.checked(at, std.Json.from_json(bytes, mut at)?)? }
+    fn absent() -> Self fails { std.json.Bad } { fail std.json.Bad { at: 0, field: .None, expected: "grader", found: .Missing } }
+}
+priv fn Degrees.checked(at: u64, v: f64) -> Degrees fails { std.json.Bad } {
+    if v < -180.0 || v > 180.0 { fail std.json.Bad { at, field: .None, expected: "grader mellem -180 og 180", found: .Number } }
+    Degrees { v }
+}
+
+@derive(std.Json, Copy, std.Eq)
+@std.Json(rename_all: "lowercase")
+pub enum GymType { Boulder, Rope, Both, Unknown }
+
+pub fn GymType.key(t: GymType) -> str {
+    match t {
+        .Boulder => "boulder"
+        .Rope => "rope"
+        .Both => "both"
+        .Unknown => "unknown"
+    }
+}
+
+@derive(std.Json)
+pub struct Gym {
+    id: str
+    name: Text
+    country: str
+    city: Option<Text>
+    address: Option<Text>
+    lat: Degrees
+    lng: Degrees
+    @std.Json(rename: "type") kind: GymType
+    website: Text
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct City { slug: str, name: Text, gym_ids: Vec<str> }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct Country {
+    cc: str
+    thin: bool
+    lastmod: Option<str>
+    bbox: Vec<Degrees>
+    name: Map<str, Text>
+    in_country: Map<str, Text>
+    slug: Map<str, str>
+    gyms: Vec<Gym>
+    big_cities: Vec<City>
+    city_order: Map<str, Vec<str>>
+    rest_order: Map<str, Vec<str>>
+}
+@derive(std.Json)
+pub struct Gyms { countries: Vec<Country> }
+
+// ---------- ui.json: hvert felt, siderne bruger. Et felt, der mangler i et sprog, standser indlæsningen. ----------
+
+@derive(std.Json)
+pub struct Nav { home: Text, quiz: Text, terms: Text, categories: Text, beginners: Text, gyms: Text, grades: Text, what: Text, guide: Text, about: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct HomeUi { title: Text, description: Text, h1: Text, intro: Text, noscript: Text, more_heading: Text, more_text: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct TermUi { title: Text, description: Text, in_the_gym: Text, related: Text, practice: Text, quiz: Text, prev: Text, next: Text, breadcrumb: Text, other_langs: Text }
+@derive(std.Json)
+pub struct TermsUi { h1: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct GymsUi {
+    h1: Text, map_label: Text, map_loading: Text, search_label: Text, search_placeholder: Text, filter_label: Text
+    all: Text, boulder: Text, rope: Text, both: Text, website: Text, no_results: Text, count_label: Text
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct WorldUi {
+    near_me_loading: Text, near_me_denied: Text, near_me_failed: Text, near_me_none: Text, km: Text, count_label_one: Text
+    country_title: Text, country_description: Text, country_description_one: Text, @std.Json(rename: "countryH1") country_h1: Text
+    country_intro: Text, country_intro_one: Text
+    city_title: Text, city_description: Text, @std.Json(rename: "cityH1") city_h1: Text, city_intro: Text
+    other_places: Text, unknown_type: Text, directions: Text, report_error: Text, report_error_label: Text, all_countries: Text
+    credit_html: Html
+    data_link: Text, fix_heading: Text, fix_text: Text
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct ExtrasUi { daily_heading: Text, daily_more: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct ClientUi {
+    category: Text, all: Text, learned: Text, due_new: Text, flip_card: Text
+    progress_heading: Text, box_help: Text, storage_note: Text, reset_progress: Text
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct PracticeUi {
+    mode_label: Text, mode_practice: Text, mode_daily: Text, level_label: Text, level_all: Text
+    level1: Text, level2: Text, level3: Text, meaning_first: Text, keyboard_hint: Text, swipe_hint: Text
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct Ui {
+    tagline: Text, skip: Text, main_nav: Text, open_menu: Text, dark_theme: Text, lang_menu: Text, footer_nav: Text, made_by: Text
+    nav: Nav
+    @std.Json(default: true) nav_long: Map<str, Text>
+    home: HomeUi, term: TermUi, terms: TermsUi, gyms: GymsUi, world: WorldUi, extras: ExtrasUi, client: ClientUi, practice: PracticeUi
+}
+/// De samme tekster, som browserens scripts får dem: hele grupper med alle nøgler.
+@derive(std.Json)
+pub struct Strings {
+    @std.Json(rename: "self") own: Map<str, Text>
+    client: Map<str, Text>
+    practice: Map<str, Text>
+}
+
+pub fn Ui.label(u: Ui, p: Page) -> view Text {
+    match p {
+        .Home => u.nav.home
+        .Quiz => u.nav.quiz
+        .Terms => u.nav.terms
+        .Categories => u.nav.categories
+        .Beginners => u.nav.beginners
+        .Gyms => u.nav.gyms
+        .Grades => u.nav.grades
+        .What => u.nav.what
+        .Guide => u.nav.guide
+        .About => u.nav.about
+        .Data => u.world.data_link
+    }
+}
+pub fn Ui.long_label(u: Ui, p: Page) -> view Text {
+    match u.nav_long.get_view_str(p.key()) {
+        .Some(long) => long
+        .None => u.label(p)
+    }
+}
+pub fn Ui.gym_type(u: Ui, t: GymType) -> view Text {
+    match t {
+        .Boulder => u.gyms.boulder
+        .Rope => u.gyms.rope
+        .Both => u.gyms.both
+        .Unknown => u.world.unknown_type
+    }
+}
+
+// ---------- samlet ----------
+
+pub struct Site {
+    langs: Vec<Lang>
+    terms: Terms
+    gyms: Gyms
+    ui: Map<str, Ui>
+    strings: Map<str, Strings>
+    card_at: Map<str, u64>
+    category_at: Map<str, u64>
+}
+
+/// Opslag i data, som `Site.new` har kontrolleret. Mangler nøglen alligevel, standser programmet.
+pub fn at<T>(m: Map<str, T>, key: str) -> view T from { m } {
+    let values = m.values_view()
+    values[index(m, key)]
+}
+pub fn index<T>(m: Map<str, T>, key: str) -> u64 { m.index_of_str_opt(key) ?? std.u64.MAX }
+
+pub fn Site.card(s: Site, id: str) -> view Card from { s } { s.terms.cards[index(s.card_at, id)] }
+pub fn Site.category(s: Site, id: str) -> view Category from { s } { s.terms.categories[index(s.category_at, id)] }
+
+/// Alle fejl i data, én linje pr. fejl.
+pub struct Invalid { pub errors: Vec<str> }
+
+pub fn Site.new(move config: Config, move terms: Terms, move gyms: Gyms, move ui: Map<str, Ui>, move strings: Map<str, Strings>) -> Site fails { Invalid } {
+    let card_at: Map<str, u64> = Map.new()
+    let category_at: Map<str, u64> = Map.new()
+    for i in 0..terms.cards.len() { card_at.insert(terms.cards[i].id.clone(), i) }
+    for i in 0..terms.categories.len() { category_at.insert(terms.categories[i].id.clone(), i) }
+    let s = Site { langs: config.langs, terms, gyms, ui, strings, card_at, category_at }
+    let errors = s.problems()
+    if errors.len() > 0 { fail Invalid { errors } }
+    s
+}
+
+priv fn Site.problems(s: Site) -> Vec<str> {
+    let out: Vec<str> = []
+    if s.card_at.len() != s.terms.cards.len() { out.push("terms.json: to termer har samme id") }
+    for l in s.langs {
+        for p in Page.all() {
+            if !l.pages.contains_str(p.key()) { out.push("site.json: ${l.code} mangler adressen på ${p.key()}") }
+        }
+        if l.quote.len() != 2 { out.push("site.json: ${l.code} skal have to anførselstegn") }
+        if !s.ui.contains_str(l.code) || !s.strings.contains_str(l.code) { out.push("ui.json: sproget ${l.code} mangler") }
+        for c in s.terms.categories {
+            if !c.text.contains_str(l.code) { out.push("terms.json: kategorien ${c.id} mangler på ${l.code}") }
+        }
+        match s.terms.order.get_view_str(l.code) {
+            .Some(ids) => if ids.len() != s.terms.cards.len() || ids.any({ id => !s.card_at.contains_str(id) }) { out.push("terms.json: rækkefølgen på ${l.code} passer ikke til termerne") }
+            .None => out.push("terms.json: rækkefølgen mangler på ${l.code}")
+        }
+        for c in s.terms.cards {
+            match c.text.get_view_str(l.code) {
+                .Some(t) => if t.term.is_empty() || t.definition.is_empty() || t.example.is_empty() { out.push("terms.json: ${c.id} har en tom tekst på ${l.code}") }
+                .None => out.push("terms.json: ${c.id} mangler på ${l.code}")
+            }
+        }
+        for c in s.gyms.countries {
+            if !(c.name.contains_str(l.code) && c.in_country.contains_str(l.code) && c.slug.contains_str(l.code) && c.city_order.contains_str(l.code) && c.rest_order.contains_str(l.code)) {
+                out.push("gyms.json: ${c.cc} mangler på ${l.code}")
+            }
+        }
+    }
+    for c in s.terms.cards {
+        if !s.category_at.contains_str(c.category) { out.push("terms.json: ${c.id} har den ukendte kategori ${c.category}") }
+        if c.level < 1 || c.level > 3 { out.push("terms.json: ${c.id} har niveau ${c.level}") }
+        for r in c.related {
+            if !s.card_at.contains_str(r) { out.push("terms.json: ${c.id} henviser til den ukendte term $r") }
+        }
+    }
+    for c in s.gyms.countries {
+        let ids: Set<str> = Set.new()
+        for g in c.gyms {
+            if !ids.insert(g.id.clone()) { out.push("gyms.json: ${g.id} findes to gange") }
+            if !(g.website.raw().starts_with("https://") || g.website.raw().starts_with("http://")) { out.push("gyms.json: ${g.id} har ikke en webadresse") }
+        }
+        if c.bbox.len() != 4 { out.push("gyms.json: ${c.cc} skal have fire hjørner i bbox") }
+        for city in c.big_cities {
+            for id in city.gym_ids {
+                if !ids.contains(id) { out.push("gyms.json: ${city.slug} henviser til den ukendte hal $id") }
+            }
+        }
+    }
+    out
+}

@@ -1,0 +1,184 @@
+/// Tekst, der er sikker at sætte ind i HTML. Escaping følger typen: `"<p>$x</p>"` escaper selv, når `x` er `Text`.
+namespace bl
+
+/// Noget, siden skal bruge, findes ikke: en variabel i en tekst eller en statisk fil.
+pub struct Missing { pub what: str }
+
+/// Fritekst fra data. Vises altid escapet, både som indhold og i attributter med dobbelte anførselstegn.
+@derive(std.Eq, std.Json)
+@std.Json(transparent)
+pub struct Text { priv s: str }
+
+/// Markup, som en redaktør har skrevet, eller som vi selv har bygget. Vises uændret.
+@derive(std.Json)
+@std.Json(transparent)
+pub struct Html { priv s: str }
+
+/// En færdig JSON-værdi, der sættes uændret ind i en anden.
+@derive(std.Json)
+@std.Json(transparent)
+pub struct Raw { @std.Json(raw) priv s: str }
+
+impl std.Show for Text {
+    fn show(x: Self, mut s: str) {
+        let from: u64 = 0
+        let bytes: [u8] = x.s
+        for i in 0..bytes.len() {
+            let entity = match bytes[i] {
+                '&' => "&amp;"
+                '<' => "&lt;"
+                '>' => "&gt;"
+                '"' => "&quot;"
+                _ => ""
+            }
+            if entity.len() > 0 {
+                s.push(x.s[from..i])
+                s.push(entity)
+                from = i + 1
+            }
+        }
+        s.push(x.s[from..x.s.len()])
+    }
+}
+impl std.Show for Html {
+    fn show(x: Self, mut s: str) { s.push(x.s) }
+}
+
+pub fn Text.of(move s: str) -> Text { Text { s } }
+pub fn Text.num(n: u64) -> Text { Text { s: "$n" } }
+/// Den rå tekst til videre behandling. Må aldrig sættes direkte ind i HTML.
+pub fn Text.raw(t: Text) -> view str { t.s }
+pub fn Text.is_empty(t: Text) -> bool { t.s.is_empty() }
+
+pub fn Raw.of<T: std.Json>(x: T) -> Raw { Raw { s: std.json.encode(x) } }
+
+/// JSON til et `<script>`-element: `<` og de to linjeskift, JavaScript ikke tåler, skrives som `\u`-koder.
+pub fn script_json<T: std.Json>(x: T) -> Html {
+    let json = std.json.encode(x)
+    Html { s: json.replace("<", "\\u003c").replace("\u{2028}", "\\u2028").replace("\u{2029}", "\\u2029") }
+}
+
+/// Sætter `vars` ind for `{navn}`. Et navn uden værdi er en fejl, så ingen side udgives med `{city}` i teksten.
+pub fn fill(t: Text, vars: Vec<(str, Text)>) -> Text fails { Missing } {
+    let out = ""
+    let at: u64 = 0
+    while at < t.s.len() {
+        let open = t.s.find_from("{", at) ?? t.s.len()
+        out.push(t.s[at..open])
+        if open == t.s.len() { break }
+        let close = t.s.find_from("}", open) ?? t.s.len()
+        if close == t.s.len() { fail Missing { what: "slut på { i \"${t.s}\"" } }
+        let name = t.s[open + 1..close]
+        let found = false
+        for v in vars {
+            if v.0 == name {
+                out.push(v.1.s)
+                found = true
+            }
+        }
+        if !found { fail Missing { what: "variablen {$name} i \"${t.s}\"" } }
+        at = close + 1
+    }
+    Text { s: out }
+}
+
+/// Afkorter ved et ordskel. Længden tælles i UTF-16-enheder som i JavaScript, så sidernes beskrivelser ikke ændrer sig.
+pub fn truncate(t: Text, max: u64) -> Text {
+    let units: u64 = 0
+    let space: u64 = 0
+    for (at, c) in t.s.char_indices() {
+        if c == ' ' && units < max - 1 { space = at }
+        units += if c > 0xFFFF { 2 } else { 1 }
+    }
+    if units <= max { return t.clone() }
+    let cut = t.s[0..space].clone()
+    while cut.ends_with(",") || cut.ends_with(".") || cut.ends_with(";") || cut.ends_with(":") || cut.ends_with("–") || cut.ends_with("-") {
+        cut = cut[0..cut.floor_char_boundary(cut.len() - 1)].clone()
+    }
+    cut.push("…")
+    Text { s: cut }
+}
+
+/// Æ, ø og å m.fl. skrives ud, øvrige accenter fjernes, og resten bliver til bindestreger.
+pub fn slugify(text: str, lang: str) -> str {
+    let out = ""
+    let dash = false
+    for c in text.lower().chars() {
+        let latin = letter(c, lang)
+        if latin.is_empty() {
+            dash = true
+        } else {
+            if dash && !out.is_empty() { out.push("-") }
+            dash = false
+            out.push(latin)
+        }
+    }
+    out
+}
+
+/// Blood har ingen NFD-normalisering, så bogstaverne på de otte sprog står her.
+priv fn letter(c: std.text.Char, lang: str) -> str {
+    if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') { return std.text.from_scalar(c) }
+    let german = lang == "de"
+    let swedish = lang == "sv"
+    match c {
+        0xE6 => "ae"
+        0xF8 => "oe"
+        0x153 => if lang == "fr" { "oe" } else { "" }
+        0xDF => if german { "ss" } else { "" }
+        0xE4 => if german { "ae" } else { "a" }
+        0xF6 => if german { "oe" } else { "o" }
+        0xFC => if german { "ue" } else { "u" }
+        0xE5 => if swedish { "a" } else { "aa" }
+        0xE0 | 0xE1 | 0xE2 | 0xE3 => "a"
+        0xE7 => "c"
+        0xE8 | 0xE9 | 0xEA | 0xEB => "e"
+        0xEC | 0xED | 0xEE | 0xEF => "i"
+        0xF1 => "n"
+        0xF2 | 0xF3 | 0xF4 | 0xF5 => "o"
+        0xF9 | 0xFA | 0xFB => "u"
+        0xFD | 0xFF => "y"
+        _ => ""
+    }
+}
+
+/// Tusindtal som `Intl.NumberFormat` på de otte sprog.
+pub fn number(n: u64, lang: str) -> Text {
+    let digits = "$n"
+    let separator = match lang {
+        "en" => ","
+        "fr" => "\u{202F}"
+        "sv" => "\u{A0}"
+        _ => "."
+    }
+    if digits.len() < 4 || (lang == "es" && digits.len() < 5) { return Text { s: digits } }
+    let out = ""
+    for i in 0..digits.len() {
+        if i > 0 && (digits.len() - i) % 3 == 0 { out.push(separator) }
+        out.push(digits[i..i + 1])
+    }
+    Text { s: out }
+}
+
+/// Små bogstaver som JavaScripts `toLowerCase`, som søgefeltet i browseren sammenligner med. `std.text.lower` oversætter
+/// tegn for tegn og mangler derfor de to særtilfælde: tyrkisk `İ` og græsk sigma sidst i et ord.
+pub fn js_lower(s: str) -> str {
+    let out = ""
+    let after_letter = false
+    for (at, c) in s.char_indices() {
+        if c == 0x130 {
+            out.push("i\u{307}")
+        } else if c == 0x3A3 && after_letter && !letter_follows(s[at + 2..s.len()]) {
+            out.push("ς")
+        } else {
+            out.push_char(std.text.lower_char(c))
+        }
+        if !ignorable(c) { after_letter = std.text.is_alphabetic(c) }
+    }
+    out
+}
+priv fn ignorable(c: std.text.Char) -> bool { c == 0x2E || c == 0x27 || c == 0x3A || c == 0xB7 || c == 0x2019 }
+priv fn letter_follows(rest: str) -> bool {
+    for c in rest.chars() { if !ignorable(c) { return std.text.is_alphabetic(c) } }
+    false
+}

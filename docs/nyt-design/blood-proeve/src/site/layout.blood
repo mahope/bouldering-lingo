@@ -1,0 +1,168 @@
+/// Rammen om alle sider: hoved, menu, fod, hreflang og strukturerede data.
+namespace bl
+
+const THEME_BOOT: str = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();"
+const LOGO: str = r#"<svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><circle cx="10" cy="22" r="3.2" fill="var(--logo-dot)"/><circle cx="17" cy="14" r="2.6" fill="var(--logo-dot)"/><circle cx="23.5" cy="8.5" r="2.2" fill="var(--logo-dot)"/></svg>"#
+const THEME_ICONS: str = r#"<svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>"#
+const GLOBE: str = r#"<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></g></svg>"#
+
+/// Adresser på statiske filer med indholdets hash, og hash til `integrity` for kortets filer.
+pub struct Assets { pub version: Map<str, str>, pub sri: Map<str, str> }
+
+pub fn Assets.url(a: Assets, path: str) -> str fails { Missing } {
+    match a.version.get_view_str(path) {
+        .Some(v) => "$path?v=$v"
+        .None => fail Missing { what: "den statiske fil $path" }
+    }
+}
+
+pub struct View {
+    id: str
+    active: Page
+    /// Sidens adresse på hvert sprog i `Site.langs`-rækkefølge.
+    urls: Vec<str>
+    title: Text
+    description: Text
+    article: bool = false
+    noindex: bool = false
+    ld: Vec<Raw>
+    scripts: Vec<str> = []
+    client: Option<Html> = .None
+    main: str
+}
+
+@derive(std.Json)
+pub struct Graph {
+    @std.Json(rename: "@context") context: str = "https://schema.org"
+    @std.Json(rename: "@graph") items: Vec<Raw>
+}
+
+@derive(std.Json)
+pub struct CrumbLd { @std.Json(rename: "@type") kind: str = "ListItem", position: u64, name: Text, item: str }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct CrumbsLd { @std.Json(rename: "@type") kind: str = "BreadcrumbList", item_list_element: Vec<CrumbLd> }
+
+pub fn crumbs(items: Vec<(Text, str)>) -> Raw {
+    let list: Vec<CrumbLd> = []
+    for i in 0..items.len() { list.push(CrumbLd { position: i + 1, name: items[i].0.clone(), item: abs(items[i].1) }) }
+    Raw.of(CrumbsLd { item_list_element: list })
+}
+
+pub fn abs(url: str) -> str { "$SITE_URL$url" }
+pub fn site_name() -> Text { Text.of(SITE_NAME.clone()) }
+
+priv fn lang_links(s: Site, l: Lang, urls: Vec<str>) -> str {
+    let out = ""
+    for i in 0..s.langs.len() {
+        let o: view Lang = s.langs[i]
+        let mark = if o.code == l.code { "lang=\"${o.code}\" aria-current=\"true\"" } else { "hreflang=\"${o.code}\" lang=\"${o.code}\"" }
+        out.push("<li><a href=\"${urls[i]}\" $mark>${o.name}</a></li>")
+    }
+    out
+}
+
+pub fn render(s: Site, a: Assets, l: Lang, v: View) -> str fails { Missing } {
+    let ui = at(s.ui, l.code)
+    let here = 0
+    for i in 0..s.langs.len() { if s.langs[i].code == l.code { here = i } }
+    let canonical = abs(v.urls[here])
+
+    let index = if v.noindex { "<meta name=\"robots\" content=\"noindex\">" } else { "<link rel=\"canonical\" href=\"$canonical\">" }
+    let og_alternates = ""
+    for i in 0..s.langs.len() {
+        let o: view Lang = s.langs[i]
+        if !v.noindex { index.push("\n    <link rel=\"alternate\" hreflang=\"${o.code}\" href=\"${abs(v.urls[i])}\">") }
+        if i != here { og_alternates.push("\n    <meta property=\"og:locale:alternate\" content=\"${o.og_locale}\">") }
+    }
+    if !v.noindex { index.push("\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"${abs(v.urls[0])}\">") }
+
+    let nav = ""
+    let nav_pages: Vec<Page> = [.Home, .Quiz, .Terms, .Gyms, .Grades, .Guide]
+    for p in nav_pages {
+        let current = if p == v.active { " aria-current=\"page\"" } else { "" }
+        nav.push("<li><a href=\"${p.url(l)}\"$current>${ui.label(p)}</a></li>")
+    }
+    let footer = ""
+    let footer_pages: Vec<Page> = [.Home, .Quiz, .Terms, .Categories, .Beginners, .Gyms, .Grades, .What, .Guide, .About]
+    for p in footer_pages { footer.push("<li><a href=\"${p.url(l)}\">${ui.long_label(p)}</a></li>") }
+
+    let own: Map<str, Raw> = Map.new()
+    for o in s.langs { own.insert(o.code.clone(), Raw.of(at(s.strings, o.code).own)) }
+    let client = match v.client {
+        .Some(json) => "<script type=\"application/json\" id=\"page-data\">$json</script>"
+        .None => ""
+    }
+    let scripts = "<script defer src=\"${a.url("/page-scripts.js")?}\"></script>"
+    for path in v.scripts { scripts.push("\n<script defer src=\"${a.url(path)?}\"></script>") }
+    let links = lang_links(s, l, v.urls)
+    let ld = script_json(Graph { items: v.ld.clone() })
+    let og_type = if v.article { "article" } else { "website" }
+
+    """
+    <!DOCTYPE html>
+    <html lang="${l.code}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>${v.title}</title>
+        <meta name="description" content="${v.description}">
+        $index
+        <meta property="og:type" content="$og_type">
+        <meta property="og:site_name" content="$SITE_NAME">
+        <meta property="og:title" content="${v.title}">
+        <meta property="og:description" content="${v.description}">
+        <meta property="og:url" content="$canonical">
+        <meta property="og:locale" content="${l.og_locale}">$og_alternates
+        <meta property="og:image" content="$SITE_URL/images/og-${l.code}.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="$SITE_NAME">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#0d0f0e" media="(prefers-color-scheme: dark)">
+        <meta name="color-scheme" content="light dark">
+        <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32" type="image/png">
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+        <link rel="manifest" href="${l.prefix}/manifest.webmanifest">
+        <script>$THEME_BOOT</script>
+        <link rel="stylesheet" href="${a.url("/styles.css")?}">
+        <script type="application/ld+json">$ld</script>
+        <script defer src="${a.url("/page-extras.js")?}"></script>
+        <script defer src="https://stats.mahoje.dk/s.js" data-website-id="b8fa3d63-c118-4879-a6fe-437dc6c82614" data-domains="boulderlingo.com,boulder.holstjensen.nu" data-before-send="umamiBeforeSend"></script>
+    </head>
+    <body data-page="${v.id}">
+    <a class="skip-link" href="#main">${ui.skip}</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="${Page.Home.url(l)}">$LOGO<span>$SITE_NAME</span></a>
+            <nav class="main-nav" aria-label="${ui.main_nav}">
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden><span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">${ui.open_menu}</span></button>
+                <ul class="nav-links" id="nav-links">$nav</ul>
+            </nav>
+            <div class="header-tools">
+                <details class="lang-menu"><summary class="lang-switch">$GLOBE<span aria-hidden="true">${l.short}</span><span class="visually-hidden">${ui.lang_menu}: ${l.name}</span></summary><ul class="lang-menu-list">$links</ul></details>
+                <button class="theme-toggle" type="button" aria-pressed="false" hidden>$THEME_ICONS<span class="visually-hidden">${ui.dark_theme}</span></button>
+            </div>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">
+    ${v.main}
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-brand">$LOGO<span><strong>$SITE_NAME</strong><br>${ui.tagline}</span></p>
+            <nav aria-label="${ui.footer_nav}"><ul class="footer-links">$footer</ul></nav>
+            <nav class="footer-langs" aria-label="${ui.lang_menu}"><ul>$links</ul></nav>
+            <p class="footer-credit">${ui.made_by} <a href="https://mahoje.dk">Mahope</a></p>
+        </div>
+    </footer>
+    <script type="application/json" id="lang-data">${script_json(own)}</script>
+    $client
+    $scripts
+    </body>
+    </html>
+
+    """
+}

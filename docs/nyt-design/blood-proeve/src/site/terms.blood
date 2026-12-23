@@ -1,0 +1,257 @@
+/// Forsiden med flashcards og én side pr. term.
+namespace bl
+
+pub fn TermText.slug(t: TermText, l: Lang) -> str { slugify(t.term.raw(), l.code) }
+pub fn Card.url(c: Card, l: Lang) -> str { "${l.term_dir}${at(c.text, l.code).slug(l)}.html" }
+
+/// Ordbogen til flashcards på ét sprog, `/terms-data/<sprog>.js`.
+pub fn term_data(s: Site, l: Lang) -> str {
+    let categories = ""
+    for c in s.terms.categories {
+        if !categories.is_empty() { categories.push(",") }
+        categories.push("${std.json.encode(c.id)}:{\"icon\":${std.json.encode(c.icon)},\"${l.code}\":${std.json.encode(at(c.text, l.code))}}")
+    }
+    let cards = ""
+    for c in s.terms.cards {
+        if !cards.is_empty() { cards.push(",") }
+        let beginner = if c.beginner { "\"beginner\":true," } else { "" }
+        cards.push("{\"id\":${std.json.encode(c.id)},\"category\":${std.json.encode(c.category)},\"level\":${c.level},$beginner\"related\":${std.json.encode(c.related)},\"${l.code}\":${std.json.encode(at(c.text, l.code))}}")
+    }
+    "var flashcardsData = {\"categories\":{$categories},\"cards\":[$cards]};\n"
+}
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+pub struct Urls { home: str, quiz: str, terms: str, term_dir: str }
+pub fn Urls.of(l: Lang) -> Urls {
+    Urls { home: Page.Home.url(l), quiz: Page.Quiz.url(l), terms: Page.Terms.url(l), term_dir: l.term_dir.clone() }
+}
+
+@derive(std.Json)
+struct HomeClient { lang: str, quote: Vec<str>, strings: Map<str, Text>, urls: Urls, slugs: Map<str, str> }
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct WebSiteLd { @std.Json(rename: "@type") kind: str = "WebSite", @std.Json(rename: "@id") id: str, url: str, name: str, in_language: Vec<str> }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct OfferLd { @std.Json(rename: "@type") kind: str = "Offer", price: str = "0", price_currency: str = "EUR" }
+@derive(std.Json)
+struct PersonLd { @std.Json(rename: "@type") kind: str = "Person", name: str = "Mads Holst Jensen", url: str = "https://mahoje.dk" }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct AppLd {
+    @std.Json(rename: "@type") kind: str = "WebApplication"
+    name: str, url: str, in_language: str
+    application_category: str = "EducationalApplication"
+    operating_system: str = "Any"
+    is_accessible_for_free: bool = true
+    offers: OfferLd, author: PersonLd
+}
+
+priv fn choices(attr: str, label: Text, class: str, options: Vec<(str, Text)>) -> str {
+    let buttons = ""
+    for i in 0..options.len() { buttons.push("<button type=\"button\" class=\"chip\" data-$attr=\"${options[i].0}\" aria-pressed=\"${i == 0}\">${options[i].1}</button>") }
+    "<div class=\"$class\" role=\"group\" aria-label=\"$label\">$buttons</div>"
+}
+
+pub fn home(s: Site, a: Assets, l: Lang) -> str fails { Missing } {
+    let ui = at(s.ui, l.code)
+    let c: view ClientUi = ui.client
+    let p: view PracticeUi = ui.practice
+    let count = Text.num(s.terms.cards.len())
+    let none = Text.num(0)
+
+    let more = ""
+    let more_pages: Vec<Page> = [.What, .Guide, .Beginners, .Grades, .Gyms]
+    for page in more_pages { more.push("<li><a href=\"${page.url(l)}\">${ui.long_label(page)}</a></li>") }
+    let chips = ""
+    let progress = ""
+    for cat in s.terms.categories {
+        let total = Text.num(s.terms.cards.count { card => card.category == cat.id })
+        let name: view Text = at(cat.text, l.code).name
+        chips.push("<button type=\"button\" class=\"chip\" data-category=\"${cat.id}\" aria-pressed=\"false\">$name <span class=\"chip-count\">$total</span></button>")
+        let learned = fill(c.learned, [("learned", none.clone()), ("total", total.clone())])?
+        progress.push("<li><span class=\"progress-name\">$name</span><span class=\"progress-track\" role=\"img\" aria-label=\"$learned\"><span class=\"progress-fill\"></span></span><span class=\"progress-value\">0/$total</span></li>")
+    }
+    let modes = choices("mode", p.mode_label, "mode-switch", [("practice", p.mode_practice.clone()), ("daily", p.mode_daily.clone())])
+    let levels = choices("level", p.level_label, "chips", [("all", p.level_all.clone()), ("1", p.level1.clone()), ("2", p.level2.clone()), ("3", p.level3.clone())])
+
+    let main = """
+    <div class="container">
+        <section class="hero">
+            <h1>${ui.home.h1}</h1>
+            <p class="lead">${fill(ui.home.intro, [("count", count.clone())])?}</p>
+        </section>
+        <noscript><p class="notice">${ui.home.noscript} <a href="${Page.Terms.url(l)}">${ui.nav.terms}</a></p></noscript>
+        <section class="trainer js-only" id="trainer" aria-label="${ui.nav.home}">
+            $modes
+            <div id="practiceFilters">
+                <div class="chips" role="group" aria-label="${c.category}"><button type="button" class="chip" data-category="all" aria-pressed="true">${c.all} <span class="chip-count">$count</span></button>$chips</div>
+                $levels
+            </div>
+            <div class="round-panel" id="roundPanel" hidden>
+                <h2 id="roundTitle" tabindex="-1"></h2>
+                <p id="roundText"></p>
+                <p class="round-streak"><span class="round-streak-now" id="roundStreak"></span> <span class="muted" id="roundBest"></span></p>
+                <p class="cta-row"><button type="button" class="btn btn-primary" id="roundBtn"></button></p>
+            </div>
+            <div class="trainer-bar" id="trainerBar">
+                <p class="trainer-status" id="trainerStatus" aria-live="polite">${fill(c.due_new, [("due", none.clone()), ("new", count.clone())])?}</p>
+                <button type="button" class="chip" id="meaningFirst" aria-pressed="false">${p.meaning_first}</button>
+            </div>
+            <div class="progress-track round-track" id="roundTrack" aria-hidden="true" hidden><div class="progress-fill" id="roundBar"></div></div>
+            <div class="flashcard" id="flashcard">
+                <div class="flashcard-inner">
+                    <div class="flashcard-face flashcard-front">
+                        <span class="badge" id="cardCategory"></span>
+                        <p class="flashcard-term" id="cardTerm"></p>
+                        <p class="flashcard-hint" id="cardHint"></p>
+                    </div>
+                    <div class="flashcard-face flashcard-back" id="cardBack" hidden>
+                        <p class="flashcard-term-small" id="cardTermBack"></p>
+                        <p class="flashcard-definition" id="cardDefinition"></p>
+                        <p class="example" id="cardExample"></p>
+                        <a class="flashcard-more" id="cardMore" href="#"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="trainer-actions" id="trainerActions">
+                <button type="button" class="btn btn-primary btn-wide" id="flipBtn">${c.flip_card}</button>
+                <div class="answer-buttons" id="answerButtons" hidden>
+                    <button type="button" class="btn btn-secondary" id="againBtn"></button>
+                    <button type="button" class="btn btn-primary" id="knewBtn"></button>
+                </div>
+            </div>
+            <div class="trainer-done" id="trainerDone" hidden>
+                <h2 id="doneTitle" tabindex="-1"></h2>
+                <p id="doneText"></p>
+                <p class="cta-row"><button type="button" class="btn btn-primary" id="anywayBtn"></button> <a class="btn btn-secondary" href="${Page.Quiz.url(l)}">${ui.nav.quiz}</a></p>
+            </div>
+            <div id="cardHelp">
+                <p class="keyboard-hint">${p.keyboard_hint}</p>
+                <p class="swipe-hint">${p.swipe_hint}</p>
+            </div>
+        </section>
+        <section class="daily-term js-only" id="dailyTerm" aria-labelledby="dailyHeading" hidden>
+            <h2 id="dailyHeading">${ui.extras.daily_heading}</h2>
+            <p class="daily-term-name" id="dailyName"></p>
+            <p id="dailyDefinition"></p>
+            <p><a id="dailyLink" href="${Page.Terms.url(l)}">${ui.extras.daily_more}</a></p>
+        </section>
+        <section class="progress-panel js-only" id="progressPanel" aria-labelledby="progressHeading">
+            <h2 id="progressHeading">${c.progress_heading}</h2>
+            <p class="muted" id="progressSummary">${fill(c.learned, [("learned", none.clone()), ("total", count.clone())])?}</p>
+            <ul class="progress-list" id="progressList">$progress</ul>
+            <p class="muted small" id="progressHelp">${c.box_help}</p>
+            <p class="small"><span id="storageNote">${c.storage_note}</span> <button type="button" class="link-button" id="resetBtn">${c.reset_progress}</button></p>
+            <p class="reset-status" id="resetStatus" role="status"></p>
+        </section>
+        <section class="start-here">
+            <h2>${ui.home.more_heading}</h2>
+            <p>${ui.home.more_text}</p>
+            <ul class="link-grid">$more</ul>
+        </section>
+    </div>
+    """
+
+    let texts = at(s.strings, l.code)
+    let strings = texts.client.clone()
+    texts.practice.for_each { k, v => strings.insert(k.clone(), v.clone()) }
+    let slugs: Map<str, str> = Map.new()
+    for card in s.terms.cards { slugs.insert(card.id.clone(), at(card.text, l.code).slug(l)) }
+    let url = Page.Home.url(l)
+    let site = WebSiteLd { id: abs("/#website"), url: abs("/"), name: SITE_NAME.clone(), in_language: [o.code.clone() for o in s.langs] }
+    let app = AppLd { name: SITE_NAME.clone(), url: abs(url), in_language: l.code.clone(), offers: OfferLd {}, author: PersonLd {} }
+    render(s, a, l, View {
+        id: "home", active: .Home, urls: [Page.Home.url(o) for o in s.langs],
+        title: ui.home.title.clone(), description: fill(ui.home.description, [("count", count)])?,
+        ld: [Raw.of(site), Raw.of(app)],
+        scripts: ["/terms-data/${l.code}.js", "/learn.js", "/daily-round.js", "/app.js", "/daily-term.js"],
+        client: .Some(script_json(HomeClient { lang: l.code.clone(), quote: l.quote.clone(), strings, urls: Urls.of(l), slugs })),
+        main
+    })?
+}
+
+@derive(std.Json)
+struct SetLd { @std.Json(rename: "@type") kind: str = "DefinedTermSet", @std.Json(rename: "@id") id: str, name: Text, url: str }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct DefinedLd {
+    @std.Json(rename: "@type") kind: str = "DefinedTerm"
+    @std.Json(rename: "@id") id: str
+    name: Text, description: Text, url: str, in_language: str, in_defined_term_set: SetLd
+}
+
+/// Siden for term nummer `i` i sprogets rækkefølge. Adresse og indhold.
+pub fn term(s: Site, a: Assets, l: Lang, i: u64) -> (str, str) fails { Missing } {
+    let ui = at(s.ui, l.code)
+    let x: view TermUi = ui.term
+    let order = at(s.terms.order, l.code)
+    let card = s.card(order[i])
+    let prev = s.card(order[(i + order.len() - 1) % order.len()])
+    let next = s.card(order[(i + 1) % order.len()])
+    let d = at(card.text, l.code)
+    let url = card.url(l)
+    let terms_url = Page.Terms.url(l)
+
+    let related = ""
+    for id in card.related {
+        let r = s.card(id)
+        let t = at(r.text, l.code)
+        related.push("\n<li class=\"term-card\"><h3 class=\"term-card-title\"><a href=\"${r.url(l)}\">${t.term}</a></h3><p>${truncate(t.definition, 110)}</p></li>")
+    }
+    if !related.is_empty() {
+        related = """
+        <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">${x.related}</h2>
+            <ul class="term-grid compact">$related
+            </ul>
+        </section>
+        """
+    }
+    let others = ""
+    for o in s.langs {
+        if o.code != l.code { others.push("\n<li><span class=\"muted small\">${o.name}</span> <a href=\"${card.url(o)}\" hreflang=\"${o.code}\" lang=\"${o.code}\">${at(card.text, o.code).term}</a></li>") }
+    }
+    let main = """
+    <div class="container narrow">
+        <nav class="breadcrumb" aria-label="${x.breadcrumb}"><ol><li><a href="${Page.Home.url(l)}">$SITE_NAME</a></li><li><a href="$terms_url">${ui.nav.terms}</a></li><li aria-current="page">${d.term}</li></ol></nav>
+        <article class="term-article">
+            <header>
+                <h1>${d.term}</h1>
+                <p class="term-meta"><a class="badge" href="$terms_url?category=${card.category}">${at(s.category(card.category).text, l.code).name}</a> </p>
+            </header>
+            <p class="lead">${d.definition}</p>
+            <figure class="in-the-gym">
+                <figcaption>${x.in_the_gym}</figcaption>
+                <blockquote><p>${d.example}</p></blockquote>
+            </figure>
+            <p class="cta-row"><a class="btn btn-primary" href="${Page.Home.url(l)}?category=${card.category}">${x.practice}</a> <a class="btn btn-secondary" href="${Page.Quiz.url(l)}?category=${card.category}">${x.quiz}</a></p>
+            $related
+            <section class="other-langs" aria-labelledby="other-langs-heading">
+                <h2 id="other-langs-heading">${x.other_langs}</h2>
+                <ul class="other-langs-list">$others
+                </ul>
+            </section>
+        </article>
+        <nav class="pager" aria-label="${ui.nav.terms}">
+            <a href="${prev.url(l)}" rel="prev"><span class="muted small">${x.prev}</span><br>${at(prev.text, l.code).term}</a>
+            <a href="${next.url(l)}" rel="next" class="pager-next"><span class="muted small">${x.next}</span><br>${at(next.text, l.code).term}</a>
+        </nav>
+    </div>
+    """
+    let defined = DefinedLd {
+        id: "${abs(url)}#term", name: d.term.clone(), description: d.definition.clone(), url: abs(url), in_language: l.code.clone(),
+        in_defined_term_set: SetLd { id: "${abs(terms_url)}#set", name: ui.terms.h1.clone(), url: abs(terms_url) }
+    }
+    let html = render(s, a, l, View {
+        id: "term", active: .Terms, urls: [card.url(o) for o in s.langs],
+        title: fill(x.title, [("term", d.term.clone())])?,
+        description: truncate(fill(x.description, [("term", d.term.clone()), ("definition", d.definition.clone())])?, 158),
+        article: true,
+        ld: [Raw.of(defined), crumbs([(site_name(), Page.Home.url(l)), (ui.nav.terms.clone(), terms_url.clone()), (d.term.clone(), url.clone())])],
+        main
+    })?
+    (url, html)
+}

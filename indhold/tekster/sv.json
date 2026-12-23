@@ -80,7 +80,10 @@
     "prev": "Föregående term",
     "next": "Nästa term",
     "breadcrumb": "Brödsmulor",
-    "otherLangs": "På andra språk"
+    "otherLangs": "På andra språk",
+    "share": "Dela meningen",
+    "copyLink": "Kopiera länk",
+    "linkLabel": "Länk till termen"
   },
   "gyms": {
     "h1": "Klätterhallar",
@@ -95,7 +98,11 @@
     "both": "Båda",
     "website": "Webbplats",
     "noResults": "Inga hallar hittades. Prova en annan sökning.",
-    "countLabel": "{n} hallar"
+    "countLabel": "{n} hallar",
+    "noMatch": "Inga hallar matchar din sökning eller ditt filter.",
+    "showAll": "Visa alla hallar",
+    "untyped": "För {n} hallar vet vi inte om det är bouldering eller rep. Du hittar dem under ”{type}”.",
+    "untypedOne": "För {n} hall vet vi inte om det är bouldering eller rep. Du hittar den under ”{type}”."
   },
   "notFound": {
     "title": "Sidan hittades inte – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "Alla länder",
     "dataFieldsHeading": "Fält",
     "dataFields": "namn, land (ISO-kod), stad, typ (boulder, rope, both eller unknown), webbplats, källa (osm, manual eller wikidata), osm (objektet i OpenStreetMap), licens och datumet då hallen senast sågs i källan.",
-    "dataUpdated": "Uppdaterad {date}. Hallar utan namn eller webbplats, klippor utomhus och platser som markerats som stängda är inte med."
+    "dataUpdated": "Uppdaterad {date}. Hallar utan namn eller webbplats, klippor utomhus och platser som markerats som stängda är inte med.",
+    "mapGroup": "{n} hallar, zooma in",
+    "nearCount": "De {shown} närmaste av {n} hallar inom {km} km."
   },
   "extras": {
     "dailyHeading": "Dagens term",
@@ -312,5 +321,13 @@
     "holdsText": "De fyra du möter först.",
     "gradesHeading": "Font eller V?",
     "gradesLink": "Räkna om en grad"
+  },
+  "print": {
+    "title": "Klättertermer att skriva ut: {count} ord | Bouldering Lingo",
+    "description": "{count} termer från bouldering och klättring med korta förklaringar, i {categories} kategorier. Skriv ut listan på A4 eller Letter och sätt upp den i hallen.",
+    "h1": "Klättertermer att skriva ut",
+    "intro": "{count} termer i {categories} kategorier. Varje kategori börjar på en ny sida, så du kan skriva ut bara de du behöver.",
+    "button": "Skriv ut listan",
+    "link": "Lista att skriva ut"
   }
 }

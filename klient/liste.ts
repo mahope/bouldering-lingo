@@ -1,5 +1,6 @@
 /** Søgning og filter på lister, som allerede står færdige på siden: ordlisten, landene og hallerne. */
 import { track, type Events } from './statistik.ts';
+import { initChoice } from './valg.ts';
 
 /** Bliver sendt på `document`, når listen er filtreret. Kortet viser så de samme haller. */
 export const FILTERED = 'bl:filtered';
@@ -18,7 +19,6 @@ export function initFinder(): void {
     const input = finder.querySelector<HTMLInputElement>('#search');
     const page = finder.dataset['page'] as Events['Filter']['page'];
     const lang = document.documentElement.lang;
-    const buttons = [...finder.querySelectorAll<HTMLButtonElement>('button[data-category]')];
     // Bygges først, når nogen søger eller filtrerer: et stort land har over 400 haller, og de fleste vil bare læse.
     const read = () => [...document.querySelectorAll<HTMLElement>('[data-find] > li')].map((li) => ({
         li,
@@ -29,7 +29,6 @@ export function initFinder(): void {
     }));
     let items: ReturnType<typeof read> | null = null;
     let sections: HTMLElement[] = [];
-    let category = 'all';
     let timer = 0;
 
     const render = (): number => {
@@ -39,11 +38,18 @@ export function initFinder(): void {
             items = read();
             sections = [...document.querySelectorAll<HTMLElement>('section:has(> [data-find])')];
         }
-        for (const it of items) {
-            const match = (category === 'all' || it.categories.includes(category)) && it.text.includes(q);
-            it.li.hidden = !match;
-            if (match) shown++;
+        const { category } = choice;
+        const matches = items.filter((it) => {
+            it.li.hidden = true;
+            return it.text.includes(q);
+        });
+        for (const it of matches) {
+            if (category !== 'all' && !it.categories.includes(category)) continue;
+            it.li.hidden = false;
+            shown++;
         }
+        // Tallet på en knap er det, den giver sammen med søgningen.
+        choice.count(matches.map((it) => it.categories));
         for (const s of sections) s.hidden = !s.querySelector('[data-find] > li:not([hidden])');
         none.hidden = shown > 0;
         const count = shown === 1 ? finder.dataset['one'] : finder.dataset['many'];
@@ -52,17 +58,17 @@ export function initFinder(): void {
         document.dispatchEvent(new Event(FILTERED));
         return shown;
     };
-    const choose = (next: string): void => {
-        category = next;
-        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset['category'] === next));
+    const choice = initChoice(finder, () => {
         render();
-    };
-    for (const b of buttons) {
-        b.addEventListener('click', () => {
-            choose(b.dataset['category'] ?? 'all');
-            track('Filter', { category, lang, page });
-        });
-    }
+        track('Filter', { category: choice.category, lang, page });
+    });
+    none.querySelector('button')?.addEventListener('click', () => {
+        if (input) input.value = '';
+        choice.choose('all');
+        render();
+        // Knappen er væk nu, så fokus flyttes til søgningen eller filtrene i stedet for at forsvinde.
+        (input ?? finder.querySelector('button'))?.focus();
+    });
     input?.addEventListener('input', () => {
         const shown = render();
         clearTimeout(timer);
@@ -70,7 +76,6 @@ export function initFinder(): void {
         if (input.value.trim().length >= 2) timer = window.setTimeout(() => track('Search', { page, lang, results: shown > 0 ? 'some' : 'none' }), 1200);
     });
     const wanted = new URLSearchParams(location.search).get('category');
-    if (wanted && buttons.some((b) => b.dataset['category'] === wanted)) choose(wanted);
     // Går man tilbage til siden, har browseren måske gemt det, der stod i feltet.
-    else if (input?.value) render();
+    if ((wanted && choice.choose(wanted)) || input?.value) render();
 }

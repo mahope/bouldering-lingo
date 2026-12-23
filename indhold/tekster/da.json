@@ -80,7 +80,10 @@
     "prev": "Forrige term",
     "next": "Næste term",
     "breadcrumb": "Brødkrummesti",
-    "otherLangs": "På andre sprog"
+    "otherLangs": "På andre sprog",
+    "share": "Del sætningen",
+    "copyLink": "Kopiér link",
+    "linkLabel": "Link til termen"
   },
   "gyms": {
     "h1": "Klatrehaller",
@@ -95,7 +98,11 @@
     "both": "Begge dele",
     "website": "Hjemmeside",
     "noResults": "Ingen haller fundet. Prøv en anden søgning.",
-    "countLabel": "{n} haller"
+    "countLabel": "{n} haller",
+    "noMatch": "Ingen haller passer til din søgning eller dit filter.",
+    "showAll": "Vis alle haller",
+    "untyped": "For {n} haller ved vi ikke, om det er bouldering eller reb. Find dem under »{type}«.",
+    "untypedOne": "For {n} hal ved vi ikke, om det er bouldering eller reb. Find den under »{type}«."
   },
   "notFound": {
     "title": "Siden findes ikke – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "Alle lande",
     "dataFieldsHeading": "Felter",
     "dataFields": "navn, land (ISO-kode), by, type (boulder, rope, both eller unknown), hjemmeside, kilde (osm, manual eller wikidata), osm (objektet i OpenStreetMap), licens og datoen, hallen sidst blev set i kilden.",
-    "dataUpdated": "Opdateret {date}. Haller uden navn eller hjemmeside, udendørs klatresteder og steder markeret som lukket er udeladt."
+    "dataUpdated": "Opdateret {date}. Haller uden navn eller hjemmeside, udendørs klatresteder og steder markeret som lukket er udeladt.",
+    "mapGroup": "{n} haller, zoom ind",
+    "nearCount": "De {shown} nærmeste af {n} haller inden for {km} km."
   },
   "extras": {
     "dailyHeading": "Dagens term",
@@ -312,5 +321,13 @@
     "holdsText": "De fire, du møder først.",
     "gradesHeading": "Font eller V?",
     "gradesLink": "Omregn en grad"
+  },
+  "print": {
+    "title": "Klatretermer til print: {count} ord forklaret | Bouldering Lingo",
+    "description": "{count} klatre- og bouldertermer med korte forklaringer i {categories} kategorier. Print ordlisten på A4 eller Letter, og hæng den op i hallen.",
+    "h1": "Klatretermer til print",
+    "intro": "{count} termer i {categories} kategorier. Hver kategori begynder på en ny side, så du kan nøjes med at printe dem, du skal bruge.",
+    "button": "Print ordlisten",
+    "link": "Print ordlisten"
   }
 }

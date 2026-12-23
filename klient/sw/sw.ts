@@ -19,7 +19,7 @@ export {};
 const PREFIX = 'bouldering-lingo-';
 const CACHE = PREFIX + VERSION;
 
-/** Adressen uden det efter `#`. Et delt link til ape index har højde og armspænd dér, og de må ikke blive gemt. */
+/** Adressen uden det efter `#`. Et delt link til ape index har højde og armspænd dér, og de må ikke ende i lageret. */
 const bare = (url: string): string => url.split('#', 1)[0] ?? url;
 
 async function install(): Promise<void> {
@@ -42,10 +42,16 @@ async function activate(): Promise<void> {
 self.addEventListener('install', (event) => event.waitUntil(install()));
 self.addEventListener('activate', (event) => event.waitUntil(activate()));
 
-/** Henter og gemmer. Svaret venter ikke på lageret, men browseren gør, og et fuldt lager må ikke koste svaret. */
+/**
+ * Henter og gemmer. Svaret venter ikke på lageret, men browseren gør, og et fuldt lager må ikke koste svaret.
+ *
+ * Et svar fra `fetch` husker den adresse, det blev hentet fra, med det efter `#`, og Chromium skriver den på disken, selv om
+ * nøglen er uden. Et nyt svar med det samme indhold har ingen adresse. Et omdirigeret svar mister også mærket om det, så det
+ * kan vises igen uden net: en sidevisning afviser et svar, der er mærket som omdirigeret.
+ */
 async function load(cache: Cache, event: FetchEvent): Promise<Response> {
     const response = await fetch(event.request);
-    if (response.ok) event.waitUntil(cache.put(bare(event.request.url), response.clone()).catch(() => undefined));
+    if (response.ok) event.waitUntil(cache.put(bare(event.request.url), new Response(response.clone().body, response)).catch(() => undefined));
     return response;
 }
 async function networkFirst(event: FetchEvent): Promise<Response> {

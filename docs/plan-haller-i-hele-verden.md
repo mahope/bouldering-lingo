@@ -77,8 +77,9 @@ Kun haller, der er kendt indendørs, har navn og website og ikke er markeret `di
 Anbefaling: en cron på agent-worker første søndag i måneden kl. 03:
 
 1. `git pull` på en fast arbejdskopi, `node scripts/hent-wikidata.mjs` og `node scripts/hent-haller.mjs --refresh-days 25 --max-minutes 240` (genoptages næste nat, hvis den ikke når igennem).
-2. `node scripts/build.mjs && node scripts/haller-status.mjs && npm test`.
-3. Commit på en gren `data/haller-<dato>` og push. Forgejo-CI kører testene, og PR-robotten opretter PR'en, så et menneske ser diffen (antal haller pr. land) før merge og deploy.
+2. `node scripts/lav-alfabet.mjs`, så nye bogstaver i hallernes navne kan sorteres. Uden det stopper `tjek` ved et ukendt tegn.
+3. `node scripts/build.mjs && node scripts/haller-status.mjs && scripts/tjek.sh && npm test`.
+4. Commit på en gren `data/haller-<dato>` og push. Forgejo-CI kører testene, og PR-robotten opretter PR'en, så et menneske ser diffen (antal haller pr. land) før merge og deploy.
 
 Alternativet, Forgejo-CI i et natvindue, er muligt, men et job på 2-4 timer med 20 s pauser binder en runner, og CI-runnere bør ikke lave udgående massekald. Cron på agent-worker er derfor valgt som forslag.
 

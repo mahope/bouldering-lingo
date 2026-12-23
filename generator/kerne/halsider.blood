@@ -15,20 +15,20 @@ priv struct MapFile { url: Text, sri: str }
 priv struct MapFiles { css: MapFile, js: MapFile, cluster_css: MapFile, cluster_js: MapFile }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-priv struct ListData { map: MapFiles, map_unavailable: Text }
+priv struct ListData { map: MapFiles, map_unavailable: Text, map_group: Text }
 @derive(std.Json)
 priv struct Labels { boulder: Text, rope: Text, both: Text, unknown: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 priv struct MapWords {
-    website: Text, directions: Text, report_error: Text, report_error_label: Text, km: Text, count_label: Text, count_label_one: Text
-    near_me_loading: Text, near_me_denied: Text, near_me_failed: Text, near_me_none: Text
+    directions: Text, report_error: Text, report_error_label: Text, km: Text, count_label: Text, count_label_one: Text
+    near_me_loading: Text, near_me_denied: Text, near_me_failed: Text, near_me_none: Text, near_count: Text
 }
 @derive(std.Json)
 priv struct CountryPoint { cc: str, n: u64, lat: Degrees, lng: Degrees, bbox: Vec<Degrees>, name: Text, url: Text, geo: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-priv struct WorldData { map: MapFiles, map_unavailable: Text, labels: Labels, words: MapWords, near_km: u64, countries: Vec<CountryPoint> }
+priv struct WorldData { map: MapFiles, map_unavailable: Text, map_group: Text, labels: Labels, words: MapWords, near_km: u64, countries: Vec<CountryPoint> }
 
 /// Kortbibliotekets filer under `vendor/`.
 pub const MAP_FILES: [str; 4] = ["leaflet-1.9.4/leaflet.css", "leaflet-1.9.4/leaflet.js", "leaflet.markercluster-1.5.3/MarkerCluster.css", "leaflet.markercluster-1.5.3/leaflet.markercluster.js"]
@@ -145,11 +145,11 @@ priv fn Kind.key(k: Kind) -> str {
         .Unknown => "unknown"
     }
 }
-/// De filtre, hallen hører under. Ved vi ikke hvilke, hører den ikke under nogen.
+/// De filtre, hallen hører under. En hal med både bouldering og reb er med under dem begge og har sit eget. Ved vi ikke hvilken
+/// type det er, hører den under filteret for det, så den aldrig forsvinder uden at siden siger det.
 priv fn Kind.filters(k: Kind) -> str {
     match k {
-        .Both => "boulder rope"
-        .Unknown => ""
+        .Both => "boulder rope both"
         _ => k.key()
     }
 }
@@ -200,13 +200,32 @@ priv fn legend(l: Local) -> Html {
     for k in kinds { out.add(Html.of("<li class=\"kind kind-${Text.of(k.key())}\">${l.kind(k)}</li>")) }
     Html.of("<ul class=\"legend\">$out</ul>")
 }
-priv fn kind_filters(l: Local) -> Html {
+/// Hvor mange haller hvert filter giver. En hal med begge dele tæller med tre steder.
+priv fn Local.kind_count(l: Local, gyms: Vec<Gym>, filter: str) -> Text {
+    l.num(gyms.count { x => filter == "all" || x.kind.filters().split(" ").contains(filter) })
+}
+/// Filtrene med antal. Browseren skriver nye tal, når der også bliver søgt. Linjen under siger, hvor mange haller der ikke er
+/// med, fordi typen mangler.
+priv fn kind_filters(l: Local, gyms: Vec<Gym>) -> Html fails { Missing } {
     let g: view GymsUi = l.ui.gyms
+    let out = Html.empty()
+    let filters: Vec<(str, Text)> = [("all", g.all.clone()), ("boulder", g.boulder.clone()), ("rope", g.rope.clone()), ("both", g.both.clone()), ("unknown", l.ui.world.type_not_stated.clone())]
+    for f in filters {
+        // Kender vi alle typer, er der ikke noget at vælge. Listen over de nærmeste er tom her og bliver fyldt i browseren.
+        if f.0 == "unknown" && !gyms.is_empty() && !gyms.any({ x => x.kind is .Unknown }) { continue }
+        out.add(Html.of("<button type=\"button\" data-category=\"${Text.of(f.0.clone())}\" aria-pressed=\"${Text.of(if f.0 == "all" { "true" } else { "false" })}\">${f.1} <span>${l.kind_count(gyms, f.0)}</span></button>\n"))
+    }
+    // Tallet kender kun browseren.
+    let vars: Vec<(str, Text)> = [("n", Text.of("{n}")), ("type", l.ui.world.type_not_stated.clone())]
     Html.of("""
-    <div class="filters" role="group" aria-label="${g.filter_label}"><button type="button" data-category="all" aria-pressed="true">${g.all}</button>
-    <button type="button" data-category="boulder" aria-pressed="false">${g.boulder}</button>
-    <button type="button" data-category="rope" aria-pressed="false">${g.rope}</button></div>
+    <div class="filters" role="group" aria-label="${g.filter_label}">
+    $out</div>
+    <p class="untyped" data-one="${fill(g.untyped_one, vars)?}" data-many="${fill(g.untyped, vars)?}" role="status" hidden></p>
     """)
+}
+/// Når intet passer: hvorfor, og en vej tilbage til alle haller.
+priv fn no_match(l: Local, id: str) -> Html {
+    Html.of("<div class=\"none\" id=\"${Text.of(id.clone())}\" hidden><p>${l.ui.gyms.no_match}</p><p class=\"actions\"><button class=\"button\" type=\"button\">${l.ui.gyms.show_all}</button></p></div>")
 }
 priv fn credit(s: Site, l: Local) -> Html {
     let w: view WorldUi = l.ui.world
@@ -284,7 +303,10 @@ pub fn world_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     </header>
     <section class="nearest" id="nearResults" hidden>
     <h2>${w.near_me_heading}</h2>
+    ${kind_filters(l, [])?}
+    <p id="nearCount" role="status"></p>
     <ol class="gyms" id="nearList"></ol>
+    ${no_match(l, "nearNone")}
     </section>
     ${map_box(l)}
     <section class="lands">
@@ -315,12 +337,12 @@ pub fn world_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     }
     let g: view GymsUi = l.ui.gyms
     let data = WorldData {
-        map: map_files(a)?, map_unavailable: l.ui.client.map_unavailable.clone(), near_km: NEAR_KM, countries: points
+        map: map_files(a)?, map_unavailable: l.ui.client.map_unavailable.clone(), map_group: w.map_group.clone(), near_km: NEAR_KM, countries: points
         labels: Labels { boulder: l.kind(.Boulder), rope: l.kind(.Rope), both: l.kind(.Both), unknown: l.kind(.Unknown) }
         words: MapWords {
-            website: g.website.clone(), directions: w.directions.clone(), report_error: w.report_error.clone(), report_error_label: w.report_error_label.clone()
+            directions: w.directions.clone(), report_error: w.report_error.clone(), report_error_label: w.report_error_label.clone()
             km: w.km.clone(), count_label: g.count_label.clone(), count_label_one: w.count_label_one.clone()
-            near_me_loading: w.near_me_loading.clone(), near_me_denied: w.near_me_denied.clone(), near_me_failed: w.near_me_failed.clone(), near_me_none: w.near_me_none.clone()
+            near_me_loading: w.near_me_loading.clone(), near_me_denied: w.near_me_denied.clone(), near_me_failed: w.near_me_failed.clone(), near_me_none: w.near_me_none.clone(), near_count: w.near_count.clone()
         }
     }
     let ld = WorldLd { name: w.h1.clone(), url: s.abs(url), in_language: l.lang.code.clone(), is_part_of: SiteLd { name: s.about.name.clone(), url: s.abs(s.url(.Home, l)) } }
@@ -331,7 +353,7 @@ pub fn world_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     })?
 }
 
-priv fn list_data(a: Assets, l: Local) -> Html fails { Missing } { script_json(ListData { map: map_files(a)?, map_unavailable: l.ui.client.map_unavailable.clone() }) }
+priv fn list_data(a: Assets, l: Local) -> Html fails { Missing } { script_json(ListData { map: map_files(a)?, map_unavailable: l.ui.client.map_unavailable.clone(), map_group: l.ui.world.map_group.clone() }) }
 
 pub fn country_page(s: Site, a: Assets, l: Local, c: Country) -> Output fails { Missing } {
     let w: view WorldUi = l.ui.world
@@ -386,12 +408,12 @@ pub fn country_page(s: Site, a: Assets, l: Local, c: Country) -> Output fails { 
     <div class="finder" id="finder" data-page="gyms" data-one="${w.count_label_one}" data-many="${g.count_label}">
     <label for="search" class="unseen">${g.search_label}</label>
     <input type="search" id="search" placeholder="${g.search_placeholder}" autocomplete="off" spellcheck="false">
-    ${kind_filters(l)}
+    ${kind_filters(l, c.gyms)?}
     <p id="found" role="status">${l.gym_count(c.gyms.len())?}</p>
     </div>
     <div class="places">
     $sections</div>
-    <p class="none" id="none" hidden>${g.no_results}</p>
+    ${no_match(l, "none")}
     ${credit(s, l)}
     """)
     let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Gyms).to_owned(), s.url(.Gyms, l)), (name.clone(), url.clone())])
@@ -424,7 +446,7 @@ pub fn city_page(s: Site, a: Assets, l: Local, c: Country, city: City) -> Output
     ${map_box(l)}
     ${legend(l)}
     <div class="finder" id="finder" data-page="gyms" data-one="${w.count_label_one}" data-many="${g.count_label}">
-    ${kind_filters(l)}
+    ${kind_filters(l, gyms)?}
     <p id="found" role="status">${l.gym_count(gyms.len())?}</p>
     </div>
     <div class="places">
@@ -434,7 +456,7 @@ pub fn city_page(s: Site, a: Assets, l: Local, c: Country, city: City) -> Output
     $items</ul>
     </section>
     </div>
-    <p class="none" id="none" hidden>${g.no_results}</p>
+    ${no_match(l, "none")}
     ${credit(s, l)}
     """)
     let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Gyms).to_owned(), s.url(.Gyms, l)), (country.clone(), s.country_url(c, l)), (city.name.clone(), url.clone())])

@@ -80,7 +80,10 @@
     "prev": "Vorheriger Begriff",
     "next": "Nächster Begriff",
     "breadcrumb": "Brotkrümelnavigation",
-    "otherLangs": "In anderen Sprachen"
+    "otherLangs": "In anderen Sprachen",
+    "share": "Satz teilen",
+    "copyLink": "Link kopieren",
+    "linkLabel": "Link zum Begriff"
   },
   "gyms": {
     "h1": "Kletterhallen",
@@ -95,7 +98,11 @@
     "both": "Beides",
     "website": "Website",
     "noResults": "Keine Hallen gefunden. Versuch eine andere Suche.",
-    "countLabel": "{n} Hallen"
+    "countLabel": "{n} Hallen",
+    "noMatch": "Keine Halle passt zu deiner Suche oder deinem Filter.",
+    "showAll": "Alle Hallen anzeigen",
+    "untyped": "Bei {n} Hallen wissen wir nicht, ob dort gebouldert oder am Seil geklettert wird. Du findest sie unter „{type}“.",
+    "untypedOne": "Bei {n} Halle wissen wir nicht, ob dort gebouldert oder am Seil geklettert wird. Du findest sie unter „{type}“."
   },
   "notFound": {
     "title": "Seite nicht gefunden – Bouldering Lingo",
@@ -207,7 +214,9 @@
     "dataWorld": "Alle Länder",
     "dataFieldsHeading": "Felder",
     "dataFields": "Name, Land (ISO-Code), Stadt, Typ (boulder, rope, both oder unknown), Website, Quelle (osm, manual oder wikidata), osm (das OpenStreetMap-Objekt), Lizenz und das Datum, an dem die Halle zuletzt in der Quelle gesehen wurde.",
-    "dataUpdated": "Stand {date}. Hallen ohne Namen oder Website, Felsen im Freien und als geschlossen markierte Orte sind nicht enthalten."
+    "dataUpdated": "Stand {date}. Hallen ohne Namen oder Website, Felsen im Freien und als geschlossen markierte Orte sind nicht enthalten.",
+    "mapGroup": "{n} Hallen, heranzoomen",
+    "nearCount": "Die {shown} nächsten von {n} Hallen im Umkreis von {km} km."
   },
   "extras": {
     "dailyHeading": "Begriff des Tages",
@@ -312,5 +321,13 @@
     "holdsText": "Diesen vier begegnest du zuerst.",
     "gradesHeading": "Fb oder V?",
     "gradesLink": "Einen Grad umrechnen"
+  },
+  "print": {
+    "title": "Kletterbegriffe zum Ausdrucken: {count} Wörter | Bouldering Lingo",
+    "description": "{count} Begriffe aus Bouldern und Klettern, kurz erklärt und in {categories} Kategorien sortiert. Druck die Liste auf A4 oder Letter und häng sie in der Halle auf.",
+    "h1": "Kletterbegriffe zum Ausdrucken",
+    "intro": "{count} Begriffe in {categories} Kategorien. Jede Kategorie beginnt auf einer neuen Seite. So kannst du auch nur die drucken, die du brauchst.",
+    "button": "Liste drucken",
+    "link": "Liste zum Ausdrucken"
   }
 }

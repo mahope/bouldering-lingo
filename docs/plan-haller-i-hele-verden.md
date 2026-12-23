@@ -187,7 +187,7 @@ som "Åbner 2027" og skal først på kortet, når den er åbnet.
 
 Fem haller blev vist to gange og vises nu én gang: Amager, Hvidovre, Aarhus Nord, Blocs & Walls og Sydhavn, som også
 stod under sit gamle navn "Copenhagen Boulders" (node/5339458622; hjemmesiden i den post sender videre til
-boulders.dk/gyms). Danmark har derfor 73 viste haller mod 78 før.
+boulders.dk/gyms). Danmark har derfor 74 viste haller mod 78 før.
 
 De 64 manuelle haller er holdt op mod alle viste danske OSM-haller. `tests/gym-duplicates.test.js` holder øje fremover.
 **Rettet bagefter:** DBKK Sundholm ligger på Sundholmsvej 28B ([dbkk.dk/sundholm](https://www.dbkk.dk/sundholm)); positionen er

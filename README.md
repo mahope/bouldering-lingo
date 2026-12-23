@@ -180,7 +180,7 @@ Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` a
 - `gyms.js`: hand-checked Danish gyms. They win over an OpenStreetMap duplicate (same place within 150 m, or the
   same simplified name within 1 km) and keep their own details. With a wrong position the gym is not recognised and is
   shown twice; `tests/gym-duplicates.test.js` fails when that happens. Two real gyms with similar names in the same city
-  go in `content/gym-not-duplicates.json` with a reason.
+  go in `content/gym-not-duplicates.json` with a reason, which also stops the build from merging them.
 - `data/haller/osm/<CC>.json`: OpenStreetMap data (ODbL), one cached file per country, fetched by
   `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, stops on 401/403/429, resumable;
   `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). Every call goes to the next public Overpass instance, also

@@ -589,6 +589,43 @@ async function run(name) {
             assert.equal(await page.locator('#apeForm').isVisible(), false);
             assert.match(await page.locator('main').innerText(), /185 \/ 180 = 1,03/);
         }],
+        ...['/da/', '/gyms/germany.html', '/de/ape-index-rechner.html'].flatMap((url) => [390, 1366].map((width) => [`sprogforslaget dækker ikke det, der har fokus: ${url} ${width}`, url, { width, saved: {}, locale: 'sv-SE' }, async (page) => {
+            const box = page.locator('.suggest');
+            await box.waitFor();
+            assert.equal(await overflow(page), 0);
+            // From the last thing on the page and back: that is where something can end up behind it.
+            await page.locator('footer a').last().focus();
+            for (let i = 0; i < 25; i++) {
+                const covered = await page.evaluate(() => {
+                    const [e, bar] = [document.activeElement, document.querySelector('.suggest')];
+                    if (bar.contains(e) || e === document.body) return null;
+                    const [r, b] = [e.getBoundingClientRect(), bar.getBoundingClientRect()];
+                    return r.top >= b.top && r.bottom <= b.bottom && r.left >= b.left && r.right <= b.right ? e.outerHTML.slice(0, 120) : null;
+                });
+                assert.equal(covered, null);
+                await page.keyboard.press(name === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab');
+            }
+            await page.evaluate(axe);
+            for (const dark of [false, true]) {
+                await page.emulateMedia({ colorScheme: dark ? 'dark' : 'light' });
+                const { violations } = await page.evaluate((tags) => window.axe.run('.suggest', { runOnly: tags }), TAGS);
+                assert.deepEqual(violations.map((v) => v.id), []);
+            }
+        }])),
+        // The worst first visit: the code is late, the font even later, and the browser speaks another language than the page.
+        ...['/da/', '/', '/da/ape-index-beregner.html', '/da/gradering.html', '/da/termer.html', '/da/termer/crimp.html', '/da/quiz.html', '/de/kletterhallen/deutschland.html'].flatMap((url) => [390, 1366].map((width) => [`siden springer ikke: ${url} ${width}`, url, { width, saved: {}, locale: 'sv-SE', only: 'chromium' }, async (page) => {
+            for (const [files, wait] of [['**/side.js*', 500], ['**/skrift/*', 1000]]) await page.context().route(files, async (r) => { await new Promise((done) => { setTimeout(done, wait); }); await r.continue(); });
+            await page.addInitScript(() => {
+                window.jumps = [];
+                new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.jumps.push([e.value, e.sources.map((x) => x.node?.nodeName).join()]); }).observe({ type: 'layout-shift', buffered: true });
+            });
+            await page.reload();
+            await page.locator('.suggest').waitFor();
+            await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => { setTimeout(done, 300); })));
+            assert.equal(await page.evaluate(() => document.fonts.check('700 16px Lexend')), true);
+            const jumps = await page.evaluate(() => window.jumps);
+            assert.ok(jumps.reduce((sum, [value]) => sum + value, 0) < 0.05, JSON.stringify(jumps));
+        }])),
         ['en side, der ikke findes, svarer på sprogets eget', '/da/', { expected: /404/ }, async (page) => {
             page.removeAllListeners('response');
             for (const [url, lang, home] of [['/da/findes-ikke.html', 'da', '/da/'], ['/nl/x/y.html', 'nl', '/nl/'], ['/findes-ikke', 'en', '/']]) {

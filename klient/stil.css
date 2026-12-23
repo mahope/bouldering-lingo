@@ -91,7 +91,16 @@ mark { background: none; color: var(--lilla); font-weight: 700; text-decoration:
 .languages ul { position: absolute; right: 0; top: calc(100% + .6rem); min-width: 11rem; padding: .5rem; background: var(--top); border-radius: 18px 4px 18px 18px; box-shadow: 0 0 0 2px var(--gul); }
 .languages li a { display: block; padding: .55rem .9rem; text-decoration: none; }
 .languages li a:hover { text-decoration: underline; }
-.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem var(--luft); background: var(--maatte); }
+/* Nederst på skærmen og ikke i siden: den kommer først, når koden er hentet, og må ikke skubbe til det, man er i gang med. Det,
+   der får fokus, ruller fri af den. */
+.suggest {
+    position: fixed; z-index: 6; inset: auto 1rem max(1rem, env(safe-area-inset-bottom)); max-width: 440px; margin-inline: auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1rem 1.2rem; background: var(--boble); border-radius: 26px 26px 26px 4px; box-shadow: 0 0 0 2px var(--kant);
+}
+.suggest p { flex: 1 0 100%; font-size: 1rem; }
+.suggest .button { flex: 1 1 auto; padding-inline: 1rem; }
+html:has(.suggest) { scroll-padding-bottom: 12rem; }
+body:has(.suggest) { padding-bottom: 12rem; }
 
 /* Forsiden */
 .scene { position: relative; padding: clamp(14rem, 42vh, 24rem) var(--luft) 0; background: var(--skov) url("/billeder/hal-1600.webp") 50% 62% / cover; }

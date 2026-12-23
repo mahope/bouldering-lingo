@@ -29,11 +29,11 @@ priv fn Json.read(c: std.json.Cursor) -> Json fails { std.json.Bad } {
         .Number => j.number = c.as_f64()?
         .Str => j.text = c.as_str()?
         .Array => {
-            let rest = c.clone()
+            let rest = c
             while rest.next_elem()? is .Some(e) { j.items.push(Json.read(e)?) }
         }
         .Object => {
-            let rest = c.clone()
+            let rest = c
             while rest.next_field()? is .Some(f) { j.members.push(Member { key: f.key_str()?, value: Json.read(f.value)? }) }
         }
     }

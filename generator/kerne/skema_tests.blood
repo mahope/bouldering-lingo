@@ -1,0 +1,63 @@
+namespace bl
+
+/// Beskederne for `json` mod et skema med et enkelt felt eller mere.
+priv fn against(schema: str, json: str) -> Vec<str> fails { std.json.Bad } {
+    let out: Vec<Problem> = []
+    let s = Schemas.new(["en", "da"], "en")
+    s.add("x", Json.parse(schema)?, mut out)
+    s.check("x", "f", Json.parse(json)?, mut out)
+    [p.line() for p in out]
+}
+
+test "ukendte nøgleord i et skema er en fejl, så intet krav bliver sprunget over" {
+    let got = against("{\"type\": \"string\", \"format\": \"uri\"}", "\"a\"")?
+    assert got.len() == 1
+    assert got[0].contains("fejl i skemaet") && got[0].contains("format")
+}
+
+test "ukendte, manglende og dobbelte felter" {
+    let schema = "{\"type\": \"object\", \"required\": [\"a\"], \"additionalProperties\": false, \"properties\": {\"a\": {\"type\": \"number\"}}}"
+    assert against(schema, "{\"a\": 1}")? == []
+    assert against(schema, "{}")? == ["f: a: mangler"]
+    assert against(schema, "{\"a\": 1, \"b\": 1}")? == ["f: b: ukendt felt"]
+    assert against(schema, "{\"a\": 1, \"a\": 2}")? == ["f: a: står to gange"]
+    assert against(schema, "{\"a\": \"1\"}")? == ["f: a: skal være et tal, men er en tekst"]
+}
+
+test "grænser: tallene på kanten er i orden, dem lige udenfor er ikke" {
+    let schema = "{\"type\": \"number\", \"minimum\": -90, \"maximum\": 90}"
+    assert against(schema, "90")? == []
+    assert against(schema, "-90")? == []
+    assert against(schema, "90.1")?.len() == 1
+    assert against(schema, "-90.1")?.len() == 1
+}
+
+test "antal og dubletter i lister" {
+    let schema = "{\"type\": \"array\", \"minItems\": 1, \"maxItems\": 2, \"uniqueItems\": true, \"items\": {\"type\": \"string\"}}"
+    assert against(schema, "[\"a\", \"b\"]")? == []
+    assert against(schema, "[]")?.len() == 1
+    assert against(schema, "[\"a\", \"b\", \"c\"]")?.len() == 1
+    assert against(schema, "[\"a\", \"a\"]")?.len() == 1
+}
+
+test "x-sprog kræver alle sprog og afviser andre" {
+    let schema = "{\"type\": \"object\", \"x-sprog\": \"alle\", \"additionalProperties\": {\"type\": \"string\", \"minLength\": 1}}"
+    assert against(schema, "{\"en\": \"a\", \"da\": \"b\"}")? == []
+    assert against(schema, "{\"en\": \"a\"}")? == ["f: mangler på sproget da"]
+    assert against(schema, "{\"en\": \"a\", \"da\": \"b\", \"xx\": \"c\"}")?.contains("f: \"xx\" er ikke et af sitets sprog her")
+}
+
+test "pladsholdere" {
+    assert placeholders_in("{a} og {b}").names == ["a", "b"]
+    assert !placeholders_in("{a}").loose
+    assert placeholders_in("{a").loose && placeholders_in("a}").loose
+}
+
+test "slugify: bogstaver, der skrives ud, accenter og tegn" {
+    assert slugify("Rød løber", "da") == "roed-loeber"
+    assert slugify("Übergriff & Größe", "de") == "uebergriff-groesse"
+    assert slugify("Överhäng på vägg", "sv") == "overhang-pa-vagg"
+    assert slugify("  À vue!  ", "fr") == "a-vue"
+    assert slugify("Señal", "es") == "senal"
+    assert slugify("攀岩", "en") == ""
+}

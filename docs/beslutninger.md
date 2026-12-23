@@ -142,6 +142,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **404-siden har ingen strukturerede data og ingen canonical.** Den viser vej til de fem sider, folk oftest leder efter, på det sprog, adressen har.
 - **Service workeren er skrevet om i TypeScript**, og generatoren sætter tre konstanter foran den: version, liste og forsider. Så er selve koden den samme fil, der bliver typetjekket.
 - **En ny version af service workeren henter sine filer uden om browserens eget lager.** Skrift og ikoner har faste adresser, så ellers kunne de gamle ikoner blive gemt igen efter skiftet. Den gemmer også den side, man kom ind på. Forsidens store billede er ikke med: uden net kan det mangle, men teksten er der.
+- **Service workeren gemmer sider uden det, der står efter `#` i adressen.** Et delt link til ape index har højde og armspænd dér, og siden lover, at tallene ikke bliver gemt. Det gamle sites `src/sw.js` gemmer dem stadig ved et besøg. Den forsvinder ved skiftet, og den nye rydder det gamle lager.
 - **Sikkerhedspolitikken i `nginx.conf` er uændret.** Sammenligneren fejler, hvis en enkelt blok får et andet hoved.
 - **Ikonet er en gul taleboble med en lilla bølget streg.** Det er de to ting, man genkender sitet på, og de kan ses på 16 px. Ikonet til Android har luft nok til at blive skåret rundt.
 - **Delingsbilledet viser en sætning fra hallen på sidens eget sprog**, med det samme ord streget under som på forsiden. Billederne er gemt med 192 farver, så de fylder cirka 110 kB i stedet for flere gange så meget.

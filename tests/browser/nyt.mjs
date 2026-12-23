@@ -434,6 +434,29 @@ async function run(name) {
             await page.evaluate(() => { location.hash = '#h=180&s=180&u=cm'; });
             await page.waitForFunction(() => document.getElementById('apeValue').textContent.startsWith('0'));
         }],
+        ['et delt ape index bliver ikke gemt i service workerens lager', '/da/ape-index-beregner.html#h=187.31&s=193.47&u=cm', { serviceWorkers: 'allow', ownServer: true, expected: /stats\.mahoje\.dk/ }, async (page, own) => {
+            const kept = () => page.evaluate(async () => {
+                const all = await Promise.all((await caches.keys()).map(async (name) => (await caches.open(name)).keys()));
+                return all.flat().map((r) => r.url);
+            });
+            // The page that was open during the install.
+            await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+            await page.waitForFunction(() => navigator.serviceWorker.controller);
+            const first = await kept();
+            assert.deepEqual(first.filter((url) => url.includes('#')), []);
+            assert.ok(first.includes(`${own.url}/da/ape-index-beregner.html`));
+            // Later visits. The term page is not kept from the start, so its address shows when a visit has been stored.
+            await page.goto(`${own.url}/da/termer/crimp.html#h=187.31`);
+            await page.goto(`${own.url}/da/ape-index-beregner.html#h=187.31&s=193.47&u=cm`);
+            assert.equal(await page.locator('#apeValue').textContent(), '+6,2\u00a0cm, forhold 1,03');
+            let later = [];
+            for (let i = 0; i < 50 && !later.some((url) => url.includes('/da/termer/crimp.html')); i++) {
+                await page.waitForTimeout(100);
+                later = await kept();
+            }
+            assert.ok(later.some((url) => url.includes('/da/termer/crimp.html')));
+            assert.deepEqual(later.filter((url) => url.includes('#')), []);
+        }],
         ['omregner og beregner uden JavaScript: kun det, der virker', '/da/gradering.html', { javaScriptEnabled: false }, async (page) => {
             assert.equal(await page.locator('#gradePick').isVisible(), false);
             assert.equal(await page.locator('#grades-boulder tbody tr:visible').count(), await page.locator('#grades-boulder tbody tr').count());

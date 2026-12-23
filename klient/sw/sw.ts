@@ -19,6 +19,9 @@ export {};
 const PREFIX = 'bouldering-lingo-';
 const CACHE = PREFIX + VERSION;
 
+/** Adressen uden det efter `#`. Et delt link til ape index har højde og armspænd dér, og de må ikke blive gemt. */
+const bare = (url: string): string => url.split('#', 1)[0] ?? url;
+
 async function install(): Promise<void> {
     const cache = await caches.open(CACHE);
     // Uden om browserens eget lager: skriften og ikonerne har faste adresser og må gemmes dér i 30 dage.
@@ -26,8 +29,8 @@ async function install(): Promise<void> {
     // Siden, man kom ind på, blev hentet, før service workeren fandtes.
     const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     await Promise.allSettled(open.map(async ({ url }) => {
-        const response = await fetch(url);
-        if (response.ok) await cache.put(url, response);
+        const response = await fetch(bare(url));
+        if (response.ok) await cache.put(bare(url), response);
     }));
     await self.skipWaiting();
 }
@@ -42,7 +45,7 @@ self.addEventListener('activate', (event) => event.waitUntil(activate()));
 /** Henter og gemmer. Svaret venter ikke på lageret, men browseren gør, og et fuldt lager må ikke koste svaret. */
 async function load(cache: Cache, event: FetchEvent): Promise<Response> {
     const response = await fetch(event.request);
-    if (response.ok) event.waitUntil(cache.put(event.request, response.clone()).catch(() => undefined));
+    if (response.ok) event.waitUntil(cache.put(bare(event.request.url), response.clone()).catch(() => undefined));
     return response;
 }
 async function networkFirst(event: FetchEvent): Promise<Response> {

@@ -8,7 +8,7 @@
 .modes, .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
 .choices { flex-basis: 100%; align-items: end; }
 .choices label { flex: 1 1 8rem; min-width: 0; }
-.choices select { display: block; width: 100%; min-height: 44px; margin-top: .2rem; padding: .4rem .9rem; border: 2px solid var(--kant); border-radius: 16px 16px 16px 4px; background: var(--boble); color: var(--blaek); }
+.choices select { display: block; width: 100%; min-height: 44px; margin-top: .2rem; padding: .4rem .3rem .4rem .7rem; border: 2px solid var(--kant); border-radius: 16px 16px 16px 4px; background: var(--boble); color: var(--blaek); }
 .desk button { min-height: 44px; padding: .4rem 1rem; border: 2px solid #fff; border-radius: 99px; background: none; color: #fff; }
 .desk button:hover { text-decoration: underline; }
 .desk [aria-pressed="true"] { border-color: var(--gul); background: var(--gul); color: #0a2d25; font-weight: 600; }
@@ -19,6 +19,7 @@
 .bubble { max-width: 700px; margin-top: 1rem; padding: clamp(1.4rem, 5vw, 2.4rem); border-radius: 34px 34px 34px 6px; background: var(--boble); }
 .bubble h2 + p, .bubble .samples:not(:empty) { margin-top: .6rem; }
 .bubble > .filters { margin-top: 0; }
+#quizQuestion { margin-top: .9rem; font-size: 1.4rem; }
 .said { font-size: clamp(1.45rem, 4.5vw, 2.1rem); font-weight: 500; line-height: 1.35; hyphens: auto; }
 /* De to sider ligger oven på hinanden, så knapperne ikke flytter sig, når kortet bliver vendt. */
 .card { display: grid; align-items: center; min-height: 19rem; cursor: pointer; touch-action: pan-y; }
@@ -47,7 +48,8 @@
 .options button:disabled { cursor: auto; }
 .options .right { border-color: var(--gul); background: var(--gul); color: #0a2d25; font-weight: 600; }
 .options .right::before { content: ""; display: inline-block; width: .5rem; height: .95rem; margin: 0 .8rem .05rem .2rem; border: solid; border-width: 0 3px 3px 0; rotate: 42deg; }
-.options .not-right { border-color: var(--fejl); text-decoration: line-through; }
+.options .not-right { border-color: var(--fejl); }
+.options .not-right::before { content: ""; display: inline-block; width: 1rem; height: 1rem; margin: 0 .7rem -.1rem 0; background: linear-gradient(45deg, #0000 42%, var(--fejl) 0 58%, #0000 0), linear-gradient(-45deg, #0000 42%, var(--fejl) 0 58%, #0000 0); }
 .verdict:not(:empty) { max-width: none; margin-bottom: .7rem; padding: .7rem 1.3rem; border-radius: 22px 22px 22px 4px; background: var(--top); color: #fff; font-weight: 600; }
 
 /* Dagens runde, dagens ord og fremgangen */

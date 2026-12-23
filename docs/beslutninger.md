@@ -138,7 +138,6 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Statistikken får kun, om det var en boulder- eller rutegrad**, der blev regnet om, og hvilken enhed der blev brugt til ape index. Aldrig graden, tallene eller resultatet. Den gamle browserprøve med det rigtige statistikscript kører mod begge sites.
 - **Tallene i ape index bliver stående, når man skifter enhed**, fordi det præcise mål huskes ved siden af det afrundede. Man kan skifte frem og tilbage uden at tallet flytter sig.
 - **En forfatters navn skrives, som forfatteren selv skriver det**, også når skriften mangler et bogstav (ę). Så tegner browserens egen skrift det ene bogstav.
-- **Quizzens side er kun en ramme indtil trin 5.** Adressen, titlen og teksten er på plads, så alle links virker, og sammenligneren kan holde øje med den.
 - **404-siden har ingen strukturerede data og ingen canonical.** Den viser vej til de fem sider, folk oftest leder efter, på det sprog, adressen har.
 - **Service workeren er skrevet om i TypeScript**, og generatoren sætter tre konstanter foran den: version, liste og forsider. Så er selve koden den samme fil, der bliver typetjekket.
 - **En ny version af service workeren henter sine filer uden om browserens eget lager.** Skrift og ikoner har faste adresser, så ellers kunne de gamle ikoner blive gemt igen efter skiftet. Den gemmer også den side, man kom ind på. Forsidens store billede er ikke med: uden net kan det mangle, men teksten er der.
@@ -148,3 +147,21 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Delingsbilledet viser en sætning fra hallen på sidens eget sprog**, med det samme ord streget under som på forsiden. Billederne er gemt med 192 farver, så de fylder cirka 110 kB i stedet for flere gange så meget.
 - **De gamle prøver af det færdige site ligger nu i `tests/faelles/`** og kører mod både rodmappen og `dist/`. De kræver det samme af begge. Prøver, der kun dækker den gamle generators indre, er blevet ved den.
 - **HTML-tjekkeren får altid en side med en fejl med**, så "ingen fejl" betyder, at den faktisk har kigget.
+
+## Øvelserne (nyt site, trin 5)
+
+- **Kortet viser en sætning fra hallen og spørger, hvad ordet betyder.** "Forklaring først" vender det om, og så er ordet skjult i forklaringen, hvis det står der.
+- **Der er kun én ting ad gangen på skærmen: dagens runde eller kortet.** Når runden er klaret, er der én knap til at øve videre i stedet for to, der gør det samme.
+- **Kategori og sværhedsgrad er lister og ikke knapper.** Otte kategorier som knapper skubbede kortet ud af skærmen på en telefon.
+- **"Din fremgang" vises først, når der er gemt noget.**
+- **Knapperne bliver stående, når kortet vendes.** Begge sider af kortet fylder det samme, så tommelfingeren ikke rammer forkert.
+- **Fremgangen læses fra lageret, hver gang der gemmes.** Ellers ville to åbne faner slette hinandens svar. Er lageret fyldt eller lukket, fortsætter øvelsen i hukommelsen.
+- **Et ødelagt kort i lageret regnes som nyt**, og resten af fremgangen bliver bevaret. Nøgler og format er uændrede, så man kan skifte frem og tilbage mellem de to sites.
+- **En ukendt kategori i adressen giver alle ord.** `/?category=constructor` gav før en tom øvelse, fordi navnet findes på alle objekter i JavaScript. Det er rettet på begge sites.
+- **Udstyr har fået flere svære ord**, så filteret ikke giver en øvelse med ét kort.
+- **Tasterne virker kun, når kortet kan ses.** Ellers ville mellemrum vende et kort uden for skærmen i stedet for at rulle siden.
+- **Et forkert svar i quizzen har et kryds og en rød kant**, og det rigtige har et flueben. Teksten bliver ikke streget over, for man skal kunne læse, hvad man tog fejl af.
+- **Med reduceret bevægelse følger kortet ikke fingeren.** Swipe virker stadig, og knappen viser, hvor man er på vej hen.
+- **`oev.css` ligger for sig**, fordi kun to sider bruger den. Ellers skulle hver halside hente den.
+- **Øvelsernes billeder er ikke med i service workerens faste liste.** De gemmes, når de har været vist. Uden dem mangler kun pynten.
+- **Statistikken får kun faste værdier**: kategori, niveau, sprog, retning, kasse og et groft interval for quizzens resultat. Aldrig hvilket ord det var.

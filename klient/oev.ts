@@ -84,6 +84,8 @@ function showPanel(finished?: { knew: number; total: number }): void {
     best.textContent = fill(words.streakBest, { n: String(now.best) });
     best.hidden = now.best < 2 || now.best <= now.streak;
     roundBtn.textContent = now.state === 'done' ? words.keepGoing : underway ? words.continue : words.start;
+    // "Øv videre" er allerede fri øvelse.
+    get('practiceBtn').hidden = now.state === 'done';
     session = [];
     round = null;
     trainer.hidden = true;

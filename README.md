@@ -319,6 +319,7 @@ scripts/byg.sh               # writes dist/ (needs Clang, installs Blood)
 npm run nyt:test
 npm run nyt:sammenlign       # every address against the old site; wanted differences are in scripts/afvigelser.mjs
 npm run nyt:browser          # Chromium, Firefox and WebKit
+npm run nyt:oevelser         # flashcards, daily round and quiz on both sites, saved progress and switching between them
 NYT=1 npm run test:browser   # the ape index calculator with the real statistics script
 npm run nyt:nginx            # every address, redirect and header in a real nginx (needs Docker)
 npm run nyt:html             # every page through the Nu HTML checker (needs Docker)

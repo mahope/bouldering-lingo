@@ -36,7 +36,7 @@ const SITES = {
         choose: (page, kind, value) => page.locator(`#${kind}`).selectOption(value),
         chosen: (page, kind) => page.locator(`#${kind}`).inputValue(),
         // The old site opens with free practice, the new one with the panel of the daily round.
-        freely: (page) => page.locator('#practiceBtn').click(), gyms: { search: '#search', chip: 'data-category', items: '.gyms > li', none: '#none' },
+        freely: (page) => page.locator('#practiceBtn:not([hidden]), #roundBtn:has(~ #practiceBtn[hidden])').click(), gyms: { search: '#search', chip: 'data-category', items: '.gyms > li', none: '#none' },
     },
 };
 const servers = { gammel: await serve(SITES.gammel.dir), ny: await serve(SITES.ny.dir) };
@@ -616,7 +616,7 @@ async function run(name) {
         await page.locator('#knewBtn').click();
         for (let i = 0; i < 9; i++) await answer(page, i % 2 === 0);
         await look('færdig runde og fremgang');
-        await page.locator('#practiceBtn').click();
+        await page.locator('#roundBtn').click();
         await page.locator('#meaningFirst').click();
         await look('fri øvelse med forklaring først');
         const quiz = JSON.parse(readFileSync(path.join(root, 'indhold/sider.json'), 'utf8')).pages.quiz[lang];

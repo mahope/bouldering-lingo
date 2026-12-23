@@ -1,0 +1,13 @@
+{
+    "about": "Which country and city gym pages search engines may index. English: every country page that is not thin, and cities with at least englishCityMinGyms gyms. The other languages: only the countries listed for the language, with all their city pages. Every other gym page is built and linked, but has noindex and is not in the sitemap.",
+    "englishCityMinGyms": 5,
+    "countries": {
+        "da": ["DK"],
+        "de": ["DE", "AT", "CH", "LI", "LU"],
+        "fr": ["FR", "BE", "CH", "LU", "CA", "MC"],
+        "es": ["ES", "MX", "AR", "CL", "CO", "PE", "EC", "UY", "CR", "GT", "BO", "PY", "VE", "DO", "PA"],
+        "it": ["IT", "CH"],
+        "nl": ["NL", "BE"],
+        "sv": ["SE", "FI"]
+    }
+}

@@ -33,7 +33,7 @@ the term name in each language (`slugify(text, lang)`, with German ä/ö/ü/ß �
 
 Why English at the root: the domain is international (`.com`), most searches for climbing terms are in English,
 and `x-default` should point to the version most visitors can read. Every page has `hreflang` links for all eight
-languages plus `x-default`, the right `lang` attribute, translated meta, Open Graph (`og:locale` + seven
+languages plus `x-default` (country and city gym pages only for their indexed languages, see "Gym data"), the right `lang` attribute, translated meta, Open Graph (`og:locale` + seven
 `og:locale:alternate`) and JSON-LD. The language picker in the header is a `<details>` menu (works without
 JavaScript); the footer lists the same links. Visitors whose browser prefers another of the site's languages get a
 one-time suggestion banner, written in the suggested language (no automatic redirects; the choice is remembered in
@@ -73,6 +73,7 @@ Sources:
 | `content/terms/<lang>.json` | Terms and categories in German, French, Spanish, Italian, Dutch and Swedish |
 | `gyms.js` | Climbing gyms (see "Gym data") |
 | `content/country-slugs.json` | The URL slug of every country in every language (see "Gym data") |
+| `content/gym-index.json` | Which country and city gym pages search engines may index (see "Gym data") |
 | `src/pages/<id>.<lang>.html` | Article pages (what is bouldering, guide, grades, about) with front matter |
 | `scripts/lib/i18n/<lang>.mjs` | Every UI string, one file per language (`i18n.mjs` collects them) |
 | `scripts/lib/layout.mjs` | Page shell: head, meta, hreflang, header, footer |
@@ -177,7 +178,9 @@ The texts are in `scripts/lib/i18n/practice.mjs`.
 Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` at build time:
 
 - `gyms.js`: hand-checked Danish gyms. They win over an OpenStreetMap duplicate (same place within 150 m, or the
-  same simplified name within 1 km) and keep their own details.
+  same simplified name within 1 km) and keep their own details. With a wrong position the gym is not recognised and is
+  shown twice; `tests/gym-duplicates.test.js` fails when that happens. Two real gyms with similar names in the same city
+  go in `content/gym-not-duplicates.json` with a reason.
 - `data/haller/osm/<CC>.json`: OpenStreetMap data (ODbL), one cached file per country, fetched by
   `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, stops on 401/403/429, resumable;
   `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). Every call goes to the next public Overpass instance, also
@@ -196,10 +199,17 @@ Only gyms known to be indoors, with a name and a website, and not marked closed 
 | Output | What |
 |--------|------|
 | `/gyms.html` (and `/da/haller.html`, `/de/kletterhallen.html`, …) | World overview: map with one marker per country, country/city search, "near me" |
-| `/gyms/<country>.html` (`/da/haller/<land>.html`, …) | Country page for every country with a gym. With one or two gyms it is `noindex` and left out of the sitemap |
+| `/gyms/<country>.html` (`/da/haller/<land>.html`, …) | Country page for every country with a gym. With one or two gyms it is `noindex` in every language |
 | `/gyms/<country>/<city>.html` | City page, only for cities with at least 3 gyms. Names in other scripts are transliterated (`moskva`) or get `city-<hash>` (`scripts/lib/city-slug.mjs`) |
 | `/data/` (and `/<lang>/data/`) | Open data page: licence, fields, downloads |
 | `/data/gyms/<CC>.geojson`, `/data/gyms/world.geojson` | GeoJSON per country (what the maps load) and for the whole world, ODbL |
+
+Country and city pages exist in all eight languages with nearly the same content, so search engines only see some of them.
+`content/gym-index.json` decides: English has every country that is not thin and cities with at least `englishCityMinGyms`
+gyms; every other language has only the countries listed for it, with all their city pages. The rest are built and linked
+as usual, but have `noindex` (links are still followed), no canonical and no `hreflang`, and are not in the sitemap.
+`hreflang` in HTML and sitemap only points between indexed versions, `x-default` only to an indexed English page, and a
+page with one indexed version has none. `tests/gym-index.test.js` and `tests/site.test.js` check it in the output.
 
 Country slugs come from the committed table `content/country-slugs.json` (ISO code to slug per language), not from Node's
 country names, so a new Node version cannot move a page. `node scripts/landeslugs.mjs` adds missing countries and never
@@ -233,7 +243,7 @@ measures how many hand-checked gyms OpenStreetMap finds. What the site shows is 
   disciplines: ["boulder"],       // boulder | rope
   operator: "commercial",         // commercial | club
   source: "manual-2026-03",       // key in gymsData.sources
-  license: "own" }                // key in gymsData.licenses
+  license: "own" }                // key in gymsData.licenses; "odbl" when the coordinates come from OpenStreetMap
 ```
 
 ## Security

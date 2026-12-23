@@ -237,7 +237,8 @@ test('every country with gyms has a page in every language, and every gym its ow
             assert.ok(worldHtml.includes(`href="${c.url}"`), `${lang}: ${c.cc} har intet link på verdenssiden`);
             const features = JSON.parse(read(`data/gyms/${c.cc}.geojson`)).features;
             const html = read(c.url.slice(1));
-            assert.equal(/<meta name="robots" content="noindex">/.test(html), features.length < 3, `${c.url}: noindex kun ved 1-2 haller`);
+            // Which other pages are noindex depends on the language: tests/gym-index.test.js.
+            if (features.length < 3) assert.match(html, /<meta name="robots" content="noindex">/, `${c.url}: noindex ved 1-2 haller`);
             pages.push([c.url, html, features]);
             const cityDir = path.join(root, c.url.slice(1).replace(/\.html$/, ''));
             const cities = {};

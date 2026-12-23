@@ -1,0 +1,177 @@
+/// Rammen om alle sider: hoved, menu, sprogvælger, sidefod og strukturerede data.
+namespace bl
+
+/// Sætter det gemte tema og klassen `js`, før siden tegnes. nginx tillader netop denne tekst med dens sha256, så den skal
+/// være den samme som `THEME_BOOT` i `scripts/lib/layout.mjs`.
+const THEME_BOOT: str = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();"
+const THEME_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="moon" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>"#
+const MENU_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>"#
+
+/// Statiske filer med indholdets hash, så en ny version får en ny adresse.
+pub struct Assets { pub version: Map<str, str> }
+pub fn Assets.url(a: Assets, path: str) -> Text fails { Missing } {
+    match a.version.get_view_str(path) {
+        .Some(v) => Text.of("$path?v=$v")
+        .None => fail Missing { what: "den statiske fil $path" }
+    }
+}
+
+pub struct View {
+    /// Sidetypen, som browserkoden og sammenligneren kender den på.
+    pub id: Text
+    pub active: Page
+    /// Sidens adresse på hvert sprog, i samme rækkefølge som `Site.locals`.
+    pub urls: Vec<Text>
+    pub title: Text
+    pub description: Text
+    pub article: bool = false
+    pub ld: Vec<Raw>
+    pub main: Html
+}
+/// En færdig fil på sitet.
+pub struct Output { pub url: Text, pub html: Html }
+
+// ---------- strukturerede data ----------
+
+@derive(std.Json)
+priv struct Graph { @std.Json(rename: "@context") context: str = "https://schema.org", @std.Json(rename: "@graph") items: Vec<Raw> }
+@derive(std.Json)
+priv struct CrumbLd { @std.Json(rename: "@type") kind: str = "ListItem", position: u64, name: Text, item: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct CrumbsLd { @std.Json(rename: "@type") kind: str = "BreadcrumbList", item_list_element: Vec<CrumbLd> }
+@derive(std.Json)
+pub struct PersonLd { @std.Json(rename: "@type") kind: str = "Person", name: Text, url: Text }
+/// En henvisning til en anden post, fx hele sitet.
+@derive(std.Json)
+pub struct RefLd { @std.Json(rename: "@id") id: Text }
+
+pub fn Site.person(s: Site) -> PersonLd { PersonLd { name: s.about.author.name.clone(), url: s.about.author.url.clone() } }
+pub fn Site.website(s: Site) -> Text { s.abs(Text.of("/#website")) }
+pub fn Site.crumbs(s: Site, items: Vec<(Text, Text)>) -> Raw {
+    let list: Vec<CrumbLd> = []
+    for i in 0..items.len() { list.push(CrumbLd { position: i + 1, name: items[i].0.clone(), item: s.abs(items[i].1) }) }
+    Raw.of(CrumbsLd { item_list_element: list })
+}
+
+// ---------- siden ----------
+
+/// Links til siden på alle sprog. Det aktuelle er markeret.
+priv fn language_links(s: Site, l: Local, urls: Vec<Text>) -> Html {
+    let out = Html.empty()
+    for i in 0..s.locals.len() {
+        let o: view Lang = s.locals[i].lang
+        let mark = Html.of(if o.code == l.lang.code { "aria-current=\"true\"" } else { "hreflang=\"${o.code}\"" })
+        out.add(Html.of("<li><a href=\"${urls[i]}\" lang=\"${o.code}\" $mark>${o.name}</a></li>"))
+    }
+    out
+}
+
+/// Øvelsen ligger på forsiden. Adressen er den, sitet altid har haft til dagens runde.
+pub fn Site.daily_url(s: Site, l: Local) -> Text { Text.of("${s.url(.Home, l).raw()}?mode=daily#practice") }
+
+priv fn menu(s: Site, l: Local, v: View) -> Html {
+    let out = Html.of("<li><a href=\"${s.daily_url(l)}\">${l.ui.front.practice_nav}</a></li>")
+    let pages: Vec<Page> = [.Quiz, .Terms, .Gyms, .Grades, .Guide]
+    for p in pages {
+        // Et ords side hører under ordlisten, men er ikke selve ordlisten.
+        let here = if p != v.active { "" } else if v.id.raw() == p.key() { " aria-current=\"page\"" } else { " aria-current=\"true\"" }
+        out.add(Html.of("<li><a href=\"${s.url(p, l)}\"${Html.of(here)}>${l.label(p)}</a></li>"))
+    }
+    out
+}
+
+pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing } {
+    let ui: view Ui = l.ui
+    let code: view Text = l.lang.code
+    let name: view Text = s.about.name
+    let here: u64 = 0
+    let alternates = Html.empty()
+    let og_alternates = Html.empty()
+    let own: Map<str, Map<str, Text>> = Map.new()
+    let root: u64 = 0
+    for i in 0..s.locals.len() {
+        let o: view Lang = s.locals[i].lang
+        if o.code == code { here = i }
+        if o.prefix.is_empty() { root = i }
+        alternates.add(Html.of("\n<link rel=\"alternate\" hreflang=\"${o.code}\" href=\"${s.abs(v.urls[i])}\">"))
+        if o.code != code { og_alternates.add(Html.of("\n<meta property=\"og:locale:alternate\" content=\"${o.og_locale}\">")) }
+        own.insert(o.code.raw().to_owned(), s.locals[i].ui.own.clone())
+    }
+    let url = v.urls[here].clone()
+    let canonical = s.abs(url)
+    let hosts = s.about.url.raw().to_owned().replace("https://", "")
+    for h in s.about.legacy_hosts { hosts.push(",${h.raw()}") }
+    let footer = Html.empty()
+    let pages: Vec<Page> = [.Home, .Quiz, .Terms, .Categories, .Beginners, .Gyms, .Grades, .ApeIndex, .What, .Guide, .About]
+    for p in pages { footer.add(Html.of("<li><a href=\"${s.url(p, l)}\">${l.long_label(p)}</a></li>")) }
+    let links = language_links(s, l, v.urls)
+    let kind = Text.of(if v.article { "article" } else { "website" })
+
+    let html = Html.of("""
+    <!DOCTYPE html>
+    <html lang="$code">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>${v.title}</title>
+    <meta name="description" content="${v.description}">
+    <link rel="canonical" href="$canonical">$alternates
+    <link rel="alternate" hreflang="x-default" href="${s.abs(v.urls[root])}">
+    <meta property="og:type" content="$kind">
+    <meta property="og:site_name" content="$name">
+    <meta property="og:title" content="${v.title}">
+    <meta property="og:description" content="${v.description}">
+    <meta property="og:url" content="$canonical">
+    <meta property="og:locale" content="${l.lang.og_locale}">$og_alternates
+    <meta property="og:image" content="${s.abs(Text.of("/images/og-${code.raw()}.png"))}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="$name">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0a3b30" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#061a15" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="${l.lang.prefix}/manifest.webmanifest">
+    <script>${Html.of(THEME_BOOT.clone())}</script>
+    <link rel="preload" href="/skrift/lexend.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="${a.url("/stil.css")?}">
+    <script type="application/ld+json">${structured(v.ld)}</script>
+    <script defer src="${a.url("/side.js")?}"></script>
+    <script defer src="${s.about.statistics.src}" data-website-id="${s.about.statistics.website_id}" data-domains="${Text.of(hosts)}" data-before-send="umamiBeforeSend"></script>
+    </head>
+    <body data-page="${v.id}">
+    <a class="skip" href="#main">${ui.skip}</a>
+    <header class="top">
+    <a class="logo" href="${s.url(.Home, l)}">$name</a>
+    <nav class="menu" aria-label="${ui.main_nav}">
+    <button class="menu-button tool" type="button" aria-expanded="false" aria-controls="menu-links">${Html.of(MENU_ICON.clone())}<span class="unseen">${ui.open_menu}</span></button>
+    <ul id="menu-links">${menu(s, l, v)}</ul>
+    </nav>
+    <div class="tools">
+    <details class="languages"><summary class="tool"><span aria-hidden="true">${l.lang.short}</span><span class="unseen">${ui.lang_menu}: ${l.lang.name}</span></summary><ul>$links</ul></details>
+    <button class="theme tool" type="button" aria-pressed="false">${Html.of(THEME_ICON.clone())}<span class="unseen">${ui.dark_theme}</span></button>
+    </div>
+    </header>
+    <main id="main" tabindex="-1">
+    ${v.main}
+    </main>
+    <footer class="foot">
+    <p class="foot-line">${ui.tagline}</p>
+    <nav aria-label="${ui.footer_nav}"><ul class="foot-pages">$footer</ul></nav>
+    <nav aria-label="${ui.lang_menu}"><ul class="foot-languages">$links</ul></nav>
+    <p>${ui.made_by} <a href="${s.about.author.url}">${s.about.author.company}</a></p>
+    </footer>
+    <script type="application/json" id="lang-data">${script_json(own)}</script>
+    </body>
+    </html>
+
+    """)
+    Output { url, html }
+}
+
+/// Én post står alene, flere står samlet i en graf.
+priv fn structured(ld: Vec<Raw>) -> Html { if ld.len() == 1 { script_json(ld[0].with_context()) } else { script_json(Graph { items: ld.clone() }) } }

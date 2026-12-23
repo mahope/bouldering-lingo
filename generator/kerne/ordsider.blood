@@ -1,0 +1,279 @@
+/// Ordenes sider: én side pr. ord, ordlisten, kategorierne og begyndernes ordliste.
+namespace bl
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct SetLd { @std.Json(rename: "@type") kind: str = "DefinedTermSet", @std.Json(rename: "@id") id: Text, name: Text, url: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct DefinedLd {
+    @std.Json(rename: "@type") kind: str = "DefinedTerm"
+    @std.Json(rename: "@id") id: Text
+    name: Text, description: Text, url: Text, in_language: Text, in_defined_term_set: SetLd
+}
+@derive(std.Json)
+priv struct EntryLd { @std.Json(rename: "@type") kind: str = "DefinedTerm", name: Text, url: Text }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct ListLd {
+    @std.Json(rename: "@type") kind: str = "DefinedTermSet"
+    @std.Json(rename: "@id") id: Text
+    name: Text, in_language: Text, url: Text, has_defined_term: Vec<EntryLd>
+}
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct CollectionLd { @std.Json(rename: "@type") kind: str = "CollectionPage", name: Text, in_language: Text, url: Text, is_part_of: RefLd }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct ArticleLd { @std.Json(rename: "@type") kind: str = "Article", headline: Text, in_language: Text, url: Text, author: PersonLd, is_part_of: RefLd }
+
+/// Et anker på en side: `/terms.html` og `set` giver `https://…/terms.html#set`.
+priv fn anchor(s: Site, url: Text, name: str) -> Text { Text.of("${s.abs(url).raw()}#$name") }
+/// Listen filtreret på en kategori.
+priv fn filtered(url: Text, category: Text) -> Text { Text.of("${url.raw()}?category=${category.raw()}") }
+
+/// Antallet af tegn i det længste ord. Bindestreg og mellemrum er steder, hvor linjen kan brydes.
+priv fn longest_word(text: Text) -> u64 {
+    let longest: u64 = 0
+    let run: u64 = 0
+    for c in text.raw().chars() {
+        run = if c == ' ' || c == '-' { 0 } else { run + 1 }
+        if run > longest { longest = run }
+    }
+    longest
+}
+/// Lange ord får en mindre skrift, så de kan stå på en telefon uden at blive delt: tysk og hollandsk skriver sammen.
+priv fn size_class(term: Text) -> Text {
+    let n = longest_word(term)
+    Text.of(if n > 17 { "word word-xl" } else if n > 11 { "word word-l" } else { "word" })
+}
+
+priv fn hold_figure(s: Site, l: Local, d: Drawing) -> Html {
+    let code = l.lang.code.raw()
+    Html.of("""
+    <figure class="drawing">
+    <div class="views">
+    <div>${d.front()}<p>${at(at(s.holds.views, "front"), code)}</p></div>
+    <div>${d.cut()}<p>${at(at(s.holds.views, d.section.raw()), code)}</p></div>
+    </div>
+    <figcaption>${at(d.caption, code)}</figcaption>
+    </figure>
+    """)
+}
+
+/// Siden for ordet på plads `place` i sprogets alfabetiske rækkefølge.
+pub fn term_page(s: Site, a: Assets, l: Local, place: u64) -> Output fails { Missing } {
+    let x: view TermUi = l.ui.term
+    let n = l.order.len()
+    let t: view Term = s.terms.terms[l.order[place]]
+    let before: view Term = s.terms.terms[l.order[(place + n - 1) % n]]
+    let after: view Term = s.terms.terms[l.order[(place + 1) % n]]
+    let d = l.text(t)
+    let url = s.term_url(t, l)
+    let list = s.url(.Terms, l)
+
+    let long = Html.of(if longest_word(d.example) > 17 { " class=\"long\"" } else { "" })
+    let sentence = Html.of("""
+    <figure class="heard">
+    <figcaption>${x.in_the_gym}</figcaption>
+    <blockquote$long><p>${marked(d.example, used_in(d.term, d.example))}</p></blockquote>
+    </figure>
+    """)
+    let drawing = s.drawing(t)
+    let has = drawing is .Some(_)
+    let beside = match drawing {
+        .Some(found) => hold_figure(s, l, found)
+        .None => sentence.clone()
+    }
+    let below = if has { Html.of("<div class=\"band\">$sentence</div>") } else { Html.empty() }
+    let calculator = if t.id.raw() == "ape-index" { Html.of("\n<p><a href=\"${s.url(.ApeIndex, l)}\">${l.ui.ape_index.term_link}</a></p>") } else { Html.empty() }
+
+    let related = Html.empty()
+    for id in t.related {
+        let r = s.term(id)
+        related.add(Html.of("\n<li><h3><a href=\"${s.term_url(r, l)}\">${l.text(r).term}</a></h3><p>${truncate(l.text(r).definition, 110)}</p></li>"))
+    }
+    if !related.is_empty() { related = Html.of("<section class=\"near\"><h2>${x.related}</h2><ul class=\"near-list\">$related\n</ul></section>") }
+    let others = Html.empty()
+    let urls: Vec<Text> = []
+    for o in s.locals {
+        let there = s.term_url(t, o)
+        if o.lang.code != l.lang.code { others.add(Html.of("\n<li><span>${o.lang.name}</span> <a href=\"$there\" hreflang=\"${o.lang.code}\" lang=\"${o.lang.code}\">${o.text(t).term}</a></li>")) }
+        urls.push(there)
+    }
+    let main = Html.of("""
+    <article>
+    <header class="entry">
+    <div class="entry-text">
+    <nav class="trail" aria-label="${x.breadcrumb}"><ol><li><a href="${s.url(.Home, l)}">${s.about.name}</a></li><li><a href="$list">${l.label(.Terms)}</a></li><li aria-current="page">${d.term}</li></ol></nav>
+    <h1 class="${size_class(d.term)}">${d.term}</h1>
+    <p class="meaning">${d.definition}</p>$calculator
+    <p class="kind"><a href="${filtered(list, t.category)}">${l.category(t.category).name}</a></p>
+    <p class="actions"><a class="button go" href="${filtered(s.url(.Home, l), t.category)}">${x.practice}</a> <a class="button" href="${filtered(s.url(.Quiz, l), t.category)}">${x.quiz}</a></p>
+    </div>
+    $beside
+    </header>
+    $below
+    $related
+    <section class="elsewhere"><h2>${x.other_langs}</h2><ul>$others
+    </ul></section>
+    </article>
+    <nav class="pager" aria-label="${l.label(.Terms)}">
+    <a href="${s.term_url(before, l)}" rel="prev"><span>${x.prev}</span> <strong>${l.text(before).term}</strong></a>
+    <a href="${s.term_url(after, l)}" rel="next"><span>${x.next}</span> <strong>${l.text(after).term}</strong></a>
+    </nav>
+    """)
+    let ld = DefinedLd {
+        id: anchor(s, url, "term"), name: d.term.clone(), description: d.definition.clone(), url: s.abs(url), in_language: l.lang.code.clone()
+        in_defined_term_set: SetLd { id: anchor(s, list, "set"), name: l.ui.terms.h1.clone(), url: s.abs(list) }
+    }
+    let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Terms).to_owned(), list.clone()), (d.term.clone(), url.clone())])
+    render(s, a, l, View {
+        id: Text.of("term"), active: .Terms, urls, title: fill(x.title, [("term", d.term.clone())])?
+        description: truncate(fill(x.description, [("term", d.term.clone()), ("definition", d.definition.clone())])?, 158)
+        article: true, ld: [Raw.of(ld), trail], main
+    })?
+}
+
+/// Et ord i en liste. `data-names` er ordet på de andre sprog, så søgningen også finder dem.
+priv fn list_entry(s: Site, l: Local, t: Term) -> Html {
+    let d = l.text(t)
+    let names = ""
+    for o in s.locals { if o.lang.code != l.lang.code { names.push(" ${o.text(t).term.raw()}") } }
+    Html.of("""
+    <li data-category="${t.category}" data-names="${Text.of(names.trim())}">
+    <h2><a href="${s.term_url(t, l)}">${d.term}</a></h2> <p class="kind">${l.category(t.category).name}</p>
+    <p>${d.definition}</p>
+    </li>
+    """)
+}
+
+pub fn terms_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let x: view TermsUi = l.ui.terms
+    let c: view ClientUi = l.ui.client
+    let count = s.count()
+    let url = s.url(.Terms, l)
+    let list = Html.empty()
+    let entries: Vec<EntryLd> = []
+    for i in l.order {
+        let t: view Term = s.terms.terms[i]
+        list.add(list_entry(s, l, t))
+        entries.push(EntryLd { name: l.text(t).term.clone(), url: s.abs(s.term_url(t, l)) })
+    }
+    let filters = Html.of("<button type=\"button\" data-category=\"all\" aria-pressed=\"true\">${c.all} <span>$count</span></button>")
+    for g in s.terms.categories { filters.add(Html.of("\n<button type=\"button\" data-category=\"${g.id}\" aria-pressed=\"false\">${l.category(g.id).name} <span>${s.count_in(g.id)}</span></button>")) }
+    let main = Html.of("""
+    <header class="opening">
+    <h1>${x.h1}</h1>
+    <p>${fill(x.intro, [("count", count.clone()), ("categories", Text.num(s.terms.categories.len()))])?}</p>
+    </header>
+    <div class="finder" id="finder" data-one="${c.search_results_one}" data-many="${c.search_results}">
+    <label for="search" class="unseen">${x.search_label}</label>
+    <input type="search" id="search" placeholder="${x.search_placeholder}" autocomplete="off" spellcheck="false">
+    <div class="filters" role="group" aria-label="${c.category}">$filters</div>
+    <p id="found" role="status">${fill(c.search_results, [("n", count.clone())])?}</p>
+    </div>
+    <ul class="dictionary" id="dictionary">
+    $list
+    </ul>
+    <p class="none" id="none" hidden>${c.no_results}</p>
+    """)
+    let ld = ListLd { id: anchor(s, url, "set"), name: x.h1.clone(), in_language: l.lang.code.clone(), url: s.abs(url), has_defined_term: entries }
+    render(s, a, l, View {
+        id: Text.of("terms"), active: .Terms, urls: [s.url(.Terms, o) for o in s.locals]
+        title: fill(x.title, [("count", count.clone())])?, description: fill(x.description, [("count", count.clone())])?, ld: [Raw.of(ld)], main
+    })?
+}
+
+pub fn Site.count_in(s: Site, category: Text) -> Text { Text.num(s.terms.terms.count { t => t.category == category }) }
+
+pub fn categories_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let x: view CategoriesUi = l.ui.categories
+    let url = s.url(.Categories, l)
+    let sections = Html.empty()
+    for g in s.terms.categories {
+        let text = l.category(g.id)
+        let sample = Html.empty()
+        let shown: u64 = 0
+        let ids = ""
+        for i in l.order {
+            let t: view Term = s.terms.terms[i]
+            if t.category != g.id { continue }
+            ids.push(" ${t.id.raw()}")
+            if shown < 6 { sample.add(Html.of("<li><a href=\"${s.term_url(t, l)}\">${l.text(t).term}</a></li>")) }
+            shown += 1
+        }
+        // Billedet viser begyndersko og en kalkpose, så det hører kun til udstyret.
+        let picture = if g.id.raw() == "gear" { Html.of("\n<img src=\"/billeder/sko.webp\" width=\"480\" height=\"362\" alt=\"\" loading=\"lazy\">") } else { Html.empty() }
+        sections.add(Html.of("""
+        <li data-category="${g.id}" data-ids="${Text.of(ids.trim())}">
+        <div class="shelf-text">
+        <h2>${text.name}</h2>
+        <p class="amount">${fill(l.ui.client.search_results, [("n", s.count_in(g.id))])?}</p>
+        <p>${text.description}</p>
+        <div class="learned" hidden><progress max="100" value="0" aria-hidden="true"></progress><p data-text="${l.ui.client.learned}"></p></div>
+        </div>$picture
+        <div class="shelf-links">
+        <ul class="samples">$sample</ul>
+        <p class="actions"><a class="button go" href="${filtered(s.url(.Terms, l), g.id)}">${x.see_terms}</a> <a class="button" href="${filtered(s.url(.Home, l), g.id)}">${l.label(.Home)}</a> <a class="button" href="${filtered(s.url(.Quiz, l), g.id)}">${l.label(.Quiz)}</a></p>
+        </div>
+        </li>
+        """))
+    }
+    let main = Html.of("""
+    <header class="opening">
+    <h1>${x.h1}</h1>
+    <p>${x.intro}</p>
+    </header>
+    <ul class="shelves">
+    $sections
+    </ul>
+    """)
+    let ld = CollectionLd { name: x.h1.clone(), in_language: l.lang.code.clone(), url: s.abs(url), is_part_of: RefLd { id: s.website() } }
+    render(s, a, l, View {
+        id: Text.of("categories"), active: .Categories, urls: [s.url(.Categories, o) for o in s.locals]
+        title: x.title.clone(), description: fill(x.description, [("categories", Text.num(s.terms.categories.len()))])?, ld: [Raw.of(ld)], main
+    })?
+}
+
+pub fn beginners_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let x: view BeginnersUi = l.ui.beginners
+    let url = s.url(.Beginners, l)
+    let count = Text.num(s.terms.terms.count { t => t.beginner })
+    let sections = Html.empty()
+    for g in s.terms.categories {
+        let items = Html.empty()
+        for t in s.terms.terms {
+            if !t.beginner || t.category != g.id { continue }
+            let d = l.text(t)
+            items.add(Html.of("""
+            <li>
+            <h3><a href="${s.term_url(t, l)}">${d.term}</a></h3>
+            <p class="line">${marked(l.quoted(d.example), used_in(d.term, d.example))}</p>
+            <p>${d.definition}</p>
+            </li>
+            """))
+        }
+        if !items.is_empty() { sections.add(Html.of("<section>\n<h2>${l.category(g.id).name}</h2>\n<ul>\n$items\n</ul>\n</section>\n")) }
+    }
+    let h1 = fill(x.h1, [("count", count.clone())])?
+    let main = Html.of("""
+    <header class="opening">
+    <h1>$h1</h1>
+    <p>${x.intro}</p>
+    </header>
+    <div class="firsts">
+    $sections
+    </div>
+    <section class="onward">
+    <h2>${x.cta_heading}</h2>
+    <p>${fill(x.cta_text, [("total", s.count())])?}</p>
+    <p class="actions"><a class="button go" href="${s.url(.Home, l)}">${l.ui.term.practice}</a> <a class="button" href="${s.url(.Terms, l)}">${l.ui.term.all_terms}</a></p>
+    </section>
+    """)
+    let ld = ArticleLd { headline: h1.clone(), in_language: l.lang.code.clone(), url: s.abs(url), author: s.person(), is_part_of: RefLd { id: s.website() } }
+    render(s, a, l, View {
+        id: Text.of("beginners"), active: .Beginners, urls: [s.url(.Beginners, o) for o in s.locals]
+        title: fill(x.title, [("count", count.clone())])?, description: fill(x.description, [("count", count.clone())])?, article: true, ld: [Raw.of(ld)], main
+    })?
+}

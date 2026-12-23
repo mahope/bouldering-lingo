@@ -1,0 +1,139 @@
+/// Tekst fra data og færdig HTML er to forskellige typer. `"<p>$x</p>"` escaper selv, når `x` er `Text`, og sætter kun
+/// noget uændret ind, når det er `Html`. Data fra `indhold/` læses derfor aldrig som `str` (se `model.blood`).
+namespace bl
+
+/// Noget, siden skal bruge, findes ikke: en variabel i en tekst eller en statisk fil.
+pub struct Missing { pub what: str }
+
+/// Tekst fra data. Vises altid escapet, både som indhold og i attributter med dobbelte anførselstegn.
+@derive(std.Eq, std.Json)
+@std.Json(transparent)
+pub struct Text { priv s: str }
+
+/// Markup, som generatoren selv har skrevet. Vises uændret.
+pub struct Html { priv s: str }
+
+/// En færdig JSON-værdi, der sættes uændret ind i en anden.
+@derive(std.Json)
+@std.Json(transparent)
+pub struct Raw { @std.Json(raw) priv s: str }
+
+impl std.Show for Text {
+    fn show(x: Self, mut s: str) {
+        let from: u64 = 0
+        let bytes: [u8] = x.s
+        for i in 0..bytes.len() {
+            let entity = match bytes[i] {
+                '&' => "&amp;"
+                '<' => "&lt;"
+                '>' => "&gt;"
+                '"' => "&quot;"
+                _ => ""
+            }
+            if !entity.is_empty() {
+                s.push(x.s[from..i])
+                s.push(entity)
+                from = i + 1
+            }
+        }
+        s.push(x.s[from..x.s.len()])
+    }
+}
+impl std.Show for Html {
+    fn show(x: Self, mut s: str) { s.push(x.s) }
+}
+
+pub fn Text.of(move s: str) -> Text { Text { s } }
+pub fn Text.num(n: u64) -> Text { Text { s: "$n" } }
+/// Den rå tekst til opslag og videre behandling. Må aldrig sættes ind i HTML.
+pub fn Text.raw(t: Text) -> view str { t.s }
+pub fn Text.is_empty(t: Text) -> bool { t.s.is_empty() }
+
+/// Kun til markup, der står i generatoren. Alt, der sættes ind i det, skal være `Text`, `Html` eller et tal.
+pub fn Html.of(move s: str) -> Html { Html { s } }
+pub fn Html.empty() -> Html { Html { s: "" } }
+pub fn Html.is_empty(h: Html) -> bool { h.s.is_empty() }
+pub fn Html.add(mut h: Html, part: Html) { h.s.push(part.s) }
+pub fn Html.bytes(h: Html) -> Vec<u8> { std.bytes.of_str(h.s) }
+pub fn Html.contains(h: Html, needle: str) -> bool { h.s.contains(needle) }
+
+pub fn Raw.of<T: std.Json>(x: T) -> Raw { Raw { s: std.json.encode(x) } }
+
+/// Et JSON-objekt med `@context` forrest, som schema.org vil have det på en post, der står alene.
+pub fn Raw.with_context(r: Raw) -> Raw { Raw { s: "{\"@context\":\"https://schema.org\",${r.s[1..]}" } }
+
+/// JSON til et `<script>`-element: `<` og de to linjeskift, JavaScript ikke tåler, skrives som `\u`-koder.
+pub fn script_json<T: std.Json>(x: T) -> Html {
+    let json = std.json.encode(x)
+    Html { s: json.replace("<", "\\u003c").replace("\u{2028}", "\\u2028").replace("\u{2029}", "\\u2029") }
+}
+
+/// Sætter `vars` ind for `{navn}`. Et navn uden værdi er en fejl, så ingen side udgives med `{city}` i teksten.
+pub fn fill(t: Text, vars: Vec<(str, Text)>) -> Text fails { Missing } {
+    let out = ""
+    let at: u64 = 0
+    while at < t.s.len() {
+        let open = t.s.find_from("{", at) ?? t.s.len()
+        out.push(t.s[at..open])
+        if open == t.s.len() { break }
+        let close = t.s.find_from("}", open) ?? t.s.len()
+        if close == t.s.len() { fail Missing { what: "slut på { i \"${t.s}\"" } }
+        let name = t.s[open + 1..close]
+        let found = false
+        for v in vars {
+            if v.0 == name {
+                out.push(v.1.s)
+                found = true
+            }
+        }
+        if !found { fail Missing { what: "variablen {$name} i \"${t.s}\"" } }
+        at = close + 1
+    }
+    Text { s: out }
+}
+
+/// Afkorter ved et ordskel. Længden tælles i UTF-16-enheder som i JavaScript, så sidernes beskrivelser ikke ændrer sig.
+pub fn truncate(t: Text, max: u64) -> Text {
+    let units: u64 = 0
+    let space: u64 = 0
+    for (at, c) in t.s.char_indices() {
+        if c == ' ' && units < max - 1 { space = at }
+        units += if c > 0xFFFF { 2 } else { 1 }
+    }
+    if units <= max { return t.clone() }
+    let cut = t.s[0..space].clone()
+    while cut.ends_with(",") || cut.ends_with(".") || cut.ends_with(";") || cut.ends_with(":") || cut.ends_with("–") || cut.ends_with("-") {
+        cut = cut[0..cut.floor_char_boundary(cut.len() - 1)].clone()
+    }
+    cut.push("…")
+    Text { s: cut }
+}
+
+/// En sætning med ét stykke streget under: teksten før, stykket og teksten efter.
+pub fn marked(sentence: Text, mark: Text) -> Html {
+    let at = sentence.s.find(mark.s) ?? sentence.s.len()
+    if mark.is_empty() || at == sentence.s.len() { return Html.of("$sentence") }
+    let before = Text.of(sentence.s[0..at].clone())
+    let after = Text.of(sentence.s[at + mark.s.len()..].clone())
+    Html.of("$before<mark>$mark</mark>$after")
+}
+
+/// Hvordan ordet står i sin egen sætning: `Crux` findes som `Cruxet`. Tom, når sætningen bruger en anden form.
+pub fn used_in(term: Text, sentence: Text) -> Text {
+    let small = term.s.lower()
+    let at = word_start(sentence.s, term.s) ?? word_start(sentence.s, small) ?? sentence.s.len()
+    if at == sentence.s.len() { return Text.of("") }
+    let end = at + term.s.len()
+    for (i, c) in sentence.s[end..].char_indices() {
+        if !std.text.is_alphabetic(c) { return Text.of(sentence.s[at..end + i].clone()) }
+    }
+    Text.of(sentence.s[at..].clone())
+}
+priv fn word_start(s: str, word: str) -> Option<u64> {
+    let letter_before = false
+    for (at, c) in s.char_indices() {
+        if !letter_before && s.matches_at(at, word) { return .Some(at) }
+        letter_before = std.text.is_alphabetic(c)
+    }
+    .None
+}

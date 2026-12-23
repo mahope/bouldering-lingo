@@ -16,6 +16,9 @@ Hver filtype har et JSON Schema i `skema/`, og alle felter er beskrevet dér. Sk
 
 | Fil | Indhold |
 |---|---|
+| `site.json` | Sitets adresse og navn, gamle værter, forfatter og indstillinger til statistikken |
+| `forside.json` | Forsidens valg: seks sætninger pr. sprog, fire greb og de grader, der vises. `mark` er det, der streges under, og skal stå i ordets eksempel præcis én gang |
+| `greb.json` | Tegningerne af greb: hvilket ord, hvilket snit og teksten under. Selve stregerne er i `generator/kerne/greb.blood` |
 | `sprog.json` | Sitets sprog med adressens præfiks, navn, citationstegn og, hvor sproget tillader det, skabelonen for "i {country}". `default` er standardsproget |
 | `sider.json` | Adressen på hver side på hvert sprog, mapperne til ordsider og halsider og omdirigeringer fra gamle adresser |
 | `ord/ord.json` | Kategorier og ord: id, kategori, niveau og beslægtede ord. Fælles for alle sprog |

@@ -1,0 +1,47 @@
+/// De færdige sider, bygget af de rigtige data.
+namespace bl_program
+
+priv fn assets() -> bl.Assets {
+    let version: Map<str, str> = Map.new()
+    for f in ["/stil.css", "/side.js", "/skrift/lexend.woff2"] { version.insert(f.clone(), "0123456789") }
+    bl.Assets { version }
+}
+
+test "alt fra data bliver escapet på alle sider" {
+    provide { std.sys.Host } {
+        let sources = bl_program.read(root())?
+        for i in 0..sources.len() {
+            let path: view str = sources[i].path
+            if path.starts_with("indhold/tekster/") || path.starts_with("indhold/ord/") && !path.ends_with("/ord.json") {
+                // Hver værdi får en hale. Et navn på et felt følges af kolon og bliver ikke rørt.
+                let text = std.text.from_utf8_slice(sources[i].bytes) ?? ""
+                sources[i].bytes = std.bytes.of_str(text.replace("\",", "<x \\\"&\","))
+            }
+        }
+        let pages = bl.pages(bl.Site.read(sources)?, assets())?
+        assert pages.len() > 1300
+        let escaped: u64 = 0
+        for p in pages {
+            if p.html.contains("<x") { std.r#test.fail_msg("${p.url.raw()}: tekst fra data er ikke escapet") }
+            if p.html.contains("&lt;x &quot;&amp;") { escaped += 1 }
+        }
+        std.r#test.assert_eq("sider med escapet tekst", escaped, pages.len())
+    }
+}
+
+test "forsiden og tegningerne: fejl i valget bliver fundet" {
+    provide { std.sys.Host } {
+        expect([
+            Case { file: "indhold/forside.json", old: "{\"term\": \"crux\", \"mark\": \"Cruxet\"}", new: "{\"term\": \"kruks\", \"mark\": \"Cruxet\"}", want: ["indhold/forside.json: phrases.da[0].term: henviser til ordet \"kruks\", som ikke findes"] }
+            Case { file: "indhold/forside.json", old: "\"holds\": [\"crimp\"", new: "\"holds\": [\"volume\"", want: ["indhold/forside.json: holds: henviser til tegningen \"volume\", som ikke findes"] }
+            Case { file: "indhold/forside.json", old: "\"6A\"", new: "\"6X\"", want: ["indhold/forside.json: grades: henviser til graden \"6X\", som ikke findes"] }
+            Case { file: "indhold/greb.json", old: "\"id\": \"jug\"", new: "\"id\": \"volume\"", want: [
+                "indhold/greb.json: drawings[2].id: henviser til tegningen \"volume\", som ikke findes"
+                "indhold/forside.json: holds: henviser til tegningen \"jug\", som ikke findes"
+            ] }
+            Case { file: "indhold/site.json", old: "https://boulderlingo.com", new: "http://boulderlingo.com", want: ["indhold/site.json: url: \"http://boulderlingo.com\" er ikke et domæne som https://boulderlingo.com uden skråstreg til sidst"] }
+            Case { file: "indhold/forside.json", old: "\"mark\": \"Cruxet\"", new: "\"mark\": \"cruxet\"", want: ["indhold/forside.json: phrases.da[0].mark: \"cruxet\" skal stå én gang i \"Cruxet er det store træk til sloperen.\", men står der 0 gange"] }
+            Case { file: "indhold/forside.json", old: "{\"term\": \"dyno\", \"mark\": \"dyno\"},\n      {\"term\": \"heel-hook\"", new: "{\"term\": \"crux\", \"mark\": \"Cruxet\"},\n      {\"term\": \"heel-hook\"", want: ["indhold/forside.json: phrases.da[1].term: står to gange"] }
+        ])?
+    }
+}

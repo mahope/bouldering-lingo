@@ -1,0 +1,53 @@
+/// Tegninger af greb, forfra og i tværsnit. Hver tegning viser det, ordets egen forklaring siger; `docs/nyt-design/greb.md`
+/// skriver hvad. Farverne er klasser, så de følger temaet: v væg, k kanter på væggen, h greb, s skygge på grebet, m åbning,
+/// f hånd, o håndens omrids, p pil. Teksterne ligger i `indhold/greb.json`.
+namespace bl
+
+const WALL_FRONT: str = r#"<path class="v" d="M0 0h200v200H0z"/><path class="b" d="M30 30h.1M100 22h.1M170 30h.1M22 100h.1M178 100h.1M30 170h.1M100 180h.1M170 170h.1"/>"#
+const WALL_SIDE: str = r#"<path class="v" d="M0 0h34v200H0z"/><path class="k" d="M34 0v200M11 0v200M22 0v200"/>"#
+const WALL_ABOVE: str = r#"<path class="v" d="M0 0h200v34H0z"/><path class="k" d="M0 34h200M0 11h200M0 22h200"/>"#
+/// Et greb med en læbe foran en åbning. Undercling og sidepull er det samme greb, vendt.
+const LIP: str = "M34 66v86c30 0 62-6 62-34V80c0-12-18-12-18 0v14c0 12-10 16-20 16-14 0-24-8-24-20z"
+const OPENING: str = r#"<path class="h" d="M36 112c0 22 24 32 64 32s64-10 64-32c0-34-26-54-64-54s-64 20-64 54z"/><path class="m" d="M52 116c0 12 20 18 48 18s48-6 48-18c0-7-20-10-48-10s-48 3-48 10z"/>"#
+
+/// En finger og en underarm. Omridset tegnes først, så leddene hænger sammen.
+priv fn hand(finger: str, arm: str) -> str {
+    "<path class=\"o\" stroke-width=\"39\" d=\"$arm\"/><path class=\"o\" stroke-width=\"26\" d=\"$finger\"/><path class=\"f\" stroke-width=\"34\" d=\"$arm\"/><path class=\"f\" stroke-width=\"21\" d=\"$finger\"/>"
+}
+priv fn arrow(shaft: str, head: str) -> str { "<path class=\"p\" d=\"$shaft\"/><path class=\"p q\" d=\"$head\"/>" }
+
+priv fn front_of(id: str) -> str {
+    match id {
+        "crimp" => "<path class=\"h\" d=\"M42 92l8-5h104l7 5v13l-9 8H52l-10-8z\"/><path class=\"s\" d=\"M42 105l10 8h100l9-8v-4H42z\"/>"
+        "sloper" => "<circle class=\"h\" cx=\"100\" cy=\"102\" r=\"66\"/><path class=\"s\" d=\"M36 118a66 66 0 0 0 128 0a78 78 0 0 1-128 0z\"/><circle class=\"m\" cx=\"100\" cy=\"96\" r=\"6\"/>"
+        "jug" => "<path class=\"h\" d=\"M36 84c0-22 24-32 64-32s64 10 64 32c0 40-26 66-64 66S36 124 36 84z\"/><path class=\"m\" d=\"M52 82c0-12 20-18 48-18s48 6 48 18c0 7-20 10-48 10s-48-3-48-10z\"/><path class=\"s\" d=\"M46 116c10 22 30 34 54 34s44-12 54-34c-14 14-32 20-54 20s-40-6-54-20z\"/>"
+        "pinch" => "<path class=\"h\" d=\"M80 30h40l8 14-6 56 6 56-8 14H80l-8-14 6-56-6-56z\"/><path class=\"s\" d=\"M108 30h12l8 14-6 56 6 56-8 14h-12l6-14-4-56 4-56z\"/>${arrow("M18 100h34", "M50 86l18 14-18 14z")}${arrow("M182 100h-34", "M150 86l-18 14 18 14z")}"
+        "pocket" => "<path class=\"h\" d=\"M46 62l22-20h64l24 24v66l-22 24H66l-22-24z\"/><path class=\"s\" d=\"M44 132l22 24h68l22-24v-10l-24 20H68l-24-20z\"/><ellipse class=\"m\" cx=\"100\" cy=\"96\" rx=\"27\" ry=\"20\"/>"
+        "undercling" => "$OPENING${arrow("M100 46V24", "M86 28l14-18 14 18z")}"
+        "sidepull" => "<g transform=\"rotate(-90 100 100)\">$OPENING</g>${arrow("M46 100H24", "M28 86L10 100l18 14z")}"
+        _ => ""
+    }
+}
+
+priv fn section_of(id: str) -> str {
+    match id {
+        "crimp" => "<path class=\"h\" d=\"M34 99h25q6 0 6 6v7q0 12-31 20z\"/>${hand("M50 86L66 64L104 38L130 92", "M136 106L142 196")}"
+        "sloper" => "<path class=\"h\" d=\"M34 34C84 38 110 76 110 112S84 178 34 182z\"/>${hand("M62 28L90 43L113 68L127 98", "M130 104L129 128L142 196")}"
+        "jug" => "<path class=\"h\" d=\"M34 62v116c44 0 86-18 86-62V72c0-14-22-14-22 0v24c0 14-12 20-28 20-18 0-36-8-36-24z\"/>${hand("M73 98L72 62L100 42L134 58", "M144 78L150 196")}"
+        "pinch" => "<path class=\"h\" d=\"M74 34h52l-5 62q-2 10-12 10H91q-10 0-12-10z\"/><path class=\"o\" stroke-width=\"39\" d=\"M66 164L132 164\"/><path class=\"o\" stroke-width=\"39\" d=\"M100 172V210\"/><path class=\"o\" stroke-width=\"28\" d=\"M56 156L48 120L63 88\"/><path class=\"o\" stroke-width=\"26\" d=\"M142 156L156 110L137 76\"/><path class=\"f\" stroke-width=\"34\" d=\"M66 164L132 164\"/><path class=\"f\" stroke-width=\"34\" d=\"M100 172V210\"/><path class=\"f\" stroke-width=\"23\" d=\"M56 156L48 120L63 88\"/><path class=\"f\" stroke-width=\"21\" d=\"M142 156L156 110L137 76\"/>${arrow("M10 78h20", "M28 66l16 12-16 12z")}${arrow("M190 66h-18", "M174 54l-16 12 16 12z")}"
+        "pocket" => "<path class=\"h\" d=\"M34 34h62q24 0 24 24v26H72q-14 0-14 16t14 16h48v26q0 24-24 24H34z\"/>${hand("M75 103L112 102L146 92", "M158 108L160 196")}"
+        "undercling" => "<g transform=\"matrix(1 0 0 -1 0 196)\"><path class=\"h\" d=\"$LIP\"/></g>${hand("M60 106L62 134L88 148L122 146", "M136 150L178 192")}${arrow("M140 92V56", "M126 60l14-20 14 20z")}"
+        "sidepull" => "<g transform=\"matrix(0 1 -1 0 208 0)\"><path class=\"h\" d=\"$LIP\"/></g>${hand("M112 60L146 62L160 88L140 116", "M128 128L76 184")}${arrow("M44 80H30", "M32 67L12 80l20 13z")}"
+        _ => ""
+    }
+}
+
+pub fn has_drawing(id: str) -> bool { !front_of(id).is_empty() && !section_of(id).is_empty() }
+
+priv fn svg(wall: str, body: str) -> Html {
+    Html.of("<svg class=\"hold\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\" aria-hidden=\"true\" focusable=\"false\">$wall$body</svg>")
+}
+/// Grebet set forfra, sådan som man ser det på væggen.
+pub fn Drawing.front(d: Drawing) -> Html { svg(WALL_FRONT, front_of(d.id.raw())) }
+/// Grebet skåret over, med en hånd på.
+pub fn Drawing.cut(d: Drawing) -> Html { svg(if d.section.raw() == "above" { WALL_ABOVE } else { WALL_SIDE }, section_of(d.id.raw())) }

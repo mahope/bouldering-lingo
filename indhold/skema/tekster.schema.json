@@ -29,7 +29,8 @@
     "world",
     "extras",
     "practice",
-    "apeIndex"
+    "apeIndex",
+    "front"
   ],
   "properties": {
     "self": {
@@ -1397,6 +1398,55 @@
               "$ref": "faelles.schema.json#/$defs/tekst"
             }
           }
+        }
+      }
+    },
+    "front": {
+      "type": "object",
+      "description": "Forsiden i det nye design. Kun den nye generator bruger dem.",
+      "additionalProperties": false,
+      "required": [
+        "practiceNav",
+        "h1",
+        "intro",
+        "phrases",
+        "roundHeading",
+        "roundText",
+        "holdsHeading",
+        "holdsText",
+        "gradesHeading",
+        "gradesLink"
+      ],
+      "properties": {
+        "practiceNav": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "phrases": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "roundHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "roundText": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "holdsHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "holdsText": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "gradesHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "gradesLink": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
         }
       }
     }

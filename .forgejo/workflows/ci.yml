@@ -49,6 +49,15 @@ jobs:
           command time -v blood test
       - name: Check all data
         run: command time -v scripts/tjek.sh
+      # The new site: types, bundle, all pages, their tests, and every address against the site that is live today.
+      - name: Install the build tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the new site
+        run: command time -v scripts/byg.sh
+      - name: Test the new site
+        run: npm run nyt:test
+      - name: Compare the new site with the old one
+        run: npm run nyt:sammenlign
 
   docker:
     runs-on: docker-build

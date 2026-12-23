@@ -297,5 +297,17 @@
       "usArmyMen": "Hommes, armée américaine",
       "usArmyWomen": "Femmes, armée américaine"
     }
+  },
+  "front": {
+    "practiceNav": "S’entraîner",
+    "h1": "Mais qu’est-ce qu’ils crient ?",
+    "intro": "Touche la phrase que tu as entendue en salle et lis-la en français courant.",
+    "phrases": "Phrases entendues en salle",
+    "roundHeading": "Dix cartes par jour",
+    "roundText": "La séance du jour prend deux ou trois minutes. Les mots que tu ne connais pas reviennent en premier.",
+    "holdsHeading": "Les prises à connaître",
+    "holdsText": "Les quatre que tu croises en premier.",
+    "gradesHeading": "Font ou V ?",
+    "gradesLink": "Convertir une cotation"
   }
 }

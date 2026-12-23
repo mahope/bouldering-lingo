@@ -1,0 +1,70 @@
+{
+  "phrases": {
+    "en": [
+      {"term": "sandbagged", "mark": "sandbagged"},
+      {"term": "barn-door", "mark": "barn-doored"},
+      {"term": "beta", "mark": "beta"},
+      {"term": "dyno", "mark": "dyno"},
+      {"term": "gaston", "mark": "Gaston"},
+      {"term": "dab", "mark": "dabbed"}
+    ],
+    "da": [
+      {"term": "crux", "mark": "Cruxet"},
+      {"term": "dyno", "mark": "dyno"},
+      {"term": "heel-hook", "mark": "heel hook"},
+      {"term": "gaston", "mark": "gaston"},
+      {"term": "pump", "mark": "pumpet"},
+      {"term": "beta", "mark": "beta"}
+    ],
+    "de": [
+      {"term": "drop-knee", "mark": "Ägypter"},
+      {"term": "barn-door", "mark": "die Tür aufgegangen"},
+      {"term": "beta", "mark": "Beta"},
+      {"term": "jug", "mark": "Henkel"},
+      {"term": "sandbagged", "mark": "Sandbag"},
+      {"term": "flash", "mark": "Flash"}
+    ],
+    "fr": [
+      {"term": "barn-door", "mark": "fait la porte"},
+      {"term": "drop-knee", "mark": "lolotte"},
+      {"term": "beta", "mark": "méthode"},
+      {"term": "jug", "mark": "bac"},
+      {"term": "pump", "mark": "les bouteilles"},
+      {"term": "soft", "mark": "donné"}
+    ],
+    "es": [
+      {"term": "drop-knee", "mark": "egipcia"},
+      {"term": "burn", "mark": "pegue"},
+      {"term": "beta", "mark": "beta"},
+      {"term": "barn-door", "mark": "en puerta"},
+      {"term": "pump", "mark": "petado"},
+      {"term": "dyno", "mark": "lance"}
+    ],
+    "it": [
+      {"term": "barn-door", "mark": "la porta"},
+      {"term": "pump", "mark": "ghisato"},
+      {"term": "beta", "mark": "metodo"},
+      {"term": "drop-knee", "mark": "lolotte"},
+      {"term": "sandbagged", "mark": "sottogradato"},
+      {"term": "bat-hang", "mark": "pipistrello"}
+    ],
+    "nl": [
+      {"term": "jug", "mark": "bak"},
+      {"term": "smear", "mark": "smeren"},
+      {"term": "beta", "mark": "beta"},
+      {"term": "pump", "mark": "verzuurd"},
+      {"term": "sandbagged", "mark": "sandbagged"},
+      {"term": "crux", "mark": "crux"}
+    ],
+    "sv": [
+      {"term": "send", "mark": "skickade"},
+      {"term": "heel-hook", "mark": "hälkrok"},
+      {"term": "beta", "mark": "betan"},
+      {"term": "sandbagged", "mark": "sandbaggad"},
+      {"term": "smear", "mark": "smeta"},
+      {"term": "crux", "mark": "Kruxet"}
+    ]
+  },
+  "holds": ["crimp", "sloper", "pinch", "jug"],
+  "grades": ["4+", "5+", "6A", "6B", "6C", "7A"]
+}

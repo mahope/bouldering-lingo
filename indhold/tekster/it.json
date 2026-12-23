@@ -297,5 +297,17 @@
       "usArmyMen": "Uomini, esercito USA",
       "usArmyWomen": "Donne, esercito USA"
     }
+  },
+  "front": {
+    "practiceNav": "Allenati",
+    "h1": "Ma cosa stanno gridando?",
+    "intro": "Tocca la frase che hai sentito in palestra e leggila in italiano normale.",
+    "phrases": "Frasi sentite in palestra",
+    "roundHeading": "Dieci carte al giorno",
+    "roundText": "La sessione del giorno dura un paio di minuti. Le parole che sbagli tornano per prime.",
+    "holdsHeading": "Le prese da conoscere",
+    "holdsText": "Le quattro che incontri per prime.",
+    "gradesHeading": "Font o V?",
+    "gradesLink": "Converti un grado"
   }
 }

@@ -15,6 +15,9 @@ pub struct Data {
 }
 pub struct Article { pub page: str, pub lang: str, pub head: Json, pub body: str }
 
+pub const SITE: str = "indhold/site.json"
+pub const FRONT: str = "indhold/forside.json"
+pub const HOLDS: str = "indhold/greb.json"
 pub const LANGUAGES: str = "indhold/sprog.json"
 pub const PAGES: str = "indhold/sider.json"
 pub const TERMS: str = "indhold/ord/ord.json"
@@ -49,7 +52,8 @@ pub fn Data.has(d: Data, path: str, key: str, name: str) -> bool {
 pub fn report(mut out: Vec<Problem>, file: str, field: str, move fault: Fault) { out.push(Problem { file: file.clone(), field: field.clone(), fault }) }
 
 /// De faste filer og skemaet til hver. Alle skal være der.
-const FIXED: [(str, str); 11] = [
+const FIXED: [(str, str); 14] = [
+    (SITE, "site"), (FRONT, "forside"), (HOLDS, "greb")
     (LANGUAGES, "sprog"), (PAGES, "sider"), (TERMS, "ord"), (COUNTRIES, "lande"), (GRADES, "grader"), (APE_INDEX, "ape-index")
     (GYMS, "haller-manuelle"), (GYM_INDEX, "haller-indeks"), (NOT_DUPLICATES, "haller-ikke-dubletter")
     (CITY_NAMES, "haller-bynavne"), (WIKIDATA, "haldata-wikidata")
@@ -100,6 +104,7 @@ pub fn check(sources: Vec<Source>) -> Report {
     check_files(d, sources, mut out)
     check_languages(d, mut out)
     check_terms(d, mut out)
+    check_front(d, mut out)
     check_texts(d, mut out)
     let addresses = check_addresses(d, mut out)
     check_articles(d, addresses, mut out)
@@ -230,6 +235,54 @@ priv fn same_ids(d: Data, file: str, key: str, ids: Map<str, str>, what: str, mu
     let .Some(part) = d.part(file, key) else { return }
     for id in ids.keys_view() { if !part.has(id) { report(mut out, file, "$key.$id", .Missing { what: "" }) } }
     for m in part.members { if !ids.contains_str(m.key) { report(mut out, file, "$key.${m.key}", .UnknownReference { what: what.clone(), id: m.key.clone() }) } }
+}
+
+// ---------- forsiden og tegningerne ----------
+
+/// Forsidens sætninger er ordenes egne eksempler. Det, der streges under, skal stå i sætningen præcis én gang.
+priv fn check_front(d: Data, mut out: Vec<Problem>) {
+    if d.part(FRONT, "phrases") is .Some(phrases) {
+        for of_lang in phrases.members {
+            let seen: Set<str> = Set.new()
+            for i in 0..of_lang.value.items.len() {
+                let at = "phrases.${of_lang.key}[$i]"
+                let id = of_lang.value.items[i].text_at("term")
+                let mark = of_lang.value.items[i].text_at("mark")
+                if id.is_empty() || mark.is_empty() { continue }
+                if !listed(d, TERMS, "terms", id) {
+                    report(mut out, FRONT, "$at.term", .UnknownReference { what: "ordet", id })
+                    continue
+                }
+                if !seen.insert(id.clone()) { report(mut out, FRONT, "$at.term", .Twice) }
+                let example = match d.part(term_file(of_lang.key), "terms") {
+                    .Some(terms) => match terms.get(id) {
+                        .Some(t) => t.text_at("example")
+                        .None => ""
+                    }
+                    .None => ""
+                }
+                let times = example.count(mark)
+                if !example.is_empty() && times != 1 { report(mut out, FRONT, "$at.mark", .NotOnce { value: mark, text: example, times }) }
+            }
+        }
+    }
+    let drawn: Map<str, str> = Map.new()
+    if d.part(HOLDS, "drawings") is .Some(drawings) {
+        for i in 0..drawings.items.len() {
+            let id = drawings.items[i].text_at("id")
+            unique(mut drawn, id, HOLDS, "drawings[$i]", "drawings[$i]", mut out)
+            if !id.is_empty() && !listed(d, TERMS, "terms", id) { report(mut out, HOLDS, "drawings[$i].id", .UnknownReference { what: "ordet", id: id.clone() }) }
+            if !id.is_empty() && !has_drawing(id) { report(mut out, HOLDS, "drawings[$i].id", .UnknownReference { what: "tegningen", id }) }
+        }
+    }
+    if d.part(FRONT, "holds") is .Some(holds) {
+        for h in holds.items { if !h.text.is_empty() && !drawn.contains_str(h.text) { report(mut out, FRONT, "holds", .UnknownReference { what: "tegningen", id: h.text.clone() }) } }
+    }
+    if d.part(FRONT, "grades") is .Some(grades) && d.part(GRADES, "boulder") is .Some(table) && table.get("rows") is .Some(rows) {
+        for g in grades.items {
+            if !rows.items.any({ r => r.items.len() > 0 && r.items[0].text == g.text }) { report(mut out, FRONT, "grades", .UnknownReference { what: "graden", id: g.text.clone() }) }
+        }
+    }
 }
 
 // ---------- tekster ----------

@@ -1,0 +1,134 @@
+{
+  "views": {
+    "front": {
+      "en": "From the front",
+      "da": "Forfra",
+      "de": "Von vorn",
+      "fr": "De face",
+      "es": "De frente",
+      "it": "Di fronte",
+      "nl": "Van voren",
+      "sv": "Framifrån"
+    },
+    "side": {
+      "en": "Cut through, from the side",
+      "da": "Tværsnit fra siden",
+      "de": "Querschnitt von der Seite",
+      "fr": "Coupe, vue de côté",
+      "es": "Corte, visto de lado",
+      "it": "Sezione, vista di lato",
+      "nl": "Doorsnede van opzij",
+      "sv": "Genomskärning från sidan"
+    },
+    "above": {
+      "en": "Cut through, from above",
+      "da": "Tværsnit fra oven",
+      "de": "Querschnitt von oben",
+      "fr": "Coupe, vue de dessus",
+      "es": "Corte, visto desde arriba",
+      "it": "Sezione, vista dall'alto",
+      "nl": "Doorsnede van boven",
+      "sv": "Genomskärning uppifrån"
+    }
+  },
+  "drawings": [
+    {
+      "id": "crimp",
+      "section": "side",
+      "caption": {
+        "en": "A narrow edge. Only the fingertip is on it, and the finger is bent sharply at the middle knuckle.",
+        "da": "En smal kant. Kun fingerspidsen er på, og fingeren er skarpt bøjet i mellemleddet.",
+        "de": "Eine schmale Kante. Nur die Fingerkuppe liegt auf, und der Finger ist am mittleren Gelenk stark angewinkelt.",
+        "fr": "Un bord étroit. Seul le bout du doigt est posé dessus, et le doigt est fortement plié à la deuxième phalange.",
+        "es": "Un canto estrecho. Solo se apoya la punta del dedo, y el dedo va muy doblado por la segunda falange.",
+        "it": "Un bordo stretto. Appoggia solo la punta del dito, e il dito è molto piegato all'altezza della falange centrale.",
+        "nl": "Een smal randje. Alleen de vingertop ligt erop, en de vinger is scherp gebogen bij de middelste knokkel.",
+        "sv": "En smal kant. Bara fingertoppen är på, och fingret är kraftigt böjt i mellanleden."
+      }
+    },
+    {
+      "id": "sloper",
+      "section": "side",
+      "caption": {
+        "en": "Round all the way, with no edge to hook. The whole hand lies against the hold.",
+        "da": "Rundt hele vejen uden nogen kant at tage fat om. Hele hånden ligger ind mod grebet.",
+        "de": "Rundum gewölbt, ohne Kante zum Festhalten. Die ganze Hand liegt am Griff an.",
+        "fr": "Tout en rondeur, sans bord à crocheter. Toute la main est posée contre la prise.",
+        "es": "Redondo por todas partes, sin canto que agarrar. Toda la mano se apoya en la presa.",
+        "it": "Tondo dappertutto, senza un bordo da afferrare. Tutta la mano poggia sulla presa.",
+        "nl": "Helemaal rond, zonder rand om achter te haken. De hele hand ligt tegen de greep.",
+        "sv": "Runt överallt, utan kant att haka i. Hela handen ligger mot greppet."
+      }
+    },
+    {
+      "id": "jug",
+      "section": "side",
+      "caption": {
+        "en": "A deep lip. The fingers reach over it and down behind it.",
+        "da": "En dyb læbe. Fingrene når ind over den og ned bagved.",
+        "de": "Eine tiefe Lippe. Die Finger greifen darüber und dahinter nach unten.",
+        "fr": "Une lèvre profonde. Les doigts passent par-dessus et descendent derrière.",
+        "es": "Un labio profundo. Los dedos pasan por encima y bajan por detrás.",
+        "it": "Un labbro profondo. Le dita passano sopra e scendono dietro.",
+        "nl": "Een diepe lip. De vingers gaan eroverheen en erachter naar beneden.",
+        "sv": "En djup läpp. Fingrarna når över den och ner bakom."
+      }
+    },
+    {
+      "id": "pinch",
+      "section": "above",
+      "caption": {
+        "en": "The thumb is on one side and the fingers on the other. The arrows show the squeeze.",
+        "da": "Tommelen er på den ene side og fingrene på den anden. Pilene viser, hvor der klemmes.",
+        "de": "Der Daumen liegt auf der einen Seite, die Finger auf der anderen. Die Pfeile zeigen, wo gedrückt wird.",
+        "fr": "Le pouce est d’un côté et les doigts de l’autre. Les flèches montrent où l’on serre.",
+        "es": "El pulgar está en un lado y los dedos en el otro. Las flechas indican por dónde se aprieta.",
+        "it": "Il pollice è da un lato e le dita dall'altro. Le frecce mostrano dove si stringe.",
+        "nl": "De duim zit aan de ene kant en de vingers aan de andere. De pijlen laten zien waar je knijpt.",
+        "sv": "Tummen är på ena sidan och fingrarna på den andra. Pilarna visar var man klämmer."
+      }
+    },
+    {
+      "id": "pocket",
+      "section": "side",
+      "caption": {
+        "en": "A hole in the hold, with a finger inside.",
+        "da": "Et hul i grebet med en finger indeni.",
+        "de": "Ein Loch im Griff, in dem ein Finger steckt.",
+        "fr": "Un trou dans la prise, avec un doigt à l’intérieur.",
+        "es": "Un agujero en la presa, con un dedo dentro.",
+        "it": "Un buco nella presa, con un dito dentro.",
+        "nl": "Een gat in de greep, met een vinger erin.",
+        "sv": "Ett hål i greppet, med ett finger i."
+      }
+    },
+    {
+      "id": "undercling",
+      "section": "side",
+      "caption": {
+        "en": "The opening faces down. The hand takes the hold from below with the palm up, and the arrow shows the pull.",
+        "da": "Åbningen vender nedad. Hånden tager fat nedefra med håndfladen opad, og pilen viser trækket.",
+        "de": "Die Öffnung zeigt nach unten. Die Hand greift von unten mit der Handfläche nach oben, und der Pfeil zeigt die Zugrichtung.",
+        "fr": "L’ouverture est vers le bas. La main prend la prise par en dessous, paume vers le haut, et la flèche montre le sens de traction.",
+        "es": "La abertura mira hacia abajo. La mano coge la presa por debajo con la palma hacia arriba, y la flecha indica hacia dónde se tira.",
+        "it": "L'apertura è rivolta verso il basso. La mano prende da sotto con il palmo in su, e la freccia mostra la direzione di tiro.",
+        "nl": "De opening wijst naar beneden. De hand pakt de greep van onderen met de palm omhoog, en de pijl wijst de trekrichting aan.",
+        "sv": "Öppningen vetter nedåt. Handen tar tag underifrån med handflatan uppåt, och pilen visar dragriktningen."
+      }
+    },
+    {
+      "id": "sidepull",
+      "section": "above",
+      "caption": {
+        "en": "A vertical hold with the opening to the side. The arrow shows the pull, sideways.",
+        "da": "Et lodret greb med åbningen ud til siden. Pilen viser trækket, som går sidelæns.",
+        "de": "Ein senkrechter Griff mit der Öffnung zur Seite. Der Pfeil zeigt die Zugrichtung, sie geht seitwärts.",
+        "fr": "Une prise verticale ouverte sur le côté. La flèche montre le sens de traction, vers le côté.",
+        "es": "Una presa vertical con la abertura hacia un lado. La flecha indica hacia dónde se tira: de lado.",
+        "it": "Una presa verticale con l'apertura di lato. La freccia mostra la direzione di tiro, laterale.",
+        "nl": "Een verticale greep met de opening opzij. De pijl wijst de trekrichting aan, zijwaarts.",
+        "sv": "Ett lodrätt grepp med öppningen åt sidan. Pilen visar dragriktningen, åt sidan."
+      }
+    }
+  ]
+}

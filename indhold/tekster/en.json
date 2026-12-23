@@ -297,5 +297,17 @@
       "usArmyMen": "Men, US Army",
       "usArmyWomen": "Women, US Army"
     }
+  },
+  "front": {
+    "practiceNav": "Practice",
+    "h1": "What are they shouting?",
+    "intro": "Tap what you heard at the gym and get it in plain English.",
+    "phrases": "Lines from the gym",
+    "roundHeading": "Ten cards a day",
+    "roundText": "The daily round takes a couple of minutes. The words you miss come back first.",
+    "holdsHeading": "Know your holds",
+    "holdsText": "The four you meet first.",
+    "gradesHeading": "Font or V?",
+    "gradesLink": "Convert a grade"
   }
 }

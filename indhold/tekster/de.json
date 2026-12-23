@@ -297,5 +297,17 @@
       "usArmyMen": "Männer, US-Armee",
       "usArmyWomen": "Frauen, US-Armee"
     }
+  },
+  "front": {
+    "practiceNav": "Üben",
+    "h1": "Was rufen die da?",
+    "intro": "Tipp an, was du in der Halle gehört hast, und lies es in normalem Deutsch.",
+    "phrases": "Sätze aus der Halle",
+    "roundHeading": "Zehn Karten am Tag",
+    "roundText": "Die Tagesrunde dauert ein paar Minuten. Was du nicht wusstest, kommt zuerst wieder.",
+    "holdsHeading": "Die wichtigsten Griffe",
+    "holdsText": "Diesen vier begegnest du zuerst.",
+    "gradesHeading": "Fb oder V?",
+    "gradesLink": "Einen Grad umrechnen"
   }
 }

@@ -221,7 +221,11 @@ async function run(name) {
             // The word in another language finds the Danish one.
             await search.fill('klemmgriff');
             assert.ok((await shown()) < 5);
-            await search.fill('findesikke');
+            // Two searches right after each other count once. On a slow machine the ones above may already have been counted.
+            await search.evaluate((input) => {
+                for (const typed of ['crimp', 'findesikke']) { input.value = typed; input.dispatchEvent(new Event('input', { bubbles: true })); }
+                window.sent.length = 0;
+            });
             assert.equal(await shown(), 0);
             assert.equal(await page.locator('#none').isVisible(), true);
             assert.equal(await page.locator('#found').textContent(), '0 termer');

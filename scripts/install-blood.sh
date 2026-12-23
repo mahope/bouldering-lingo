@@ -2,9 +2,10 @@
 # Installs the pinned Blood compiler into the user's cache and prints its directory on stdout:
 #   export PATH="$(scripts/install-blood.sh):$PATH"
 # Never touches ~/.blood or shell startup files. Safe to run twice, also at the same time.
+# With BLOOD_ARCHIVE_DIR set, the downloaded archive is kept there and reused, but only when its checksum still matches.
 set -euo pipefail
 
-# Upgrading Blood: change these two lines, nothing else (see README).
+# Upgrading Blood: change these two lines, nothing else (see docs/nyt-site.md).
 BLOOD_VERSION=0.0.19
 BLOOD_SHA256=1ed9c1a22f26a5de04901a0cd2ac4e5dc86fc74dc1151231d30cc01f88a1b9c8
 
@@ -36,6 +37,8 @@ check_host() {
 }
 
 # The marker is written before the directory gets its final name, so it only exists on complete installs.
+sha256() { sha256sum "$1" | cut -d' ' -f1; }
+
 is_installed() {
   [ -x "$dest/blood" ] && [ -d "$dest/std-store" ] && [ "$(cat "$dest/.archive-sha256" 2>/dev/null)" = "$BLOOD_SHA256" ]
 }
@@ -71,14 +74,26 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 tmp=$(mktemp -d "$cache/.blood-$BLOOD_VERSION.XXXXXX")
 
-say "downloading Blood $BLOOD_VERSION (about 125 MB)"
-curl -fsSL --retry 3 -o "$tmp/blood.tar.gz" "$BLOOD_URL" || die "download failed: $BLOOD_URL"
-actual=$(sha256sum "$tmp/blood.tar.gz" | cut -d' ' -f1)
-[ "$actual" = "$BLOOD_SHA256" ] || die "checksum mismatch: expected $BLOOD_SHA256, got $actual"
+kept=${BLOOD_ARCHIVE_DIR:+$BLOOD_ARCHIVE_DIR/blood-$BLOOD_VERSION.tar.gz}
+archive=$tmp/blood.tar.gz
+if [ -n "$kept" ] && [ -f "$kept" ] && [ "$(sha256 "$kept")" = "$BLOOD_SHA256" ]; then
+  say "using the archive in $BLOOD_ARCHIVE_DIR, its checksum matches"
+  archive=$kept
+else
+  [ -z "$kept" ] || [ ! -f "$kept" ] || say "the archive in $BLOOD_ARCHIVE_DIR has the wrong checksum and is not used"
+  say "downloading Blood $BLOOD_VERSION (about 125 MB)"
+  curl -fsSL --retry 3 -o "$archive" "$BLOOD_URL" || die "download failed: $BLOOD_URL"
+  actual=$(sha256 "$archive")
+  [ "$actual" = "$BLOOD_SHA256" ] || die "checksum mismatch: expected $BLOOD_SHA256, got $actual"
+  if [ -n "$kept" ]; then
+    mkdir -p "$BLOOD_ARCHIVE_DIR"
+    cp "$archive" "$kept.$$" && mv "$kept.$$" "$kept"
+  fi
+fi
 
-check_archive "$tmp/blood.tar.gz"
+check_archive "$archive"
 mkdir "$tmp/install"
-tar -xzf "$tmp/blood.tar.gz" -C "$tmp/install" --no-same-owner
+tar -xzf "$archive" -C "$tmp/install" --no-same-owner
 [ -x "$tmp/install/blood" ] && [ -d "$tmp/install/std-store" ] || die "expected blood and std-store/ at the archive root"
 echo "$BLOOD_SHA256" > "$tmp/install/.archive-sha256"
 

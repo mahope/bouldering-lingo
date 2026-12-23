@@ -51,8 +51,9 @@ test('saved progress from the old site is read as it is', () => {
     const memory = new Map();
     const store = createStore({ getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => memory.set(k, v) }, () => new Date(day * 86400000));
     let day = 20000;
-    for (let i = 0; i < 4; i++) { store.answer('crimp', true); day += 20; }
-    store.answer('jug', true);
+    // One card on each side of the limit: 'crimp' ends in box 4 and 'jug' in box 3.
+    for (const [id, times] of [['crimp', 3], ['jug', 2]]) for (let i = 0; i < times; i++) { store.answer(id, true); day += 20; }
+    assert.deepEqual(['crimp', 'jug'].map((id) => JSON.parse(memory.get(KEY)).cards[id].box), [4, 3]);
     store.answer('sloper', false);
     const ids = ['crimp', 'jug', 'sloper', 'pinch'];
     const { seen, learned, total } = store.progress(ids);

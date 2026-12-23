@@ -237,7 +237,8 @@ test('every country with gyms has a page in every language, and every gym its ow
             assert.ok(worldHtml.includes(`href="${c.url}"`), `${lang}: ${c.cc} har intet link på verdenssiden`);
             const features = JSON.parse(read(`data/gyms/${c.cc}.geojson`)).features;
             const html = read(c.url.slice(1));
-            assert.equal(/<meta name="robots" content="noindex">/.test(html), features.length < 3, `${c.url}: noindex kun ved 1-2 haller`);
+            // Which other pages are noindex depends on the language: tests/gym-index.test.js.
+            if (features.length < 3) assert.match(html, /<meta name="robots" content="noindex">/, `${c.url}: noindex ved 1-2 haller`);
             pages.push([c.url, html, features]);
             const cityDir = path.join(root, c.url.slice(1).replace(/\.html$/, ''));
             const cities = {};
@@ -326,4 +327,14 @@ test('country pages read naturally: articles where the language needs them and n
             assert.ok(!/\{\w+\}/.test(read(dir + f).replace(/<script[\s\S]*?<\/script>/g, '')), `${dir}${f}: uerstattet {pladsholder}`);
         }
     }
+});
+
+test('two gyms listed as different places are both kept, although name and distance look like one gym', async () => {
+    const { mergeGyms } = await import('../scripts/lib/osm-gyms.mjs');
+    const manual = [{ id: 'dk-boulders-vanloese', name: 'Boulders Vanløse', lat: 55.6873, lng: 12.493002, source: 'manual' }];
+    const osm = [[{ id: 'osm-n1', osm: 'node/1', name: 'Beta Boulders Vanløse', lat: 55.683479, lng: 12.491041, source: 'osm', flags: [] }]];
+    assert.equal(mergeGyms(manual, osm).length, 1);
+    assert.equal(mergeGyms(manual, osm, [{ manual: 'dk-boulders-vanloese', other: 'osm-n1' }]).length, 2);
+    const shown = JSON.parse(read('data/gyms/DK.geojson')).features.map((f) => f.properties.name);
+    assert.ok(shown.includes('Boulders Vanløse') && shown.includes('Beta Boulders Vanløse'));
 });

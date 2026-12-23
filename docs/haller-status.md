@@ -2,7 +2,7 @@
 
 Genereres af `node scripts/haller-status.mjs` ud fra `data/haller/` og `gyms.js`. Ret ikke i hånden.
 
-Senest hentet: 2026-12-21. Lande hentet: 243 af 243. Objekter i cachen: 12722. Haller vist på sitet: 2721 i 81 lande.
+Senest hentet: 2026-12-21. Lande hentet: 243 af 243. Objekter i cachen: 12722. Haller vist på sitet: 2717 i 81 lande.
 
 "Vist" er indendørs haller med navn og hjemmeside, som ikke er markeret lukket (se `isShown` i `scripts/lib/osm-gyms.mjs`).
 
@@ -14,7 +14,7 @@ Landelisten er ISO 3166-1 plus Kosovo. Udeladt med vilje, fordi de ikke har en f
 
 | Kontinent | Lande hentet | Haller vist |
 |---|---:|---:|
-| europe | 52 af 52 | 1989 |
+| europe | 52 af 52 | 1985 |
 | asia | 53 af 53 | 170 |
 | africa | 58 af 58 | 9 |
 | northAmerica | 41 af 41 | 443 |
@@ -35,7 +35,7 @@ Landelisten er ISO 3166-1 plus Kosovo. Udeladt med vilje, fordi de ikke har en f
 | Spanien | ES | 793 | 94 | ja | 5 | 2026-12-21 |
 | Canada | CA | 214 | 87 | ja | 4 | 2026-12-21 |
 | Nederlandene | NL | 143 | 85 | ja | 10 | 2026-12-21 |
-| Danmark | DK | 72 | 78 | ja | 5 | 2026-12-21 |
+| Danmark | DK | 72 | 74 | ja | 5 | 2026-12-21 |
 | Belgien | BE | 137 | 69 | ja | 4 | 2026-12-21 |
 | Polen | PL | 274 | 66 | ja | 5 | 2026-12-21 |
 | Australien | AU | 160 | 60 | ja | 6 | 2026-12-21 |

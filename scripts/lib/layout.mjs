@@ -19,12 +19,20 @@ const THEME_ICONS = '<svg class="icon-moon" viewBox="0 0 24 24" width="20" heigh
  * page: {
  *   id, lang, path (url path), alternates: { <lang>: url path } for every language in LANGS, title, description,
  *   main (html), ogType, jsonLd (array of objects), scripts (array of url paths), styles (array of url paths),
- *   clientData (object embedded as JSON), noindex, active (nav id)
+ *   clientData (object embedded as JSON), noindex, active (nav id),
+ *   indexLangs: the languages whose version of this page is indexed (default: all, or none with noindex)
  * }
  */
 // JSON inside a <script> element: "<" could close the element (OSM names are user-edited), and U+2028/2029 are
 // line terminators in older JS parsers. Escaping keeps the JSON value identical.
 const scriptJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+
+// [hreflang code, language] for the indexed versions of a page: only pages that are indexed themselves, x-default only
+// when the English one is, and nothing at all for a page with a single indexed version.
+export function hreflangLangs(indexLangs) {
+    if (indexLangs.length < 2) return [];
+    return [...indexLangs.map((l) => [l, l]), ...(indexLangs.includes(DEFAULT_LANG) ? [['x-default', DEFAULT_LANG]] : [])];
+}
 
 export function renderPage(page) {
     const { lang } = page;
@@ -33,12 +41,11 @@ export function renderPage(page) {
     const alt = page.alternates;
     const ogImage = abs(`/images/og-${lang}.png`);
 
-    const hreflang = page.noindex
+    const indexLangs = page.indexLangs ?? (page.noindex ? [] : LANGS);
+    const noindex = !indexLangs.includes(lang);
+    const hreflang = noindex
         ? ''
-        : [
-            ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(alt[l])}">`),
-            `<link rel="alternate" hreflang="x-default" href="${abs(alt[DEFAULT_LANG])}">`
-        ].join('\n    ');
+        : hreflangLangs(indexLangs).map(([code, l]) => `<link rel="alternate" hreflang="${code}" href="${abs(alt[l])}">`).join('\n    ');
     const ogAlternates = otherLangs(lang).map((l) => `<meta property="og:locale:alternate" content="${LANG_META[l].ogLocale}">`).join('\n    ');
 
     const jsonLd = (page.jsonLd || []).length
@@ -72,7 +79,7 @@ export function renderPage(page) {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${esc(page.title)}</title>
     <meta name="description" content="${esc(page.description)}">
-    ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}${hreflang && `\n    ${hreflang}`}
+    ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}${hreflang && `\n    ${hreflang}`}
     <meta property="og:type" content="${page.ogType || 'website'}">
     <meta property="og:site_name" content="${SITE_NAME}">
     <meta property="og:title" content="${esc(page.ogTitle || page.title)}">

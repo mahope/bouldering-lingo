@@ -1,0 +1,7 @@
+{
+    "about": "Pairs of a hand-checked gym (gyms.js) and an OpenStreetMap gym with similar names in the same city that are two different places. tests/gym-duplicates.test.js fails on every other such pair. The build also keeps such a pair apart when they are so close that it would merge them. Confirm both addresses on the gyms' own pages before adding one.",
+    "pairs": [
+        { "manual": "dk-boulders-sydhavn", "other": "osm-n9180771144", "reason": "Beta Boulders is another company, at Pladehals Allé 26; Boulders Sydhavn is at Bådehavnsgade 38 (betaboulders.com, boulders.dk/gyms)." },
+        { "manual": "dk-boulders-vanloese", "other": "osm-n6413895871", "reason": "Beta Boulders is another company, at Kastanie Allé 8; Boulders Vanløse is at Vanløse Torv 1 (betaboulders.com, boulders.dk/gyms)." }
+    ]
+}

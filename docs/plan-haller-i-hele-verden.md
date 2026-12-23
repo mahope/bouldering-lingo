@@ -13,7 +13,7 @@ mangler. Tal pr. land står i [haller-status.md](haller-status.md), valgene i [b
 | Postpass som primær tjeneste, Overpass som reserve | Nej. Overpass, fordelt på flere offentlige instanser |
 | Nye haller vises først efter et menneskeligt tjek | Nej. En fast regel (`isShown`) afgør det, og usikre objekter vises ikke |
 | Hele haldatabasen udgives under ODbL | Ja, med kreditering på alle hal-sider og download på `/data/` |
-| Ret de danske data først | Nej, stadig åbent (se [Fejl i de nuværende data](#fejl-i-de-nuværende-data)) |
+| Ret de danske data først | Rettet bagefter, 23/12-2026 (se [Fejl i de nuværende data](#fejl-i-de-nuværende-data)) |
 | Natligt cron-job på agent-worker | Ikke bygget. Forslaget står under [Drift](#drift-månedlig-opdatering-forslag-ikke-bygget) |
 | Byg halsiderne i Docker | Nej. HTML'en genereres og committes som resten af sitet |
 
@@ -51,8 +51,8 @@ Repoet har to stykker kode, der parrer haller. De er med vilje forskellige og m�
 | Sprog | Navne i alle skriftsystemer | Danske fyldord ("klatreklub", "klatrehal") |
 | Test | `tests/gyms-world.test.js` | `tests/gym-match.test.js` |
 
-På den committede danske cache (72 objekter) genkender `mergeGyms` 20 af de 64 manuelle haller, og `matchGyms` finder
-16 blandt de 41 navngivne kandidater, 3 af dem med `check`. Tre af byggets ekstra par er OSM-objekter uden navn, som
+Før adresserne blev rettet 23/12-2026, genkendte `mergeGyms` 20 af de 64 manuelle haller på den committede danske
+cache (72 objekter), og `matchGyms` fandt 16 blandt de 41 navngivne kandidater, 3 af dem med `check`. Tre af byggets ekstra par er OSM-objekter uden navn, som
 prøven sorterer fra, og ét er "Boulders" i Valby, hvor navnet kun består af et fyldord. Den eneste hal, de parrer
 forskelligt, er Torup Klatreklub: Bygget husker OSM-id'et på en løs "Klatrevæg" tæt på, prøven finder klubben 411 m
 væk. På sitet er forskellen kun det gemte OSM-id, for begge OSM-poster falder sammen med den manuelle hal.
@@ -66,7 +66,7 @@ Kun haller, der er kendt indendørs, har navn og website og ikke er markeret `di
 ## Visning
 
 - Verdensoversigt (`/gyms.html` og sprogvarianter): kort med én markør pr. land, søgning i lande og byer, "haller nær mig" og lande grupperet pr. kontinent.
-- Landeside for hvert land med haller, på alle 8 sprog. Med en eller to haller er siden `noindex` og ikke i sitemappet. Byer med mindst 3 haller får egen byside; resten står under "Andre steder" på landesiden.
+- Landeside for hvert land med haller, på alle 8 sprog. Med en eller to haller er siden `noindex` og ikke i sitemappet. Resten er kun indekseret på landets egne sprog og engelsk (`content/gym-index.json`). Byer med mindst 3 haller får egen byside; resten står under "Andre steder" på landesiden.
 - Kortet på lande- og bysider henter kun landets GeoJSON (`/data/gyms/<CC>.geojson`) og klynger markører med Leaflet.markercluster. Leaflet og markercluster ligger i `vendor/` og indlæses med SRI.
 - "Nær mig": positionen fra browserens geolocation bruges kun lokalt til at vælge lande og regne afstand; den gemmes og sendes ikke, og analytics får kun `found`/`none`/`failed`/`denied`.
 - `/data/`: licens, felter og downloads (pr. land og hele verden) under ODbL.
@@ -167,28 +167,38 @@ Junglefun) og fx Skjoldnæs Fyr. Ingen enkelt tag skiller dem sikkert fra.
 
 ### Fejl i de nuværende data
 
-[boulders.dk/gyms](https://boulders.dk/gyms) angiver andre adresser end `gyms.js` for 6 af 11 Boulders-haller:
+Rettet 23/12-2026. [boulders.dk/gyms](https://boulders.dk/gyms) angav andre adresser end `gyms.js` for 6 af 11
+Boulders-haller, og Blocs & Walls havde både forkert adresse og position. Alle adresser er læst på hallens egen side.
+Koordinaten er OSM-postens og passer med adressen; for Boulders-hallerne ligger den højst 160 m fra den position,
+boulders.dk selv viser på sit kort.
 
-| Hal | I `gyms.js` | Hallens egen side |
-|-----|-------------|-------------------|
-| Amager | Vermlandsgade 51 | Amager Landevej 233, 2770 Kastrup |
-| Hvidovre | Avedøreholmen 90 | Strandmarksvej 20, 2650 Hvidovre |
-| Valby | Gammel Køge Landevej 55 | Pakkerivej 27, 2500 Valby |
-| Vanløse | Vanløse Allé 100 | Vanløse Torv 1, 2720 Vanløse |
-| Sydhavn | Sjællandsbroen 2 | Bådehavnsgade 38, 2450 København |
-| Aarhus Nord | Katrinebjergvej 105 | Graham Bells Vej 18A, 8200 Aarhus N |
+| Hal | Før | Nu, fra hallens egen side | OSM-post |
+|-----|-----|---------------------------|----------|
+| Boulders Amager | Vermlandsgade 51 | Amager Landevej 233, 2770 Kastrup | node/11760931112 |
+| Boulders Hvidovre | Avedøreholmen 90 | Strandmarksvej 20, 2650 Hvidovre | node/10929149518 |
+| Boulders Valby | Gammel Køge Landevej 55 | Pakkerivej 27, 2500 Valby | node/10059083734 |
+| Boulders Vanløse | Vanløse Allé 100 | Vanløse Torv 1, 2720 Vanløse | node/13008996891 |
+| Boulders Sydhavn | Sjællandsbroen 2 | Bådehavnsgade 38, 2450 København | node/13517512416 |
+| Boulders Aarhus Nord | Katrinebjergvej 105 | Graham Bells Vej 18A, 8200 Aarhus N | node/9344095747 |
+| Blocs & Walls | Prags Boulevard 47 | Refshalevej 163D, 1432 København ([dbkk.dk](https://www.dbkk.dk)) | node/2513626946 |
 
-Odense City stemmer (Wichmandsgade 11; `gyms.js` staver den "Wichmannsgade"). Siden viser desuden en anden
-Odense-hal, Rosengårdcentret (Ørbækvej 75), som "Åbner 2027". Den skal først på kortet, når den er åbnet.
+Boulders Odense er stavet rigtigt (Wichmandsgade 11). Boulders' anden Odense-hal, Rosengårdcentret (Ørbækvej 75), står
+som "Åbner 2027" og skal først på kortet, når den er åbnet.
 
-Målt mod koordinaterne på hallens egen side ligger markøren forkert for Amager (5,6 km), Aarhus Nord (3,5 km),
-Hvidovre (2,3 km), Sydhavn og Valby (ca. 400 m). Blocs & Walls (2,8 km) og Esbjerg (2,9 km, muligvis to
-forskellige steder) afviger fra OSM og bør også tjekkes. Stikprøven dækker kun
-Boulders-adresserne, så resten af de 64 bør gennemgås.
+Fem haller blev vist to gange og vises nu én gang: Amager, Hvidovre, Aarhus Nord, Blocs & Walls og Sydhavn, som også
+stod under sit gamle navn "Copenhagen Boulders" (node/5339458622; hjemmesiden i den post sender videre til
+boulders.dk/gyms). Danmark har derfor 74 viste haller mod 78 før.
 
-**Stadig åbent efter verdensudrulningen:** adresserne i `gyms.js` er ikke rettet. Når en manuel koordinat ligger
-langt fra den rigtige, genkender bygget ikke OSM-hallen som den samme, og hallen vises to gange. Det gælder bl.a.
-Boulders Amager, Hvidovre og Aarhus Nord samt Blocs & Walls. Data skal rettes, ikke matchreglen.
+De 64 manuelle haller er holdt op mod alle viste danske OSM-haller. `tests/gym-duplicates.test.js` holder øje fremover.
+**Rettet bagefter:** DBKK Sundholm ligger på Sundholmsvej 28B ([dbkk.dk/sundholm](https://www.dbkk.dk/sundholm)); positionen er
+OSM's adressepunkt node/340552545. Beta Boulders Vanløse (Kastanie Allé 8) blev slået sammen med Boulders Vanløse og vises nu,
+fordi parret står i `content/gym-not-duplicates.json`.
+
+**Stadig åbent**, fordi hallens egen side ikke afgør det, eller fordi det er en anden fejltype:
+
+- **Esbjerg Boulderklub** (Strandby Kirkevej 36, bekræftet på klubbens side) og OSM's **Esbjerg Klatrehal**
+  (node/4142852928) ligger 2,9 km fra hinanden. Linket i OSM-posten svarer 404, så det er uvist, om den hal findes endnu.
+- Adresserne på de øvrige klubber er ikke læst igennem på klubbernes egne sider.
 
 ## Postpass og drosling
 
@@ -224,7 +234,7 @@ ikke lavet.
 
 # Mangler og idéer
 
-1. **Ret de danske data** (se [Fejl i de nuværende data](#fejl-i-de-nuværende-data)), så de fire haller ikke vises to gange.
+1. **De sidste danske data** (se "Stadig åbent" under [Fejl i de nuværende data](#fejl-i-de-nuværende-data)).
 2. **Den månedlige opdatering**, inklusive researchens vagt: Falder antallet af haller i et land med mere end 20 %,
    gemmes intet, og der sendes besked.
 3. **`type=unknown`-hallerne:** en lille regel for navne ("Boulder", "Bloc", "Kletterhalle") kan give type uden at gætte

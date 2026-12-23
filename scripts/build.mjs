@@ -9,16 +9,17 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { SITE_URL, SITE_HOST, SITE_NAME, AUTHOR, LANGS, LANG_META, THEME_COLORS } from './config.mjs';
 import { UI, t } from './lib/i18n.mjs';
-import { renderPage, manifestUrl } from './lib/layout.mjs';
+import { renderPage, manifestUrl, hreflangLangs } from './lib/layout.mjs';
 import { nginxConfig } from './lib/nginx.mjs';
 import {
     ROOT, PAGES, TERM_DIR, GYM_DIR, GEO_DIR, loadData, loadGyms, pageUrl, termUrl, termSlug, abs, esc, asset, fileForUrl,
     hashContent, sortedCards, truncate, otherLangs, byLang, quote, registerGeneratedAsset, localeCompare
 } from './lib/site.mjs';
 import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
-import { buildWorld, readOsmCache, readWikidata, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
+import { buildWorld, readOsmCache, readWikidata, readNotDuplicates, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
 import { inCountry, countryName } from './lib/countries.mjs';
 import { countrySlug } from './lib/country-slugs.mjs';
+import { countryIndexLangs, cityIndexLangs } from './lib/gym-index.mjs';
 
 // The table of averages uses the calculator's own arithmetic.
 const ape = createRequire(import.meta.url)('../ape-index.js');
@@ -595,7 +596,7 @@ ${otherLangs(lang).map((l) => `                <li><span class="muted small">${e
 
 // ---------- climbing gyms worldwide ----------
 
-const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT));
+const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT), readNotDuplicates(ROOT));
 const sri = (urlPath) => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(ROOT, urlPath.slice(1)))).digest('base64');
 const MAP_ASSETS = {
     css: '/vendor/leaflet-1.9.4/leaflet.css',
@@ -793,7 +794,7 @@ ${groups.join('\n')}
 </div>`;
     out(url, renderPage({
         id: 'gymCountry', lang, path: url, alternates: countryAlternates(c),
-        title: t(lang, 'world.countryTitle', vars), description: t(lang, `world.countryDescription${one}`, vars), active: 'gyms', noindex: c.thin,
+        title: t(lang, 'world.countryTitle', vars), description: t(lang, `world.countryDescription${one}`, vars), active: 'gyms', indexLangs: countryIndexLangs(c),
         jsonLd: [
             { '@type': 'ItemList', name: t(lang, 'world.countryH1', vars), url: abs(url), numberOfItems: c.gyms.length, itemListElement: c.gyms.map((g, i) => ({ '@type': 'ListItem', position: i + 1, item: gymLd(g) })) },
             breadcrumbLd([{ name: SITE_NAME, url: pageUrl('home', lang) }, { name: ui.nav.gyms, url: pageUrl('gyms', lang) }, { name, url }])
@@ -833,7 +834,7 @@ ${city.gyms.map((g) => gymCard(g, lang, { showCity: false })).join('\n')}
 </div>`;
     out(url, renderPage({
         id: 'gymCity', lang, path: url, alternates: byLang((l) => cityUrl(c, city, l)),
-        title: t(lang, 'world.cityTitle', vars), description: t(lang, 'world.cityDescription', vars), active: 'gyms',
+        title: t(lang, 'world.cityTitle', vars), description: t(lang, 'world.cityDescription', vars), active: 'gyms', indexLangs: cityIndexLangs(c, city),
         jsonLd: [
             { '@type': 'ItemList', name: t(lang, 'world.cityH1', vars), url: abs(url), numberOfItems: city.gyms.length, itemListElement: city.gyms.map((g, i) => ({ '@type': 'ListItem', position: i + 1, item: gymLd(g) })) },
             breadcrumbLd([{ name: SITE_NAME, url: pageUrl('home', lang) }, { name: ui.nav.gyms, url: pageUrl('gyms', lang) }, { name: country, url: countryUrl(c, lang) }, { name: city.name, url }])
@@ -912,24 +913,24 @@ function buildNotFound(lang) {
 }
 
 // Sitemap index (sitemap.xml) pointing to one sitemap per language and type (pages, terms, gyms), each with
-// hreflang alternates. Gym pages carry lastmod from the date their country was fetched from OpenStreetMap.
+// hreflang alternates. Only indexed pages are listed (indexLangs; content/gym-index.json decides for the gym pages).
+// Gym pages carry lastmod from the date their country was fetched from OpenStreetMap.
 function buildSitemap() {
     const indexable = Object.keys(PAGES).filter((id) => id !== 'notFound');
     const groups = {
         pages: indexable.map((id) => ({ urls: alternates(id) })),
         terms: cards.map((c) => ({ urls: byLang((l) => termUrl(c, l)) })),
-        gyms: world.countries.filter((c) => !c.thin).flatMap((c) => [
-            { urls: countryAlternates(c), lastmod: c.lastmod },
-            ...c.bigCities.map((city) => ({ urls: byLang((l) => cityUrl(c, city, l)), lastmod: c.lastmod }))
+        gyms: world.countries.flatMap((c) => [
+            { urls: countryAlternates(c), indexLangs: countryIndexLangs(c), lastmod: c.lastmod },
+            ...c.bigCities.map((city) => ({ urls: byLang((l) => cityUrl(c, city, l)), indexLangs: cityIndexLangs(c, city), lastmod: c.lastmod }))
         ])
     };
     const files = [];
-    for (const [type, entries] of Object.entries(groups)) {
+    for (const [type, all] of Object.entries(groups)) {
         for (const lang of LANGS) {
+            const entries = all.filter((e) => (e.indexLangs ?? LANGS).includes(lang));
             const urls = entries.map((e) => `  <url>
-    <loc>${abs(e.urls[lang])}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}
-${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(e.urls[l])}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(e.urls.en)}"/>
+    <loc>${abs(e.urls[lang])}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}${hreflangLangs(e.indexLangs ?? LANGS).map(([code, l]) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${abs(e.urls[l])}"/>`).join('')}
   </url>`);
             if (!urls.length) continue;
             const name = `/sitemaps/${lang}-${type}.xml`;

@@ -25,6 +25,21 @@ test('the site has 163 words and four other pages in eight languages', () => {
     assert.deepEqual(Object.fromEntries([...types].map(([t, list]) => [t, list.length])), { home: 8, terms: 8, categories: 8, beginners: 8, term: 8 * 163 });
 });
 
+test('the front page has the six sentences from indhold/forside.json, each with its own word and explanation', () => {
+    const json = (...f) => JSON.parse(readFileSync(path.join(root, 'indhold', ...f), 'utf8'));
+    const text = (html) => html.replace(/<[^>]*>/g, '').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const { phrases } = json('forside.json');
+    assert.equal(Object.keys(phrases).length, 8);
+    for (const [lang, wanted] of Object.entries(phrases)) {
+        const { terms } = json('ord', `${lang}.json`);
+        const html = pages.get(lang === 'en' ? 'index.html' : `${lang}/index.html`);
+        const shown = [...html.matchAll(/<details class="shout">\s*<summary>(.*?)<\/summary>\s*<div class="answer"><p class="name">(.*?)<\/p><p>(.*?)<\/p>/gs)]
+            .map(([, said, name, meaning]) => [text(said), said.match(/<mark>(.*?)<\/mark>/)?.[1], name, meaning].map((v) => text(v ?? '')));
+        assert.equal(wanted.length, 6, lang);
+        assert.deepEqual(shown, wanted.map((p) => [terms[p.term].example, p.mark, terms[p.term].term, terms[p.term].definition]), lang);
+    }
+});
+
 test('the Content-Security-Policy does not have to change: nothing inline but the theme script', () => {
     const policy = readFileSync(path.join(root, 'nginx.conf'), 'utf8');
     for (const [file, html] of pages) {

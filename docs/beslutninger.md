@@ -104,7 +104,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 ## Det nye design og ordsiderne (nyt site, trin 2)
 
 - **Forsiden begynder med sætninger, man har hørt i hallen**, ikke med øvelsen. Hver sætning er en `<details>`, så forklaringen kan læses uden JavaScript. Sætningerne er ordenes egne eksempler, og valget af seks pr. sprog ligger i `indhold/forside.json`. `tjek` kræver, at det ord, der streges under, står i sætningen præcis én gang.
-- **Hvert sprog har sit eget valg af sætninger.** De skal lyde som noget, man råber på det sprog, så de er ikke oversættelser af hinanden.
+- **Hvert sprog har sit eget valg af sætninger.** De skal lyde som noget, man råber på det sprog, så de er ikke oversættelser af hinanden. De danske er valgt uden tankestreg, for ordenes gamle eksempler skal være ens på de to sites og bliver ikke skrevet om her.
 - **Det mørke tema er hallen om aftenen**, ikke omvendte farver: grønne vægge og mørke ruder, bobler i mørkegrønt og en lys lilla streg. En åbnet boble er gul i begge temaer, fordi gult altid er svaret på et tryk. Kun det billede, temaet bruger, bliver hentet.
 - **Farverne til det mørke tema står to gange i CSS** (systemets valg og knappens valg). `light-dark()` ville klare det med én, men findes ikke i ældre Safari. En prøve holder de to ens.
 - **Kontrasten regnes ud i en prøve** for tekst (4,5) og for streger, kanter, fokus og tegninger (3), fordi axe kun ser på tekst.

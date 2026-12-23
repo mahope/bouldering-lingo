@@ -11,7 +11,7 @@ const CARD_FIELDS = ['term', 'definition', 'example'];
 // The site's languages. Kept literal here on purpose: dropping a language from config.mjs must be a visible change.
 const LANGS = ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'];
 
-// indhold/ord/ord.json merged with indhold/ord/<lang>.json, exactly as the build sees it.
+// indhold/ord/ord.json merged with indhold/ord/<lang>.json, as scripts/lib/site.mjs reads them.
 let data;
 let slugify;
 test.before(async () => {
@@ -31,7 +31,7 @@ test('every term has every field in every language', () => {
             for (const field of CARD_FIELDS) {
                 assert.ok(isText(card[lang][field]), `${card.id}: ${lang}.${field} mangler eller er tom`);
             }
-            assert.deepEqual(Object.keys(card[lang]).sort(), [...CARD_FIELDS].sort(), `${card.id}: ${lang} har ukendte felter`);
+            assert.deepEqual(Object.keys(card[lang]).filter((k) => k !== 'mark').sort(), [...CARD_FIELDS].sort(), `${card.id}: ${lang} har ukendte felter`);
         }
         const extra = Object.keys(card).filter((k) => !['id', 'category', 'level', 'beginner', 'related', ...LANGS].includes(k));
         assert.deepEqual(extra, [], `${card.id}: ukendte felter ${extra}`);
@@ -94,7 +94,7 @@ test('the beginner list has around 20 terms', () => {
 });
 
 test('UI strings have exactly the same keys and placeholders in every language', async () => {
-    const { UI } = await import('../scripts/lib/i18n.mjs');
+    const UI = Object.fromEntries(fs.readdirSync(path.join(root, 'indhold/tekster')).map((f) => [path.basename(f, '.json'), require(`../indhold/tekster/${f}`)]));
     const keys = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, prefix + k + '.') : [prefix + k]));
     assert.deepEqual(Object.keys(UI).sort(), [...LANGS].sort());
     // {inCountry} is {country} with the language's "in" and article; German and French phrase it without "in".
@@ -112,6 +112,18 @@ test('UI strings have exactly the same keys and placeholders in every language',
             assert.ok(isText(value), `${lang}.${key} er tom`);
         }
     }
+    const same = LANGS.filter((l) => l !== 'en').flatMap((l) => Object.keys(UI.en.practice).filter((k) => UI[l].practice[k] === UI.en.practice[k]).map((k) => `${l}.${k}`));
+    assert.deepEqual(same, ['fr.modeLabel'], 'uoversatte tekster i øvelserne (kun fransk "Mode" er ens)');
+});
+
+test('grade tables run from easy to hard and every row is complete', () => {
+    const { boulder, route } = require('../indhold/grader.json');
+    for (const t of [boulder, route]) for (const r of t.rows) assert.equal(r.length, t.scales.length);
+    const yds = route.rows.map((r) => r[2]);
+    const ydsKey = (v) => { const m = v.match(/^5\.(\d+)([a-d]?)$/); return Number(m[1]) * 10 + (m[2] ? m[2].charCodeAt(0) - 96 : 0); };
+    for (let i = 1; i < yds.length; i++) assert.ok(ydsKey(yds[i]) > ydsKey(yds[i - 1]), `YDS ikke stigende ved ${yds[i]}`);
+    const vNum = (v) => (v === 'VB' ? -2 : v === 'V0-' ? -1 : Number(v.slice(1)));
+    for (let i = 1; i < boulder.rows.length; i++) assert.ok(vNum(boulder.rows[i][1]) >= vNum(boulder.rows[i - 1][1]), `V-skala falder ved ${boulder.rows[i][0]}`);
 });
 
 test('every content page exists in every language with title and description', () => {

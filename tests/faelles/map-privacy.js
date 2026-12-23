@@ -1,7 +1,7 @@
 // "Near me" with the vendored Leaflet and markercluster and the site's own scripts, run in a sandbox with a small DOM.
 // Everything that would leave the browser is recorded: tile URLs, fetches, analytics calls, beacons and storage.
 // The visitor's position is known, so each of them is compared with what it must be without knowing the position.
-// The same tests run against both sites: tests/map-privacy.test.js (the old one) and tests/nyt/privatliv.test.mjs (the new one).
+// Written for the old site and passed by both. Run by tests/nyt/privatliv.test.mjs.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

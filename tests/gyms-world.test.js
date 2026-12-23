@@ -1,4 +1,4 @@
-// Worldwide gyms: OSM normalisation, merging, what is shown, and the generated country/city/data pages and GeoJSON.
+// Worldwide gyms: OSM normalisation, merging and what is shown. The pages are tested in tests/nyt/.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -15,6 +15,8 @@ test.before(async () => {
     config = await import('../scripts/config.mjs');
 });
 
+/** Every gym on the site. */
+const all = () => world.buildWorld(site.loadGyms().gyms, world.readOsmCache(root), world.readWikidata(root), world.readNotDuplicates());
 const el = (id, tags, lat = 55.6, lon = 12.5) => ({ type: 'node', id, lat, lon, tags });
 
 test('only named indoor gyms with a website that are not closed are shown', () => {
@@ -181,7 +183,7 @@ test('every place in the Wikidata cache has its id, and no gym on the site has a
     const { REGION_IDS } = await import('../scripts/lib/city-names.mjs');
     const { gyms } = JSON.parse(read('data/haller/wikidata.json'));
     for (const g of gyms) assert.equal(/^Q\d+$/.test(g.cityId || ''), Boolean(g.city), `${g.id}: ${g.city} uden Wikidata-id`);
-    const published = new Map(JSON.parse(read('data/gyms/world.geojson')).features.map((f) => [f.properties.wikidata, f.properties]));
+    const published = new Map(all().gyms.map((g) => [g.wikidata, g]));
     for (const g of gyms) {
         if (REGION_IDS.has(g.cityId) && published.has(g.wikidata)) assert.notEqual(published.get(g.wikidata).city, g.city, g.name);
     }
@@ -203,36 +205,12 @@ test('the country list is all of ISO 3166-1 plus Kosovo, apart from the document
     for (const cc of ALL_COUNTRIES) assert.ok(fs.existsSync(path.join(root, 'data', 'haller', 'osm', `${cc}.json`)), `${cc} er ikke hentet`);
 });
 
-test('the gym map loads Leaflet and markercluster from the repo with SRI hashes that match the files', () => {
-    const crypto = require('node:crypto');
-    const html = read(site.PAGES.gyms.en.replace(/^\//, ''));
-    const data = JSON.parse(html.match(/<script type="application\/json" id="page-data">([\s\S]*?)<\/script>/)[1]);
-    for (const key of ['css', 'js', 'clusterCss', 'clusterJs']) {
-        const asset = data.map[key];
-        assert.ok(asset.url.startsWith('/vendor/'), `${key}: skal ligge lokalt`);
-        const file = asset.url.split('?')[0].slice(1);
-        const expected = 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(root, file))).digest('base64');
-        assert.equal(asset.sri, expected, `${key}: SRI passer ikke til filen`);
-    }
-    const js = read('gyms-page.js');
-    assert.match(js, /css\.integrity = asset\.sri/, "CSS uden SRI");
-    assert.match(js, /js\.integrity = asset\.sri/, "script uden SRI");
-});
-
 test('two gyms listed as different places are both kept, although name and distance look like one gym', async () => {
     const { mergeGyms } = await import('../scripts/lib/osm-gyms.mjs');
     const manual = [{ id: 'dk-boulders-vanloese', name: 'Boulders Vanløse', lat: 55.6873, lng: 12.493002, source: 'manual' }];
     const osm = [[{ id: 'osm-n1', osm: 'node/1', name: 'Beta Boulders Vanløse', lat: 55.683479, lng: 12.491041, source: 'osm', flags: [] }]];
     assert.equal(mergeGyms(manual, osm).length, 1);
     assert.equal(mergeGyms(manual, osm, [{ manual: 'dk-boulders-vanloese', other: 'osm-n1' }]).length, 2);
-    const shown = JSON.parse(read('data/gyms/DK.geojson')).features.map((f) => f.properties.name);
+    const shown = all().byCode.get('DK').gyms.map((g) => g.name);
     assert.ok(shown.includes('Boulders Vanløse') && shown.includes('Beta Boulders Vanløse'));
-});
-
-// The pages are the same for both sites: tests/faelles/halsider.js.
-require('./faelles/halsider.js')({
-    dir: root,
-    gyms: (html) => new Map([...html.matchAll(/<li class="gym-card" data-id="([^"]+)"[\s\S]*?<\/li>/g)].map((m) => [m[1], m[0]])),
-    count: (html) => (html.match(/<li class="gym-card"/g) || []).length,
-    search: (html) => new Map([...html.matchAll(/<li class="place-item" data-search="([^"]*)"><a href="([^"]+)"/g)].map((m) => [m[2], m[1]])),
 });

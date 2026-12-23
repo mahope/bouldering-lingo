@@ -1,6 +1,6 @@
 // A hand-checked gym with a wrong position is not recognised in the OpenStreetMap data, so the gym is shown twice.
 // Reads only the published GeoJSON. Two real gyms with similar names go in indhold/haller/ikke-dubletter.json.
-// The same tests run against both sites: tests/gym-duplicates.test.js and tests/nyt/resultat.test.mjs.
+// Written for the old site and passed by both. Run by tests/nyt/resultat.test.mjs.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

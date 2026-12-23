@@ -1,6 +1,6 @@
 // "Near me" on the world page, run for real: the site's own script in a sandbox with a small DOM, the generated page data
 // and the generated GeoJSON files. Every network call, map call, storage write and analytics event is recorded.
-// The same tests run against both sites: tests/near-me.test.js (the old one) and tests/nyt/privatliv.test.mjs (the new one).
+// Written for the old site and passed by both. Run by tests/nyt/privatliv.test.mjs.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

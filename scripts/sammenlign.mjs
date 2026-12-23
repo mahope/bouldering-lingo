@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Compares the site from the old generator (scripts/build.mjs) with the new one in dist/, address by address.
+// Compares the last site the old generator built with what the new one makes of the same data, address by address. The old
+// site and its data are in tests/gammelt-site.tar.zst, so changes to words and gyms do not matter here.
 //
-//   node scripts/sammenlign.mjs [--ny <dir>] [--gammel <dir>] [--alle]
+//   node scripts/sammenlign.mjs [--ny <dir>] [--gammel <dir>] [--alle]     needs a build with scripts/byg.sh
 //
-// --ny      the new site (default dist/, built by scripts/byg.sh)
-// --gammel  an old site that is already built; by default it is built into a temporary directory
+// --ny      another new site, such as the files in the image. It must be built from the same data
+// --gammel  another old site
 // --alle    print every deviation instead of the first few of each kind
 //
 // Files that are not pages, such as the GeoJSON files, must have the same bytes, unless a rule under `files` says what is
@@ -12,14 +13,10 @@
 //
 // Wanted deviations are listed with a reason in scripts/afvigelser.mjs. Exit code 1 on any other difference, on a wanted
 // deviation that no longer happens, and on a page that only one of the sites has.
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import os from 'node:os';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORDER, parsePage } from './lib/laes-side.mjs';
-
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** The columns of the table, in order. `address` is decided before a page is read. */
 export const COLUMNS = {
@@ -70,17 +67,16 @@ function files(dir, base = '') {
 
 /**
  * Compares two directories. `rules` is the default export of scripts/afvigelser.mjs.
- * @returns {{ rows: Map<string, object>, faults: object[], accepted: Map<object, number>, waiting: Map<string, number> }}
+ * @returns {{ rows: Map<string, object>, faults: object[], accepted: Map<object, Set<string>> }}
  */
 export function compareSites(oldDir, newDir, rules) {
-    const { deviations, later } = rules;
+    const { deviations } = rules;
     const oldFiles = files(oldDir);
     const newFiles = new Set(files(newDir));
     const oldSet = new Set(oldFiles);
     const rows = new Map();
     const faults = [];
-    const accepted = new Map([...deviations, ...(rules.files ?? [])].map((d) => [d, new Set()]));
-    const waiting = new Map();
+    const accepted = new Map([...deviations, ...(rules.files ?? []), ...(rules.gone ?? [])].map((d) => [d, new Set()]));
     const row = (type) => {
         if (!rows.has(type)) rows.set(type, { pages: 0, ...Object.fromEntries(Object.keys(COLUMNS).map((c) => [c, { wanted: 0, faults: 0 }])) });
         return rows.get(type);
@@ -93,15 +89,12 @@ export function compareSites(oldDir, newDir, rules) {
         const isPage = file.endsWith('.html');
         const before = isPage ? parsePage(readFileSync(path.join(oldDir, file), 'utf8')) : null;
         const type = isPage ? before.type : 'fil';
-        const step = later.find((l) => (isPage ? l.pages?.includes(type) : l.files?.test(file)));
-        const exists = newFiles.has(file);
-        if (step) {
-            waiting.set(step.step, (waiting.get(step.step) ?? 0) + 1);
-            if (exists) fault(type, file, 'address', 'extra', `står stadig under "${step.step}" i afvigelser.mjs, men er bygget`);
+        row(type).pages++;
+        if (!newFiles.has(file)) {
+            const rule = (rules.gone ?? []).find((r) => r.moved(file, newDir));
+            if (rule) { row(type).address.wanted++; accepted.get(rule).add(type); } else fault(type, file, 'address', 'missing', `/${file}`);
             continue;
         }
-        row(type).pages++;
-        if (!exists) { fault(type, file, 'address', 'missing', `/${file}`); continue; }
         if (!isPage) {
             const [a, b] = [oldDir, newDir].map((dir) => readFileSync(path.join(dir, file)));
             if (a.equals(b)) continue;
@@ -121,12 +114,12 @@ export function compareSites(oldDir, newDir, rules) {
     for (const [rule, seen] of accepted) {
         for (const type of rule.pages ?? ['fil']) if (!seen.has(type)) faults.push({ type, file: 'afvigelser.mjs', column: rule.column ?? 'text', way: 'stale', value: rule.reason });
     }
-    return { rows, faults, accepted, waiting };
+    return { rows, faults, accepted };
 }
 
 const WAY = { missing: 'mangler', extra: 'er kommet til', moved: 'står i en anden rækkefølge', stale: 'forekommer ikke længere, så reglen skal slettes' };
 
-export function report({ rows, faults, accepted, waiting }, { all = false } = {}) {
+export function report({ rows, faults, accepted }, { all = false } = {}) {
     const names = Object.values(COLUMNS);
     const lines = [['sidetype', 'antal', ...names], ...[...rows].sort(([a], [b]) => a.localeCompare(b)).map(([type, r]) => [
         type, String(r.pages), ...Object.keys(COLUMNS).map((c) => (type === 'fil' && c !== 'address' && c !== 'text' ? '' : r[c].faults ? `FEJL ${r[c].faults}` : r[c].wanted ? `ok (${r[c].wanted})` : 'ok')),
@@ -135,7 +128,6 @@ export function report({ rows, faults, accepted, waiting }, { all = false } = {}
     const out = lines.map((l) => l.map((c, i) => c.padEnd(width[i])).join('  ').trimEnd());
     out.push('', 'Tal i parentes er ønskede afvigelser. De er begrundet i scripts/afvigelser.mjs:');
     for (const [rule, seen] of accepted) if (seen.size) out.push(`- ${COLUMNS[rule.column ?? 'text']} (${[...seen].join(', ')}): ${rule.reason}`);
-    if (waiting.size) out.push('', 'Bygges senere:', ...[...waiting].map(([step, n]) => `- ${step}: ${n} filer`));
     if (faults.length) {
         out.push('', `${faults.length} afvigelser, der ikke er ønskede:`);
         const groups = Map.groupBy(faults, (f) => `${f.type}, ${COLUMNS[f.column]}, ${WAY[f.way]}`);
@@ -150,18 +142,8 @@ export function report({ rows, faults, accepted, waiting }, { all = false } = {}
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const option = (name) => { const i = process.argv.indexOf(name); return i > -1 ? path.resolve(process.argv[i + 1]) : null; };
-    const newDir = option('--ny') ?? path.join(root, 'dist');
-    if (!existsSync(newDir)) {
-        console.error(`${newDir} findes ikke. Byg det nye site først med scripts/byg.sh`);
-        process.exit(2);
-    }
-    const temporary = option('--gammel') ? null : mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-'));
-    try {
-        if (temporary) execFileSync(process.execPath, [path.join(root, 'scripts/build.mjs'), '--out', temporary], { stdio: ['ignore', 'ignore', 'inherit'] });
-        const result = compareSites(temporary ?? option('--gammel'), newDir, (await import('./afvigelser.mjs')).default);
-        console.log(report(result, { all: process.argv.includes('--alle') }));
-        if (result.faults.length) process.exitCode = 1;
-    } finally {
-        if (temporary) rmSync(temporary, { recursive: true, force: true });
-    }
+    const { newSite, OLD_SITE } = await import('./lib/facit.mjs');
+    const result = compareSites(option('--gammel') ?? OLD_SITE, option('--ny') ?? newSite(), (await import('./afvigelser.mjs')).default);
+    console.log(report(result, { all: process.argv.includes('--alle') }));
+    if (result.faults.length) process.exitCode = 1;
 }

@@ -6,7 +6,7 @@ import { boxDistance, distanceKm } from '../../klient/afstand.ts';
 import { normalize } from '../../klient/liste.ts';
 import { convertGrade } from '../../klient/omregner.ts';
 import { pickLanguage } from '../../klient/sprog.ts';
-import { cleaner, outbound } from '../../klient/statistik.ts';
+import { cleaner, outbound, track } from '../../klient/statistik.ts';
 
 const SITE = 'https://boulderlingo.com';
 
@@ -39,6 +39,19 @@ test('the same page view is counted once in a row, and events always count', () 
     assert.ok(clean('event', { url: '/a', name: 'Filter' }));
     assert.ok(clean('event', { url: '/b' }));
     assert.ok(clean('event', { url: '/a' }));
+});
+
+test('an event waits for the statistics script, and an error in it never reaches the page', async () => {
+    const got = [];
+    globalThis.window = {};
+    try {
+        track('Progress Reset', { lang: 'da' });
+        window.umami = { track: (...args) => got.push(args) };
+        await new Promise((done) => { setTimeout(done, 400); });
+        assert.deepEqual(got, [['Progress Reset', { lang: 'da' }]]);
+        window.umami = { track: () => { throw new Error('boom'); } };
+        assert.doesNotThrow(() => track('Progress Reset', { lang: 'da' }));
+    } finally { delete globalThis.window; }
 });
 
 test('an outbound link is reported without its query and hash', () => {

@@ -123,6 +123,54 @@ test('the pages, the styles and the script weigh less than on the old site', () 
     for (const [file, html] of pages) assert.ok(packed(html) + shared < packed(old(file)) + sharedBefore, file);
 });
 
+// ---------- gyms ----------
+
+test('the tables made by scripts/lav-alfabet.mjs fit the names and the sort order in this Node', () => {
+    execFileSync(process.execPath, [path.join(root, 'scripts/lav-alfabet.mjs'), '--check'], { stdio: 'pipe' });
+});
+
+test('numbers and dates are written as the language writes them', () => {
+    const text = (html) => html.replace(/<[^>]*>/g, ' ');
+    const total = world.gyms.length;
+    for (const { code, prefix } of JSON.parse(readFileSync(path.join(root, 'indhold/sprog.json'), 'utf8')).languages) {
+        const data = text(pages.get(`${prefix.slice(1)}${prefix && '/'}data/index.html`));
+        const number = new Intl.NumberFormat(code).format(total);
+        const date = new Intl.DateTimeFormat(code, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${world.updated}T00:00:00Z`));
+        for (const wanted of [number, date]) assert.ok(data.includes(wanted), `${code}: ${wanted}`);
+    }
+});
+
+test('every page with gyms credits OpenStreetMap and links to the data', () => {
+    for (const [file, html] of pages) {
+        if (!GYMS.has(parsePage(html).type)) continue;
+        const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+        assert.ok(main.includes('<a href="https://www.openstreetmap.org/copyright">'), file);
+        assert.match(main, /href="[^"]*\/data\/(?:gyms\/world\.geojson)?"/, file);
+    }
+});
+
+test('a gym without a stated type says so and is under neither filter', () => {
+    const w = (lang) => JSON.parse(readFileSync(path.join(root, 'indhold/tekster', `${lang}.json`), 'utf8')).world;
+    for (const [file, lang] of [['gyms/germany.html', 'en'], ['da/haller/tyskland.html', 'da'], ['de/kletterhallen/deutschland.html', 'de']]) {
+        const gyms = [...pages.get(file).matchAll(/<li data-category="([^"]*)"[^>]*>[\s\S]*?<p class="kind kind-(\w+)">([^<]*)/g)];
+        assert.equal(gyms.length, world.byCode.get('DE').gyms.length);
+        const unknown = gyms.filter((g) => g[2] === 'unknown');
+        assert.equal(unknown.length, world.byCode.get('DE').gyms.filter((g) => g.type === 'unknown').length);
+        for (const g of unknown) assert.deepEqual([g[1], g[3]], ['', w(lang).typeNotStated]);
+        for (const g of gyms) if (g[2] !== 'unknown') assert.equal(g[1], g[2] === 'both' ? 'boulder rope' : g[2]);
+    }
+});
+
+test('the map files are the ones in vendor/, with the checksum the browser needs', () => {
+    const { map } = JSON.parse(pages.get('gyms.html').match(/id="page-data">(.*?)<\/script>/)[1]);
+    assert.equal(Object.keys(map).length, 4);
+    for (const { url, sri } of Object.values(map)) {
+        const data = readFileSync(path.join(root, url.slice(1).split('?')[0]));
+        assert.equal(sri, `sha384-${crypto.createHash('sha384').update(data).digest('base64')}`);
+        assert.ok(data.equals(readFileSync(path.join(dist, url.slice(1).split('?')[0]))));
+    }
+});
+
 // ---------- colours ----------
 
 function block(css, selector) {

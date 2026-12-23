@@ -92,13 +92,24 @@ function popup(place: Place, countText: string): HTMLElement {
     return box;
 }
 
+/** Krediteringen står lige under kortet og ikke oven på det, hvor den kunne dække et mærke. */
+function credit(): HTMLElement {
+    const p = document.createElement('p');
+    p.className = 'map-credit';
+    const a = document.createElement('a');
+    a.href = 'https://www.openstreetmap.org/copyright';
+    a.textContent = 'OpenStreetMap';
+    p.append('© ', a);
+    return p;
+}
+
 /** Laver kortet. `all` er de haller, det skal åbne med at vise; uden dem viser det hele verden. */
 export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[] | null, countText: (n: number) => string): GymMap {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     pinClusters(L);
     holder.textContent = '';
     const map = L.map(holder, {
-        scrollWheelZoom: false, worldCopyJump: true, dragging: false,
+        attributionControl: false, scrollWheelZoom: false, worldCopyJump: true, dragging: false,
         zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still, inertia: !still,
     });
     // Én finger ruller siden, og to flytter kortet. Med en mus trækker man i det som ellers.
@@ -106,8 +117,9 @@ export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[]
         holder.addEventListener(type, (e) => { map.dragging[(e as PointerEvent).pointerType === 'touch' ? 'disable' : 'enable'](); }, true);
     }
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19, detectRetina: true, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19, detectRetina: true,
     }).addTo(map);
+    holder.after(credit());
 
     const bubble = (n: number): object => {
         const size = n < 10 ? 36 : n < 100 ? 42 : 50;

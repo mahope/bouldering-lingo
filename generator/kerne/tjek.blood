@@ -113,6 +113,7 @@ pub fn check(sources: Vec<Source>) -> Report {
     check_tables(d, mut out)
     check_countries(d, mut out)
     let gyms = check_gyms(d, mut out)
+    check_letters(d, mut out)
     let terms = match d.part(TERMS, "terms") {
         .Some(t) => t.items.len()
         .None => 0
@@ -314,6 +315,32 @@ priv fn compare_texts(main: Json, j: Json, file: str, at: str, in_country: bool,
         }
     }
     for m in j.members { if main.get(m.key) is .Some(other) { compare_texts(other, m.value, file, step(at, m.key), in_country, lang, mut out) } }
+}
+
+// ---------- alfabetet ----------
+
+/// Alt, der sorteres på siderne, skal bestå af tegn, som `alfabet.json` kender: ord, landenavne, haller og byer.
+priv fn check_letters(d: Data, mut out: Vec<Problem>) {
+    let .Some(tree) = d.trees.get_view_str(ALPHABET) else { return }
+    let a = Alphabet.of(tree)
+    for l in d.languages { if d.part(term_file(l), "terms") is .Some(terms) { for t in terms.members { known_letters(a, t.value, "term", term_file(l), "terms.${t.key}", mut out) } } }
+    if d.part(COUNTRIES, "countries") is .Some(countries) {
+        for c in countries.members {
+            if c.value.get("name") is .Some(names) { for l in d.languages { known_letters(a, names, l, COUNTRIES, "countries.${c.key}.name", mut out) } }
+            gym_letters(d, a, osm_file(c.key), mut out)
+        }
+    }
+    gym_letters(d, a, GYMS, mut out)
+    gym_letters(d, a, WIKIDATA, mut out)
+}
+priv fn gym_letters(d: Data, a: Alphabet, file: str, mut out: Vec<Problem>) {
+    if d.part(file, "gyms") is .Some(gyms) {
+        for i in 0..gyms.items.len() { for key in ["name", "city"] { known_letters(a, gyms.items[i], key, file, nth("gyms", i, gyms.items[i]), mut out) } }
+    }
+}
+priv fn known_letters(a: Alphabet, j: Json, key: str, file: str, at: str, mut out: Vec<Problem>) {
+    let value = j.text_at(key)
+    if a.unknown(value) is .Some(letter) { report(mut out, file, "$at.$key", .NoLetter { letter: letter.clone(), value }) }
 }
 
 // ---------- tabeller, som teksterne sætter navne på ----------

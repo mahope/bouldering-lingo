@@ -224,6 +224,10 @@ html:not(.js) :is(.near-me, .map, .map-touch, .legend) { display: none; }
 .map { position: relative; z-index: 0; height: clamp(300px, 56vh, 480px); background: var(--maatte); font: inherit; }
 /* Leaflet beder om alle bevægelser med fingeren. Her beholder siden sin rulning, også når kortet kan trækkes med en mus. */
 #gymMap { touch-action: pan-x pan-y; }
+/* Leaflet beder om en blanding af farver, som axe ikke kan regne med, så den springer kontrasten på hele siden over. */
+#gymMap .leaflet-tile { mix-blend-mode: normal; }
+.map-credit { max-width: none; padding: .3rem var(--luft); background: var(--maatte); font-size: .9rem; text-align: right; }
+.map-credit a { display: inline-block; padding: .15rem 0; }
 .map-text { padding: 1.5rem var(--luft); }
 .map-touch { display: none; padding: .8rem var(--luft) 0; max-width: none; color: var(--svag); }
 @media (any-pointer: coarse) { .map-touch { display: block; } }

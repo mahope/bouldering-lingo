@@ -15,10 +15,12 @@ const root = path.join(import.meta.dirname, '../..');
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const LANGUAGES = {
-    da: ['/da/', '/da/termer.html', '/da/kategorier.html', '/da/klatretermer-for-begyndere.html', '/da/termer/crimp.html', '/da/termer/crux.html'],
-    de: ['/de/', '/de/begriffe.html', '/de/kategorien.html', '/de/kletterbegriffe-fuer-anfaenger.html', '/de/begriffe/seitgriff.html', '/de/begriffe/koerperschwerpunkt.html'],
-    nl: ['/nl/', '/nl/termen.html', '/nl/categorieen.html', '/nl/klimtermen-voor-beginners.html', '/nl/termen/pinch.html', '/nl/termen/krachtuithoudingsvermogen.html'],
+    da: ['/da/', '/da/termer.html', '/da/kategorier.html', '/da/klatretermer-for-begyndere.html', '/da/termer/crimp.html', '/da/termer/crux.html', '/da/haller.html', '/da/haller/danmark.html', '/da/haller/danmark/koebenhavn.html', '/da/data/'],
+    de: ['/de/', '/de/begriffe.html', '/de/kategorien.html', '/de/kletterbegriffe-fuer-anfaenger.html', '/de/begriffe/seitgriff.html', '/de/begriffe/koerperschwerpunkt.html', '/de/kletterhallen.html', '/de/kletterhallen/oesterreich.html', '/de/kletterhallen/deutschland/berlin.html', '/de/data/'],
+    nl: ['/nl/', '/nl/termen.html', '/nl/categorieen.html', '/nl/klimtermen-voor-beginners.html', '/nl/termen/pinch.html', '/nl/termen/krachtuithoudingsvermogen.html', '/nl/klimhallen.html', '/nl/klimhallen/belgie.html', '/nl/klimhallen/belgie/gent.html', '/nl/data/'],
 };
+/** A map tile. The real ones are never fetched, but their addresses are recorded. */
+const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#dde"/></svg>';
 const site = await serve(path.join(root, 'dist'));
 
 /** Runs `job` on every item, `limit` at a time. */
@@ -32,13 +34,15 @@ async function run(name) {
     const failed = [];
     let passed = 0;
     /** A new visitor. What would have been sent to the statistics ends up in `window.sent`. */
-    async function open(url, { width = 1366, dark = false, saved = { 'bouldering-lingo-lang': 'da' }, ...options } = {}) {
+    async function open(url, { width = 1366, dark = false, saved = { 'bouldering-lingo-lang': 'da' }, expected = null, broken = null, ...options } = {}) {
         const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 768 }, colorScheme: dark ? 'dark' : 'light', locale: 'da-DK', ...options });
         const problems = [];
         await context.route(/^https:\/\/stats\.mahoje\.dk\//, (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.sent=[];window.umami={track:(n,p)=>window.sent.push([n,p])}' }));
+        await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (r) => r.fulfill({ contentType: 'image/svg+xml', body: TILE }));
+        if (broken) await context.route(broken, (r) => r.abort());
         const page = await context.newPage();
         page.on('pageerror', (e) => problems.push(e.message));
-        page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+        page.on('console', (m) => { if (m.type() === 'error' && !expected?.test(m.text())) problems.push(m.text()); });
         page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
         if (options.javaScriptEnabled !== false) await page.addInitScript((s) => { if (!sessionStorage.getItem('begun')) { sessionStorage.setItem('begun', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, saved);
         await page.goto(site.url + url);
@@ -54,6 +58,21 @@ async function run(name) {
         await o.close();
     }
     const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    /** Brings the map into view and waits for its markers. */
+    const openMap = async (page) => {
+        await page.locator('#gymMap').scrollIntoViewIfNeeded();
+        await page.locator('#gymMap .leaflet-marker-icon').first().waitFor();
+    };
+    /** The number of gyms the markers on the map stand for. */
+    const onMap = (page) => page.locator('#gymMap .leaflet-marker-icon').evaluateAll((all) => all.reduce((n, m) => n + (m.matches('.gym-group') ? Number(m.textContent.replace(/\D/g, '')) : 1), 0));
+    /** Markers that are too small to hit or lie on top of each other. */
+    const crowded = (page) => page.locator('#gymMap .leaflet-marker-icon').evaluateAll((all) => {
+        // A group that has been folded out is faded and lies behind its gyms.
+        const boxes = all.filter((m) => getComputedStyle(m).opacity === '1').map((m) => m.getBoundingClientRect());
+        const out = boxes.filter((b) => b.width < 24 || b.height < 24).map((b) => `${b.width} x ${b.height}`);
+        boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) out.push(`${Math.round(a.left)},${Math.round(a.top)} og ${Math.round(b.left)},${Math.round(b.top)}`); }));
+        return out;
+    });
     const saved = (page, key) => page.evaluate((k) => localStorage.getItem(k), key);
 
     const views = Object.values(LANGUAGES).flat().flatMap((url) => [390, 1366].flatMap((width) => [false, true].map((dark) => ({ url, width, dark }))));
@@ -61,6 +80,7 @@ async function run(name) {
         // Open answers and menus have text of their own to read.
         await page.evaluate(() => { for (const d of document.querySelectorAll('.shout')) d.open = true; });
         await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+        if (await page.locator('#gymMap').count()) await openMap(page);
         await page.evaluate(axe);
         const found = await page.evaluate((tags) => axe.run(document, { runOnly: tags }), TAGS);
         assert.deepEqual(found.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' ')}`), []);
@@ -211,12 +231,155 @@ async function run(name) {
             assert.equal(await page.evaluate(() => { document.querySelector('.shout summary').click(); return document.getAnimations().length; }), 0);
             assert.equal(await page.locator('.answer').first().isVisible(), true);
         }],
+        ['kortet: intet mærke er for lille eller ligger oven på et andet', '/da/haller.html', { reducedMotion: 'reduce' }, async (page) => {
+            for (const [url, width] of [['/da/haller.html', 390], ['/da/haller.html', 1366], ['/gyms/germany.html', 390], ['/gyms/germany.html', 1366], ['/gyms/united-kingdom/london.html', 390], ['/gyms/france/paris.html', 1366]]) {
+                await page.setViewportSize({ width, height: 844 });
+                await page.goto(site.url + url);
+                await openMap(page);
+                let checked = 0;
+                // Into the largest group again and again, until it is folded out or gone.
+                for (let step = 0; step < 14; step++) {
+                    assert.deepEqual(await crowded(page), [], `${url} ${width}, trin ${step}`);
+                    checked += await page.locator('#gymMap .leaflet-marker-icon').count();
+                    const largest = await page.locator('#gymMap .gym-group').evaluateAll((all) => {
+                        const map = document.getElementById('gymMap').getBoundingClientRect();
+                        const inside = all.filter((m) => { const b = m.getBoundingClientRect(); return b.left > map.left + 60 && b.right < map.right && b.top > map.top && b.bottom < map.bottom - 20; });
+                        const best = inside.sort((a, b) => Number(b.textContent.replace(/\D/g, '')) - Number(a.textContent.replace(/\D/g, '')))[0];
+                        best?.click();
+                        return Boolean(best);
+                    });
+                    if (!largest || await page.locator('.leaflet-popup').count()) break;
+                    await page.waitForTimeout(60);
+                }
+                assert.ok(checked > 5, `${url}: ${checked}`);
+            }
+        }],
+        ['kort og liste viser de samme haller, også når de filtreres', '/da/haller/danmark.html', {}, async (page) => {
+            await openMap(page);
+            const listed = () => page.locator('.gyms > li:visible').count();
+            const all = await listed();
+            assert.ok(all > 60);
+            assert.equal(await onMap(page), all);
+            await page.locator('.filters button[data-category="rope"]').click();
+            const rope = await listed();
+            assert.ok(rope > 5 && rope < all);
+            assert.equal(await onMap(page), rope);
+            assert.equal(await page.locator('#found').textContent(), `${rope} haller`);
+            assert.equal(await page.locator('.gyms > li:visible .kind-unknown, .gyms > li:visible .kind-boulder').count(), 0);
+            await page.locator('.filters button[data-category="all"]').click();
+            await page.locator('#search').fill('aarhus');
+            assert.ok((await listed()) >= 6);
+            assert.equal(await onMap(page), await listed());
+            assert.equal(await page.locator('.places section:visible').count(), await page.locator('.places section:visible:has(li:visible)').count());
+            await page.locator('#search').fill('findesikke');
+            assert.equal(await page.locator('#none').isVisible(), true);
+            assert.equal(await page.locator('.places section:visible').count(), 0);
+            assert.match(await page.locator('.map-credit').innerHTML(), /openstreetmap\.org\/copyright/);
+            assert.deepEqual(await page.evaluate(() => window.sent.map(([n, p]) => [n, p.page, p.category])), [['Filter', 'gyms', 'rope'], ['Filter', 'gyms', 'all']]);
+        }],
+        ['et mærke åbner det samme, som står på listen', '/da/haller/danmark/koebenhavn.html', { reducedMotion: 'reduce' }, async (page) => {
+            await openMap(page);
+            const mark = page.locator('.gym-mark').first();
+            const title = await mark.getAttribute('title');
+            await mark.click();
+            const popup = page.locator('.leaflet-popup-content');
+            assert.equal(await popup.locator('strong').textContent(), title);
+            const hrefs = (l) => l.locator('a').evaluateAll((all) => all.map((a) => a.href));
+            assert.deepEqual(await hrefs(popup), await hrefs(page.locator('.gyms > li').filter({ hasText: title }).first()));
+        }],
+        ['kortet fanger ikke rul, og med en mus kan det trækkes', '/da/haller/danmark.html', { width: 390 }, async (page) => {
+            await openMap(page);
+            await page.locator('#gymMap').evaluate((m) => m.scrollIntoView({ block: 'center' }));
+            const place = () => page.locator('#gymMap .leaflet-marker-icon').first().evaluate((m) => m.getBoundingClientRect().left - document.getElementById('gymMap').getBoundingClientRect().left);
+            const box = await page.locator('#gymMap').boundingBox();
+            const [x, y] = [box.x + 200, box.y + 250];
+            const [before, scrolled] = [await place(), await page.evaluate(() => scrollY)];
+            await page.mouse.move(x, y);
+            await page.mouse.wheel(0, 200);
+            await page.waitForFunction((from) => scrollY > from + 100, scrolled);
+            assert.equal(await place(), before);
+            await page.evaluate((to) => scrollTo(0, to), scrolled);
+            await page.mouse.move(x, y);
+            await page.mouse.down();
+            await page.mouse.move(x - 40, y, { steps: 5 });
+            await page.mouse.move(x - 80, y, { steps: 5 });
+            await page.mouse.up();
+            assert.ok(Math.abs((await place()) - before) > 40);
+            // Also after a mouse has been used, the page keeps the scrolling with one finger.
+            assert.equal(await page.locator('#gymMap').evaluate((m) => getComputedStyle(m).touchAction), 'pan-x pan-y');
+        }],
+        ['én finger ruller siden og ikke kortet', '/da/haller/danmark.html', { width: 390, hasTouch: true, only: 'chromium' }, async (page) => {
+            await openMap(page);
+            await page.locator('#gymMap').evaluate((m) => m.scrollIntoView({ block: 'center' }));
+            const place = () => page.locator('#gymMap .leaflet-marker-icon').first().evaluate((m) => m.getBoundingClientRect().top - document.getElementById('gymMap').getBoundingClientRect().top);
+            const [before, scrolled] = [await place(), await page.evaluate(() => scrollY)];
+            const box = await page.locator('#gymMap').boundingBox();
+            const cdp = await page.context().newCDPSession(page);
+            const [x, y] = [box.x + 200, box.y + 200];
+            // Real touches: Chromium's own scroll gesture moves nothing without a window, not even on plain text.
+            const touch = (type, at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at === null ? [] : [{ x, y: at }] });
+            await touch('touchStart', y);
+            for (let i = 1; i <= 15; i++) { await touch('touchMove', y - i * 15); await page.waitForTimeout(16); }
+            await touch('touchEnd', null);
+            assert.ok((await page.evaluate(() => scrollY)) > scrolled + 150);
+            assert.equal(await place(), before);
+            assert.equal(await page.locator('.map-touch').isVisible(), true);
+        }],
+        ['halsider uden JavaScript: hele listen, og intet der ikke virker', '/da/haller/danmark.html', { width: 390, javaScriptEnabled: false }, async (page) => {
+            const cities = await page.locator('.gyms > li:visible').count();
+            assert.ok(cities > 60);
+            assert.equal(await page.locator('.gyms > li:visible .links a:visible').count(), cities * 2);
+            for (const hidden of ['.map', '.map-touch', '.legend', '.finder']) assert.equal(await page.locator(hidden).isVisible(), false, hidden);
+            assert.equal(await page.locator('.credit').isVisible(), true);
+            await page.goto(`${site.url}/da/haller.html`);
+            assert.equal(await page.locator('.near-me').isVisible(), false);
+            assert.ok((await page.locator('.countries > li:visible').count()) > 70);
+        }],
+        ['listen virker, når kortet ikke kan hentes', '/da/haller/danmark.html', { broken: /leaflet\.js/, expected: /leaflet|ERR_FAILED|Failed to load|Cross-Origin|integrity/i }, async (page) => {
+            await page.locator('.map-text', { hasText: 'Kortet kunne ikke indlæses' }).waitFor();
+            await page.locator('#search').fill('odense');
+            assert.ok((await page.locator('.gyms > li:visible').count()) >= 4);
+        }],
+        ['søg efter en by på verdenssiden, også med andre bogstaver', '/da/haller.html', {}, async (page) => {
+            const shown = () => page.locator('.countries > li:visible > a').allTextContents();
+            for (const [q, country] of [['moskva', 'Rusland'], ['Москва', 'Rusland'], ['zurich', 'Schweiz'], ['danmark', 'Danmark']]) {
+                await page.locator('#search').fill(q);
+                assert.ok((await shown()).includes(country), q);
+                assert.ok((await shown()).length < 4, q);
+            }
+            await page.locator('#search').fill('findesikke');
+            assert.deepEqual(await shown(), []);
+            assert.equal(await page.locator('#found').textContent(), await page.locator('#none').textContent());
+        }],
+        ['nær mig: positionen forlader ikke browseren', '/da/haller.html', { permissions: name === 'webkit' ? [] : ['geolocation'], geolocation: { latitude: 55.7123456, longitude: 12.4987654 } }, async (page) => {
+            if (name === 'webkit') await page.context().grantPermissions(['geolocation']);
+            await openMap(page);
+            const asked = [];
+            page.on('request', (r) => asked.push(`${r.url()} ${r.postData() ?? ''}`));
+            const stored = () => page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie, location.href]));
+            const before = await stored();
+            await page.locator('#nearMe').click();
+            await page.locator('#nearResults').waitFor();
+            assert.equal(await page.locator('#nearList > li').count(), 10);
+            assert.match(await page.locator('#nearList > li').first().textContent(), /, \d+(,\d)? km væk/);
+            await page.waitForTimeout(700);
+            assert.equal(await onMap(page), 10);
+            assert.deepEqual(await crowded(page), []);
+            assert.ok(asked.some((u) => u.includes('/data/gyms/DK.geojson')) && asked.some((u) => u.includes('tile.openstreetmap.org')), asked.join('\n'));
+            for (const u of asked) assert.match(u, new RegExp(`^(${site.url}/data/gyms/[A-Z]{2}\\.geojson\\?v=[0-9a-f]+|https://tile\\.openstreetmap\\.org/\\d+/\\d+/\\d+\\.png) $`));
+            assert.equal(await stored(), before);
+            assert.deepEqual(await page.evaluate(() => window.sent), [['NearMe', { result: 'found', lang: 'da' }]]);
+        }],
+        ['en halside, Google ikke må vise, foreslår alligevel ens eget sprog', '/de/kletterhallen/daenemark.html', { saved: {} }, async (page) => {
+            assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
+            assert.equal(await page.locator('.suggest a').getAttribute('href'), '/da/haller/danmark.html');
+        }],
         ['sætningerne kan læses, når teksten er dobbelt så stor', '/de/', { width: 1366 }, async (page) => {
             await page.evaluate(() => { for (const s of document.styleSheets) for (const r of [...s.cssRules]) if (r.selectorText === 'body') r.style.fontSize = '2rem'; });
             assert.equal(await overflow(page), 0);
         }],
     ];
-    await each(checks, 4, (c) => check(...c));
+    await each(checks.filter(([, , o]) => !o.only || o.only === name), 4, ([title, url, { only, ...o }, job]) => check(title, url, o, job));
     await browser.close();
     console.log(`${name} ${browser.version()}: ${passed} ok, ${failed.length} fejl`);
     for (const f of failed) console.log(f);

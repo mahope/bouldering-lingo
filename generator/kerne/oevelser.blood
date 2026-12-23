@@ -50,7 +50,7 @@ pub fn practice_words(l: Local) -> Html {
         ("progress", p.daily_progress.clone()), ("done", p.daily_done.clone()), ("score", p.daily_score.clone()), ("tomorrow", p.daily_tomorrow.clone()), ("keepGoing", p.daily_keep_going.clone())
         ("streakOne", p.streak_one.clone()), ("streakMany", p.streak_many.clone()), ("streakBest", p.streak_best.clone()), ("resetDone", p.reset_done.clone())
         ("showTerm", p.show_term.clone()), ("whichTerm", p.which_term.clone()), ("showMeaning", c.flip_card.clone()), ("whatMeans", c.quiz_what_means.clone())
-        ("termLabel", c.term_label.clone()), ("meaningLabel", c.meaning_label.clone()), ("readMore", c.read_more.clone()), ("due", c.due_new.clone()), ("learned", c.learned.clone()), ("confirmReset", c.confirm_reset.clone())
+        ("termLabel", c.term_label.clone()), ("meaningLabel", c.meaning_label.clone()), ("readMore", c.read_more.clone()), ("due", c.due_new.clone()), ("learned", c.learned.clone()), ("confirmReset", c.confirm_reset.clone()), ("wordsFailed", l.ui.front.words_failed.clone())
     ])
 }
 
@@ -184,7 +184,7 @@ pub fn quiz_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     """)
     let data = words([
         ("question", c.quiz_question.clone()), ("whatMeans", c.quiz_what_means.clone()), ("correct", c.quiz_correct.clone()), ("wrong", c.quiz_wrong.clone()), ("next", c.quiz_next.clone()), ("seeResult", c.quiz_see_result.clone())
-        ("score", c.quiz_result.clone()), ("100", c.quiz_result100.clone()), ("80-99", c.quiz_result80.clone()), ("50-79", c.quiz_result50.clone()), ("0-49", c.quiz_result0.clone()), ("missed", c.quiz_missed_note.clone())
+        ("score", c.quiz_result.clone()), ("100", c.quiz_result100.clone()), ("80-99", c.quiz_result80.clone()), ("50-79", c.quiz_result50.clone()), ("0-49", c.quiz_result0.clone()), ("missed", c.quiz_missed_note.clone()), ("wordsFailed", l.ui.front.words_failed.clone())
     ])
     let ld = QuizLd { name: x.h1.clone(), description: description.clone(), in_language: l.lang.code.clone(), url: s.abs(url), is_part_of: RefLd { id: s.website() } }
     render(s, a, l, View {

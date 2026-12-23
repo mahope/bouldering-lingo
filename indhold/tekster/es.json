@@ -307,6 +307,7 @@
     "phrases": "Frases del rocódromo",
     "roundHeading": "Diez tarjetas al día",
     "roundText": "La ronda del día son un par de minutos. Las palabras que fallas vuelven primero.",
+    "wordsFailed": "No se han podido cargar las palabras. Comprueba tu conexión e inténtalo de nuevo.",
     "holdsHeading": "Conoce las presas",
     "holdsText": "Las cuatro que te encuentras primero.",
     "gradesHeading": "¿Font o V?",

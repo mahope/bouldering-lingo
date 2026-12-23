@@ -307,6 +307,7 @@
     "phrases": "Lines from the gym",
     "roundHeading": "Ten cards a day",
     "roundText": "The daily round takes a couple of minutes. The words you miss come back first.",
+    "wordsFailed": "The words could not be loaded. Check your connection and try again.",
     "holdsHeading": "Know your holds",
     "holdsText": "The four you meet first.",
     "gradesHeading": "Font or V?",

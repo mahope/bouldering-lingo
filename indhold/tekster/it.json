@@ -307,6 +307,7 @@
     "phrases": "Frasi sentite in palestra",
     "roundHeading": "Dieci carte al giorno",
     "roundText": "La sessione del giorno dura un paio di minuti. Le parole che sbagli tornano per prime.",
+    "wordsFailed": "Impossibile caricare le parole. Controlla la connessione e riprova.",
     "holdsHeading": "Le prese da conoscere",
     "holdsText": "Le quattro che incontri per prime.",
     "gradesHeading": "Font o V?",

@@ -19,6 +19,10 @@ require('../faelles/gentagelse.js')(NEW.learn);
 require('../faelles/runde.js')(NEW);
 require('../faelles/dagens-ord.js')(dailyTermIndex);
 
+test('without any words the term of the day still gives an answer', () => {
+    assert.equal(dailyTermIndex('2026-12-23', 0), 0);
+});
+
 const memory = (entries = []) => {
     const map = new Map(entries);
     return { map, getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)) };

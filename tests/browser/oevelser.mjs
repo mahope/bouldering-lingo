@@ -535,11 +535,15 @@ async function run(name) {
     });
     add('ny: knapperne står stille, når kortet bliver vendt', { width: 390 }, async (page) => {
         await go(page, '/de/?category=general');
-        for (let i = 0; i < 8; i++) {
-            const before = await page.locator('#flipBtn').boundingBox();
+        // The cards change height when the font arrives.
+        await page.evaluate(() => document.fonts.ready.then(() => {}));
+        // Where it is in the page: on a long card Playwright scrolls a little to reach the button.
+        const top = (id) => page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top + scrollY, id);
+        for (let i = 0; i < 20; i++) {
+            const before = await top('flipBtn');
             await page.locator('#flipBtn').click();
-            const after = await page.locator('#knewBtn').boundingBox();
-            assert.ok(Math.abs(before.y - after.y) < 1, `${before.y} ${after.y}`);
+            const after = await top('knewBtn');
+            assert.ok(Math.abs(before - after) < 1, `${before} ${after}`);
             await page.locator('#knewBtn').click();
         }
     });
@@ -597,6 +601,33 @@ async function run(name) {
             assert.equal(await page.locator(`${inside} noscript a[href="/da/termer.html"]`).isVisible(), true, address);
         }
     });
+
+    // The page itself comes from the net, and then the net is gone before the words are here.
+    for (const [lang, message] of [['da', 'Ordene kunne ikke hentes. Tjek din forbindelse, og prøv igen.'], ['de', 'Die Wörter konnten nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.']]) {
+        const before = { 'bouldering-lingo-lang': lang, [PROGRESS]: STATES['en halv runde og alle kasser'][PROGRESS], [DAILY]: JSON.stringify(HALF) };
+        add(`ny: uden ordfilen kan siden læses, og det gemte er uændret (${lang})`, { width: 390, saved: before, expected: /Failed to load resource|terms-data/ }, async (page, context) => {
+            await context.route('**/terms-data/**', (r) => r.abort());
+            const quiz = JSON.parse(readFileSync(path.join(root, 'indhold/sider.json'), 'utf8')).pages.quiz[lang];
+            const buttons = page.locator('#practice button:visible, #quiz button:visible');
+            for (const [address, place] of [[`/${lang}/`, '#roundText'], [`/${lang}/?category=gear`, '#roundText'], [quiz, '#quizSetup']]) {
+                await go(page, address);
+                assert.equal(await text(page, place), message, address);
+                assert.equal(await buttons.count(), 0, address);
+                // Coming back to the tab must not bring the buttons back.
+                await page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new StorageEvent('storage', { key: null })); });
+                assert.equal(await buttons.count(), 0, address);
+                await page.locator('.menu-button').click();
+                assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'), 'true');
+                for (const key of [PROGRESS, DAILY]) assert.deepEqual(await saved(page, key), JSON.parse(before[key]), key);
+                assert.deepEqual(await page.evaluate(() => window.sent), [], 'nothing for the statistics');
+            }
+            // With the net back, the round goes on where it was.
+            await context.unroute('**/terms-data/**');
+            await go(page, `/${lang}/?mode=daily#practice`);
+            await page.locator('#roundBtn').click();
+            assert.equal((await numbers(page, '#trainerStatus'))[0], HALF.round.answers.length + 1);
+        });
+    }
 
     // Every state of the exercises, read by axe.
     const views = ['da', 'de', 'es'].flatMap((lang) => [390, 1366].flatMap((width) => [false, true].map((dark) => ({ lang, width, dark }))));

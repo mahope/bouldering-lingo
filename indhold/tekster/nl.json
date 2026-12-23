@@ -307,6 +307,7 @@
     "phrases": "Zinnen uit de hal",
     "roundHeading": "Tien kaarten per dag",
     "roundText": "De dagelijkse ronde duurt een paar minuten. De woorden die je mist, komen het eerst terug.",
+    "wordsFailed": "De woorden konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
     "holdsHeading": "Ken je grepen",
     "holdsText": "De vier die je het eerst tegenkomt.",
     "gradesHeading": "Font of V?",

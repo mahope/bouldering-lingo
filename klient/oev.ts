@@ -11,7 +11,7 @@ import { track, type Events } from './statistik.ts';
 import { fill } from './tekst.ts';
 
 type Words = 'title' | 'intro' | 'underway' | 'start' | 'continue' | 'progress' | 'done' | 'score' | 'tomorrow' | 'keepGoing' | 'streakOne' | 'streakMany'
-    | 'streakBest' | 'resetDone' | 'showTerm' | 'whichTerm' | 'showMeaning' | 'whatMeans' | 'termLabel' | 'meaningLabel' | 'readMore' | 'due' | 'learned' | 'confirmReset';
+    | 'streakBest' | 'resetDone' | 'showTerm' | 'whichTerm' | 'showMeaning' | 'whatMeans' | 'termLabel' | 'meaningLabel' | 'readMore' | 'due' | 'learned' | 'confirmReset' | 'wordsFailed';
 type Level = Events['Flashcard']['level'];
 
 /** Så mange nye ord er der højst i en omgang fri øvelse. */
@@ -354,20 +354,29 @@ document.addEventListener('pointercancel', release);
 
 // ---------- start ----------
 
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
-addEventListener('storage', (e) => { if (e.key === null || e.key === PROGRESS_KEY || e.key === DAILY_KEY) refresh(); });
+function begin(): void {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
+    addEventListener('storage', (e) => { if (e.key === null || e.key === PROGRESS_KEY || e.key === DAILY_KEY) refresh(); });
 
-const params = new URLSearchParams(location.search);
-const values = (select: HTMLSelectElement): string[] => [...select.options].map((o) => o.value);
-// Altid ud fra adressen: Firefox husker ellers det forrige valg.
-categorySelect.value = known(params.get('category'), values(categorySelect));
-levelSelect.value = known(params.get('level'), values(levelSelect));
-showProgress();
-showDailyTerm();
-if (params.get('mode') !== 'daily' && (params.has('category') || params.has('level'))) {
-    practice();
-    // Kommer man tilbage til siden, sætter browseren selv stedet.
-    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
-    if (!location.hash && visit?.type === 'navigate') trainer.scrollIntoView();
-} else showPanel();
+    const params = new URLSearchParams(location.search);
+    const values = (select: HTMLSelectElement): string[] => [...select.options].map((o) => o.value);
+    // Altid ud fra adressen: Firefox husker ellers det forrige valg.
+    categorySelect.value = known(params.get('category'), values(categorySelect));
+    levelSelect.value = known(params.get('level'), values(levelSelect));
+    showProgress();
+    showDailyTerm();
+    if (params.get('mode') !== 'daily' && (params.has('category') || params.has('level'))) {
+        practice();
+        // Kommer man tilbage til siden, sætter browseren selv stedet.
+        const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+        if (!location.hash && visit?.type === 'navigate') trainer.scrollIntoView();
+    } else showPanel();
+}
+
+/** Ordfilen kom ikke, fx fordi nettet røg. Resten af siden virker, og det gemte bliver ikke rørt. */
+function withoutWords(): void {
+    roundText.textContent = words.wordsFailed;
+    roundBtn.hidden = get('practiceBtn').hidden = true;
+}
+if (terms.length) begin(); else withoutWords();

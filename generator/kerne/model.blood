@@ -113,7 +113,7 @@ pub struct HomeUi { pub title: Text, pub description: Text, pub noscript: Text, 
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 pub struct FrontUi {
-    pub practice_nav: Text, pub h1: Text, pub intro: Text, pub phrases: Text, pub round_heading: Text, pub round_text: Text
+    pub practice_nav: Text, pub h1: Text, pub intro: Text, pub phrases: Text, pub round_heading: Text, pub round_text: Text, pub words_failed: Text
     pub holds_heading: Text, pub holds_text: Text, pub grades_heading: Text, pub grades_link: Text
 }
 @derive(std.Json)

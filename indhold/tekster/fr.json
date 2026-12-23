@@ -307,6 +307,7 @@
     "phrases": "Phrases entendues en salle",
     "roundHeading": "Dix cartes par jour",
     "roundText": "La séance du jour prend deux ou trois minutes. Les mots que tu ne connais pas reviennent en premier.",
+    "wordsFailed": "Impossible de charger les mots. Vérifie ta connexion et réessaie.",
     "holdsHeading": "Les prises à connaître",
     "holdsText": "Les quatre que tu croises en premier.",
     "gradesHeading": "Font ou V ?",

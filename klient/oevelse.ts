@@ -48,6 +48,8 @@ const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
  * kommer igen, fordi springet mellem to dage ikke har en fælles divisor med antallet. `date` er `ÅÅÅÅ-MM-DD`.
  */
 export function dailyTermIndex(date: string, count: number): number {
+    // Med 0 ord ville løkken aldrig stoppe: alle tal går op i 0.
+    if (count < 1) return 0;
     const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000);
     let stride = 37;
     while (gcd(stride, count) !== 1) stride++;

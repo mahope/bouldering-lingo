@@ -161,6 +161,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Udstyr har fået flere svære ord**, så filteret ikke giver en øvelse med ét kort.
 - **Tasterne virker kun, når kortet kan ses.** Ellers ville mellemrum vende et kort uden for skærmen i stedet for at rulle siden.
 - **Et forkert svar i quizzen har et kryds og en rød kant**, og det rigtige har et flueben. Teksten bliver ikke streget over, for man skal kunne læse, hvad man tog fejl af.
+- **Kommer ordfilen ikke, siger siden det**, og knapperne til øvelserne er væk. Resten af siden virker, og gemt fremgang bliver ikke rørt. Det kan ske, når nettet ryger, mens siden hentes.
 - **Med reduceret bevægelse følger kortet ikke fingeren.** Swipe virker stadig, og knappen viser, hvor man er på vej hen.
 - **`oev.css` ligger for sig**, fordi kun to sider bruger den. Ellers skulle hver halside hente den.
 - **Øvelsernes billeder er ikke med i service workerens faste liste.** De gemmes, når de har været vist. Uden dem mangler kun pynten.

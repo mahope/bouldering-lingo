@@ -307,6 +307,7 @@
     "phrases": "Sætninger fra hallen",
     "roundHeading": "Ti kort om dagen",
     "roundText": "Dagens runde tager et par minutter. Ordene, du ikke kan, kommer igen først.",
+    "wordsFailed": "Ordene kunne ikke hentes. Tjek din forbindelse, og prøv igen.",
     "holdsHeading": "Kend grebene",
     "holdsText": "De fire, du møder først.",
     "gradesHeading": "Font eller V?",

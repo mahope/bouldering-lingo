@@ -307,6 +307,7 @@
     "phrases": "Meningar från hallen",
     "roundHeading": "Tio kort om dagen",
     "roundText": "Dagens runda tar ett par minuter. Orden du inte kan kommer tillbaka först.",
+    "wordsFailed": "Orden kunde inte hämtas. Kontrollera anslutningen och försök igen.",
     "holdsHeading": "Lär känna greppen",
     "holdsText": "De fyra du möter först.",
     "gradesHeading": "Font eller V?",

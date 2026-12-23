@@ -8,7 +8,7 @@ import { track } from './statistik.ts';
 import { fill } from './tekst.ts';
 
 const terms = window.terms ?? [];
-const words = pageWords<'question' | 'whatMeans' | 'correct' | 'wrong' | 'next' | 'seeResult' | 'score' | 'missed' | ScoreBand>();
+const words = pageWords<'question' | 'whatMeans' | 'correct' | 'wrong' | 'next' | 'seeResult' | 'score' | 'missed' | 'wordsFailed' | ScoreBand>();
 const lang = document.documentElement.lang;
 const store = createStore(browserStorage());
 const buttons = [...get('quizSetup').querySelectorAll<HTMLElement>('[data-category]')];
@@ -114,4 +114,6 @@ get('quizAgain').addEventListener('click', () => {
     show('quizSetup');
     get('quizStart').focus();
 });
-choose(new URLSearchParams(location.search).get('category'));
+if (terms.length) choose(new URLSearchParams(location.search).get('category'));
+// Ordfilen kom ikke, fx fordi nettet røg.
+else get('quizSetup').textContent = words.wordsFailed;

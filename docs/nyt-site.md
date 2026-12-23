@@ -99,7 +99,7 @@ Alt, der er anderledes, får den til at fejle, medmindre det står i `scripts/af
 | Forsiden | Ny overskrift og nyt indhold: seks sætninger med forklaring, dagens runde, fire greb og omregning af grader. Titel, beskrivelse og strukturerede data er uændret | Det valgte design |
 | Forsiden | Først vises dagens runde. Kortet kommer frem, når man begynder, eller når adressen har en kategori eller et niveau | Forsiden er ikke længere selve øvelsen |
 | Forsiden | Kategori og sværhedsgrad vælges i to lister i stedet for med knapper | De fylder to linjer på en telefon i stedet for en halv skærm |
-| Forsiden | "Din fremgang" vises først, når der er gemt noget | Otte tomme bjælker siger ikke en ny besøgende noget |
+| Forsiden | "Din fremgang" vises først, når der er gemt noget | Syv tomme bjælker siger ikke en ny besøgende noget |
 | Ordsider | Forklaringen kommer lige efter ordet, og sætningen fra hallen kommer senere eller ved siden af | Det valgte design |
 | Syv ordsider pr. sprog | Tegning med tekst | Se [nyt-design/greb.md](nyt-design/greb.md) |
 | Begyndernes ordliste | Kategorien gentages ikke på hvert ord, og sætningen står før forklaringen | Kategorien er overskriften lige over |

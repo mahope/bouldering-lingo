@@ -152,7 +152,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 
 - **Kortet viser en sætning fra hallen og spørger, hvad ordet betyder.** "Forklaring først" vender det om, og så er ordet skjult i forklaringen, hvis det står der.
 - **Der er kun én ting ad gangen på skærmen: dagens runde eller kortet.** Når runden er klaret, er der én knap til at øve videre i stedet for to, der gør det samme.
-- **Kategori og sværhedsgrad er lister og ikke knapper.** Otte kategorier som knapper skubbede kortet ud af skærmen på en telefon.
+- **Kategori og sværhedsgrad er lister og ikke knapper.** Kategorierne som knapper skubbede kortet ud af skærmen på en telefon.
 - **"Din fremgang" vises først, når der er gemt noget.**
 - **Knapperne bliver stående, når kortet vendes.** Begge sider af kortet fylder det samme, så tommelfingeren ikke rammer forkert.
 - **Fremgangen læses fra lageret, hver gang der gemmes.** Ellers ville to åbne faner slette hinandens svar. Er lageret fyldt eller lukket, fortsætter øvelsen i hukommelsen.

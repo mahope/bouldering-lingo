@@ -1,4 +1,4 @@
-// Turns OpenStreetMap elements into gym records, and merges them with the hand-checked gyms in gyms.js.
+// Turns OpenStreetMap elements into gym records, and merges them with the hand-checked gyms in indhold/haller/manuelle.json.
 // Pure functions, tested in tests/gyms-world.test.js.
 import { cityFromWikidata, REGION_IDS } from './city-names.mjs';
 
@@ -144,7 +144,7 @@ export function isShown(g) {
 
 // Merge: manual (checked) gyms first, then OSM records that are not duplicates of an earlier record.
 // When OSM duplicates a manual gym, the manual record wins and remembers the OSM id.
-// notDuplicates lists pairs ({ manual, other }) that look alike but are two gyms (content/gym-not-duplicates.json).
+// notDuplicates lists pairs ({ manual, other }) that look alike but are two gyms (indhold/haller/ikke-dubletter.json).
 // scripts/research/match.mjs also pairs gyms, but only to measure coverage; it never decides what is shown.
 export function mergeGyms(manual, osmLists, notDuplicates = []) {
     const areTwoGyms = (m, g) => notDuplicates.some((p) => p.manual === m.id && p.other === g.id);

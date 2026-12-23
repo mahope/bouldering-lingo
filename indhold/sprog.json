@@ -1,0 +1,13 @@
+{
+  "default": "en",
+  "languages": [
+    {"code": "en", "prefix": "", "ogLocale": "en_US", "name": "English", "short": "EN", "quote": ["“", "”"], "inCountry": "in {country}"},
+    {"code": "da", "prefix": "/da", "ogLocale": "da_DK", "name": "Dansk", "short": "DA", "quote": ["»", "«"], "inCountry": "i {country}"},
+    {"code": "de", "prefix": "/de", "ogLocale": "de_DE", "name": "Deutsch", "short": "DE", "quote": ["„", "“"]},
+    {"code": "fr", "prefix": "/fr", "ogLocale": "fr_FR", "name": "Français", "short": "FR", "quote": ["« ", " »"]},
+    {"code": "es", "prefix": "/es", "ogLocale": "es_ES", "name": "Español", "short": "ES", "quote": ["«", "»"], "inCountry": "en {country}"},
+    {"code": "it", "prefix": "/it", "ogLocale": "it_IT", "name": "Italiano", "short": "IT", "quote": ["«", "»"], "inCountry": "in {country}"},
+    {"code": "nl", "prefix": "/nl", "ogLocale": "nl_NL", "name": "Nederlands", "short": "NL", "quote": ["‘", "’"], "inCountry": "in {country}"},
+    {"code": "sv", "prefix": "/sv", "ogLocale": "sv_SE", "name": "Svenska", "short": "SV", "quote": ["”", "”"], "inCountry": "i {country}"}
+  ]
+}

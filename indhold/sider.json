@@ -1,0 +1,164 @@
+{
+  "pages": {
+    "home": {
+      "en": "/",
+      "da": "/da/",
+      "de": "/de/",
+      "fr": "/fr/",
+      "es": "/es/",
+      "it": "/it/",
+      "nl": "/nl/",
+      "sv": "/sv/"
+    },
+    "quiz": {
+      "en": "/quiz.html",
+      "da": "/da/quiz.html",
+      "de": "/de/quiz.html",
+      "fr": "/fr/quiz.html",
+      "es": "/es/quiz.html",
+      "it": "/it/quiz.html",
+      "nl": "/nl/quiz.html",
+      "sv": "/sv/quiz.html"
+    },
+    "terms": {
+      "en": "/terms.html",
+      "da": "/da/termer.html",
+      "de": "/de/begriffe.html",
+      "fr": "/fr/termes.html",
+      "es": "/es/terminos.html",
+      "it": "/it/termini.html",
+      "nl": "/nl/termen.html",
+      "sv": "/sv/termer.html"
+    },
+    "categories": {
+      "en": "/categories.html",
+      "da": "/da/kategorier.html",
+      "de": "/de/kategorien.html",
+      "fr": "/fr/categories.html",
+      "es": "/es/categorias.html",
+      "it": "/it/categorie.html",
+      "nl": "/nl/categorieen.html",
+      "sv": "/sv/kategorier.html"
+    },
+    "beginners": {
+      "en": "/climbing-terms-for-beginners.html",
+      "da": "/da/klatretermer-for-begyndere.html",
+      "de": "/de/kletterbegriffe-fuer-anfaenger.html",
+      "fr": "/fr/termes-escalade-debutants.html",
+      "es": "/es/terminos-escalada-principiantes.html",
+      "it": "/it/termini-arrampicata-principianti.html",
+      "nl": "/nl/klimtermen-voor-beginners.html",
+      "sv": "/sv/klattertermer-for-nyborjare.html"
+    },
+    "gyms": {
+      "en": "/gyms.html",
+      "da": "/da/haller.html",
+      "de": "/de/kletterhallen.html",
+      "fr": "/fr/salles-escalade.html",
+      "es": "/es/rocodromos.html",
+      "it": "/it/palestre.html",
+      "nl": "/nl/klimhallen.html",
+      "sv": "/sv/klatterhallar.html"
+    },
+    "grades": {
+      "en": "/grades.html",
+      "da": "/da/gradering.html",
+      "de": "/de/schwierigkeitsgrade.html",
+      "fr": "/fr/cotations.html",
+      "es": "/es/grados.html",
+      "it": "/it/gradi.html",
+      "nl": "/nl/graderingen.html",
+      "sv": "/sv/gradering.html"
+    },
+    "what": {
+      "en": "/what-is-bouldering.html",
+      "da": "/da/hvad-er-bouldering.html",
+      "de": "/de/was-ist-bouldern.html",
+      "fr": "/fr/qu-est-ce-que-le-bloc.html",
+      "es": "/es/que-es-el-boulder.html",
+      "it": "/it/cos-e-il-bouldering.html",
+      "nl": "/nl/wat-is-boulderen.html",
+      "sv": "/sv/vad-ar-bouldering.html"
+    },
+    "guide": {
+      "en": "/beginners-guide.html",
+      "da": "/da/begynderguide.html",
+      "de": "/de/anfaenger-guide.html",
+      "fr": "/fr/guide-debutant.html",
+      "es": "/es/guia-principiantes.html",
+      "it": "/it/guida-principianti.html",
+      "nl": "/nl/beginnersgids.html",
+      "sv": "/sv/nyborjarguide.html"
+    },
+    "about": {
+      "en": "/about.html",
+      "da": "/da/om.html",
+      "de": "/de/ueber.html",
+      "fr": "/fr/a-propos.html",
+      "es": "/es/acerca-de.html",
+      "it": "/it/chi-siamo.html",
+      "nl": "/nl/over.html",
+      "sv": "/sv/om.html"
+    },
+    "ape-index": {
+      "en": "/ape-index-calculator.html",
+      "da": "/da/ape-index-beregner.html",
+      "de": "/de/ape-index-rechner.html",
+      "fr": "/fr/calculateur-ape-index.html",
+      "es": "/es/calculadora-ape-index.html",
+      "it": "/it/calcolatore-ape-index.html",
+      "nl": "/nl/ape-index-berekenen.html",
+      "sv": "/sv/ape-index-kalkylator.html"
+    },
+    "notFound": {
+      "en": "/404.html",
+      "da": "/da/404.html",
+      "de": "/de/404.html",
+      "fr": "/fr/404.html",
+      "es": "/es/404.html",
+      "it": "/it/404.html",
+      "nl": "/nl/404.html",
+      "sv": "/sv/404.html"
+    },
+    "data": {
+      "en": "/data/",
+      "da": "/da/data/",
+      "de": "/de/data/",
+      "fr": "/fr/data/",
+      "es": "/es/data/",
+      "it": "/it/data/",
+      "nl": "/nl/data/",
+      "sv": "/sv/data/"
+    }
+  },
+  "termDir": {
+    "en": "/terms/",
+    "da": "/da/termer/",
+    "de": "/de/begriffe/",
+    "fr": "/fr/termes/",
+    "es": "/es/terminos/",
+    "it": "/it/termini/",
+    "nl": "/nl/termen/",
+    "sv": "/sv/termer/"
+  },
+  "gymDir": {
+    "en": "/gyms/",
+    "da": "/da/haller/",
+    "de": "/de/kletterhallen/",
+    "fr": "/fr/salles-escalade/",
+    "es": "/es/rocodromos/",
+    "it": "/it/palestre/",
+    "nl": "/nl/klimhallen/",
+    "sv": "/sv/klatterhallar/"
+  },
+  "redirects": {
+    "/termer.html": "/da/termer.html",
+    "/kategorier.html": "/da/kategorier.html",
+    "/haller.html": "/da/haller.html",
+    "/gradering.html": "/da/gradering.html",
+    "/om.html": "/da/om.html",
+    "/hvad-er-bouldering.html": "/da/hvad-er-bouldering.html",
+    "/begynderguide.html": "/da/begynderguide.html",
+    "/klatretermer-for-begyndere.html": "/da/klatretermer-for-begyndere.html"
+  }
+}

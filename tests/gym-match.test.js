@@ -30,7 +30,7 @@ test('the trial script runs on a cached answer without fetching', (t) => {
     t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
     const cache = path.join(dir, 'cache.json');
     const feature = (id, lat, lng, tags) => ({ properties: { osm_type: 'N', osm_id: id, tags }, geometry: { coordinates: [lng, lat] } });
-    const { gyms } = require('../gyms.js');
+    const { gyms } = require('../indhold/haller/manuelle.json');
     const gym = gyms.find((g) => g.id === 'dk-boulders-aalborg');
     fs.writeFileSync(cache, JSON.stringify({
         postpass_properties: { timestamp: '2026-12-22T00:00:00Z' },

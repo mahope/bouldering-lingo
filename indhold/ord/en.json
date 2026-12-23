@@ -1,0 +1,849 @@
+{
+  "categories": {
+    "grip": {
+      "name": "Holds & grips",
+      "description": "The shapes you hold and stand on, and the ways to grip them: crimps, slopers, pinches, pockets and more."
+    },
+    "move": {
+      "name": "Moves & technique",
+      "description": "Footwork, hooks, dynos and the other moves that get you up a problem."
+    },
+    "body": {
+      "name": "Body position",
+      "description": "How you hold your body on the wall: tension, hips, straight arms and lock-offs."
+    },
+    "wall": {
+      "name": "Walls & boards",
+      "description": "Slabs, overhangs, roofs, arêtes and the training boards you will meet in gyms."
+    },
+    "grade": {
+      "name": "Grades",
+      "description": "How difficulty is described: V-scale, Font scale, color grades and the words around them."
+    },
+    "gear": {
+      "name": "Gear",
+      "description": "Shoes, chalk, brushes, pads and training tools."
+    },
+    "general": {
+      "name": "Gym talk & culture",
+      "description": "Send, beta, crux, flash and the rest of the everyday language in the gym."
+    }
+  },
+  "terms": {
+    "hold": {
+      "term": "Hold",
+      "definition": "Anything on the wall you can hold or stand on – the plastic and wooden shapes bolted to gym walls. On rock, natural features do the same job.",
+      "example": "Only the blue holds count on this one."
+    },
+    "foothold": {
+      "term": "Foothold",
+      "definition": "A hold or spot you place your feet on. In gyms the footholds usually have the same color as the handholds, unless the problem says feet are free.",
+      "example": "Look for the foothold before you move your hand."
+    },
+    "start-hold": {
+      "term": "Start hold",
+      "definition": "The marked hold or holds a gym problem starts on, usually with a tag or tape next to it.",
+      "example": "Both hands on the start hold, then sit down."
+    },
+    "top-hold": {
+      "term": "Top hold",
+      "definition": "The last marked hold of a gym problem. Usually you have to match it with both hands and hold it under control before the send counts.",
+      "example": "Match the top hold for a second before you jump off."
+    },
+    "jug": {
+      "term": "Jug",
+      "definition": "A big, deep hold you can wrap your hand around – the easiest kind of hold and the perfect place to rest. Sometimes called a bucket.",
+      "example": "There's a massive jug halfway up. Shake out there."
+    },
+    "crimp": {
+      "term": "Crimp",
+      "definition": "A small edge held with your fingers bent sharply at the middle knuckle, often with the thumb locked over the index finger (a full crimp). Very strong, but hard on finger tendons and pulleys.",
+      "example": "The crux is two tiny crimps. Half crimp them if you can."
+    },
+    "half-crimp": {
+      "term": "Half crimp",
+      "definition": "A crimp with the fingers bent about 90° at the middle knuckle and the thumb off. Gentler than a full crimp and the go-to grip on most edges.",
+      "example": "Try it half crimp – your fingers will thank you."
+    },
+    "open-hand": {
+      "term": "Open hand",
+      "definition": "Holding with the fingers only slightly bent, letting friction and a relaxed hand do the work. The kindest grip for your fingers and the natural choice on slopers and rounded edges.",
+      "example": "Open-hand the rail and keep your arm straight."
+    },
+    "sloper": {
+      "term": "Sloper",
+      "definition": "A rounded hold with no real edge. You hold it with friction from your whole hand, so body position and keeping your weight below it matter more than strength.",
+      "example": "Stay low and keep your hips in on the slopers."
+    },
+    "pinch": {
+      "term": "Pinch",
+      "definition": "A hold you squeeze between your thumb and fingers, like gripping a thick book by its spine.",
+      "example": "The volume in the middle is a big pinch. Squeeze it."
+    },
+    "pocket": {
+      "term": "Pocket",
+      "definition": "A hole you fit one or more fingers into. Two- and three-finger pockets are common; small pockets are hard on the tendons.",
+      "example": "Middle and ring finger in the two-finger pocket."
+    },
+    "mono": {
+      "term": "Mono",
+      "definition": "A pocket that only fits one finger. Very demanding and one of the riskiest holds for finger injuries – leave them until you have climbed for a while.",
+      "example": "Don't pull hard on that mono without warming up."
+    },
+    "undercling": {
+      "term": "Undercling",
+      "definition": "A hold that faces downwards, gripped from below with your palm up. It works best with your feet high and your body leaning away.",
+      "example": "Get your feet up, then stand up off the undercling."
+    },
+    "sidepull": {
+      "term": "Sidepull",
+      "definition": "A vertical hold you pull sideways on, using opposition from your body and feet to stay on.",
+      "example": "Lean off the sidepull to reach the next hold."
+    },
+    "gaston": {
+      "term": "Gaston",
+      "definition": "A hold you push outwards on, thumb down and elbow out, like prying open elevator doors. Named after the French climber Gaston Rébuffat.",
+      "example": "Gaston the edge and press out with your shoulder."
+    },
+    "edge": {
+      "term": "Edge",
+      "definition": "A flat ledge on a hold or on the rock that you can hold or stand on. Good edges are called positive; very small ones are often just called crimps.",
+      "example": "There's only a tiny edge for your right foot."
+    },
+    "rail": {
+      "term": "Rail",
+      "definition": "A long horizontal edge you can move your hands along. Often incut and comfortable to hold.",
+      "example": "Shuffle along the rail to the corner."
+    },
+    "incut": {
+      "term": "Incut",
+      "definition": "A hold or edge angled inwards so your fingers lock in behind the lip. The opposite of a sloper.",
+      "example": "It looks small, but it's incut. Trust it."
+    },
+    "positive": {
+      "term": "Positive",
+      "definition": "Describes a hold that is easy to grip because the edge is flat or incut. The opposite is a bad or slopey hold.",
+      "example": "The holds get more positive after the crux."
+    },
+    "wrap": {
+      "term": "Wrap",
+      "definition": "Gripping by wrapping your hand around a hold or feature, such as an arête or a big rounded hold.",
+      "example": "You can wrap the whole arête with your left hand."
+    },
+    "horn": {
+      "term": "Horn",
+      "definition": "A hold or feature that sticks out like a horn, so you can wrap your hand around it or hook it with a foot.",
+      "example": "Toe hook the horn and let your feet swing."
+    },
+    "volume": {
+      "term": "Volume",
+      "definition": "A large hollow shape bolted to the wall – a triangle, box or dome – that you can use as a hold or foothold, and that other holds can be bolted onto.",
+      "example": "The whole problem is set on volumes."
+    },
+    "macro": {
+      "term": "Macro",
+      "definition": "A very large hold – bigger than a normal hold but smaller than a volume. The opposite of a chip.",
+      "example": "The start is two big macros. Just pinch them."
+    },
+    "chip": {
+      "term": "Chip",
+      "definition": "A tiny hold, usually for feet, often screwed on rather than bolted. Common on slabs and technical problems.",
+      "example": "Only chips for feet on the slab – precise footwork needed."
+    },
+    "feature": {
+      "term": "Feature",
+      "definition": "A shape built into the wall itself – a ridge, bulge or corner – as opposed to a bolted-on hold. Gyms tell you whether features are 'on' for a problem.",
+      "example": "Features are on here, so you can use the edge of the panel."
+    },
+    "dyno": {
+      "term": "Dyno",
+      "definition": "A dynamic jump where you leave the wall completely – both hands and often your feet – to catch a hold that is out of reach.",
+      "example": "The finish is a big dyno to the jug."
+    },
+    "double-dyno": {
+      "term": "Double dyno",
+      "definition": "A dyno where both hands leave and catch at the same time, often on two separate holds.",
+      "example": "The final had a wild double dyno between two volumes."
+    },
+    "deadpoint": {
+      "term": "Deadpoint",
+      "definition": "A controlled dynamic move where you grab the next hold at the top of your movement – the 'dead point' where you are weightless for a moment. Unlike a dyno, at least one hand or foot stays on.",
+      "example": "Time the deadpoint: grab it when you stop rising."
+    },
+    "paddle-dyno": {
+      "term": "Paddle dyno",
+      "definition": "A competition-style move where you jump and tap several holds in a row, hand after hand, before you catch the last one.",
+      "example": "The semi-final had a paddle dyno across three holds."
+    },
+    "run-and-jump": {
+      "term": "Run and jump",
+      "definition": "A competition-style start where you run along the floor or a volume and jump onto the wall.",
+      "example": "The new comp problem starts with a run and jump."
+    },
+    "static": {
+      "term": "Static",
+      "definition": "Moving slowly and in control, keeping three points of contact – the opposite of dynamic. Good static climbing saves energy.",
+      "example": "Can you do it static, or do you have to jump?"
+    },
+    "mantle": {
+      "term": "Mantle",
+      "definition": "Pressing down on a ledge or the top of a boulder to get your body up and over it, like climbing out of a swimming pool.",
+      "example": "The top-out is a scary mantle."
+    },
+    "heel-hook": {
+      "term": "Heel hook",
+      "definition": "Placing your heel on a hold and pulling with your hamstring, taking weight off your arms. Powerful on overhangs and arêtes.",
+      "example": "Heel hook the volume and pull yourself in."
+    },
+    "toe-hook": {
+      "term": "Toe hook",
+      "definition": "Hooking the top of your toes behind a hold or edge and pulling, often to keep your body from swinging out on steep walls.",
+      "example": "There's a sneaky toe hook that makes the crux much easier."
+    },
+    "bicycle": {
+      "term": "Bicycle",
+      "definition": "Pushing with one foot on top of a hold while the other foot toe-hooks underneath it, clamping the hold between your feet.",
+      "example": "Bicycle the volume and the next move gets much easier."
+    },
+    "drop-knee": {
+      "term": "Drop knee",
+      "definition": "Turning one knee inwards and down so your hip twists into the wall. It gives reach and takes weight off your arms.",
+      "example": "Drop knee on the right and you'll reach it easily."
+    },
+    "flag": {
+      "term": "Flag",
+      "definition": "Sticking a leg out to the side without standing on anything, to counterbalance and stop your body swinging.",
+      "example": "Flag your left leg so you don't barn door."
+    },
+    "backstep": {
+      "term": "Backstep",
+      "definition": "Standing on the outside edge of your shoe with your hip turned into the wall. It gives extra reach on steep walls.",
+      "example": "Backstep on that foothold and you can reach the sloper."
+    },
+    "barn-door": {
+      "term": "Barn door",
+      "definition": "When your body swings away from the wall like an opening door, usually because your hands and feet are all in a line.",
+      "example": "I barn-doored off the crux three times."
+    },
+    "campus": {
+      "term": "Campus",
+      "definition": "Climbing with your hands only, feet off the wall.",
+      "example": "He campused the whole problem to show off."
+    },
+    "smear": {
+      "term": "Smear",
+      "definition": "Pressing the sole of your shoe flat against the wall where there's no real foothold, relying on friction.",
+      "example": "No footholds here – you just have to smear."
+    },
+    "edging": {
+      "term": "Edging",
+      "definition": "Standing precisely on a small edge with the inside or outside edge of your shoe.",
+      "example": "Edge on the chip with your big toe."
+    },
+    "match": {
+      "term": "Match",
+      "definition": "Putting both hands – or both feet – on the same hold.",
+      "example": "Match the jug and rest before the crux."
+    },
+    "hand-foot-match": {
+      "term": "Hand-foot match",
+      "definition": "Putting your foot on the same hold your hand is on, usually to rock up when there is no other foothold.",
+      "example": "Hand-foot match on the jug and rock over."
+    },
+    "foot-swap": {
+      "term": "Foot swap",
+      "definition": "Switching which foot is on a foothold without stepping off, for example by sliding one foot out as the other comes in.",
+      "example": "Swap feet on the edge, then flag."
+    },
+    "high-step": {
+      "term": "High step",
+      "definition": "Bringing a foot up very high, often around hip height, so the next move gets shorter.",
+      "example": "High step onto the volume, then stand up."
+    },
+    "rockover": {
+      "term": "Rockover",
+      "definition": "Shifting all your weight over a high foot and pushing up on it, rocking your hips over the foot.",
+      "example": "Rock over your right foot and press up to the edge."
+    },
+    "cross-through": {
+      "term": "Cross-through",
+      "definition": "Reaching across your body so one hand passes the other on the way to the next hold, instead of matching.",
+      "example": "Cross through to the sidepull instead of matching."
+    },
+    "rose-move": {
+      "term": "Rose move",
+      "definition": "A hard cross-through where one hand reaches underneath the other arm to a hold far out on the other side, twisting your body around.",
+      "example": "The only way through is a rose move to the left sidepull."
+    },
+    "bump": {
+      "term": "Bump",
+      "definition": "Moving the same hand twice in a row – first to an intermediate hold, then up to the next one.",
+      "example": "Bump your right hand up to the better edge."
+    },
+    "palming": {
+      "term": "Palming",
+      "definition": "Pushing on the wall or a feature with your open palm instead of gripping. Common on slabs and in corners.",
+      "example": "No holds left – palm the volume and step up."
+    },
+    "stemming": {
+      "term": "Stemming",
+      "definition": "Pushing outwards with your feet, and sometimes your hands, against two opposing walls, such as in a corner.",
+      "example": "Stem between the two volumes and rest your arms."
+    },
+    "layback": {
+      "term": "Layback",
+      "definition": "Pulling sideways on an edge or crack while pushing your feet against the wall in the other direction, leaning back off the hold.",
+      "example": "Layback up the arête – lean off it and walk your feet."
+    },
+    "cut-loose": {
+      "term": "Cut loose",
+      "definition": "When your feet come off the wall and you swing on your arms – by accident, or on purpose on steep moves.",
+      "example": "Keep your core tight so you don't cut loose."
+    },
+    "figure-four": {
+      "term": "Figure four",
+      "definition": "An unusual move where you hang from one arm and hook the opposite leg over that arm to reach higher. Rare on modern problems.",
+      "example": "She pulled a figure four in the final."
+    },
+    "bat-hang": {
+      "term": "Bat hang",
+      "definition": "Hanging upside down from both feet in toe hooks, hands off, like a bat. Mostly a rest or a party trick in roofs.",
+      "example": "There's a bat hang rest halfway through the roof."
+    },
+    "kneebar": {
+      "term": "Kneebar",
+      "definition": "Wedging your knee and foot between two features, or a hold and the wall, so your leg locks in. Often a no-hands rest.",
+      "example": "There's a no-hands kneebar just before the top."
+    },
+    "jam": {
+      "term": "Jam",
+      "definition": "Wedging a hand, fist or foot into a crack so it holds by expanding or twisting. The basic technique of crack climbing.",
+      "example": "Slide your hand into the crack and cup it to jam."
+    },
+    "spotting": {
+      "term": "Spotting",
+      "definition": "Standing behind a climber with your hands up, ready to guide their fall onto the mat. You protect their head and back – you don't catch them.",
+      "example": "Can you spot me on the highball?"
+    },
+    "sit-start": {
+      "term": "Sit start",
+      "definition": "Starting a problem sitting on the mat, which adds moves at the bottom. Also written SDS (sit-down start), or 'assis' in French.",
+      "example": "It's a sit start – your butt leaves the mat last."
+    },
+    "stand-start": {
+      "term": "Stand start",
+      "definition": "Starting a problem standing up – the normal way to start most gym problems.",
+      "example": "The stand start is 6A, the sit start is 6C."
+    },
+    "tension": {
+      "term": "Tension",
+      "definition": "Keeping your whole body tight from fingers to toes so your feet stay on, especially on overhangs.",
+      "example": "Keep tension or your feet will cut."
+    },
+    "compression": {
+      "term": "Compression",
+      "definition": "Squeezing inwards between two holds or features on opposite sides, using arms, shoulders and core.",
+      "example": "That arête is pure compression. Squeeze with everything."
+    },
+    "body-position": {
+      "term": "Body position",
+      "definition": "Where your body sits relative to the holds and the wall. Small changes – hips in, a twisted hip, a lower stance – often matter more than strength.",
+      "example": "Bad body position is why you can't hold that sloper."
+    },
+    "hips-in": {
+      "term": "Hips in",
+      "definition": "Keeping your hips close to the wall so your weight is over your feet and your arms do less work.",
+      "example": "Get your hips in – you're hanging too far out."
+    },
+    "straight-arms": {
+      "term": "Straight arms",
+      "definition": "Hanging on straight arms so your skeleton takes the load, saving strength for the moves that need bent arms.",
+      "example": "Rest on straight arms between the hard moves."
+    },
+    "lock-off": {
+      "term": "Lock-off",
+      "definition": "Holding your body still with one arm bent and locked while the other hand reaches for the next hold.",
+      "example": "The crux needs a hard lock-off on your right arm."
+    },
+    "twist-lock": {
+      "term": "Twist lock",
+      "definition": "A lock-off where you turn your side into the wall, so the shoulder of the locked arm stays close to the wall and the other arm reaches further.",
+      "example": "Use a twist lock to reach the far crimp."
+    },
+    "core": {
+      "term": "Core",
+      "definition": "The muscles around your stomach, back and hips that keep your body tight and your feet on, especially on steep walls.",
+      "example": "Train core if you want to climb steeper."
+    },
+    "center-of-gravity": {
+      "term": "Center of gravity",
+      "definition": "The point your body's weight is centered on, roughly at your hips. Keep it over your feet and you will feel lighter on the wall.",
+      "example": "Move your center of gravity over your left foot before you reach."
+    },
+    "opposition": {
+      "term": "Opposition",
+      "definition": "Pushing or pulling in opposite directions – two hands, or a hand and a foot – so the forces hold you on the wall.",
+      "example": "Pull on the sidepull and push out with your foot – it's all opposition."
+    },
+    "three-points": {
+      "term": "Three points of contact",
+      "definition": "Keeping three of your four limbs on the wall while the fourth one moves. The basis of steady, static climbing.",
+      "example": "Keep three points of contact and move one limb at a time."
+    },
+    "silent-feet": {
+      "term": "Silent feet",
+      "definition": "A drill where you place your feet so precisely that they make no sound. Great for footwork.",
+      "example": "Warm up with silent feet – no stomping."
+    },
+    "reading": {
+      "term": "Reading",
+      "definition": "Studying a problem from the ground and planning your sequence before you try it.",
+      "example": "Spend a minute reading it – it saves attempts."
+    },
+    "ape-index": {
+      "term": "Ape index",
+      "definition": "Your arm span minus your height. A positive ape index means your arm span is longer than you are tall.",
+      "example": "With a plus-five-centimeter ape index, the reachy moves suit him."
+    },
+    "slab": {
+      "term": "Slab",
+      "definition": "A wall that leans back, less steep than vertical. Slabs are about balance, precise feet and trusting the friction of your shoes rather than strength.",
+      "example": "Slab is all in your head. Trust your feet."
+    },
+    "vertical": {
+      "term": "Vertical",
+      "definition": "A wall at 90 degrees, straight up and down. Footwork still does most of the work.",
+      "example": "On the vertical wall you can't just pull – stand on your feet."
+    },
+    "overhang": {
+      "term": "Overhang",
+      "definition": "A wall steeper than vertical, leaning out over you. The steeper it is, the more strength, body tension and good feet you need.",
+      "example": "That 45-degree overhang wrecked me."
+    },
+    "roof": {
+      "term": "Roof",
+      "definition": "A section of wall that is horizontal or close to it, climbed on the underside. Tough on core and arms.",
+      "example": "The roof section is brutal – no rests."
+    },
+    "lip": {
+      "term": "Lip",
+      "definition": "The edge where a roof or overhang ends and the wall above begins. Getting over the lip is often the crux.",
+      "example": "Turn the lip and mantle over."
+    },
+    "bulge": {
+      "term": "Bulge",
+      "definition": "A rounded section where the wall changes angle, often from vertical to overhanging. Getting over it is usually the hard part.",
+      "example": "Keep your feet high to get over the bulge."
+    },
+    "arete": {
+      "term": "Arête",
+      "definition": "An outside corner or edge of the wall that sticks out, which you can hold, wrap or climb up. In gyms, check whether the arête is 'on' for the problem.",
+      "example": "You can use the arête, but not the holds on the other side."
+    },
+    "dihedral": {
+      "term": "Dihedral",
+      "definition": "An inside corner where two walls meet, like an open book. Great for stemming. Also called a corner, or dièdre in French.",
+      "example": "Stem up the dihedral and shake out."
+    },
+    "prow": {
+      "term": "Prow",
+      "definition": "A section of wall that juts out to a point like the bow of a ship, so you can climb on either side of it or both at once.",
+      "example": "They've set new problems on the big prow."
+    },
+    "cave": {
+      "term": "Cave",
+      "definition": "A very steep, hollowed-out part of the wall, often with a roof. Demands strength and body tension.",
+      "example": "The cave is steep all the way – bring your core."
+    },
+    "crack": {
+      "term": "Crack",
+      "definition": "A split in the rock or wall that you climb by jamming hands, fingers and feet into it.",
+      "example": "The crack is too wide for hand jams – try fists."
+    },
+    "spray-wall": {
+      "term": "Spray wall",
+      "definition": "A training wall covered in holds at all angles, where climbers make up their own problems.",
+      "example": "The spray wall is perfect for training specific moves."
+    },
+    "moonboard": {
+      "term": "MoonBoard",
+      "definition": "A standardized training board with the same holds in the same positions worldwide, usually set at 40 degrees. Problems are shared in an app and lit up with LEDs.",
+      "example": "I use MoonBoard benchmarks to track my progress."
+    },
+    "kilter-board": {
+      "term": "Kilter Board",
+      "definition": "An adjustable LED training board with a standard hold layout and problems in an app. The angle can be changed, typically from vertical up to 70 degrees.",
+      "example": "Put the Kilter at 40 – I want to train power today."
+    },
+    "tension-board": {
+      "term": "Tension Board",
+      "definition": "An LED training board with wooden holds and a standard layout, known for rewarding body tension and precise footwork.",
+      "example": "Tension Board sessions are brutal on your core."
+    },
+    "system-board": {
+      "term": "System board",
+      "definition": "A symmetrical training wall with matching holds on both sides, used to train specific grip types and moves evenly on both arms.",
+      "example": "Use the system board to work on your weak crimps."
+    },
+    "woodie": {
+      "term": "Woodie",
+      "definition": "A home-built wooden climbing wall, often in a garage or shed, usually steep and covered in holds.",
+      "example": "I built a woodie in the garage during lockdown."
+    },
+    "kickboard": {
+      "term": "Kickboard",
+      "definition": "The strip at the bottom of a training board or wall with small footholds, used for starting feet.",
+      "example": "Start with your feet on the kickboard."
+    },
+    "competition-wall": {
+      "term": "Competition wall",
+      "definition": "A wall built for bouldering competitions, usually with big volumes, varied angles and room for jumping, coordination-style moves.",
+      "example": "The comp wall has huge 3D volumes."
+    },
+    "grade": {
+      "term": "Grade",
+      "definition": "A number or letter that describes how hard a problem or route is. Grades are opinions built on consensus, so they vary between gyms and areas.",
+      "example": "What grade is the blue one?"
+    },
+    "v-scale": {
+      "term": "V-scale",
+      "definition": "The bouldering scale from Hueco Tanks, Texas, named after John 'Vermin' Sherman. It runs from VB (basic) and V0 up to V17 and is used mostly in North America.",
+      "example": "I'm working on my first V6."
+    },
+    "font-scale": {
+      "term": "Font scale",
+      "definition": "The bouldering scale from Fontainebleau in France, written with numbers, letters and plus signs (6A, 6B+, 7C). Standard in Europe and much of the world; the hardest boulders are 9A.",
+      "example": "It's 7A on the Font scale."
+    },
+    "color-grade": {
+      "term": "Color grade",
+      "definition": "A gym system where the color of the holds or tag shows a range of difficulty instead of an exact grade. Every gym has its own color chart.",
+      "example": "Check the gym's chart – yellow here might be blue somewhere else."
+    },
+    "french-grade": {
+      "term": "French sport grade",
+      "definition": "The scale for roped sport routes in Europe, written in lower case (6a, 7b+). Don't mix it up with the Font boulder scale, which uses capitals.",
+      "example": "The route is 6b, but the boulder next to it is 6B."
+    },
+    "yds": {
+      "term": "YDS",
+      "definition": "The Yosemite Decimal System for roped routes in North America, written 5.10a, 5.12c and so on. Boulders use the V-scale instead.",
+      "example": "5.12a is roughly French 7a+."
+    },
+    "soft": {
+      "term": "Soft",
+      "definition": "When a problem feels easier than its grade.",
+      "example": "That 6B is soft – it feels more like 6A."
+    },
+    "sandbagged": {
+      "term": "Sandbagged",
+      "definition": "When a problem is harder than its grade suggests – the opposite of soft. Old-school areas have a reputation for it.",
+      "example": "That V4 is sandbagged. It's a solid V5."
+    },
+    "stiff": {
+      "term": "Stiff",
+      "definition": "Graded harshly – harder than you'd expect for the grade. Close to sandbagged, but usually milder.",
+      "example": "The grades on the old Font classics are famously stiff."
+    },
+    "benchmark": {
+      "term": "Benchmark",
+      "definition": "A problem whose grade is widely agreed on, used as a reference for an area, a board or your own level.",
+      "example": "Do the MoonBoard benchmarks to check your level."
+    },
+    "downgrade": {
+      "term": "Downgrade",
+      "definition": "Suggesting a problem deserves a lower grade, or the grade being lowered after more people have climbed it.",
+      "example": "People keep downgrading it, but I found it hard."
+    },
+    "upgrade": {
+      "term": "Upgrade",
+      "definition": "Suggesting a problem deserves a higher grade, for example after a hold breaks.",
+      "example": "A hold broke, so it got an upgrade."
+    },
+    "chalk": {
+      "term": "Chalk",
+      "definition": "Magnesium carbonate powder that dries the sweat on your hands for better grip. Comes loose, in a ball or as liquid chalk.",
+      "example": "I need more chalk – my hands are sweating."
+    },
+    "chalk-bag": {
+      "term": "Chalk bag",
+      "definition": "A small bag for chalk, worn on a belt or set down by the wall. A bigger floor version is called a chalk bucket.",
+      "example": "Can you pass me the chalk bag?"
+    },
+    "liquid-chalk": {
+      "term": "Liquid chalk",
+      "definition": "Chalk mixed with alcohol that you rub on and let dry. It lasts longer, and many gyms prefer it because it makes less dust.",
+      "example": "Liquid chalk first, then a little loose chalk on top."
+    },
+    "chalk-ball": {
+      "term": "Chalk ball",
+      "definition": "Chalk inside a porous fabric ball, which cuts down on dust. Some gyms only allow chalk balls or liquid chalk.",
+      "example": "This gym only allows chalk balls."
+    },
+    "brush": {
+      "term": "Brush",
+      "definition": "A stiff brush for cleaning chalk and grease off holds so they grip better. Brushing holds after your attempt is good etiquette.",
+      "example": "Brush the crimps – they're greasy."
+    },
+    "climbing-shoes": {
+      "term": "Climbing shoes",
+      "definition": "Tight-fitting shoes with sticky rubber soles. Flat, comfortable shoes suit beginners; downturned, aggressive shoes suit steep walls.",
+      "example": "My aggressive shoes are best on overhangs."
+    },
+    "downturned": {
+      "term": "Downturned",
+      "definition": "Describes a climbing shoe whose toe is bent down like a claw. It helps on overhangs and toe hooks but is less comfortable for beginners.",
+      "example": "Downturned shoes make the tiny footholds on the overhang usable."
+    },
+    "resole": {
+      "term": "Resole",
+      "definition": "Replacing the worn rubber on climbing shoes instead of buying new ones. Do it before the rubber wears through to the rand.",
+      "example": "Get them resoled before the hole gets any bigger."
+    },
+    "crash-pad": {
+      "term": "Crash pad",
+      "definition": "A thick folding foam mat you carry like a backpack and place under outdoor boulders to land on.",
+      "example": "We need at least three pads for that highball."
+    },
+    "mats": {
+      "term": "Mats",
+      "definition": "The thick padded flooring in a bouldering gym that you land on. Never sit or walk under someone who is climbing.",
+      "example": "Don't sit on the mats under someone climbing."
+    },
+    "tape": {
+      "term": "Tape",
+      "definition": "Finger tape used to protect skin, support sore fingers or cover cuts. In gyms, tape next to holds also marks starts and problems.",
+      "example": "Tape that split tip before you try again."
+    },
+    "knee-pad": {
+      "term": "Knee pad",
+      "definition": "A sticky rubber pad worn on the thigh just above the knee to make kneebars stronger and less painful.",
+      "example": "Put your knee pad on for the kneebar rest."
+    },
+    "hangboard": {
+      "term": "Hangboard",
+      "definition": "A board with edges and pockets you hang from to train finger strength. Also called a fingerboard. Best left until you have climbed for a while.",
+      "example": "Ten-second hangs on the hangboard, twice a week."
+    },
+    "campus-board": {
+      "term": "Campus board",
+      "definition": "An overhanging board with wooden rungs that you climb without feet to train power. Hard on the fingers and meant for experienced climbers.",
+      "example": "Campus rungs wreck your fingers – warm up properly."
+    },
+    "bouldering": {
+      "term": "Bouldering",
+      "definition": "Climbing short problems close to the ground without ropes or a harness, with mats or crash pads to land on.",
+      "example": "Bouldering is the easiest way to start climbing."
+    },
+    "problem": {
+      "term": "Problem",
+      "definition": "A bouldering 'route' – called a problem because you solve it like a puzzle. Also just called a boulder.",
+      "example": "They've set new problems in the overhang."
+    },
+    "send": {
+      "term": "Send",
+      "definition": "Completing a problem or route from start to finish without falling or stepping off.",
+      "example": "Finally sent my project today!"
+    },
+    "flash": {
+      "term": "Flash",
+      "definition": "Sending a problem on your first try with beta – you may have watched others climb it or been told how.",
+      "example": "Nice flash – that's a hard one."
+    },
+    "onsight": {
+      "term": "Onsight",
+      "definition": "Sending on your first try with no beta at all – you haven't seen anyone climb it or been told how. Used most in route climbing.",
+      "example": "An onsight is harder than a flash – no beta allowed."
+    },
+    "redpoint": {
+      "term": "Redpoint",
+      "definition": "Sending a route or problem after practicing it on earlier attempts. Most hard sends are redpoints.",
+      "example": "I redpointed it after twenty attempts."
+    },
+    "beta": {
+      "term": "Beta",
+      "definition": "Information about how to climb a problem: the sequence, which holds to use and how to use them.",
+      "example": "Can you give me the beta for the crux?"
+    },
+    "beta-spray": {
+      "term": "Beta spray",
+      "definition": "Giving beta nobody asked for. Ask first – some climbers want to work it out themselves.",
+      "example": "No beta spray, please – I want to figure it out."
+    },
+    "spray": {
+      "term": "Spray",
+      "definition": "Bragging or talking a lot about your own climbing.",
+      "example": "He's always spraying about his sends."
+    },
+    "project": {
+      "term": "Project",
+      "definition": "A problem you work on over several sessions before you send it.",
+      "example": "That 7B has been my project for three months."
+    },
+    "crux": {
+      "term": "Crux",
+      "definition": "The hardest move or section of a problem or route.",
+      "example": "The crux is the big move to the sloper."
+    },
+    "top-out": {
+      "term": "Top out",
+      "definition": "Climbing all the way onto the top of a boulder instead of just touching or matching the last hold.",
+      "example": "Remember to top out – it's not done till you're standing on top."
+    },
+    "highball": {
+      "term": "Highball",
+      "definition": "A tall boulder problem where a fall from the top is serious, so you need several pads and spotters.",
+      "example": "That highball needs at least four pads."
+    },
+    "lowball": {
+      "term": "Lowball",
+      "definition": "A problem very close to the ground, often a sit start under a low roof.",
+      "example": "It's a lowball – your butt nearly scrapes the pad."
+    },
+    "traverse": {
+      "term": "Traverse",
+      "definition": "Climbing sideways along the wall instead of upwards. Good for warming up and building endurance.",
+      "example": "Traverse the whole wall to warm up."
+    },
+    "eliminate": {
+      "term": "Eliminate",
+      "definition": "A problem with rules that rule out certain holds, such as no arête or marked holds only.",
+      "example": "It's an eliminate – no arête, no left footholds."
+    },
+    "link-up": {
+      "term": "Link-up",
+      "definition": "Combining parts of two or more problems into one longer problem.",
+      "example": "Try the link-up: start on the blue, finish on the red."
+    },
+    "route-setter": {
+      "term": "Route setter",
+      "definition": "The person who designs and sets the problems in a gym.",
+      "example": "The setters made some really creative moves."
+    },
+    "reset": {
+      "term": "Reset",
+      "definition": "When a gym strips a wall and sets new problems on it.",
+      "example": "Section B gets reset on Monday."
+    },
+    "session": {
+      "term": "Session",
+      "definition": "A climbing visit or training block – or, as a verb, working a problem together with others.",
+      "example": "Good session today – we all worked our projects."
+    },
+    "send-train": {
+      "term": "Send train",
+      "definition": "When several climbers send the same problem one after another, each one inspiring the next.",
+      "example": "We got a send train going – everyone topped it."
+    },
+    "burn": {
+      "term": "Burn",
+      "definition": "An attempt on a problem or route. Also called a go.",
+      "example": "One more burn and then I'm done."
+    },
+    "rest": {
+      "term": "Rest",
+      "definition": "A spot on a problem where you can take weight off your arms and recover – or the time you take between attempts.",
+      "example": "Rest three minutes between attempts on your project."
+    },
+    "pump": {
+      "term": "Pump",
+      "definition": "When your forearms swell, go hard and lose their grip because blood can't circulate fast enough during sustained effort. Common on long problems and routes.",
+      "example": "I was so pumped I couldn't hold the jugs."
+    },
+    "power-endurance": {
+      "term": "Power endurance",
+      "definition": "The ability to do many hard moves in a row without getting pumped. Key for long problems and routes.",
+      "example": "Long problems in the cave build power endurance."
+    },
+    "dab": {
+      "term": "Dab",
+      "definition": "Accidentally touching the ground, a pad or a spotter during an attempt. Strictly speaking, a dab means the send doesn't count.",
+      "example": "That doesn't count – you dabbed the pad."
+    },
+    "downclimb": {
+      "term": "Downclimb",
+      "definition": "Climbing back down instead of jumping, which is easier on your knees and ankles.",
+      "example": "Downclimb the tall problems instead of jumping."
+    },
+    "warm-up": {
+      "term": "Warm-up",
+      "definition": "Easy climbing and movement before you try anything hard, to prevent injuries – especially to fingers.",
+      "example": "Never skip the warm-up – your fingers will thank you."
+    },
+    "burly": {
+      "term": "Burly",
+      "definition": "Describes a problem that needs raw strength, often steep with big moves.",
+      "example": "That one's burly – pure power."
+    },
+    "techy": {
+      "term": "Techy",
+      "definition": "Describes a problem that needs precise technique and balance rather than strength.",
+      "example": "The slabs here are super techy."
+    },
+    "reachy": {
+      "term": "Reachy",
+      "definition": "Describes moves that are far apart and favor tall climbers or a long reach.",
+      "example": "It's reachy – I'll have to jump for it."
+    },
+    "morpho": {
+      "term": "Morpho",
+      "definition": "Short for morphological: a problem that is much easier or harder depending on your height or build.",
+      "example": "It's quite morpho – hard if you're short."
+    },
+    "conditions": {
+      "term": "Conditions",
+      "definition": "The weather, temperature and humidity that affect friction. Cold and dry is usually best. Often shortened to 'conds'.",
+      "example": "Let's wait for better conditions – it's too humid."
+    },
+    "skin": {
+      "term": "Skin",
+      "definition": "The state of the skin on your fingertips. Good skin means better friction; worn or split skin can end a session.",
+      "example": "I have to stop – my skin is done."
+    },
+    "flapper": {
+      "term": "Flapper",
+      "definition": "A torn flap of skin on a finger or palm, usually from a sharp or rough hold.",
+      "example": "I got a flapper on that crimp."
+    },
+    "zone": {
+      "term": "Zone",
+      "definition": "A marked hold partway up a competition problem. Reaching it scores points even if you don't top.",
+      "example": "I got the zone on three of the four problems."
+    },
+    "first-ascent": {
+      "term": "First ascent",
+      "definition": "The first time anyone climbs a problem or route, shortened FA. The first ascensionist usually names and grades it.",
+      "example": "Who did the first ascent of that line?"
+    },
+    "repeat": {
+      "term": "Repeat",
+      "definition": "Climbing a problem someone has already climbed, especially soon after the first ascent.",
+      "example": "It has only had two repeats since the first ascent."
+    },
+    "topo": {
+      "term": "Topo",
+      "definition": "A guidebook drawing or photo that shows where problems and routes go, with names and grades.",
+      "example": "Check the topo – the problem starts on the left."
+    },
+    "tick-list": {
+      "term": "Tick list",
+      "definition": "A list of problems or routes you want to climb, or have climbed. To 'tick' a problem means to log a send.",
+      "example": "Three more problems on my tick list this month."
+    },
+    "allez": {
+      "term": "Allez!",
+      "definition": "French for 'go!' – shouted by climbers everywhere to cheer someone through a hard move.",
+      "example": "Allez, allez, you've got this!"
+    },
+    "psyched": {
+      "term": "Psyched",
+      "definition": "Excited and motivated to climb. Also 'stoked'.",
+      "example": "I'm so psyched for the new problems."
+    },
+    "gumby": {
+      "term": "Gumby",
+      "definition": "Friendly slang for a beginner who doesn't know the ropes yet. Everyone was a gumby once.",
+      "example": "I was such a gumby my first year."
+    }
+  }
+}

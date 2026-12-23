@@ -2,91 +2,34 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
 import { SITE_URL, LANGS, LANG_META } from '../config.mjs';
+import { ROOT, readContent } from './indhold.mjs';
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const require = createRequire(import.meta.url);
-
-// Terms: data.js holds ids, categories, relations and the English + Danish text. Every other language lives in
-// content/terms/<lang>.json ({ categories: { id: { name, description } }, terms: { id: { term, definition, example } } })
-// and is merged in here, so every card ends up with card[lang] for all LANGS. Missing translations are left out
-// (tests/data.test.js fails on them); scripts/check-translation.mjs checks one language in detail.
+// Terms: indhold/ord/ord.json holds ids, categories, difficulty and relations, indhold/ord/<lang>.json the text in one
+// language. They are merged here, so every category and card ends up with [lang] for all LANGS. Missing translations are
+// left out (tests/data.test.js fails on them); scripts/check-translation.mjs checks one language in detail.
 export function loadData() {
-    const file = path.join(ROOT, 'data.js');
-    delete require.cache[file];
-    const data = structuredClone(require(file));
+    const { categories, terms } = readContent('ord', 'ord.json');
+    const data = { categories: Object.fromEntries(categories.map(({ id, ...cat }) => [id, cat])), cards: terms };
     for (const lang of LANGS) {
-        if (lang === 'en' || lang === 'da') continue;
-        const trFile = path.join(ROOT, 'content', 'terms', `${lang}.json`);
-        if (!fs.existsSync(trFile)) continue;
-        const tr = JSON.parse(fs.readFileSync(trFile, 'utf8'));
-        for (const [id, cat] of Object.entries(data.categories)) if (tr.categories?.[id]) cat[lang] = tr.categories[id];
-        for (const card of data.cards) if (tr.terms?.[card.id]) card[lang] = tr.terms[card.id];
+        const text = readContent('ord', `${lang}.json`);
+        for (const [id, cat] of Object.entries(data.categories)) if (text.categories[id]) cat[lang] = text.categories[id];
+        for (const card of data.cards) if (text.terms[card.id]) card[lang] = text.terms[card.id];
     }
     return data;
 }
 
 export function loadGyms() {
-    const file = path.join(ROOT, 'gyms.js');
-    delete require.cache[file];
-    return require(file);
+    return readContent('haller', 'manuelle.json');
 }
 
-// Page ids and their path per language. English at the root, every other language under /<lang>/.
-// en and da keep the URLs they have had since the site went bilingual.
-const PAGE_SLUGS = {
-    //            quiz        terms            categories          beginners                                 gyms                 grades                   what                          guide                 about         ape-index
-    en: ['quiz.html', 'terms.html', 'categories.html', 'climbing-terms-for-beginners.html', 'gyms.html', 'grades.html', 'what-is-bouldering.html', 'beginners-guide.html', 'about.html', 'ape-index-calculator.html'],
-    da: ['quiz.html', 'termer.html', 'kategorier.html', 'klatretermer-for-begyndere.html', 'haller.html', 'gradering.html', 'hvad-er-bouldering.html', 'begynderguide.html', 'om.html', 'ape-index-beregner.html'],
-    de: ['quiz.html', 'begriffe.html', 'kategorien.html', 'kletterbegriffe-fuer-anfaenger.html', 'kletterhallen.html', 'schwierigkeitsgrade.html', 'was-ist-bouldern.html', 'anfaenger-guide.html', 'ueber.html', 'ape-index-rechner.html'],
-    fr: ['quiz.html', 'termes.html', 'categories.html', 'termes-escalade-debutants.html', 'salles-escalade.html', 'cotations.html', 'qu-est-ce-que-le-bloc.html', 'guide-debutant.html', 'a-propos.html', 'calculateur-ape-index.html'],
-    es: ['quiz.html', 'terminos.html', 'categorias.html', 'terminos-escalada-principiantes.html', 'rocodromos.html', 'grados.html', 'que-es-el-boulder.html', 'guia-principiantes.html', 'acerca-de.html', 'calculadora-ape-index.html'],
-    it: ['quiz.html', 'termini.html', 'categorie.html', 'termini-arrampicata-principianti.html', 'palestre.html', 'gradi.html', 'cos-e-il-bouldering.html', 'guida-principianti.html', 'chi-siamo.html', 'calcolatore-ape-index.html'],
-    nl: ['quiz.html', 'termen.html', 'categorieen.html', 'klimtermen-voor-beginners.html', 'klimhallen.html', 'graderingen.html', 'wat-is-boulderen.html', 'beginnersgids.html', 'over.html', 'ape-index-berekenen.html'],
-    sv: ['quiz.html', 'termer.html', 'kategorier.html', 'klattertermer-for-nyborjare.html', 'klatterhallar.html', 'gradering.html', 'vad-ar-bouldering.html', 'nyborjarguide.html', 'om.html', 'ape-index-kalkylator.html']
-};
-const PAGE_IDS = ['quiz', 'terms', 'categories', 'beginners', 'gyms', 'grades', 'what', 'guide', 'about', 'ape-index'];
+// Addresses, from indhold/sider.json: { <page id>: { <lang>: url path } }, the directory of term pages, the directory of
+// gym country pages (<dir><country>.html) and city pages (<dir><country>/<city>.html), and old URLs that nginx redirects
+// with 301.
+export const { pages: PAGES, termDir: TERM_DIR, gymDir: GYM_DIR, redirects: LEGACY_REDIRECTS } = readContent('sider.json');
 
-export const PAGES = { home: {}, ...Object.fromEntries(PAGE_IDS.map((id) => [id, {}])), notFound: {} };
-for (const lang of LANGS) {
-    const prefix = LANG_META[lang].prefix;
-    PAGES.home[lang] = prefix + '/';
-    PAGE_IDS.forEach((id, i) => { PAGES[id][lang] = `${prefix}/${PAGE_SLUGS[lang][i]}`; });
-    PAGES.notFound[lang] = prefix + '/404.html';
-}
-
-// Directory for term pages per language.
-export const TERM_DIR = {
-    en: '/terms/', da: '/da/termer/', de: '/de/begriffe/', fr: '/fr/termes/', es: '/es/terminos/',
-    it: '/it/termini/', nl: '/nl/termen/', sv: '/sv/termer/'
-};
-
-// Directory for gym country pages (<dir><country>.html) and city pages (<dir><country>/<city>.html) per language.
-export const GYM_DIR = {
-    en: '/gyms/', da: '/da/haller/', de: '/de/kletterhallen/', fr: '/fr/salles-escalade/', es: '/es/rocodromos/',
-    it: '/it/palestre/', nl: '/nl/klimhallen/', sv: '/sv/klatterhallar/'
-};
-
-// Open data page (the gym dataset under ODbL) and the generated GeoJSON files.
-for (const lang of LANGS) {
-    PAGES.data = PAGES.data || {};
-    PAGES.data[lang] = LANG_META[lang].prefix + '/data/';
-}
+// The generated GeoJSON files.
 export const GEO_DIR = '/data/gyms/';
-
-// Old Danish URLs from before the site went bilingual. nginx redirects them (301) to the new Danish pages.
-export const LEGACY_REDIRECTS = {
-    '/termer.html': '/da/termer.html',
-    '/kategorier.html': '/da/kategorier.html',
-    '/haller.html': '/da/haller.html',
-    '/gradering.html': '/da/gradering.html',
-    '/om.html': '/da/om.html',
-    '/hvad-er-bouldering.html': '/da/hvad-er-bouldering.html',
-    '/begynderguide.html': '/da/begynderguide.html',
-    '/klatretermer-for-begyndere.html': '/da/klatretermer-for-begyndere.html'
-};
 
 export function pageUrl(id, lang) {
     const p = PAGES[id];
@@ -193,4 +136,4 @@ export function truncate(text, max = 158) {
     return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:–-]+$/, '') + '…';
 }
 
-export { LANGS, LANG_META, SITE_URL };
+export { ROOT, LANGS, LANG_META, SITE_URL };

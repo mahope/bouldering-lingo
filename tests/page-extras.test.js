@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 const WEBSITE_ID = 'b8fa3d63-c118-4879-a6fe-437dc6c82614';
-const SKIP = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor']);
+const SKIP = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor', 'indhold', 'generator', 'klient']);
 function htmlFiles(base = '') {
     return fs.readdirSync(path.join(root, base), { withFileTypes: true }).flatMap((e) => {
         const rel = path.posix.join(base, e.name);

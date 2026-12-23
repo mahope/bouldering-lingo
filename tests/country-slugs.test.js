@@ -1,4 +1,4 @@
-// Country page URLs come from the committed table content/country-slugs.json, whatever country names Node has.
+// Country page URLs come from the committed table indhold/lande.json, whatever country names Node has.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -8,7 +8,7 @@ const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 
 const root = path.join(__dirname, '..');
-const table = JSON.parse(fs.readFileSync(path.join(root, 'content', 'country-slugs.json'), 'utf8'));
+const table = Object.fromEntries(Object.entries(require('../indhold/lande.json').countries).map(([cc, c]) => [cc, c.slug]));
 let site, countries, LANGS;
 
 test.before(async () => {
@@ -48,13 +48,12 @@ test('every generated country URL is the one in the table, and there are no othe
     }
 });
 
-test('a Node version with other country names moves no page', (t) => {
+test('a Node version with other country names changes nothing', (t) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'country-slugs-'));
     t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
     const preload = path.join(dir, 'other-icu.mjs');
     fs.writeFileSync(preload, "const of = Intl.DisplayNames.prototype.of;\nIntl.DisplayNames.prototype.of = function (code) { return 'Ny ' + of.call(this, code); };\n");
-    const out = path.join(dir, 'site');
-    execFileSync(process.execPath, ['--import', pathToFileURL(preload).href, 'scripts/build.mjs', '--out', out], { cwd: root });
-    assert.match(fs.readFileSync(path.join(out, 'gyms.html'), 'utf8'), />Ny Germany</, 'landenavnene er ikke skiftet ud, så testen viser intet');
-    for (const lang of LANGS) assert.deepEqual(gymPages(out, lang), gymPages(root, lang), lang);
+    const node = (...args) => execFileSync(process.execPath, ['--import', pathToFileURL(preload).href, ...args], { cwd: root, encoding: 'utf8' });
+    assert.equal(node('-p', "new Intl.DisplayNames(['en'], { type: 'region' }).of('DE')").trim(), 'Ny Germany', 'landenavnene er ikke skiftet ud, så testen viser intet');
+    assert.match(node('scripts/build.mjs', '--check'), /^OK: /);
 });

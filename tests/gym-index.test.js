@@ -1,4 +1,4 @@
-// Which country and city gym pages search engines may index (content/gym-index.json): the country's own languages and
+// Which country and city gym pages search engines may index (indhold/haller/indeks.json): the country's own languages and
 // English. Reads only the generated HTML, sitemaps and GeoJSON, so it also runs against another generator.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const RULES = JSON.parse(read('content/gym-index.json'));
+const RULES = JSON.parse(read('indhold/haller/indeks.json'));
 const WORLD_PAGES = {
     en: 'gyms.html', da: 'da/haller.html', de: 'de/kletterhallen.html', fr: 'fr/salles-escalade.html',
     es: 'es/rocodromos.html', it: 'it/palestre.html', nl: 'nl/klimhallen.html', sv: 'sv/klatterhallar.html'
@@ -30,7 +30,7 @@ const pages = LANGS.flatMap((lang) => pageData(read(WORLD_PAGES[lang])).countrie
 }));
 const indexedLangs = (cc, city) => pages.filter((p) => p.cc === cc && p.city === city && robots(p.html) === null).map((p) => p.lang).sort();
 
-test('a gym page is indexed in English and in the languages of its country, as content/gym-index.json says', () => {
+test('a gym page is indexed in English and in the languages of its country, as indhold/haller/indeks.json says', () => {
     assert.deepEqual(Object.keys(RULES.countries).sort(), LANGS.filter((l) => l !== 'en').sort());
     const size = new Map(pages.filter((p) => !p.city).map((p) => [p.cc, p.gyms]));
     for (const p of pages) {

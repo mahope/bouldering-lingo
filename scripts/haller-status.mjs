@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes docs/haller-status.md: gyms per continent and country, fetched vs. shown, from the OSM cache, Wikidata and gyms.js.
+// Writes docs/haller-status.md: gyms per continent and country, fetched vs. shown, from the OSM cache, Wikidata and indhold/haller/manuelle.json.
 //   node scripts/haller-status.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,13 +8,13 @@ import { buildWorld, readOsmCache, readWikidata, readNotDuplicates } from './lib
 import { CONTINENTS, NOT_FETCHED, countryName } from './lib/countries.mjs';
 
 const caches = readOsmCache(ROOT);
-const world = buildWorld(loadGyms().gyms, caches, readWikidata(ROOT), readNotDuplicates(ROOT));
+const world = buildWorld(loadGyms().gyms, caches, readWikidata(ROOT), readNotDuplicates());
 const fetched = new Map(caches.map((c) => [c.country, c]));
 const allCodes = Object.values(CONTINENTS).flat();
 const lines = [
     '# Klatrehaller: status',
     '',
-    'Genereres af `node scripts/haller-status.mjs` ud fra `data/haller/` og `gyms.js`. Ret ikke i hånden.',
+    'Genereres af `node scripts/haller-status.mjs` ud fra `data/haller/` og `indhold/haller/manuelle.json`. Ret ikke i hånden.',
     '',
     `Senest hentet: ${world.updated || 'aldrig'}. Lande hentet: ${caches.length} af ${allCodes.length}. ` +
         `Objekter i cachen: ${caches.reduce((s, c) => s + c.gyms.length, 0)}. Haller vist på sitet: ${world.gyms.length} i ${world.countries.length} lande.`,

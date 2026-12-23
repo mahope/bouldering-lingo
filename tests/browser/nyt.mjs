@@ -7,8 +7,9 @@
 // Needs `npm ci --ignore-scripts`, `npx playwright install` and a site built with scripts/byg.sh. The pages get the
 // Content-Security-Policy from dist/nginx.conf, and statistics are recorded here and never sent.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import os from 'node:os';
 import path from 'node:path';
 import playwright from 'playwright';
 import { readPdf } from './pdf.mjs';
@@ -620,6 +621,46 @@ async function run(name) {
         }],
     ];
     await each(checks.filter(([, , o]) => !o.only || o.only === name), 4, ([title, url, { only, ...o }, job]) => check(title, url, o, job));
+    // The API shows only the keys of what is kept. Chromium also writes the address a response came from, so the files on the disk
+    // are searched too. The browser's own history has the address, as it has every address: that is not the site's doing.
+    const disk = 'et delt ape index og en omdirigeret side på disken';
+    if (name === 'chromium' && disk.includes(only) && turn++ % parts === part - 1) {
+        const profile = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-profil-'));
+        const own = await serve(path.join(root, 'dist'));
+        try {
+            const context = await playwright.chromium.launchPersistentContext(profile, { locale: 'da-DK' });
+            await context.route(/^https:\/\//, (r) => r.abort());
+            const page = await context.newPage();
+            const shared = `${own.url}/da/ape-index-beregner.html#h=187.31&s=193.47&u=cm`;
+            await page.goto(shared);
+            await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+            await page.waitForFunction(() => navigator.serviceWorker.controller);
+            await page.goto(`${own.url}/da/termer/crimp.html`);
+            await page.goto(shared);
+            assert.equal(await page.locator('#apeValue').textContent(), '+6,2\u00a0cm, forhold 1,03');
+            // An old address: the browser is sent on, and only the page it ends on is kept.
+            await page.goto(`${own.url}/gradering.html`);
+            assert.equal(page.url(), `${own.url}/da/gradering.html`);
+            assert.equal((await page.goto(`${own.url}/da/termer/findes-ikke.html`)).status(), 404);
+            const wanted = ['/da/ape-index-beregner.html', '/da/termer/crimp.html', '/da/gradering.html'];
+            const kept = await page.evaluate(async (urls) => {
+                const all = async () => (await Promise.all((await caches.keys()).map(async (key) => (await (await caches.open(key)).keys()).map((r) => new URL(r.url).pathname)))).flat();
+                for (let i = 0; i < 50 && !urls.every((u) => all.now?.includes(u)); i++) { all.now = await all(); await new Promise((r) => setTimeout(r, 100)); }
+                return all.now;
+            }, wanted);
+            for (const url of wanted) assert.ok(kept.includes(url), url);
+            for (const url of ['/gradering.html', '/da/termer/findes-ikke.html']) assert.ok(!kept.includes(url), url);
+            // The browser writes the last of it when it closes.
+            await context.close();
+            const written = readdirSync(profile, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.parentPath.includes('CacheStorage')).map((e) => path.join(e.parentPath, e.name));
+            const holds = (text) => written.filter((f) => readFileSync(f).includes(text));
+            assert.ok(holds('/da/termer/crimp.html').length > 0, 'testen skal kunne finde en adresse på disken');
+            assert.deepEqual(holds('187.31').concat(holds('193.47')).map((f) => path.relative(profile, f)), []);
+            passed++;
+        } catch (e) { failed.push(`${name}: ${disk}\n    ${String(e.message).split('\n').slice(0, 12).join('\n    ')}`); }
+        await own.close();
+        rmSync(profile, { recursive: true, force: true });
+    }
     await browser.close();
     console.log(`${name} ${browser.version()}: ${passed} ok, ${failed.length} fejl`);
     for (const f of failed) console.log(f);

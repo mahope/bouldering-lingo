@@ -66,11 +66,11 @@ Kun haller, der er kendt indendørs, har navn og website og ikke er markeret `di
 ## Visning
 
 - Verdensoversigt (`/gyms.html` og sprogvarianter): kort med én markør pr. land, søgning i lande og byer, "haller nær mig" og lande grupperet pr. kontinent.
-- Landeside for hvert land med haller, på alle 8 sprog. Med en eller to haller er siden `noindex` og ikke i sitemappet. Resten er kun indekseret på landets egne sprog og engelsk (`content/gym-index.json`). Byer med mindst 3 haller får egen byside; resten står under "Andre steder" på landesiden.
+- Landeside for hvert land med haller, på alle 8 sprog. Med en eller to haller er siden `noindex` og ikke i sitemappet. Resten er kun indekseret på landets egne sprog og engelsk (`indhold/haller/indeks.json`). Byer med mindst 3 haller får egen byside; resten står under "Andre steder" på landesiden.
 - Kortet på lande- og bysider henter kun landets GeoJSON (`/data/gyms/<CC>.geojson`) og klynger markører med Leaflet.markercluster. Leaflet og markercluster ligger i `vendor/` og indlæses med SRI.
 - "Nær mig": positionen fra browserens geolocation bruges kun lokalt til at vælge lande og regne afstand; den gemmes og sendes ikke, og analytics får kun `found`/`none`/`failed`/`denied`.
 - `/data/`: licens, felter og downloads (pr. land og hele verden) under ODbL.
-- Landesidernes adresser ligger fast i `content/country-slugs.json`, så en ny Node-version ikke kan flytte en side.
+- Landesidernes adresser ligger fast i `indhold/lande.json`, så en ny Node-version ikke kan flytte en side.
 
 ## Drift: månedlig opdatering (forslag, ikke bygget)
 
@@ -167,7 +167,7 @@ Junglefun) og fx Skjoldnæs Fyr. Ingen enkelt tag skiller dem sikkert fra.
 
 ### Fejl i de nuværende data
 
-Rettet 23/12-2026. [boulders.dk/gyms](https://boulders.dk/gyms) angav andre adresser end `gyms.js` for 6 af 11
+Rettet 23/12-2026. [boulders.dk/gyms](https://boulders.dk/gyms) angav andre adresser end vores egne data for 6 af 11
 Boulders-haller, og Blocs & Walls havde både forkert adresse og position. Alle adresser er læst på hallens egen side.
 Koordinaten er OSM-postens og passer med adressen; for Boulders-hallerne ligger den højst 160 m fra den position,
 boulders.dk selv viser på sit kort.
@@ -192,7 +192,7 @@ boulders.dk/gyms). Danmark har derfor 74 viste haller mod 78 før.
 De 64 manuelle haller er holdt op mod alle viste danske OSM-haller. `tests/gym-duplicates.test.js` holder øje fremover.
 **Rettet bagefter:** DBKK Sundholm ligger på Sundholmsvej 28B ([dbkk.dk/sundholm](https://www.dbkk.dk/sundholm)); positionen er
 OSM's adressepunkt node/340552545. Beta Boulders Vanløse (Kastanie Allé 8) blev slået sammen med Boulders Vanløse og vises nu,
-fordi parret står i `content/gym-not-duplicates.json`.
+fordi parret står i `indhold/haller/ikke-dubletter.json`.
 
 **Stadig åbent**, fordi hallens egen side ikke afgør det, eller fordi det er en anden fejltype:
 

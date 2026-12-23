@@ -139,6 +139,8 @@ pub struct Site {
     pub holds: Holds
     pub grades: Grades
     pub locals: Vec<Local>
+    pub alphabet: Alphabet
+    pub world: World
     priv term_at: Map<str, u64>
 }
 
@@ -166,26 +168,44 @@ pub fn Site.read(sources: Vec<Source>) -> Site fails { BadFile } {
     let terms = read_as<Terms>(sources, TERMS)?
     let term_at: Map<str, u64> = Map.new()
     for i in 0..terms.terms.len() { term_at.insert(terms.terms[i].id.raw().to_owned(), i) }
+    let alphabet = Alphabet.of(tree_of(sources, ALPHABET)?)
     let locals: Vec<Local> = []
     let languages = read_as<Languages>(sources, LANGUAGES)?
     for lang in languages.languages {
-        let words = read_as<Words>(sources, term_file(lang.code.raw()))?
-        let ui = read_as<Ui>(sources, text_file(lang.code.raw()))?
-        let order = alphabetical(terms, words, lang.code.raw())
+        let code = lang.code.raw().to_owned()
+        let words = read_as<Words>(sources, term_file(code))?
+        let ui = read_as<Ui>(sources, text_file(code))?
+        let order = alphabetical(alphabet, terms, words, code)
         locals.push(Local { lang: lang.clone(), ui, words, order })
     }
     Site {
         about: read_as<About>(sources, SITE)?, addresses: read_as<Addresses>(sources, PAGES)?, terms, front: read_as<Front>(sources, FRONT)?
-        holds: read_as<Holds>(sources, HOLDS)?, grades: read_as<Grades>(sources, GRADES)?, locals, term_at
+        holds: read_as<Holds>(sources, HOLDS)?, grades: read_as<Grades>(sources, GRADES)?, world: read_world(sources, alphabet)?, alphabet, locals, term_at
     }
 }
 
-priv fn alphabetical(terms: Terms, words: Words, lang: str) -> Vec<u64> {
-    let keys: Vec<(str, u64)> = []
-    for i in 0..terms.terms.len() { keys.push((sort_key(at(words.terms, terms.terms[i].id.raw()).term.raw(), lang), i)) }
-    // To ord med samme nøgle står i samme rækkefølge som i ord.json.
-    keys.sort_by { a, b => if a.0 == b.0 { a.1.cmp(b.1) } else { a.0.cmp(b.0) } }
-    [k.1 for k in keys]
+priv fn alphabetical(a: Alphabet, terms: Terms, words: Words, lang: str) -> Vec<u64> {
+    let all: Vec<u64> = [i for i in 0..terms.terms.len()]
+    sorted(all, { i => a.sort_key(at(words.terms, terms.terms[i].id.raw()).term.raw(), lang) })
+}
+
+priv fn tree_of(sources: Vec<Source>, path: str) -> Json fails { BadFile } {
+    for s in sources {
+        if s.path == path {
+            return try { Json.parse(s.bytes)? } catch {
+                std.json.Bad { at, field, expected, found } => fail BadFile { path: path.clone(), why: std.json.Bad { at, field, expected, found }.format_in(s.bytes) }
+            }
+        }
+    }
+    fail BadFile { path: path.clone(), why: "filen mangler" }
+}
+priv fn read_world(sources: Vec<Source>, a: Alphabet) -> World fails { BadFile } {
+    let fetched: Vec<Fetched> = []
+    for s in sources { if s.path.starts_with("data/haller/osm/") { fetched.push(read_as<Fetched>(sources, s.path)?) } }
+    let wikidata = read_as<Fetched>(sources, WIKIDATA)?
+    let merged = merge(a, read_as<Manuals>(sources, GYMS)?.gyms, fetched, read_as<Pairs>(sources, NOT_DUPLICATES)?.pairs)
+    supplement(a, mut merged, wikidata, read_as<CityNames>(sources, CITY_NAMES)?)
+    World.of(a, read_as<Letters>(sources, LETTERS)?, merged.gyms, fetched)
 }
 
 pub fn Site.term(s: Site, id: Text) -> view Term from { s } { s.terms.terms[s.term_at.get(id.raw()) ?? std.u64.MAX] }

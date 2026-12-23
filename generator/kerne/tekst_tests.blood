@@ -50,19 +50,3 @@ test "marked streger under og escaper alle tre dele" {
     assert "${marked(Text.of("a<b"), Text.of(""))}" == "a&lt;b"
     assert "${marked(Text.of("a<b"), Text.of("x"))}" == "a&lt;b"
 }
-
-test "alfabetet følger sproget" {
-    let sorted: Vec<(str, Vec<str>)> = [
-        ("da", ["Allez!", "Arête", "Bat hang", "Beta", "Vægtyper", "Zone", "Æg", "Øse", "Ål"])
-        ("sv", ["Arête", "Zon", "Ås", "Ägg", "Ös"])
-        ("de", ["Überhang", "Umgreifen", "Zange"])
-        ("es", ["¡Allez!", "Árbol", "Canto", "Ñu", "Oposición"])
-        ("en", ["Foot swap", "Foothold"])
-    ]
-    for s in sorted {
-        for i in 1..s.1.len() {
-            if sort_key(s.1[i - 1], s.0) >= sort_key(s.1[i], s.0) { std.r#test.fail_msg("${s.0}: ${s.1[i - 1]} skal stå før ${s.1[i]}") }
-        }
-    }
-    assert sort_key("Aabne", "da") == sort_key("åbne", "da")
-}

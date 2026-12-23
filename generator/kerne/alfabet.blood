@@ -1,0 +1,150 @@
+/// Sortering efter sprog og bogstaver uden accent. Blood har hverken en ordbogsrækkefølge eller NFD-normalisering, så
+/// begge dele kommer fra `indhold/alfabet.json`, som `scripts/lav-alfabet.mjs` skriver.
+namespace bl
+
+/// Et tegns plads: bogstavet, så accenten, så stort eller lille.
+@derive(Copy)
+priv struct Weight { letter: u32, accent: u32, form: u32 }
+
+/// Det, et sprog gør anderledes: `one` er bogstaver med en anden plads (også `aa` på dansk), `two` sorteres som to.
+priv struct Own { one: Map<str, u32>, two: Map<str, str> }
+
+pub struct Alphabet {
+    priv at: Map<str, Weight>
+    priv own: Map<str, Own>
+    priv pairs: Map<str, str>
+    priv silent: str
+    priv marks: str
+    priv plain: Map<str, str>
+}
+
+/// Pladser mellem to bogstaver til dem, et sprog flytter. Svensk bruger flest: å, ä og ö.
+const GAP: u32 = 8
+
+pub fn Alphabet.of(j: Json) -> Alphabet {
+    let a = Alphabet { at: Map.new(), own: Map.new(), pairs: words_of(j, "pairs"), silent: j.text_at("silent"), marks: j.text_at("marks"), plain: words_of(j, "plain") }
+    let place: u32 = 0
+    if j.get("letters") is .Some(letters) {
+        for l in letters.items {
+            place += GAP
+            let accent: u32 = 1
+            for same in l.items {
+                accent += 1
+                let form: u32 = 1
+                for c in same.text.chars() {
+                    form += 1
+                    a.at.insert(std.text.from_scalar(c), Weight { letter: place, accent, form })
+                }
+            }
+        }
+    }
+    if j.get("own") is .Some(languages) {
+        for lang in languages.members {
+            let own = Own { one: Map.new(), two: Map.new() }
+            for m in lang.value.members {
+                if m.value.kind is .Str { own.two.insert(m.key.clone(), m.value.text.clone()) }
+                if m.value.items.len() == 2 { own.one.insert(m.key.clone(), a.letter(m.value.items[0].text) + m.value.items[1].number.to_u32()) }
+            }
+            a.own.insert(lang.key.clone(), own)
+        }
+    }
+    a
+}
+priv fn words_of(j: Json, key: str) -> Map<str, str> {
+    let out: Map<str, str> = Map.new()
+    if j.get(key) is .Some(list) { for m in list.members { out.insert(m.key.clone(), m.value.text.clone()) } }
+    out
+}
+priv fn Alphabet.letter(a: Alphabet, text: str) -> u32 {
+    for c in text.chars() { if a.at.get_view_str(std.text.from_scalar(c)) is .Some(w) { return w.letter } }
+    0
+}
+
+/// Nøglen til at sortere efter bogstaver alene, som en ordbog på sproget. Accenter og store bogstaver tæller ikke, så to
+/// tekster kan have samme nøgle.
+pub fn Alphabet.sort_key(a: Alphabet, text: str, lang: str) -> str { a.levels(text, lang).0 }
+
+/// Nøglen med det hele: ved samme bogstaver afgør accenten, og derefter kommer små bogstaver først.
+pub fn Alphabet.full_key(a: Alphabet, text: str) -> str {
+    let k = a.levels(text, "en")
+    "${k.0}\u{1}${k.1}\u{1}${k.2}"
+}
+
+priv fn Alphabet.levels(a: Alphabet, text: str, lang: str) -> (str, str, str) {
+    let out = ("", "", "")
+    let chars = spoken_order(text)
+    let empty = Own { one: Map.new(), two: Map.new() }
+    let own: view Own = match a.own.get_view_str(lang) {
+        .Some(o) => o
+        .None => empty
+    }
+    let i: u64 = 0
+    while i < chars.len() {
+        let one = std.text.from_scalar(chars[i])
+        if i + 1 < chars.len() && own.one.len() > 0 {
+            let two = "$one${std.text.from_scalar(chars[i + 1])}".lower()
+            if own.one.get_view_str(two) is .Some(place) {
+                push_weight(mut out, Weight { letter: place.to_owned(), accent: 2, form: 2 })
+                i += 2
+                continue
+            }
+        }
+        i += 1
+        if own.one.get_view_str(one) is .Some(place) {
+            push_weight(mut out, Weight { letter: place.to_owned(), accent: 2, form: 2 })
+            continue
+        }
+        let pair = own.two.lookup_str(one) ?? a.pairs.lookup_str(one) ?? ""
+        for c in pair.chars() { push_weight(mut out, Weight { letter: a.letter(std.text.from_scalar(c)), accent: 2, form: 10 }) }
+        if pair.is_empty() && a.at.get_view_str(one) is .Some(w) { push_weight(mut out, w) }
+    }
+    out
+}
+priv fn push_weight(mut out: (str, str, str), w: Weight) {
+    out.0.push_char(std.text.Char(w.letter))
+    out.1.push_char(std.text.Char(w.accent))
+    out.2.push_char(std.text.Char(w.form))
+}
+
+/// Thai og lao skriver nogle vokaler før den konsonant, de udtales efter, og sorterer efter konsonanten.
+priv fn spoken_order(text: str) -> Vec<std.text.Char> {
+    let chars: Vec<std.text.Char> = [c for c in text.chars()]
+    let i: u64 = 0
+    while i + 1 < chars.len() {
+        let c = chars[i]
+        if ((c >= 0xE40 && c <= 0xE44) || (c >= 0xEC0 && c <= 0xEC4)) && std.text.is_alphabetic(chars[i + 1]) {
+            chars[i] = chars[i + 1]
+            chars[i + 1] = c
+            i += 1
+        }
+        i += 1
+    }
+    chars
+}
+
+/// Det første tegn, filen ikke kender. Uden en plads ville tegnet blive sprunget over, og navnet stå et forkert sted.
+pub fn Alphabet.unknown(a: Alphabet, text: str) -> Option<str> {
+    for c in text.chars() {
+        let s = std.text.from_scalar(c)
+        if !a.at.contains_str(s) && !a.pairs.contains_str(s) && !a.silent.contains(s) { return .Some(s) }
+    }
+    .None
+}
+
+/// Teksten uden accenter: `é` bliver til `e`. Bogstaver, der ikke er en accent på et andet, bliver stående: `ø`, `ł`.
+pub fn Alphabet.without_accents(a: Alphabet, text: str) -> str {
+    let out = ""
+    for c in text.chars() {
+        let s = std.text.from_scalar(c)
+        // En accent, der står som sit eget tegn.
+        if c >= 0x300 && c <= 0x36F { continue }
+        match a.plain.get_view_str(s) {
+            .Some(p) => out.push(p)
+            .None => out.push(s)
+        }
+    }
+    out
+}
+
+/// Om tegnet er et bogstav og ikke et tegn, der skrives på et.
+pub fn Alphabet.is_letter(a: Alphabet, c: std.text.Char) -> bool { std.text.is_alphabetic(c) && !a.marks.contains(std.text.from_scalar(c)) }

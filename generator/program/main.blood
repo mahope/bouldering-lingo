@@ -71,12 +71,19 @@ priv fn build(sources: Vec<bl.Source>, root: str, client: str, out: str) -> u64 
     bl_program.copy(std.path.join(root, "statisk"), "", out, mut assets, mut written)?
     bl_program.copy(std.path.join(root, "images"), "/images", out, mut assets, mut written)?
     bl_program.copy(client, "", out, mut assets, mut written)?
-    for page in bl.pages(bl.Site.read(sources)?, assets)? {
+    let site = bl.Site.read(sources)?
+    for f in bl.geo_files(site.world) {
+        let bytes = std.bytes.of_str(f.text)
+        assets.version.insert(f.url.clone(), bl_program.short_hash(bytes))
+        bl_program.write(out, f.url, bytes, mut written)?
+    }
+    for page in bl.pages(site, assets)? {
         let url = page.url.raw()
         bl_program.write(out, if url.ends_with("/") { "${url}index.html" } else { url.to_owned() }, page.html.bytes(), mut written)?
     }
     written.len()
 }
+priv fn short_hash(bytes: Vec<u8>) -> str { std.text.to_hex(std.crypto.sha256(bytes)[0..5].to_vec()) }
 /// Filerne i mappen `from` kommer til at ligge under adressen `url`.
 priv fn copy(from: str, url: str, out: str, mut assets: bl.Assets, mut written: Set<str>) needs { std.sys.Fs } fails { std.sys.IoError, SameFile } {
     for e in std.sys.Fs.list(from)? {
@@ -84,7 +91,7 @@ priv fn copy(from: str, url: str, out: str, mut assets: bl.Assets, mut written: 
         let path = "$url/${e.name}"
         if e.kind is .Dir { bl_program.copy(std.path.join(from, e.name), path, out, mut assets, mut written)? } else {
             let bytes = std.sys.Fs.read(std.path.join(from, e.name))?
-            assets.version.insert(path.clone(), std.text.to_hex(std.crypto.sha256(bytes)[0..5].to_vec()))
+            assets.version.insert(path.clone(), bl_program.short_hash(bytes))
             bl_program.write(out, path, bytes, mut written)?
         }
     }

@@ -28,6 +28,8 @@ pub const GYMS: str = "indhold/haller/manuelle.json"
 pub const GYM_INDEX: str = "indhold/haller/indeks.json"
 pub const NOT_DUPLICATES: str = "indhold/haller/ikke-dubletter.json"
 pub const CITY_NAMES: str = "indhold/haller/bynavne.json"
+pub const LETTERS: str = "indhold/haller/bogstaver.json"
+pub const ALPHABET: str = "indhold/alfabet.json"
 pub const WIKIDATA: str = "data/haller/wikidata.json"
 
 pub fn term_file(lang: str) -> str { "indhold/ord/$lang.json" }
@@ -52,11 +54,11 @@ pub fn Data.has(d: Data, path: str, key: str, name: str) -> bool {
 pub fn report(mut out: Vec<Problem>, file: str, field: str, move fault: Fault) { out.push(Problem { file: file.clone(), field: field.clone(), fault }) }
 
 /// De faste filer og skemaet til hver. Alle skal være der.
-const FIXED: [(str, str); 14] = [
+const FIXED: [(str, str); 16] = [
     (SITE, "site"), (FRONT, "forside"), (HOLDS, "greb")
     (LANGUAGES, "sprog"), (PAGES, "sider"), (TERMS, "ord"), (COUNTRIES, "lande"), (GRADES, "grader"), (APE_INDEX, "ape-index")
     (GYMS, "haller-manuelle"), (GYM_INDEX, "haller-indeks"), (NOT_DUPLICATES, "haller-ikke-dubletter")
-    (CITY_NAMES, "haller-bynavne"), (WIKIDATA, "haldata-wikidata")
+    (CITY_NAMES, "haller-bynavne"), (LETTERS, "haller-bogstaver"), (ALPHABET, "alfabet"), (WIKIDATA, "haldata-wikidata")
 ]
 /// Mapper med én fil pr. sprog eller land.
 const FOLDERS: [(str, str); 3] = [("indhold/ord/", "ord-sprog"), ("indhold/tekster/", "tekster"), ("data/haller/osm/", "haldata-osm")]

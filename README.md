@@ -28,7 +28,7 @@ Eight languages: English at `/`, every other language under its own prefix (`/da
 | Dutch (`nl`) | `/nl/` | `/nl/termen.html` | `/nl/termen/<slug>.html` | `/nl/klimhallen.html` |
 | Swedish (`sv`) | `/sv/` | `/sv/termer.html` | `/sv/termer/<slug>.html` | `/sv/klatterhallar.html` |
 
-All page paths are defined in one place, `PAGE_SLUGS` and `TERM_DIR` in `scripts/lib/site.mjs`. Term slugs come from
+All page paths are defined in one place, `indhold/sider.json`. Term slugs come from
 the term name in each language (`slugify(text, lang)`, with German ä/ö/ü/ß → ae/oe/ue/ss and Swedish å/ä/ö → a/a/o).
 
 Why English at the root: the domain is international (`.com`), most searches for climbing terms are in English,
@@ -41,14 +41,15 @@ one-time suggestion banner, written in the suggested language (no automatic redi
 
 ### Adding or changing a language
 
-1. Add the code to `LANGS` and `LANG_META` (prefix, `og:locale`, native name, quote marks) in `scripts/config.mjs`,
-   and its slugs to `PAGE_SLUGS`/`TERM_DIR` in `scripts/lib/site.mjs` (and the literal list in `tests/data.test.js`).
-2. `content/terms/<lang>.json`: `{ "categories": { <id>: { name, description } }, "terms": { <id>: { term, definition, example } } }`
-   for every category and term in `data.js` (English and Danish live in `data.js` itself).
-3. `src/pages/<id>.<lang>.html` for every article, with the same HTML and `{{placeholders}}` as English.
-4. `scripts/lib/i18n/<lang>.mjs` with exactly the keys of `en.mjs`, and import it in `scripts/lib/i18n.mjs`.
-5. `node scripts/check-translation.mjs <lang>` checks 2 and 3 in detail (missing terms, slug collisions, HTML structure,
-   placeholders); `npm test` fails if any term, category, UI key or page is missing in any language.
+1. Add the language to `indhold/sprog.json` (prefix, `og:locale`, native name, quote marks), its addresses to every page,
+   `termDir` and `gymDir` in `indhold/sider.json`, and the code to the literal list in `tests/data.test.js`.
+2. `indhold/ord/<lang>.json`: `{ "categories": { <id>: { name, description } }, "terms": { <id>: { term, definition, example } } }`
+   for every category and term in `indhold/ord/ord.json`.
+3. `indhold/artikler/<id>.<lang>.html` for every article, with the same HTML and `{{placeholders}}` as English.
+4. `indhold/tekster/<lang>.json` with exactly the keys of `en.json`.
+5. `node scripts/landeslugs.mjs` proposes the country names and slugs in `indhold/lande.json`.
+6. `scripts/tjek.sh` lists everything that is still missing, with file and field. `node scripts/check-translation.mjs <lang>`
+   checks 2 and 3 in detail (slug collisions, HTML structure, placeholders), and `npm test` checks the built pages.
 
 Terminology choices per language are documented in `docs/oversaettelse/<lang>.md`.
 
@@ -62,22 +63,19 @@ The HTML is **generated and committed**. Edit the sources, run the build, commit
 node scripts/build.mjs          # write all generated files
 node scripts/build.mjs --check  # exit 1 if anything generated is missing or out of date (CI runs this)
 npm test                        # node --test, no dependencies needed
+scripts/tjek.sh                 # every problem in indhold/ and data/haller/ at once (needs Clang, installs Blood)
 ```
+
+`scripts/tjek.sh` runs the first part of a new generator in `generator/`, written in Blood. It only checks the data; the site
+is still built by `scripts/build.mjs`. The plan and how to work with it: [docs/nyt-site.md](docs/nyt-site.md) (Danish).
 
 Sources:
 
 | File | What |
 |------|------|
-| `scripts/config.mjs` | `SITE_URL`, legacy hosts, Umami settings, languages |
-| `data.js` | All terms and categories: ids, relations and the English + Danish text |
-| `content/terms/<lang>.json` | Terms and categories in German, French, Spanish, Italian, Dutch and Swedish |
-| `gyms.js` | Climbing gyms (see "Gym data") |
-| `content/country-slugs.json` | The URL slug of every country in every language (see "Gym data") |
-| `content/gym-index.json` | Which country and city gym pages search engines may index (see "Gym data") |
-| `src/pages/<id>.<lang>.html` | Article pages (what is bouldering, guide, grades, ape index, about) with front matter |
-| `content/ape-index.json` | Texts of the ape index calculator in every language |
-| `content/ape-index-sources.json` | The studies the ape index page cites, and the averages in its table |
-| `scripts/lib/i18n/<lang>.mjs` | Every UI string, one file per language (`i18n.mjs` collects them) |
+| `indhold/` | All words, texts, addresses, countries, articles and hand-checked gyms as JSON and HTML, with a JSON Schema per file type. Every file is described in [indhold/LAES-MIG.md](indhold/LAES-MIG.md) (Danish) |
+| `data/haller/` | Fetched gym data (see "Gym data") |
+| `scripts/config.mjs` | `SITE_URL`, legacy hosts, Umami settings |
 | `scripts/lib/layout.mjs` | Page shell: head, meta, hreflang, header, footer |
 | `src/sw.js` | Service worker template |
 | `*.js`, `styles.css` | Browser code (`app.js` flashcards, `daily-round.js` daily round and streak, `quiz.js`, `learn.js` spaced repetition, …) |
@@ -107,20 +105,24 @@ If you add a host that should keep serving the site, put it in `LEGACY_HOSTS`.
 
 ### Adding or editing a term
 
-Add an object to `cards` in `data.js`:
+Add the term to `terms` in `indhold/ord/ord.json`:
 
-```js
-{ id: "new-term", category: "move", level: 2, related: ["dyno"],
-  en: { term: "New term", definition: "…", example: "…" },
-  da: { term: "Ny term", definition: "…", example: "…" } },
+```json
+{"id": "new-term", "category": "move", "level": 2, "related": ["dyno"]}
+```
+
+and its text to `terms` in `indhold/ord/<lang>.json` for every language:
+
+```json
+"new-term": {"term": "New term", "definition": "…", "example": "…"}
 ```
 
 `level` is the difficulty: 1 easy (you meet the word on your first visits), 2 medium, 3 hard (specialist words and insider
 slang). Terms with `beginner: true` must be level 1, and every category needs terms at every level.
 
 `id` is stable and used for progress in `localStorage` – never change an existing id. The page URL is made from the
-term name in each language. Add the same id to `terms` in every `content/terms/<lang>.json`.
-`tests/data.test.js` fails if a field is missing in any language, if two terms in one language get the
+term name in each language.
+`scripts/tjek.sh` and `tests/data.test.js` fail if a field is missing in any language, if two terms in one language get the
 same URL or if `related` points to a term that doesn't exist. Run `node scripts/build.mjs` afterwards.
 
 ### Images
@@ -166,19 +168,19 @@ The logic is in `daily-round.js` (no DOM, tested in `tests/daily-round.test.js`)
   reduced motion the card does not follow the finger and does not turn.
 
 The round and the streak are stored under `bouldering-lingo-daily-v1`; "Reset progress" clears them together with the boxes.
-The texts are in `scripts/lib/i18n/practice.mjs`.
+The texts are under `practice` in `indhold/tekster/<lang>.json`.
 
 ## Term of the day and grade converter
 
 - The home page shows a term of the day (`daily-term.js`): picked in the browser from the local date, the same for
   everyone on the same day, and every term comes round once before any repeats. No server, no rebuild.
 - The grades page has a grade converter: two server-rendered tables (boulder: Font and V-scale; routes: French,
-  UIAA, YDS and British technical, from `scripts/lib/grades.mjs`) plus a picker (`grades-page.js`) that shows the
+  UIAA, YDS and British technical, from `indhold/grader.json`) plus a picker (`grades-page.js`) that shows the
   rough equivalents and highlights the rows. Boulder and route grades are never converted into each other.
 
 ## Ape index calculator
 
-`/ape-index-calculator.html` and its seven translations (`ape-index` in `PAGE_SLUGS`). `ape-index.js` holds the arithmetic
+`/ape-index-calculator.html` and its seven translations (`ape-index` in `indhold/sider.json`). `ape-index.js` holds the arithmetic
 (no DOM; the build uses it for the table of averages too), `ape-index-page.js` draws the calculator.
 
 - Accepts cm or feet and inches, comma or point. Lengths are kept exact in cm, so switching units never adds up rounding.
@@ -192,10 +194,10 @@ The texts are in `scripts/lib/i18n/practice.mjs`.
 
 Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` at build time:
 
-- `gyms.js`: hand-checked Danish gyms. They win over an OpenStreetMap duplicate (same place within 150 m, or the
+- `indhold/haller/manuelle.json`: hand-checked Danish gyms. They win over an OpenStreetMap duplicate (same place within 150 m, or the
   same simplified name within 1 km) and keep their own details. With a wrong position the gym is not recognised and is
   shown twice; `tests/gym-duplicates.test.js` fails when that happens. Two real gyms with similar names in the same city
-  go in `content/gym-not-duplicates.json` with a reason, which also stops the build from merging them.
+  go in `indhold/haller/ikke-dubletter.json` with a reason, which also stops the build from merging them.
 - `data/haller/osm/<CC>.json`: OpenStreetMap data (ODbL), one cached file per country, fetched by
   `node scripts/hent-haller.mjs` (one Overpass call at a time, at least 20 s apart, stops on 401/403/429, resumable;
   `--only DK,SE`, `--max-minutes N`, `--refresh-days N`). Every call goes to the next public Overpass instance, also
@@ -204,7 +206,7 @@ Gyms worldwide come from three sources, merged by `scripts/lib/world-gyms.mjs` a
   seven territories without a permanent civilian population (counts per country in `docs/haller-status.md`).
 - `data/haller/wikidata.json`: climbing gyms from Wikidata (CC0), fetched in one query by
   `node scripts/hent-wikidata.mjs`. It adds a missing website (`websiteSource: "wikidata"`) or a gym the others do not
-  have (`source: "wikidata"`), and never overrides them. A new gym keeps the city Wikidata states; `scripts/lib/city-names.mjs`
+  have (`source: "wikidata"`), and never overrides them. A new gym keeps the city Wikidata states; `indhold/haller/bynavne.json`
   holds the documented spelling variants (Bruges is Brugge) and the Wikidata ids of the states and provinces that are
   not cities (by id, because Washington is both a state and a city).
 
@@ -220,15 +222,15 @@ Only gyms known to be indoors, with a name and a website, and not marked closed 
 | `/data/gyms/<CC>.geojson`, `/data/gyms/world.geojson` | GeoJSON per country (what the maps load) and for the whole world, ODbL |
 
 Country and city pages exist in all eight languages with nearly the same content, so search engines only see some of them.
-`content/gym-index.json` decides: English has every country that is not thin and cities with at least `englishCityMinGyms`
+`indhold/haller/indeks.json` decides: English has every country that is not thin and cities with at least `englishCityMinGyms`
 gyms; every other language has only the countries listed for it, with all their city pages. The rest are built and linked
 as usual, but have `noindex` (links are still followed), no canonical and no `hreflang`, and are not in the sitemap.
 `hreflang` in HTML and sitemap only points between indexed versions, `x-default` only to an indexed English page, and a
 page with one indexed version has none. `tests/gym-index.test.js` and `tests/site.test.js` check it in the output.
 
-Country slugs come from the committed table `content/country-slugs.json` (ISO code to slug per language), not from Node's
+Country slugs come from the committed table `indhold/lande.json` (ISO code to name and slug per language), not from Node's
 country names, so a new Node version cannot move a page. `node scripts/landeslugs.mjs` adds missing countries and never
-changes an existing slug; changing one by hand needs a redirect in `scripts/lib/nginx.mjs`.
+changes an existing slug; changing one by hand needs a redirect under `redirects` in `indhold/sider.json`.
 
 Every gym links to its website, to directions (OpenStreetMap) and to "Report an error", which opens an anonymous
 OpenStreetMap note at the gym (no account, no backend). OpenStreetMap is credited on every gym page and the map.
@@ -248,18 +250,17 @@ computed by the build, with OpenStreetMap tiles (no API key). `node scripts/hall
 measures how many hand-checked gyms OpenStreetMap finds. What the site shows is decided by `mergeGyms` in
 `scripts/lib/osm-gyms.mjs`; the plan explains why they differ.
 
-`gyms.js` keeps its own schema for the hand-checked gyms:
+A hand-checked gym in `indhold/haller/manuelle.json` (schema: `indhold/skema/haller-manuelle.schema.json`):
 
-```js
-{ id: "dk-boulders-aalborg",      // country-prefixed slug, stable
-  name: "Boulders Aalborg", country: "DK", region: "DK-81", city: "Aalborg", address: "…",
-  lat: 57.029041, lng: 9.9755,    // WGS84
-  website: "https://boulders.dk",
-  disciplines: ["boulder"],       // boulder | rope
-  operator: "commercial",         // commercial | club
-  source: "manual-2026-03",       // key in gymsData.sources
-  license: "own" }                // key in gymsData.licenses; "odbl" when the coordinates come from OpenStreetMap
+```json
+{"id": "dk-boulders-aalborg", "name": "Boulders Aalborg", "country": "DK", "region": "DK-81", "city": "Aalborg",
+ "address": "…", "lat": 57.029041, "lng": 9.9755, "website": "https://boulders.dk", "disciplines": ["boulder"],
+ "operator": "commercial", "source": "manual-2026-03", "license": "own"}
 ```
+
+The id starts with the country code and never changes. `disciplines` is `boulder` and/or `rope`, `operator` is `commercial`
+or `club`, and `source`, `license` and `region` are keys in the same file. `license` is `odbl` when the coordinates come
+from OpenStreetMap.
 
 ## Security
 

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ape-index.json",
+  "description": "Kilderne på ape index-siden og gennemsnittene i dens tabel.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sources",
+    "averages"
+  ],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "title": "en kilde",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "authors",
+          "year",
+          "title",
+          "container",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          },
+          "authors": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "year": {
+            "title": "et årstal",
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "title": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "container": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "url": {
+            "$ref": "faelles.schema.json#/$defs/sikkertLink"
+          }
+        }
+      }
+    },
+    "averages": {
+      "type": "array",
+      "items": {
+        "title": "et gennemsnit",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group",
+          "source",
+          "height",
+          "span"
+        ],
+        "properties": {
+          "group": {
+            "$ref": "faelles.schema.json#/$defs/noegle",
+            "description": "Nøgle under apeIndex.groups i teksterne."
+          },
+          "source": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          },
+          "height": {
+            "title": "en længde i cm",
+            "type": "number",
+            "minimum": 80,
+            "maximum": 250
+          },
+          "span": {
+            "title": "en længde i cm",
+            "type": "number",
+            "minimum": 80,
+            "maximum": 250
+          }
+        }
+      }
+    }
+  }
+}

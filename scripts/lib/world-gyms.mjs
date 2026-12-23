@@ -1,4 +1,4 @@
-// The worldwide gym list the build publishes: the hand-checked gyms in gyms.js plus the OpenStreetMap cache in
+// The worldwide gym list the build publishes: the hand-checked gyms in indhold/haller/manuelle.json plus the OpenStreetMap cache in
 // data/haller/osm/<CC>.json (scripts/hent-haller.mjs), merged and de-duplicated, supplemented with Wikidata
 // (data/haller/wikidata.json, scripts/hent-wikidata.mjs) and filtered with isShown().
 // Grouped by country and city for the country and city pages, and turned into GeoJSON for the maps and /data/.
@@ -7,6 +7,7 @@ import path from 'node:path';
 import { mergeGyms, supplementWithWikidata, isShown } from './osm-gyms.mjs';
 import { COUNTRY_CONTINENT, CONTINENTS } from './countries.mjs';
 import { citySlug } from './city-slug.mjs';
+import { readContent } from './indhold.mjs';
 
 export const OSM_DIR = path.join('data', 'haller', 'osm');
 // Cities need at least this many gyms for their own page; smaller ones are listed on the country page. Every country
@@ -43,8 +44,8 @@ export function readWikidata(root) {
     return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).gyms : [];
 }
 
-export function readNotDuplicates(root) {
-    return JSON.parse(fs.readFileSync(path.join(root, 'content', 'gym-not-duplicates.json'), 'utf8')).pairs;
+export function readNotDuplicates() {
+    return readContent('haller', 'ikke-dubletter.json').pairs;
 }
 
 export function buildWorld(manualGyms, osmCaches, wikidata = [], notDuplicates = []) {

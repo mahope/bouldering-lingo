@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "haller/manuelle.json",
+  "description": "Haller, vi selv har tjekket. De vinder over samme hal i OpenStreetMap.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sources",
+    "licenses",
+    "regions",
+    "gyms"
+  ],
+  "properties": {
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "title": "en kilde",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "url",
+          "retrieved",
+          "note"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "manual"
+            ]
+          },
+          "url": {
+            "type": "null"
+          },
+          "retrieved": {
+            "$ref": "faelles.schema.json#/$defs/dato"
+          },
+          "note": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "en",
+              "da"
+            ],
+            "properties": {
+              "en": {
+                "$ref": "faelles.schema.json#/$defs/tekst"
+              },
+              "da": {
+                "$ref": "faelles.schema.json#/$defs/tekst"
+              }
+            }
+          }
+        }
+      }
+    },
+    "licenses": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "title": "en licens",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url",
+          "attributionRequired"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "url": {
+            "title": "et link, der begynder med https:// og har et domæne",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https://[^\\s/?#@.]+(\\.[^\\s/?#@.]+)+([/?#]\\S*)?$"
+          },
+          "attributionRequired": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "object",
+      "propertyNames": {
+        "title": "en regionskode som DK-84",
+        "type": "string",
+        "pattern": "^[A-Z]{2}(-[A-Z0-9]+)+$"
+      },
+      "additionalProperties": {
+        "title": "en region",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "country",
+          "order",
+          "en",
+          "da"
+        ],
+        "properties": {
+          "country": {
+            "$ref": "faelles.schema.json#/$defs/landekode"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "en": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "da": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          }
+        }
+      }
+    },
+    "gyms": {
+      "type": "array",
+      "items": {
+        "title": "en hal",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "country",
+          "region",
+          "city",
+          "address",
+          "lat",
+          "lng",
+          "website",
+          "disciplines",
+          "operator",
+          "source",
+          "license"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "faelles.schema.json#/$defs/id",
+            "description": "Landekode, bindestreg og navn. Fast for altid."
+          },
+          "name": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "country": {
+            "$ref": "faelles.schema.json#/$defs/landekode"
+          },
+          "region": {
+            "type": "string"
+          },
+          "city": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "address": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "lat": {
+            "$ref": "faelles.schema.json#/$defs/breddegrad"
+          },
+          "lng": {
+            "$ref": "faelles.schema.json#/$defs/laengdegrad"
+          },
+          "website": {
+            "$ref": "faelles.schema.json#/$defs/sikkertLink"
+          },
+          "disciplines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "boulder",
+                "rope"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "commercial",
+              "club"
+            ]
+          },
+          "source": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          },
+          "license": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          }
+        }
+      }
+    }
+  }
+}

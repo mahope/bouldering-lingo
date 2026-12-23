@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "data/haller/osm/<LAND>.json",
+  "description": "Haller fra OpenStreetMap i ét land, © OpenStreetMap contributors, ODbL 1.0. Skrives af scripts/hent-haller.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "country",
+    "fetched",
+    "source",
+    "license",
+    "count",
+    "gyms"
+  ],
+  "properties": {
+    "country": {
+      "$ref": "faelles.schema.json#/$defs/landekode"
+    },
+    "fetched": {
+      "$ref": "faelles.schema.json#/$defs/tidspunkt"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "osm"
+      ]
+    },
+    "license": {
+      "type": "string",
+      "enum": [
+        "ODbL-1.0"
+      ]
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gyms": {
+      "type": "array",
+      "items": {
+        "title": "en hal",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "osm",
+          "name",
+          "country",
+          "city",
+          "lat",
+          "lng",
+          "type",
+          "indoor",
+          "website",
+          "source",
+          "license",
+          "lastSeen",
+          "flags"
+        ],
+        "properties": {
+          "id": {
+            "title": "et id som osm-n123",
+            "type": "string",
+            "pattern": "^osm-[nwr][0-9]+$"
+          },
+          "osm": {
+            "title": "et OpenStreetMap-objekt som node/123",
+            "type": "string",
+            "pattern": "^(node|way|relation)/[0-9]+$"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "country": {
+            "$ref": "faelles.schema.json#/$defs/landekode"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "lat": {
+            "$ref": "faelles.schema.json#/$defs/breddegrad"
+          },
+          "lng": {
+            "$ref": "faelles.schema.json#/$defs/laengdegrad"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "boulder",
+              "rope",
+              "both",
+              "unknown"
+            ]
+          },
+          "indoor": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "null: ukendt"
+          },
+          "website": {
+            "title": "et link, der begynder med https:// eller http:// og har et domæne",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https?://([^\\s/?#@]+@)?[^\\s/?#@.]+(\\.[^\\s/?#@.]+)+([/?#]\\S*)?$"
+          },
+          "club": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "osm"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "ODbL-1.0"
+            ]
+          },
+          "lastSeen": {
+            "$ref": "faelles.schema.json#/$defs/dato"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "disused",
+                "no-name",
+                "no-website"
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

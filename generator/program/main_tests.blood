@@ -1,0 +1,34 @@
+/// Programmet udefra: argumenter, slutkoder og hvad der står på stdout og stderr.
+namespace bl_program
+
+test "forkerte argumenter giver slutkode 2 og en vejledning" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        assert run([]) == 2
+        assert run(["byg", "."]) == 2
+        assert std.sys.Stdio.Capture.stderr_text()?.contains("brug: bl_program tjek ROD")
+    }
+}
+
+test "alle fejl kommer på stderr i fast rækkefølge, og slutkoden er 1" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        std.sys.Fs.make_dir_all("/r/indhold/ord")?
+        std.sys.Fs.make_dir_all("/r/data/haller")?
+        std.sys.write_text("/r/indhold/ord/da.json", "{")?
+        std.sys.write_text("/r/indhold/b.txt", "")?
+        std.sys.write_text("/r/data/haller/hent.log", "loggen læses ikke")?
+        assert run(["tjek", "/r"]) == 1
+        let said = std.sys.Stdio.Capture.stderr_text()?
+        assert said.starts_with("indhold/b.txt: ukendt fil: den passer ikke til noget skema\nindhold/ord/da.json: kan ikke læses: ")
+        assert said.contains("\nindhold/sprog.json: filen mangler\n")
+        assert !said.contains("hent.log")
+        assert said.ends_with(" fejl i 2 filer\n")
+        assert std.sys.Stdio.Capture.stdout_text()? == ""
+    }
+}
+
+test "en mappe, der ikke findes, er en fejl og ikke et tomt svar" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        assert run(["tjek", "/findes-ikke"]) == 1
+        assert std.sys.Stdio.Capture.stderr_text()?.contains("/findes-ikke/indhold")
+    }
+}

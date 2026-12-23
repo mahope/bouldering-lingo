@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "data/haller/wikidata.json",
+  "description": "Klatrehaller fra Wikidata, CC0. Skrives af scripts/hent-wikidata.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fetched",
+    "source",
+    "license",
+    "count",
+    "gyms"
+  ],
+  "properties": {
+    "fetched": {
+      "$ref": "faelles.schema.json#/$defs/tidspunkt"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "wikidata"
+      ]
+    },
+    "license": {
+      "type": "string",
+      "enum": [
+        "CC0-1.0"
+      ]
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gyms": {
+      "type": "array",
+      "items": {
+        "title": "en hal",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "wikidata",
+          "cityId",
+          "name",
+          "country",
+          "city",
+          "lat",
+          "lng",
+          "type",
+          "indoor",
+          "website",
+          "source",
+          "license",
+          "lastSeen",
+          "flags"
+        ],
+        "properties": {
+          "id": {
+            "title": "et id som wd-q35",
+            "type": "string",
+            "pattern": "^wd-q[0-9]+$"
+          },
+          "wikidata": {
+            "$ref": "faelles.schema.json#/$defs/wikidataId"
+          },
+          "cityId": {
+            "title": "et Wikidata-id som Q35",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^Q[0-9]+$"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "country": {
+            "$ref": "faelles.schema.json#/$defs/landekode"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "lat": {
+            "$ref": "faelles.schema.json#/$defs/breddegrad"
+          },
+          "lng": {
+            "$ref": "faelles.schema.json#/$defs/laengdegrad"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "boulder",
+              "rope",
+              "both",
+              "unknown"
+            ]
+          },
+          "indoor": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "null: ukendt"
+          },
+          "website": {
+            "title": "et link, der begynder med https:// eller http:// og har et domæne",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https?://([^\\s/?#@]+@)?[^\\s/?#@.]+(\\.[^\\s/?#@.]+)+([/?#]\\S*)?$"
+          },
+          "club": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "wikidata"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "CC0-1.0"
+            ]
+          },
+          "lastSeen": {
+            "$ref": "faelles.schema.json#/$defs/dato"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "disused",
+                "no-name",
+                "no-website"
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,304 @@
+/// Kontrol af hele `indhold/` og haldata på én gang: først hver fil mod sit skema, så alt det, der går på tværs af filer.
+namespace bl
+
+/// En fil, som programmet har læst. Stien er fra repoets rod, fx `indhold/ord/da.json`.
+pub struct Source { pub path: str, pub bytes: Vec<u8> }
+
+pub struct Report { pub problems: Vec<Problem>, pub files: u64, pub terms: u64, pub gyms: u64 }
+
+/// Alle filer, der kunne læses. Kontrollerne på tværs springer over det, der mangler: skemaet har meldt det.
+pub struct Data {
+    pub trees: Map<str, Json> = Map.new()
+    pub articles: Map<str, Article> = Map.new()
+    pub languages: Vec<str> = []
+    pub main_language: str = ""
+}
+pub struct Article { pub page: str, pub lang: str, pub head: Json, pub body: str }
+
+pub const LANGUAGES: str = "indhold/sprog.json"
+pub const PAGES: str = "indhold/sider.json"
+pub const TERMS: str = "indhold/ord/ord.json"
+pub const COUNTRIES: str = "indhold/lande.json"
+pub const GRADES: str = "indhold/grader.json"
+pub const APE_INDEX: str = "indhold/ape-index.json"
+pub const GYMS: str = "indhold/haller/manuelle.json"
+pub const GYM_INDEX: str = "indhold/haller/indeks.json"
+pub const NOT_DUPLICATES: str = "indhold/haller/ikke-dubletter.json"
+pub const CITY_NAMES: str = "indhold/haller/bynavne.json"
+pub const WIKIDATA: str = "data/haller/wikidata.json"
+
+pub fn term_file(lang: str) -> str { "indhold/ord/$lang.json" }
+pub fn text_file(lang: str) -> str { "indhold/tekster/$lang.json" }
+pub fn article_file(page: str, lang: str) -> str { "indhold/artikler/$page.$lang.html" }
+pub fn osm_file(country: str) -> str { "data/haller/osm/$country.json" }
+
+/// En del af en fil: `d.part(TERMS, "terms")`.
+pub fn Data.part(d: Data, path: str, key: str) -> Option<view Json> from { d } {
+    match d.trees.get_view_str(path) {
+        .Some(tree) => tree.get(key)
+        .None => .None
+    }
+}
+pub fn Data.has(d: Data, path: str, key: str, name: str) -> bool {
+    match d.part(path, key) {
+        .Some(part) => part.has(name)
+        .None => false
+    }
+}
+
+pub fn report(mut out: Vec<Problem>, file: str, field: str, move fault: Fault) { out.push(Problem { file: file.clone(), field: field.clone(), fault }) }
+
+/// De faste filer og skemaet til hver. Alle skal være der.
+const FIXED: [(str, str); 11] = [
+    (LANGUAGES, "sprog"), (PAGES, "sider"), (TERMS, "ord"), (COUNTRIES, "lande"), (GRADES, "grader"), (APE_INDEX, "ape-index")
+    (GYMS, "haller-manuelle"), (GYM_INDEX, "haller-indeks"), (NOT_DUPLICATES, "haller-ikke-dubletter")
+    (CITY_NAMES, "haller-bynavne"), (WIKIDATA, "haldata-wikidata")
+]
+/// Mapper med én fil pr. sprog eller land.
+const FOLDERS: [(str, str); 3] = [("indhold/ord/", "ord-sprog"), ("indhold/tekster/", "tekster"), ("data/haller/osm/", "haldata-osm")]
+
+/// Skemaet til en fil, eller en tom tekst, når ingen kender filen.
+priv fn schema_of(path: str) -> str {
+    for f in FIXED { if path == f.0 { return f.1.clone() } }
+    for f in FOLDERS { if path.starts_with(f.0) { return f.1.clone() } }
+    ""
+}
+
+/// Filens navn uden mappe og endelse: `indhold/ord/da.json` giver `da`.
+priv fn stem(path: str) -> str {
+    let name = std.path.file_name(path) ?? path.clone()
+    let dot = name.rfind(".") ?? name.len()
+    name[0..dot].clone()
+}
+
+pub fn check(sources: Vec<Source>) -> Report {
+    let out: Vec<Problem> = []
+    let d = Data {}
+    for s in sources { read_source(s, mut d, mut out) }
+    let codes: Vec<str> = []
+    if d.part(LANGUAGES, "languages") is .Some(langs) { for l in langs.items { codes.push(l.text_at("code")) } }
+    let main_language = match d.trees.get_view_str(LANGUAGES) {
+        .Some(l) => l.text_at("default")
+        .None => ""
+    }
+    d.languages = codes
+    d.main_language = main_language
+
+    let schemas = Schemas.new(d.languages.clone(), d.main_language.clone())
+    let prefix = "indhold/skema/"
+    for s in sources {
+        if s.path.starts_with(prefix) && d.trees.get_view_str(s.path) is .Some(tree) { schemas.add(s.path[prefix.len()..].clone(), tree, mut out) }
+    }
+    for s in sources {
+        if s.path.starts_with(prefix) { continue }
+        if d.articles.get_view_str(s.path) is .Some(a) { schemas.check("artikel.schema.json", s.path, a.head, mut out) }
+        if d.trees.get_view_str(s.path) is .Some(tree) {
+            let name = schema_of(s.path)
+            if name.is_empty() { report(mut out, s.path, "", .UnknownFile) } else { schemas.check("$name.schema.json", s.path, tree, mut out) }
+        }
+    }
+    check_files(d, sources, mut out)
+    check_languages(d, mut out)
+    check_terms(d, mut out)
+    check_texts(d, mut out)
+    let addresses = check_addresses(d, mut out)
+    check_articles(d, addresses, mut out)
+    check_tables(d, mut out)
+    check_countries(d, mut out)
+    let gyms = check_gyms(d, mut out)
+    let terms = match d.part(TERMS, "terms") {
+        .Some(t) => t.items.len()
+        .None => 0
+    }
+    Report { problems: out, files: sources.len(), terms, gyms }
+}
+
+priv fn read_source(s: Source, mut d: Data, mut out: Vec<Problem>) {
+    if s.path.ends_with(".json") {
+        try { d.trees.insert(s.path.clone(), Json.parse(s.bytes)?) } catch {
+            std.json.Bad { at, field, expected, found } => report(mut out, s.path, "", .Unreadable { why: std.json.Bad { at, field, expected, found }.format_in(s.bytes) })
+        }
+    } else if s.path.ends_with(".html") && s.path.starts_with("indhold/artikler/") {
+        read_article(s, mut d, mut out)
+    } else if s.path != "indhold/LAES-MIG.md" {
+        report(mut out, s.path, "", .UnknownFile)
+    }
+}
+
+/// En artikel er linjer med `navn: værdi` mellem to linjer med `---` og derefter HTML.
+priv fn read_article(s: Source, mut d: Data, mut out: Vec<Problem>) {
+    let text = std.text.from_utf8_slice(s.bytes) ?? ""
+    let end = text.find_from("\n---\n", 3) ?? 0
+    if !text.starts_with("---\n") || end == 0 {
+        report(mut out, s.path, "", .Unreadable { why: "filen skal begynde med et hoved mellem to linjer med ---" })
+        return
+    }
+    let head = Json { kind: .Object }
+    let lines = text[4..end].clone()
+    for line in lines.split("\n") {
+        let colon = line.find(":") ?? 0
+        if colon == 0 { report(mut out, s.path, "", .Unreadable { why: "linjen \"$line\" i hovedet er ikke \"navn: værdi\"" }) } else {
+            head.members.push(Member { key: line[0..colon].trim().clone(), value: Json.of_text(line[colon + 1..].trim()) })
+        }
+    }
+    let name = stem(s.path)
+    let dot = name.rfind(".") ?? 0
+    let page = name[0..dot].clone()
+    let lang = if dot == 0 { "" } else { name[dot + 1..].clone() }
+    d.articles.insert(s.path.clone(), Article { page, lang, head, body: text[end + 5..].clone() })
+}
+
+/// Hver fast fil skal være der, og filer pr. sprog og land skal passe til sproglisten og landelisten.
+priv fn check_files(d: Data, sources: Vec<Source>, mut out: Vec<Problem>) {
+    let paths: Set<str> = Set.new()
+    for s in sources { paths.insert(s.path.clone()) }
+    let wanted = [f.0.clone() for f in FIXED]
+    for l in d.languages {
+        wanted.push(term_file(l))
+        wanted.push(text_file(l))
+    }
+    if d.trees.get_view_str(COUNTRIES) is .Some(tree) && tree.get("countries") is .Some(countries) { for c in countries.members { wanted.push(osm_file(c.key)) } }
+    for w in wanted { if !paths.contains(w) { report(mut out, w, "", .MissingFile) } }
+    for s in sources {
+        let name = stem(s.path)
+        if s.path == TERMS || !s.path.ends_with(".json") { continue }
+        if (s.path.starts_with("indhold/ord/") || s.path.starts_with("indhold/tekster/")) && !d.languages.contains(name) { report(mut out, s.path, "", .UnknownLanguage { lang: name }) }
+        else if s.path.starts_with("data/haller/osm/") && !d.has(COUNTRIES, "countries", name) { report(mut out, s.path, "", .UnknownReference { what: "landet", id: name }) }
+    }
+}
+
+priv fn check_languages(d: Data, mut out: Vec<Problem>) {
+    let codes: Map<str, str> = Map.new()
+    let prefixes: Map<str, str> = Map.new()
+    if !d.main_language.is_empty() && !d.languages.contains(d.main_language) { report(mut out, LANGUAGES, "default", .UnknownLanguage { lang: d.main_language.clone() }) }
+    if d.part(LANGUAGES, "languages") is .Some(langs) {
+        for i in 0..langs.items.len() {
+            let at = nth("languages", i, langs.items[i])
+            unique(mut codes, langs.items[i].text_at("code"), LANGUAGES, at, "$at.code", mut out)
+            unique(mut prefixes, "${langs.items[i].text_at("prefix")}/", LANGUAGES, at, "$at.prefix", mut out)
+        }
+    }
+}
+
+/// Husker `id`, og melder det, hvis et andet sted allerede bruger det.
+pub fn unique(mut seen: Map<str, str>, id: str, file: str, here: str, field: str, mut out: Vec<Problem>) {
+    if id.is_empty() { return }
+    match seen.lookup_str(id) {
+        .Some(other) => report(mut out, file, field, .SameId { id: id.clone(), other })
+        .None => seen.insert(id.clone(), here.clone())
+    }
+}
+
+// ---------- ord ----------
+
+priv fn check_terms(d: Data, mut out: Vec<Problem>) {
+    let categories: Map<str, str> = Map.new()
+    let ids: Map<str, str> = Map.new()
+    let filled: Set<str> = Set.new()
+    if d.part(TERMS, "categories") is .Some(list) {
+        for i in 0..list.items.len() { unique(mut categories, list.items[i].text_at("id"), TERMS, "categories[$i]", "categories[$i]", mut out) }
+    }
+    if d.part(TERMS, "terms") is .Some(terms) {
+        for i in 0..terms.items.len() { unique(mut ids, terms.items[i].text_at("id"), TERMS, "terms[$i]", "terms[$i]", mut out) }
+        for i in 0..terms.items.len() {
+            let at = nth("terms", i, terms.items[i])
+            let category = terms.items[i].text_at("category")
+            if !category.is_empty() && !categories.contains_str(category) { report(mut out, TERMS, "$at.category", .UnknownReference { what: "kategorien", id: category.clone() }) }
+            if terms.items[i].get("level") is .Some(level) {
+                filled.insert("$category ${scalar(level)}")
+                if terms.items[i].get("beginner") is .Some(b) && b.flag && level.number != 1.0 { report(mut out, TERMS, "$at.level", .BeginnerNotEasy) }
+            }
+            if terms.items[i].get("related") is .Some(related) {
+                for r in related.items {
+                    if !r.text.is_empty() && !ids.contains_str(r.text) { report(mut out, TERMS, "$at.related", .UnknownReference { what: "ordet", id: r.text.clone() }) }
+                    if r.text == terms.items[i].text_at("id") { report(mut out, TERMS, "$at.related", .PointsAtItself) }
+                }
+            }
+        }
+    }
+    for c in categories.keys_view() {
+        for level in 1..=3 { if !filled.contains("$c $level") { report(mut out, TERMS, "categories[$c]", .NoTermsAt { level: "$level" }) } }
+    }
+    for l in d.languages {
+        same_ids(d, term_file(l), "categories", categories, "kategorien", mut out)
+        same_ids(d, term_file(l), "terms", ids, "ordet", mut out)
+    }
+}
+
+/// Et sprogs fil skal have præcis de id'er, som `ord.json` har.
+priv fn same_ids(d: Data, file: str, key: str, ids: Map<str, str>, what: str, mut out: Vec<Problem>) {
+    let .Some(part) = d.part(file, key) else { return }
+    for id in ids.keys_view() { if !part.has(id) { report(mut out, file, "$key.$id", .Missing { what: "" }) } }
+    for m in part.members { if !ids.contains_str(m.key) { report(mut out, file, "$key.${m.key}", .UnknownReference { what: what.clone(), id: m.key.clone() }) } }
+}
+
+// ---------- tekster ----------
+
+/// Skemaet kender nøglerne og felterne. Her sammenlignes hvert sprog med standardsproget: et tal, der er med på engelsk
+/// og glemt på dansk, er en fejl.
+priv fn check_texts(d: Data, mut out: Vec<Problem>) {
+    let .Some(main) = d.trees.get_view_str(text_file(d.main_language)) else { return }
+    for l in d.languages {
+        let file = text_file(l)
+        if d.trees.get_view_str(file) is .Some(tree) { compare_texts(main, tree, file, "", has_in_country(d, l), l, mut out) }
+    }
+}
+priv fn has_in_country(d: Data, lang: str) -> bool {
+    if d.part(LANGUAGES, "languages") is .Some(langs) { for l in langs.items { if l.text_at("code") == lang { return l.has("inCountry") } } }
+    false
+}
+priv fn compare_texts(main: Json, j: Json, file: str, at: str, in_country: bool, lang: str, mut out: Vec<Problem>) {
+    if j.kind is .Str {
+        let found = placeholders_in(j.text).names
+        if !in_country && found.contains("inCountry") { report(mut out, file, at, .NoInCountry { lang: lang.clone() }) }
+        // "i Danmark" og "Danmark" er samme oplysning.
+        let same = [if n == "inCountry" { "country" } else { n.clone() } for n in found]
+        for n in placeholders_in(main.text).names {
+            let want = if n == "inCountry" { "country" } else { n.clone() }
+            if !same.contains(want) { report(mut out, file, at, .MissingPlaceholder { name: "{$want}" }) }
+        }
+    }
+    for m in j.members { if main.get(m.key) is .Some(other) { compare_texts(other, m.value, file, step(at, m.key), in_country, lang, mut out) } }
+}
+
+// ---------- tabeller, som teksterne sætter navne på ----------
+
+priv fn check_tables(d: Data, mut out: Vec<Problem>) {
+    let sources: Map<str, str> = Map.new()
+    if d.part(APE_INDEX, "sources") is .Some(list) {
+        for i in 0..list.items.len() { unique(mut sources, list.items[i].text_at("id"), APE_INDEX, "sources[$i]", "sources[$i]", mut out) }
+    }
+    let groups: Vec<str> = []
+    if d.part(APE_INDEX, "averages") is .Some(list) {
+        for i in 0..list.items.len() {
+            let source = list.items[i].text_at("source")
+            groups.push(list.items[i].text_at("group"))
+            if !source.is_empty() && !sources.contains_str(source) { report(mut out, APE_INDEX, "averages[$i].source", .UnknownReference { what: "kilden", id: source }) }
+        }
+    }
+    let scales: Vec<str> = []
+    if d.trees.get_view_str(GRADES) is .Some(tree) {
+        for table in tree.members {
+            if table.value.get("scales") is .Some(names) { for n in names.items { scales.push(n.text.clone()) } }
+            if table.value.get("rows") is .Some(rows) {
+                for i in 0..rows.items.len() {
+                    if rows.items[i].items.len() > 0 && rows.items[i].items[0].text.is_empty() { report(mut out, GRADES, "${table.key}.rows[$i][0]", .Empty) }
+                }
+            }
+        }
+    }
+    let continents: Vec<str> = []
+    if d.part(COUNTRIES, "continents") is .Some(list) { for c in list.items { continents.push(c.text.clone()) } }
+    for l in d.languages {
+        named(d, l, "extras", "scales", scales, mut out)
+        named(d, l, "apeIndex", "groups", groups, mut out)
+        named(d, l, "world", "continents", continents, mut out)
+    }
+}
+/// Hver nøgle i `keys` skal have et navn i sprogets tekster under `part.key`.
+priv fn named(d: Data, lang: str, part: str, key: str, keys: Vec<str>, mut out: Vec<Problem>) {
+    let file = text_file(lang)
+    let .Some(texts) = d.part(file, part) else { return }
+    let .Some(names) = texts.get(key) else { return }
+    for k in keys { if !k.is_empty() && !names.has(k) { report(mut out, file, "$part.$key.$k", .Missing { what: "" }) } }
+}

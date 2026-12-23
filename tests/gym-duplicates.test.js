@@ -1,5 +1,5 @@
 // A hand-checked gym with a wrong position is not recognised in the OpenStreetMap data, so the gym is shown twice.
-// Reads only the published GeoJSON. Two real gyms with similar names go in content/gym-not-duplicates.json.
+// Reads only the published GeoJSON. Two real gyms with similar names go in indhold/haller/ikke-dubletter.json.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const json = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'));
 const { features } = json('data/gyms/world.geojson');
-const allowed = json('content/gym-not-duplicates.json').pairs;
+const allowed = json('indhold/haller/ikke-dubletter.json').pairs;
 
 const FILLER = /\b(the|and|og|climbing|gym|club|klub|klatring|klatreklub|klatrehal|klatrecenter|bouldering)\b/g;
 function simplify(name) {
@@ -39,7 +39,7 @@ test('no hand-checked gym is shown a second time from OpenStreetMap in the same 
     assert.ok(manual.length > 0 && others.length > 0);
     const isAllowed = ([m, o]) => allowed.some((p) => p.manual === m.id && p.other === o.id);
     const twice = pairs.filter((p) => !isAllowed(p)).map(([m, o]) => `${m.id} (${m.properties.name}) og ${o.id} (${o.properties.name}), ${km(m, o).toFixed(1)} km fra hinanden`);
-    assert.deepEqual(twice, [], 'ret positionen i gyms.js, eller tilføj parret med begrundelse i content/gym-not-duplicates.json');
+    assert.deepEqual(twice, [], 'ret positionen i indhold/haller/manuelle.json, eller tilføj parret med begrundelse i indhold/haller/ikke-dubletter.json');
 });
 
 test('every exception is a pair that is still shown, with a reason', () => {

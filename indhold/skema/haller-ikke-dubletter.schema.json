@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "haller/ikke-dubletter.json",
+  "description": "Par, der ligner samme hal, men er to.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "about",
+    "pairs"
+  ],
+  "properties": {
+    "about": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "title": "et par",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "manual",
+          "other",
+          "reason"
+        ],
+        "properties": {
+          "manual": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          },
+          "other": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          },
+          "reason": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          }
+        }
+      }
+    }
+  }
+}

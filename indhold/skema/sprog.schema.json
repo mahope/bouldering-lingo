@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sprog.json",
+  "description": "Sitets sprog i den rækkefølge, de vises.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default",
+    "languages"
+  ],
+  "properties": {
+    "default": {
+      "$ref": "faelles.schema.json#/$defs/sprogkode",
+      "description": "Sproget i roden af sitet og i x-default."
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "title": "et sprog",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "prefix",
+          "ogLocale",
+          "name",
+          "short",
+          "quote"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "faelles.schema.json#/$defs/sprogkode"
+          },
+          "prefix": {
+            "title": "en sti som /da, eller tom for sproget i roden",
+            "type": "string",
+            "pattern": "^(/[a-z]{2})?$"
+          },
+          "ogLocale": {
+            "title": "en locale som da_DK",
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$"
+          },
+          "name": {
+            "$ref": "faelles.schema.json#/$defs/tekst",
+            "description": "Sprogets navn på sproget selv."
+          },
+          "short": {
+            "title": "to store bogstaver",
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "quote": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Anførselstegn: åbent og lukket."
+          },
+          "inCountry": {
+            "$ref": "faelles.schema.json#/$defs/skabelon",
+            "x-felter": [
+              "country"
+            ],
+            "description": "\"i <land>\". Udelades, når sproget kræver artikel og køn pr. land; så må teksterne ikke bruge {inCountry}."
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds every generated file from data.js, gyms.js, src/pages/* and scripts/config.mjs (SITE_URL).
+// Builds every generated file from indhold/, data/haller/, src/sw.js and scripts/config.mjs (SITE_URL).
 //   node scripts/build.mjs          write the files
 //   node scripts/build.mjs --check  fail (exit 1) if any generated file is missing, stale or orphaned
 // No dependencies beyond Node itself. The generated HTML is committed, so serving the site needs no build step.
@@ -17,9 +17,9 @@ import {
 } from './lib/site.mjs';
 import { BOULDER, BOULDER_SCALES, ROUTE, ROUTE_SCALES } from './lib/grades.mjs';
 import { buildWorld, readOsmCache, readWikidata, readNotDuplicates, geoJson, reportUrl, directionsUrl } from './lib/world-gyms.mjs';
-import { inCountry, countryName } from './lib/countries.mjs';
-import { countrySlug } from './lib/country-slugs.mjs';
+import { inCountry, countryName, countrySlug } from './lib/countries.mjs';
 import { countryIndexLangs, cityIndexLangs } from './lib/gym-index.mjs';
+import { contentFile, readContent } from './lib/indhold.mjs';
 
 // The table of averages uses the calculator's own arithmetic.
 const ape = createRequire(import.meta.url)('../ape-index.js');
@@ -44,8 +44,9 @@ function alternates(id) {
     return byLang((l) => pageUrl(id, l));
 }
 
-// Term data for the browser, one file per language (same shape as data.js, but only that language), so the
-// flashcards and the quiz never download all eight languages.
+// Term data for the browser, one file per language ({ categories, cards } with only that language), so the
+// flashcards and the quiz never download all eight languages. The first line names the old sources: it is part of the
+// file's content hash, so changing it changes every page.
 const TERM_DATA_DIR = '/terms-data/';
 function termDataUrl(lang) {
     return `${TERM_DATA_DIR}${lang}.js`;
@@ -117,10 +118,10 @@ function breadcrumbLd(items) {
     };
 }
 
-// ---------- content fragments (src/pages/<id>.<lang>.html) ----------
+// ---------- articles (indhold/artikler/<id>.<lang>.html) ----------
 
 function readFragment(id, lang) {
-    const file = path.join(ROOT, 'src', 'pages', `${id}.${lang}.html`);
+    const file = contentFile('artikler', `${id}.${lang}.html`);
     const raw = fs.readFileSync(file, 'utf8');
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     if (!m) throw new Error(`${file}: missing front matter`);
@@ -185,13 +186,14 @@ function gradeConverter(lang) {
 }
 
 // ---------- ape index calculator ----------
-// The texts are in content/ape-index.json and src/pages/ape-index.<lang>.html, the studies in content/ape-index-sources.json.
+// The texts are in indhold/tekster/<lang>.json (apeIndex) and indhold/artikler/ape-index.<lang>.html, the studies in
+// indhold/ape-index.json.
 
-const apeData = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'ape-index-sources.json'), 'utf8'));
+const apeData = readContent('ape-index.json');
 
 function apeSource(id) {
     const source = apeData.sources.find((s) => s.id === id);
-    if (!source) throw new Error(`content/ape-index-sources.json: unknown source ${id}`);
+    if (!source) throw new Error(`indhold/ape-index.json: unknown source ${id}`);
     return source;
 }
 
@@ -596,7 +598,7 @@ ${otherLangs(lang).map((l) => `                <li><span class="muted small">${e
 
 // ---------- climbing gyms worldwide ----------
 
-const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT), readNotDuplicates(ROOT));
+const world = buildWorld(gymsData.gyms, readOsmCache(ROOT), readWikidata(ROOT), readNotDuplicates());
 const sri = (urlPath) => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(ROOT, urlPath.slice(1)))).digest('base64');
 const MAP_ASSETS = {
     css: '/vendor/leaflet-1.9.4/leaflet.css',
@@ -913,7 +915,7 @@ function buildNotFound(lang) {
 }
 
 // Sitemap index (sitemap.xml) pointing to one sitemap per language and type (pages, terms, gyms), each with
-// hreflang alternates. Only indexed pages are listed (indexLangs; content/gym-index.json decides for the gym pages).
+// hreflang alternates. Only indexed pages are listed (indexLangs; indhold/haller/indeks.json decides for the gym pages).
 // Gym pages carry lastmod from the date their country was fetched from OpenStreetMap.
 function buildSitemap() {
     const indexable = Object.keys(PAGES).filter((id) => id !== 'notFound');

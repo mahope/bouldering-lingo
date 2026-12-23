@@ -1,0 +1,138 @@
+/// Lande og haller: henvisninger mellem filerne og placeringer, der kan passe.
+namespace bl
+
+pub fn check_countries(d: Data, mut out: Vec<Problem>) {
+    let continents: Set<str> = Set.new()
+    if d.part(COUNTRIES, "continents") is .Some(list) { for c in list.items { continents.insert(c.text.clone()) } }
+    if d.part(COUNTRIES, "countries") is .Some(countries) {
+        for c in countries.members {
+            let continent = c.value.text_at("continent")
+            if !continent.is_empty() && !continents.contains(continent) { report(mut out, COUNTRIES, "countries.${c.key}.continent", .UnknownReference { what: "kontinentet", id: continent }) }
+        }
+    }
+    if d.part(GYM_INDEX, "countries") is .Some(langs) {
+        for l in langs.members { for cc in l.value.items { known_country(d, cc.text, GYM_INDEX, "countries.${l.key}", mut out) } }
+    }
+}
+priv fn known_country(d: Data, cc: str, file: str, field: str, mut out: Vec<Problem>) {
+    if !cc.is_empty() && !d.has(COUNTRIES, "countries", cc) { report(mut out, file, field, .UnknownReference { what: "landet", id: cc.clone() }) }
+}
+
+@derive(Copy)
+struct Area { south: f64 = 90.0, west: f64 = 180.0, north: f64 = -90.0, east: f64 = -180.0, gyms: u64 = 0 }
+
+/// Hvor langt uden for de kendte haller i et land en ny hal må ligge, i grader (cirka 200 km).
+const MARGIN: f64 = 2.0
+
+/// Kontrollerer alle haller og svarer med, hvor mange der er.
+pub fn check_gyms(d: Data, mut out: Vec<Problem>) -> u64 {
+    let ids: Map<str, str> = Map.new()
+    let areas: Map<str, Area> = Map.new()
+    let cities: Set<str> = Set.new()
+    let total: u64 = 0
+    if d.part(COUNTRIES, "countries") is .Some(countries) {
+        for c in countries.members {
+            let file = osm_file(c.key)
+            let .Some(tree) = d.trees.get_view_str(file) else { continue }
+            if tree.text_at("country") != c.key { report(mut out, file, "country", .Disagrees { what: "landet", want: c.key.clone(), got: tree.text_at("country") }) }
+            let own: Map<str, str> = Map.new()
+            total += check_cache(d, tree, file, mut own, mut out)
+            let area = Area {}
+            if tree.get("gyms") is .Some(gyms) {
+                for g in gyms.items {
+                    ids.insert(g.text_at("id"), file.clone())
+                    cities.insert("${c.key} ${g.text_at("city")}")
+                    if place(g) is .Some(p) {
+                        area = Area {
+                            south: std.num.min(area.south, p.0), west: std.num.min(area.west, p.1)
+                            north: std.num.max(area.north, p.0), east: std.num.max(area.east, p.1), gyms: area.gyms + 1
+                        }
+                    }
+                }
+            }
+            areas.insert(c.key.clone(), area)
+        }
+    }
+    if d.trees.get_view_str(WIKIDATA) is .Some(tree) { total += check_cache(d, tree, WIKIDATA, mut ids, mut out) }
+    if d.part(GYMS, "gyms") is .Some(gyms) {
+        for i in 0..gyms.items.len() {
+            let at = nth("gyms", i, gyms.items[i])
+            check_manual(d, gyms.items[i], at, areas, mut out)
+            unique(mut ids, gyms.items[i].text_at("id"), GYMS, "gyms[$i]", "gyms[$i]", mut out)
+        }
+        total += gyms.items.len()
+    }
+    if d.part(GYMS, "regions") is .Some(regions) { for r in regions.members { known_country(d, r.value.text_at("country"), GYMS, "regions.${r.key}.country", mut out) } }
+    if d.part(NOT_DUPLICATES, "pairs") is .Some(pairs) {
+        for i in 0..pairs.items.len() {
+            for side in ["manual", "other"] {
+                let id = pairs.items[i].text_at(side)
+                let found = if side == "manual" { listed(d, GYMS, "gyms", id) } else { ids.contains_str(id) }
+                if !id.is_empty() && !found { report(mut out, NOT_DUPLICATES, "pairs[$i].$side", .UnknownReference { what: "hallen", id }) }
+            }
+        }
+    }
+    if d.part(CITY_NAMES, "variants") is .Some(variants) {
+        for c in variants.members {
+            known_country(d, c.key, CITY_NAMES, "variants.${c.key}", mut out)
+            for v in c.value.members {
+                if !cities.contains("${c.key} ${v.value.text}") { report(mut out, CITY_NAMES, "variants.${c.key}.${v.key}", .UnknownReference { what: "byen", id: v.value.text.clone() }) }
+            }
+        }
+    }
+    total
+}
+
+/// Bredde og længde, når begge er tal.
+priv fn place(g: Json) -> Option<(f64, f64)> {
+    let .Some(lat) = g.get("lat") else { return .None }
+    let .Some(lng) = g.get("lng") else { return .None }
+    if lat.kind is .Number && lng.kind is .Number { .Some((lat.number, lng.number)) } else { .None }
+}
+
+/// En hentet fil: antal, id'er, land, og at mærkerne for manglende navn og hjemmeside passer til felterne.
+priv fn check_cache(d: Data, tree: Json, file: str, mut ids: Map<str, str>, mut out: Vec<Problem>) -> u64 {
+    let .Some(gyms) = tree.get("gyms") else { return 0 }
+    if tree.get("count") is .Some(count) && count.number != gyms.items.len().to_f64() {
+        report(mut out, file, "count", .Disagrees { what: "antallet", want: "${gyms.items.len()}", got: scalar(count) })
+    }
+    let whole = tree.text_at("country")
+    for i in 0..gyms.items.len() {
+        let at = nth("gyms", i, gyms.items[i])
+        unique(mut ids, gyms.items[i].text_at("id"), file, "gyms[$i]", "gyms[$i]", mut out)
+        let country = gyms.items[i].text_at("country")
+        known_country(d, country, file, "$at.country", mut out)
+        if !whole.is_empty() && !country.is_empty() && country != whole { report(mut out, file, "$at.country", .Disagrees { what: "landet", want: whole.clone(), got: country }) }
+        for field in ["name", "website"] {
+            if gyms.items[i].get(field) is .Some(value) && gyms.items[i].get("flags") is .Some(flags) {
+                let marked = flags.items.any({ f => f.text == "no-$field" })
+                if marked != (value.kind is .Null) { report(mut out, file, "$at.flags", .Disagrees { what: "mærket no-$field", want: if marked { "væk" } else { "sat" }, got: if marked { "sat" } else { "væk" } }) }
+            }
+        }
+        no_null_island(gyms.items[i], file, at, mut out)
+    }
+    gyms.items.len()
+}
+/// 0, 0 ligger i havet ud for Afrika og betyder altid, at placeringen mangler.
+priv fn no_null_island(g: Json, file: str, at: str, mut out: Vec<Problem>) {
+    if place(g) is .Some(p) && p.0 == 0.0 && p.1 == 0.0 { report(mut out, file, at, .NotA { what: "en rigtig placering", value: "0, 0" }) }
+}
+
+priv fn check_manual(d: Data, g: Json, at: str, areas: Map<str, Area>, mut out: Vec<Problem>) {
+    let country = g.text_at("country")
+    known_country(d, country, GYMS, "$at.country", mut out)
+    let start = "${country.lower()}-"
+    if !country.is_empty() && !g.text_at("id").starts_with(start) { report(mut out, GYMS, "$at.id", .NotA { what: "et id, der begynder med $start", value: g.text_at("id") }) }
+    for r in [("region", "regions", "regionen"), ("source", "sources", "kilden"), ("license", "licenses", "licensen")] {
+        let id = g.text_at(r.0)
+        if !id.is_empty() && !d.has(GYMS, r.1, id) { report(mut out, GYMS, "$at.${r.0}", .UnknownReference { what: r.2.clone(), id }) }
+    }
+    if d.part(GYMS, "regions") is .Some(regions) && regions.get(g.text_at("region")) is .Some(area) && area.text_at("country") != country {
+        report(mut out, GYMS, "$at.region", .Disagrees { what: "regionens land", want: country.clone(), got: area.text_at("country") })
+    }
+    no_null_island(g, GYMS, at, mut out)
+    if place(g) is .Some(p) && areas.get_view_str(country) is .Some(a) && a.gyms > 0 {
+        let near = p.0 > a.south - MARGIN && p.0 < a.north + MARGIN && p.1 > a.west - MARGIN && p.1 < a.east + MARGIN
+        if !near { report(mut out, GYMS, at, .FarFromCountry { country }) }
+    }
+}

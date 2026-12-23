@@ -7,7 +7,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..');
-const SKIP_DIRS = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor', 'content']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor', 'indhold', 'generator', 'klient']);
 
 function htmlFiles(dir = root, base = '') {
     return fs.readdirSync(path.join(dir, base), { withFileTypes: true }).flatMap((entry) => {
@@ -31,7 +31,7 @@ test.before(async () => {
     ({ GYM_DIR } = await import('../scripts/lib/site.mjs'));
 });
 
-test('generated files are up to date with data.js, src/pages and SITE_URL', () => {
+test('generated files are up to date with indhold/ and SITE_URL', () => {
     const output = execFileSync(process.execPath, ['scripts/build.mjs', '--check'], { cwd: root, encoding: 'utf8' });
     assert.match(output, /^OK:/);
 });
@@ -93,8 +93,8 @@ test('the old host only appears in the Umami domain list, nowhere else in the ge
     assert.match(read('robots.txt'), new RegExp(`Sitemap: ${config.SITE_URL}/sitemap.xml`));
 });
 
-test('content fragments and scripts never hard-code the site host', () => {
-    const dirs = ['src/pages', '.'];
+test('articles and scripts never hard-code the site host', () => {
+    const dirs = ['indhold/artikler', '.'];
     for (const dir of dirs) {
         for (const f of fs.readdirSync(path.join(root, dir))) {
             if (!/\.(html|js)$/.test(f) || (dir === '.' && f.endsWith('.html'))) continue;

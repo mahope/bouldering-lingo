@@ -1,0 +1,1235 @@
+{
+  "continents": ["europe","asia","africa","northAmerica","southAmerica","oceania"],
+  "countries": {
+    "AD": {
+      "continent": "europe",
+      "name": {"en":"Andorra","da":"Andorra","de":"Andorra","fr":"Andorre","es":"Andorra","it":"Andorra","nl":"Andorra","sv":"Andorra"},
+      "slug": {"en":"andorra","da":"andorra","de":"andorra","fr":"andorre","es":"andorra","it":"andorra","nl":"andorra","sv":"andorra"}
+    },
+    "AE": {
+      "continent": "asia",
+      "name": {"en":"United Arab Emirates","da":"De Forenede Arabiske Emirater","de":"Vereinigte Arabische Emirate","fr":"Émirats arabes unis","es":"Emiratos Árabes Unidos","it":"Emirati Arabi Uniti","nl":"Verenigde Arabische Emiraten","sv":"Förenade Arabemiraten"},
+      "slug": {"en":"united-arab-emirates","da":"de-forenede-arabiske-emirater","de":"vereinigte-arabische-emirate","fr":"emirats-arabes-unis","es":"emiratos-arabes-unidos","it":"emirati-arabi-uniti","nl":"verenigde-arabische-emiraten","sv":"forenade-arabemiraten"},
+      "inCountry": {"en":"in the United Arab Emirates","it":"negli Emirati Arabi Uniti","nl":"in de Verenigde Arabische Emiraten"}
+    },
+    "AF": {
+      "continent": "asia",
+      "name": {"en":"Afghanistan","da":"Afghanistan","de":"Afghanistan","fr":"Afghanistan","es":"Afganistán","it":"Afghanistan","nl":"Afghanistan","sv":"Afghanistan"},
+      "slug": {"en":"afghanistan","da":"afghanistan","de":"afghanistan","fr":"afghanistan","es":"afganistan","it":"afghanistan","nl":"afghanistan","sv":"afghanistan"}
+    },
+    "AG": {
+      "continent": "northAmerica",
+      "name": {"en":"Antigua & Barbuda","da":"Antigua og Barbuda","de":"Antigua und Barbuda","fr":"Antigua-et-Barbuda","es":"Antigua y Barbuda","it":"Antigua e Barbuda","nl":"Antigua en Barbuda","sv":"Antigua och Barbuda"},
+      "slug": {"en":"antigua-barbuda","da":"antigua-og-barbuda","de":"antigua-und-barbuda","fr":"antigua-et-barbuda","es":"antigua-y-barbuda","it":"antigua-e-barbuda","nl":"antigua-en-barbuda","sv":"antigua-och-barbuda"}
+    },
+    "AI": {
+      "continent": "northAmerica",
+      "name": {"en":"Anguilla","da":"Anguilla","de":"Anguilla","fr":"Anguilla","es":"Anguila","it":"Anguilla","nl":"Anguilla","sv":"Anguilla"},
+      "slug": {"en":"anguilla","da":"anguilla","de":"anguilla","fr":"anguilla","es":"anguila","it":"anguilla","nl":"anguilla","sv":"anguilla"}
+    },
+    "AL": {
+      "continent": "europe",
+      "name": {"en":"Albania","da":"Albanien","de":"Albanien","fr":"Albanie","es":"Albania","it":"Albania","nl":"Albanië","sv":"Albanien"},
+      "slug": {"en":"albania","da":"albanien","de":"albanien","fr":"albanie","es":"albania","it":"albania","nl":"albanie","sv":"albanien"}
+    },
+    "AM": {
+      "continent": "asia",
+      "name": {"en":"Armenia","da":"Armenien","de":"Armenien","fr":"Arménie","es":"Armenia","it":"Armenia","nl":"Armenië","sv":"Armenien"},
+      "slug": {"en":"armenia","da":"armenien","de":"armenien","fr":"armenie","es":"armenia","it":"armenia","nl":"armenie","sv":"armenien"}
+    },
+    "AO": {
+      "continent": "africa",
+      "name": {"en":"Angola","da":"Angola","de":"Angola","fr":"Angola","es":"Angola","it":"Angola","nl":"Angola","sv":"Angola"},
+      "slug": {"en":"angola","da":"angola","de":"angola","fr":"angola","es":"angola","it":"angola","nl":"angola","sv":"angola"}
+    },
+    "AR": {
+      "continent": "southAmerica",
+      "name": {"en":"Argentina","da":"Argentina","de":"Argentinien","fr":"Argentine","es":"Argentina","it":"Argentina","nl":"Argentinië","sv":"Argentina"},
+      "slug": {"en":"argentina","da":"argentina","de":"argentinien","fr":"argentine","es":"argentina","it":"argentina","nl":"argentinie","sv":"argentina"}
+    },
+    "AS": {
+      "continent": "oceania",
+      "name": {"en":"American Samoa","da":"Amerikansk Samoa","de":"Amerikanisch-Samoa","fr":"Samoa américaines","es":"Samoa Americana","it":"Samoa Americane","nl":"Amerikaans-Samoa","sv":"Amerikanska Samoa"},
+      "slug": {"en":"american-samoa","da":"amerikansk-samoa","de":"amerikanisch-samoa","fr":"samoa-americaines","es":"samoa-americana","it":"samoa-americane","nl":"amerikaans-samoa","sv":"amerikanska-samoa"}
+    },
+    "AT": {
+      "continent": "europe",
+      "name": {"en":"Austria","da":"Østrig","de":"Österreich","fr":"Autriche","es":"Austria","it":"Austria","nl":"Oostenrijk","sv":"Österrike"},
+      "slug": {"en":"austria","da":"oestrig","de":"oesterreich","fr":"autriche","es":"austria","it":"austria","nl":"oostenrijk","sv":"osterrike"}
+    },
+    "AU": {
+      "continent": "oceania",
+      "name": {"en":"Australia","da":"Australien","de":"Australien","fr":"Australie","es":"Australia","it":"Australia","nl":"Australië","sv":"Australien"},
+      "slug": {"en":"australia","da":"australien","de":"australien","fr":"australie","es":"australia","it":"australia","nl":"australie","sv":"australien"}
+    },
+    "AW": {
+      "continent": "northAmerica",
+      "name": {"en":"Aruba","da":"Aruba","de":"Aruba","fr":"Aruba","es":"Aruba","it":"Aruba","nl":"Aruba","sv":"Aruba"},
+      "slug": {"en":"aruba","da":"aruba","de":"aruba","fr":"aruba","es":"aruba","it":"aruba","nl":"aruba","sv":"aruba"}
+    },
+    "AX": {
+      "continent": "europe",
+      "name": {"en":"Åland Islands","da":"Åland","de":"Ålandinseln","fr":"Îles Åland","es":"Islas Aland","it":"Isole Åland","nl":"Åland","sv":"Åland"},
+      "slug": {"en":"aaland-islands","da":"aaland","de":"aalandinseln","fr":"iles-aaland","es":"islas-aland","it":"isole-aaland","nl":"aaland","sv":"aland"}
+    },
+    "AZ": {
+      "continent": "asia",
+      "name": {"en":"Azerbaijan","da":"Aserbajdsjan","de":"Aserbaidschan","fr":"Azerbaïdjan","es":"Azerbaiyán","it":"Azerbaigian","nl":"Azerbeidzjan","sv":"Azerbajdzjan"},
+      "slug": {"en":"azerbaijan","da":"aserbajdsjan","de":"aserbaidschan","fr":"azerbaidjan","es":"azerbaiyan","it":"azerbaigian","nl":"azerbeidzjan","sv":"azerbajdzjan"}
+    },
+    "BA": {
+      "continent": "europe",
+      "name": {"en":"Bosnia & Herzegovina","da":"Bosnien-Hercegovina","de":"Bosnien und Herzegowina","fr":"Bosnie-Herzégovine","es":"Bosnia y Herzegovina","it":"Bosnia ed Erzegovina","nl":"Bosnië en Herzegovina","sv":"Bosnien och Hercegovina"},
+      "slug": {"en":"bosnia-herzegovina","da":"bosnien-hercegovina","de":"bosnien-und-herzegowina","fr":"bosnie-herzegovine","es":"bosnia-y-herzegovina","it":"bosnia-ed-erzegovina","nl":"bosnie-en-herzegovina","sv":"bosnien-och-hercegovina"}
+    },
+    "BB": {
+      "continent": "northAmerica",
+      "name": {"en":"Barbados","da":"Barbados","de":"Barbados","fr":"Barbade","es":"Barbados","it":"Barbados","nl":"Barbados","sv":"Barbados"},
+      "slug": {"en":"barbados","da":"barbados","de":"barbados","fr":"barbade","es":"barbados","it":"barbados","nl":"barbados","sv":"barbados"}
+    },
+    "BD": {
+      "continent": "asia",
+      "name": {"en":"Bangladesh","da":"Bangladesh","de":"Bangladesch","fr":"Bangladesh","es":"Bangladés","it":"Bangladesh","nl":"Bangladesh","sv":"Bangladesh"},
+      "slug": {"en":"bangladesh","da":"bangladesh","de":"bangladesch","fr":"bangladesh","es":"banglades","it":"bangladesh","nl":"bangladesh","sv":"bangladesh"}
+    },
+    "BE": {
+      "continent": "europe",
+      "name": {"en":"Belgium","da":"Belgien","de":"Belgien","fr":"Belgique","es":"Bélgica","it":"Belgio","nl":"België","sv":"Belgien"},
+      "slug": {"en":"belgium","da":"belgien","de":"belgien","fr":"belgique","es":"belgica","it":"belgio","nl":"belgie","sv":"belgien"}
+    },
+    "BF": {
+      "continent": "africa",
+      "name": {"en":"Burkina Faso","da":"Burkina Faso","de":"Burkina Faso","fr":"Burkina Faso","es":"Burkina Faso","it":"Burkina Faso","nl":"Burkina Faso","sv":"Burkina Faso"},
+      "slug": {"en":"burkina-faso","da":"burkina-faso","de":"burkina-faso","fr":"burkina-faso","es":"burkina-faso","it":"burkina-faso","nl":"burkina-faso","sv":"burkina-faso"}
+    },
+    "BG": {
+      "continent": "europe",
+      "name": {"en":"Bulgaria","da":"Bulgarien","de":"Bulgarien","fr":"Bulgarie","es":"Bulgaria","it":"Bulgaria","nl":"Bulgarije","sv":"Bulgarien"},
+      "slug": {"en":"bulgaria","da":"bulgarien","de":"bulgarien","fr":"bulgarie","es":"bulgaria","it":"bulgaria","nl":"bulgarije","sv":"bulgarien"}
+    },
+    "BH": {
+      "continent": "asia",
+      "name": {"en":"Bahrain","da":"Bahrain","de":"Bahrain","fr":"Bahreïn","es":"Baréin","it":"Bahrein","nl":"Bahrein","sv":"Bahrain"},
+      "slug": {"en":"bahrain","da":"bahrain","de":"bahrain","fr":"bahrein","es":"barein","it":"bahrein","nl":"bahrein","sv":"bahrain"}
+    },
+    "BI": {
+      "continent": "africa",
+      "name": {"en":"Burundi","da":"Burundi","de":"Burundi","fr":"Burundi","es":"Burundi","it":"Burundi","nl":"Burundi","sv":"Burundi"},
+      "slug": {"en":"burundi","da":"burundi","de":"burundi","fr":"burundi","es":"burundi","it":"burundi","nl":"burundi","sv":"burundi"}
+    },
+    "BJ": {
+      "continent": "africa",
+      "name": {"en":"Benin","da":"Benin","de":"Benin","fr":"Bénin","es":"Benín","it":"Benin","nl":"Benin","sv":"Benin"},
+      "slug": {"en":"benin","da":"benin","de":"benin","fr":"benin","es":"benin","it":"benin","nl":"benin","sv":"benin"}
+    },
+    "BL": {
+      "continent": "northAmerica",
+      "name": {"en":"St. Barthélemy","da":"Saint Barthélemy","de":"St. Barthélemy","fr":"Saint-Barthélemy","es":"San Bartolomé","it":"Saint-Barthélemy","nl":"Saint-Barthélemy","sv":"S:t Barthélemy"},
+      "slug": {"en":"st-barthelemy","da":"saint-barthelemy","de":"st-barthelemy","fr":"saint-barthelemy","es":"san-bartolome","it":"saint-barthelemy","nl":"saint-barthelemy","sv":"s-t-barthelemy"}
+    },
+    "BM": {
+      "continent": "northAmerica",
+      "name": {"en":"Bermuda","da":"Bermuda","de":"Bermuda","fr":"Bermudes","es":"Bermudas","it":"Bermuda","nl":"Bermuda","sv":"Bermuda"},
+      "slug": {"en":"bermuda","da":"bermuda","de":"bermuda","fr":"bermudes","es":"bermudas","it":"bermuda","nl":"bermuda","sv":"bermuda"}
+    },
+    "BN": {
+      "continent": "asia",
+      "name": {"en":"Brunei","da":"Brunei","de":"Brunei Darussalam","fr":"Brunei","es":"Brunéi","it":"Brunei","nl":"Brunei","sv":"Brunei"},
+      "slug": {"en":"brunei","da":"brunei","de":"brunei-darussalam","fr":"brunei","es":"brunei","it":"brunei","nl":"brunei","sv":"brunei"}
+    },
+    "BO": {
+      "continent": "southAmerica",
+      "name": {"en":"Bolivia","da":"Bolivia","de":"Bolivien","fr":"Bolivie","es":"Bolivia","it":"Bolivia","nl":"Bolivia","sv":"Bolivia"},
+      "slug": {"en":"bolivia","da":"bolivia","de":"bolivien","fr":"bolivie","es":"bolivia","it":"bolivia","nl":"bolivia","sv":"bolivia"}
+    },
+    "BQ": {
+      "continent": "northAmerica",
+      "name": {"en":"Caribbean Netherlands","da":"De tidligere Nederlandske Antiller","de":"Karibische Niederlande","fr":"Pays-Bas caribéens","es":"Caribe neerlandés","it":"Caraibi Olandesi","nl":"Caribisch Nederland","sv":"Karibiska Nederländerna"},
+      "slug": {"en":"caribbean-netherlands","da":"de-tidligere-nederlandske-antiller","de":"karibische-niederlande","fr":"pays-bas-caribeens","es":"caribe-neerlandes","it":"caraibi-olandesi","nl":"caribisch-nederland","sv":"karibiska-nederlanderna"}
+    },
+    "BR": {
+      "continent": "southAmerica",
+      "name": {"en":"Brazil","da":"Brasilien","de":"Brasilien","fr":"Brésil","es":"Brasil","it":"Brasile","nl":"Brazilië","sv":"Brasilien"},
+      "slug": {"en":"brazil","da":"brasilien","de":"brasilien","fr":"bresil","es":"brasil","it":"brasile","nl":"brazilie","sv":"brasilien"}
+    },
+    "BS": {
+      "continent": "northAmerica",
+      "name": {"en":"Bahamas","da":"Bahamas","de":"Bahamas","fr":"Bahamas","es":"Bahamas","it":"Bahamas","nl":"Bahama’s","sv":"Bahamas"},
+      "slug": {"en":"bahamas","da":"bahamas","de":"bahamas","fr":"bahamas","es":"bahamas","it":"bahamas","nl":"bahama-s","sv":"bahamas"},
+      "inCountry": {"en":"in the Bahamas"}
+    },
+    "BT": {
+      "continent": "asia",
+      "name": {"en":"Bhutan","da":"Bhutan","de":"Bhutan","fr":"Bhoutan","es":"Bután","it":"Bhutan","nl":"Bhutan","sv":"Bhutan"},
+      "slug": {"en":"bhutan","da":"bhutan","de":"bhutan","fr":"bhoutan","es":"butan","it":"bhutan","nl":"bhutan","sv":"bhutan"}
+    },
+    "BW": {
+      "continent": "africa",
+      "name": {"en":"Botswana","da":"Botswana","de":"Botsuana","fr":"Botswana","es":"Botsuana","it":"Botswana","nl":"Botswana","sv":"Botswana"},
+      "slug": {"en":"botswana","da":"botswana","de":"botsuana","fr":"botswana","es":"botsuana","it":"botswana","nl":"botswana","sv":"botswana"}
+    },
+    "BY": {
+      "continent": "europe",
+      "name": {"en":"Belarus","da":"Belarus","de":"Belarus","fr":"Biélorussie","es":"Bielorrusia","it":"Bielorussia","nl":"Belarus","sv":"Belarus"},
+      "slug": {"en":"belarus","da":"belarus","de":"belarus","fr":"bielorussie","es":"bielorrusia","it":"bielorussia","nl":"belarus","sv":"belarus"}
+    },
+    "BZ": {
+      "continent": "northAmerica",
+      "name": {"en":"Belize","da":"Belize","de":"Belize","fr":"Belize","es":"Belice","it":"Belize","nl":"Belize","sv":"Belize"},
+      "slug": {"en":"belize","da":"belize","de":"belize","fr":"belize","es":"belice","it":"belize","nl":"belize","sv":"belize"}
+    },
+    "CA": {
+      "continent": "northAmerica",
+      "name": {"en":"Canada","da":"Canada","de":"Kanada","fr":"Canada","es":"Canadá","it":"Canada","nl":"Canada","sv":"Kanada"},
+      "slug": {"en":"canada","da":"canada","de":"kanada","fr":"canada","es":"canada","it":"canada","nl":"canada","sv":"kanada"}
+    },
+    "CC": {
+      "continent": "asia",
+      "name": {"en":"Cocos (Keeling) Islands","da":"Cocosøerne","de":"Kokosinseln","fr":"Îles Cocos","es":"Islas Cocos","it":"Isole Cocos (Keeling)","nl":"Cocoseilanden","sv":"Kokosöarna"},
+      "slug": {"en":"cocos-keeling-islands","da":"cocosoeerne","de":"kokosinseln","fr":"iles-cocos","es":"islas-cocos","it":"isole-cocos-keeling","nl":"cocoseilanden","sv":"kokosoarna"}
+    },
+    "CD": {
+      "continent": "africa",
+      "name": {"en":"Congo - Kinshasa","da":"Congo-Kinshasa","de":"Kongo-Kinshasa","fr":"Congo-Kinshasa","es":"República Democrática del Congo","it":"Congo - Kinshasa","nl":"Congo-Kinshasa","sv":"Kongo-Kinshasa"},
+      "slug": {"en":"congo-kinshasa","da":"congo-kinshasa","de":"kongo-kinshasa","fr":"congo-kinshasa","es":"republica-democratica-del-congo","it":"congo-kinshasa","nl":"congo-kinshasa","sv":"kongo-kinshasa"}
+    },
+    "CF": {
+      "continent": "africa",
+      "name": {"en":"Central African Republic","da":"Den Centralafrikanske Republik","de":"Zentralafrikanische Republik","fr":"République centrafricaine","es":"República Centroafricana","it":"Repubblica Centrafricana","nl":"Centraal-Afrikaanse Republiek","sv":"Centralafrikanska republiken"},
+      "slug": {"en":"central-african-republic","da":"den-centralafrikanske-republik","de":"zentralafrikanische-republik","fr":"republique-centrafricaine","es":"republica-centroafricana","it":"repubblica-centrafricana","nl":"centraal-afrikaanse-republiek","sv":"centralafrikanska-republiken"}
+    },
+    "CG": {
+      "continent": "africa",
+      "name": {"en":"Congo - Brazzaville","da":"Congo-Brazzaville","de":"Kongo-Brazzaville","fr":"Congo-Brazzaville","es":"Congo","it":"Congo-Brazzaville","nl":"Congo-Brazzaville","sv":"Kongo-Brazzaville"},
+      "slug": {"en":"congo-brazzaville","da":"congo-brazzaville","de":"kongo-brazzaville","fr":"congo-brazzaville","es":"congo","it":"congo-brazzaville","nl":"congo-brazzaville","sv":"kongo-brazzaville"}
+    },
+    "CH": {
+      "continent": "europe",
+      "name": {"en":"Switzerland","da":"Schweiz","de":"Schweiz","fr":"Suisse","es":"Suiza","it":"Svizzera","nl":"Zwitserland","sv":"Schweiz"},
+      "slug": {"en":"switzerland","da":"schweiz","de":"schweiz","fr":"suisse","es":"suiza","it":"svizzera","nl":"zwitserland","sv":"schweiz"}
+    },
+    "CI": {
+      "continent": "africa",
+      "name": {"en":"Côte d’Ivoire","da":"Elfenbenskysten","de":"Côte d’Ivoire","fr":"Côte d’Ivoire","es":"Côte d’Ivoire","it":"Costa d’Avorio","nl":"Ivoorkust","sv":"Elfenbenskusten"},
+      "slug": {"en":"cote-d-ivoire","da":"elfenbenskysten","de":"cote-d-ivoire","fr":"cote-d-ivoire","es":"cote-d-ivoire","it":"costa-d-avorio","nl":"ivoorkust","sv":"elfenbenskusten"}
+    },
+    "CK": {
+      "continent": "oceania",
+      "name": {"en":"Cook Islands","da":"Cookøerne","de":"Cookinseln","fr":"Îles Cook","es":"Islas Cook","it":"Isole Cook","nl":"Cookeilanden","sv":"Cooköarna"},
+      "slug": {"en":"cook-islands","da":"cookoeerne","de":"cookinseln","fr":"iles-cook","es":"islas-cook","it":"isole-cook","nl":"cookeilanden","sv":"cookoarna"}
+    },
+    "CL": {
+      "continent": "southAmerica",
+      "name": {"en":"Chile","da":"Chile","de":"Chile","fr":"Chili","es":"Chile","it":"Cile","nl":"Chili","sv":"Chile"},
+      "slug": {"en":"chile","da":"chile","de":"chile","fr":"chili","es":"chile","it":"cile","nl":"chili","sv":"chile"}
+    },
+    "CM": {
+      "continent": "africa",
+      "name": {"en":"Cameroon","da":"Cameroun","de":"Kamerun","fr":"Cameroun","es":"Camerún","it":"Camerun","nl":"Kameroen","sv":"Kamerun"},
+      "slug": {"en":"cameroon","da":"cameroun","de":"kamerun","fr":"cameroun","es":"camerun","it":"camerun","nl":"kameroen","sv":"kamerun"}
+    },
+    "CN": {
+      "continent": "asia",
+      "name": {"en":"China","da":"Kina","de":"China","fr":"Chine","es":"China","it":"Cina","nl":"China","sv":"Kina"},
+      "slug": {"en":"china","da":"kina","de":"china","fr":"chine","es":"china","it":"cina","nl":"china","sv":"kina"}
+    },
+    "CO": {
+      "continent": "southAmerica",
+      "name": {"en":"Colombia","da":"Colombia","de":"Kolumbien","fr":"Colombie","es":"Colombia","it":"Colombia","nl":"Colombia","sv":"Colombia"},
+      "slug": {"en":"colombia","da":"colombia","de":"kolumbien","fr":"colombie","es":"colombia","it":"colombia","nl":"colombia","sv":"colombia"}
+    },
+    "CR": {
+      "continent": "northAmerica",
+      "name": {"en":"Costa Rica","da":"Costa Rica","de":"Costa Rica","fr":"Costa Rica","es":"Costa Rica","it":"Costa Rica","nl":"Costa Rica","sv":"Costa Rica"},
+      "slug": {"en":"costa-rica","da":"costa-rica","de":"costa-rica","fr":"costa-rica","es":"costa-rica","it":"costa-rica","nl":"costa-rica","sv":"costa-rica"}
+    },
+    "CU": {
+      "continent": "northAmerica",
+      "name": {"en":"Cuba","da":"Cuba","de":"Kuba","fr":"Cuba","es":"Cuba","it":"Cuba","nl":"Cuba","sv":"Kuba"},
+      "slug": {"en":"cuba","da":"cuba","de":"kuba","fr":"cuba","es":"cuba","it":"cuba","nl":"cuba","sv":"kuba"}
+    },
+    "CV": {
+      "continent": "africa",
+      "name": {"en":"Cape Verde","da":"Kap Verde","de":"Cabo Verde","fr":"Cap-Vert","es":"Cabo Verde","it":"Capo Verde","nl":"Kaapverdië","sv":"Kap Verde"},
+      "slug": {"en":"cape-verde","da":"kap-verde","de":"cabo-verde","fr":"cap-vert","es":"cabo-verde","it":"capo-verde","nl":"kaapverdie","sv":"kap-verde"}
+    },
+    "CW": {
+      "continent": "northAmerica",
+      "name": {"en":"Curaçao","da":"Curaçao","de":"Curaçao","fr":"Curaçao","es":"Curazao","it":"Curaçao","nl":"Curaçao","sv":"Curaçao"},
+      "slug": {"en":"curacao","da":"curacao","de":"curacao","fr":"curacao","es":"curazao","it":"curacao","nl":"curacao","sv":"curacao"}
+    },
+    "CX": {
+      "continent": "asia",
+      "name": {"en":"Christmas Island","da":"Juleøen","de":"Weihnachtsinsel","fr":"Île Christmas","es":"Isla de Navidad","it":"Isola Christmas","nl":"Christmaseiland","sv":"Julön"},
+      "slug": {"en":"christmas-island","da":"juleoeen","de":"weihnachtsinsel","fr":"ile-christmas","es":"isla-de-navidad","it":"isola-christmas","nl":"christmaseiland","sv":"julon"}
+    },
+    "CY": {
+      "continent": "europe",
+      "name": {"en":"Cyprus","da":"Cypern","de":"Zypern","fr":"Chypre","es":"Chipre","it":"Cipro","nl":"Cyprus","sv":"Cypern"},
+      "slug": {"en":"cyprus","da":"cypern","de":"zypern","fr":"chypre","es":"chipre","it":"cipro","nl":"cyprus","sv":"cypern"}
+    },
+    "CZ": {
+      "continent": "europe",
+      "name": {"en":"Czechia","da":"Tjekkiet","de":"Tschechien","fr":"Tchéquie","es":"Chequia","it":"Cechia","nl":"Tsjechië","sv":"Tjeckien"},
+      "slug": {"en":"czechia","da":"tjekkiet","de":"tschechien","fr":"tchequie","es":"chequia","it":"cechia","nl":"tsjechie","sv":"tjeckien"}
+    },
+    "DE": {
+      "continent": "europe",
+      "name": {"en":"Germany","da":"Tyskland","de":"Deutschland","fr":"Allemagne","es":"Alemania","it":"Germania","nl":"Duitsland","sv":"Tyskland"},
+      "slug": {"en":"germany","da":"tyskland","de":"deutschland","fr":"allemagne","es":"alemania","it":"germania","nl":"duitsland","sv":"tyskland"}
+    },
+    "DJ": {
+      "continent": "africa",
+      "name": {"en":"Djibouti","da":"Djibouti","de":"Dschibuti","fr":"Djibouti","es":"Yibuti","it":"Gibuti","nl":"Djibouti","sv":"Djibouti"},
+      "slug": {"en":"djibouti","da":"djibouti","de":"dschibuti","fr":"djibouti","es":"yibuti","it":"gibuti","nl":"djibouti","sv":"djibouti"}
+    },
+    "DK": {
+      "continent": "europe",
+      "name": {"en":"Denmark","da":"Danmark","de":"Dänemark","fr":"Danemark","es":"Dinamarca","it":"Danimarca","nl":"Denemarken","sv":"Danmark"},
+      "slug": {"en":"denmark","da":"danmark","de":"daenemark","fr":"danemark","es":"dinamarca","it":"danimarca","nl":"denemarken","sv":"danmark"}
+    },
+    "DM": {
+      "continent": "northAmerica",
+      "name": {"en":"Dominica","da":"Dominica","de":"Dominica","fr":"Dominique","es":"Dominica","it":"Dominica","nl":"Dominica","sv":"Dominica"},
+      "slug": {"en":"dominica","da":"dominica","de":"dominica","fr":"dominique","es":"dominica","it":"dominica","nl":"dominica","sv":"dominica"}
+    },
+    "DO": {
+      "continent": "northAmerica",
+      "name": {"en":"Dominican Republic","da":"Den Dominikanske Republik","de":"Dominikanische Republik","fr":"République dominicaine","es":"República Dominicana","it":"Repubblica Dominicana","nl":"Dominicaanse Republiek","sv":"Dominikanska republiken"},
+      "slug": {"en":"dominican-republic","da":"den-dominikanske-republik","de":"dominikanische-republik","fr":"republique-dominicaine","es":"republica-dominicana","it":"repubblica-dominicana","nl":"dominicaanse-republiek","sv":"dominikanska-republiken"},
+      "inCountry": {"en":"in the Dominican Republic","it":"nella Repubblica Dominicana","nl":"in de Dominicaanse Republiek"}
+    },
+    "DZ": {
+      "continent": "africa",
+      "name": {"en":"Algeria","da":"Algeriet","de":"Algerien","fr":"Algérie","es":"Argelia","it":"Algeria","nl":"Algerije","sv":"Algeriet"},
+      "slug": {"en":"algeria","da":"algeriet","de":"algerien","fr":"algerie","es":"argelia","it":"algeria","nl":"algerije","sv":"algeriet"}
+    },
+    "EC": {
+      "continent": "southAmerica",
+      "name": {"en":"Ecuador","da":"Ecuador","de":"Ecuador","fr":"Équateur","es":"Ecuador","it":"Ecuador","nl":"Ecuador","sv":"Ecuador"},
+      "slug": {"en":"ecuador","da":"ecuador","de":"ecuador","fr":"equateur","es":"ecuador","it":"ecuador","nl":"ecuador","sv":"ecuador"}
+    },
+    "EE": {
+      "continent": "europe",
+      "name": {"en":"Estonia","da":"Estland","de":"Estland","fr":"Estonie","es":"Estonia","it":"Estonia","nl":"Estland","sv":"Estland"},
+      "slug": {"en":"estonia","da":"estland","de":"estland","fr":"estonie","es":"estonia","it":"estonia","nl":"estland","sv":"estland"}
+    },
+    "EG": {
+      "continent": "africa",
+      "name": {"en":"Egypt","da":"Egypten","de":"Ägypten","fr":"Égypte","es":"Egipto","it":"Egitto","nl":"Egypte","sv":"Egypten"},
+      "slug": {"en":"egypt","da":"egypten","de":"aegypten","fr":"egypte","es":"egipto","it":"egitto","nl":"egypte","sv":"egypten"}
+    },
+    "EH": {
+      "continent": "africa",
+      "name": {"en":"Western Sahara","da":"Vestsahara","de":"Westsahara","fr":"Sahara occidental","es":"Sáhara Occidental","it":"Sahara Occidentale","nl":"Westelijke Sahara","sv":"Västsahara"},
+      "slug": {"en":"western-sahara","da":"vestsahara","de":"westsahara","fr":"sahara-occidental","es":"sahara-occidental","it":"sahara-occidentale","nl":"westelijke-sahara","sv":"vastsahara"}
+    },
+    "ER": {
+      "continent": "africa",
+      "name": {"en":"Eritrea","da":"Eritrea","de":"Eritrea","fr":"Érythrée","es":"Eritrea","it":"Eritrea","nl":"Eritrea","sv":"Eritrea"},
+      "slug": {"en":"eritrea","da":"eritrea","de":"eritrea","fr":"erythree","es":"eritrea","it":"eritrea","nl":"eritrea","sv":"eritrea"}
+    },
+    "ES": {
+      "continent": "europe",
+      "name": {"en":"Spain","da":"Spanien","de":"Spanien","fr":"Espagne","es":"España","it":"Spagna","nl":"Spanje","sv":"Spanien"},
+      "slug": {"en":"spain","da":"spanien","de":"spanien","fr":"espagne","es":"espana","it":"spagna","nl":"spanje","sv":"spanien"}
+    },
+    "ET": {
+      "continent": "africa",
+      "name": {"en":"Ethiopia","da":"Etiopien","de":"Äthiopien","fr":"Éthiopie","es":"Etiopía","it":"Etiopia","nl":"Ethiopië","sv":"Etiopien"},
+      "slug": {"en":"ethiopia","da":"etiopien","de":"aethiopien","fr":"ethiopie","es":"etiopia","it":"etiopia","nl":"ethiopie","sv":"etiopien"}
+    },
+    "FI": {
+      "continent": "europe",
+      "name": {"en":"Finland","da":"Finland","de":"Finnland","fr":"Finlande","es":"Finlandia","it":"Finlandia","nl":"Finland","sv":"Finland"},
+      "slug": {"en":"finland","da":"finland","de":"finnland","fr":"finlande","es":"finlandia","it":"finlandia","nl":"finland","sv":"finland"}
+    },
+    "FJ": {
+      "continent": "oceania",
+      "name": {"en":"Fiji","da":"Fiji","de":"Fidschi","fr":"Fidji","es":"Fiyi","it":"Figi","nl":"Fiji","sv":"Fiji"},
+      "slug": {"en":"fiji","da":"fiji","de":"fidschi","fr":"fidji","es":"fiyi","it":"figi","nl":"fiji","sv":"fiji"}
+    },
+    "FK": {
+      "continent": "southAmerica",
+      "name": {"en":"Falkland Islands","da":"Falklandsøerne","de":"Falklandinseln","fr":"Îles Malouines","es":"Islas Malvinas","it":"Isole Falkland","nl":"Falklandeilanden","sv":"Falklandsöarna"},
+      "slug": {"en":"falkland-islands","da":"falklandsoeerne","de":"falklandinseln","fr":"iles-malouines","es":"islas-malvinas","it":"isole-falkland","nl":"falklandeilanden","sv":"falklandsoarna"}
+    },
+    "FM": {
+      "continent": "oceania",
+      "name": {"en":"Micronesia","da":"Mikronesien","de":"Mikronesien","fr":"Micronésie","es":"Micronesia","it":"Micronesia","nl":"Micronesia","sv":"Mikronesien"},
+      "slug": {"en":"micronesia","da":"mikronesien","de":"mikronesien","fr":"micronesie","es":"micronesia","it":"micronesia","nl":"micronesia","sv":"mikronesien"}
+    },
+    "FO": {
+      "continent": "europe",
+      "name": {"en":"Faroe Islands","da":"Færøerne","de":"Färöer","fr":"Îles Féroé","es":"Islas Feroe","it":"Isole Fær Øer","nl":"Faeröer","sv":"Färöarna"},
+      "slug": {"en":"faroe-islands","da":"faeroeerne","de":"faeroeer","fr":"iles-feroe","es":"islas-feroe","it":"isole-faer-oeer","nl":"faeroer","sv":"faroarna"}
+    },
+    "FR": {
+      "continent": "europe",
+      "name": {"en":"France","da":"Frankrig","de":"Frankreich","fr":"France","es":"Francia","it":"Francia","nl":"Frankrijk","sv":"Frankrike"},
+      "slug": {"en":"france","da":"frankrig","de":"frankreich","fr":"france","es":"francia","it":"francia","nl":"frankrijk","sv":"frankrike"}
+    },
+    "GA": {
+      "continent": "africa",
+      "name": {"en":"Gabon","da":"Gabon","de":"Gabun","fr":"Gabon","es":"Gabón","it":"Gabon","nl":"Gabon","sv":"Gabon"},
+      "slug": {"en":"gabon","da":"gabon","de":"gabun","fr":"gabon","es":"gabon","it":"gabon","nl":"gabon","sv":"gabon"}
+    },
+    "GB": {
+      "continent": "europe",
+      "name": {"en":"United Kingdom","da":"Storbritannien","de":"Vereinigtes Königreich","fr":"Royaume-Uni","es":"Reino Unido","it":"Regno Unito","nl":"Verenigd Koninkrijk","sv":"Storbritannien"},
+      "slug": {"en":"united-kingdom","da":"storbritannien","de":"vereinigtes-koenigreich","fr":"royaume-uni","es":"reino-unido","it":"regno-unito","nl":"verenigd-koninkrijk","sv":"storbritannien"},
+      "inCountry": {"en":"in the United Kingdom","es":"en el Reino Unido","it":"nel Regno Unito","nl":"in het Verenigd Koninkrijk"}
+    },
+    "GD": {
+      "continent": "northAmerica",
+      "name": {"en":"Grenada","da":"Grenada","de":"Grenada","fr":"Grenade","es":"Granada","it":"Grenada","nl":"Grenada","sv":"Grenada"},
+      "slug": {"en":"grenada","da":"grenada","de":"grenada","fr":"grenade","es":"granada","it":"grenada","nl":"grenada","sv":"grenada"}
+    },
+    "GE": {
+      "continent": "asia",
+      "name": {"en":"Georgia","da":"Georgien","de":"Georgien","fr":"Géorgie","es":"Georgia","it":"Georgia","nl":"Georgië","sv":"Georgien"},
+      "slug": {"en":"georgia","da":"georgien","de":"georgien","fr":"georgie","es":"georgia","it":"georgia","nl":"georgie","sv":"georgien"}
+    },
+    "GF": {
+      "continent": "southAmerica",
+      "name": {"en":"French Guiana","da":"Fransk Guyana","de":"Französisch-Guayana","fr":"Guyane française","es":"Guayana Francesa","it":"Guyana Francese","nl":"Frans-Guyana","sv":"Franska Guyana"},
+      "slug": {"en":"french-guiana","da":"fransk-guyana","de":"franzoesisch-guayana","fr":"guyane-francaise","es":"guayana-francesa","it":"guyana-francese","nl":"frans-guyana","sv":"franska-guyana"}
+    },
+    "GG": {
+      "continent": "europe",
+      "name": {"en":"Guernsey","da":"Guernsey","de":"Guernsey","fr":"Guernesey","es":"Guernesey","it":"Guernsey","nl":"Guernsey","sv":"Guernsey"},
+      "slug": {"en":"guernsey","da":"guernsey","de":"guernsey","fr":"guernesey","es":"guernesey","it":"guernsey","nl":"guernsey","sv":"guernsey"}
+    },
+    "GH": {
+      "continent": "africa",
+      "name": {"en":"Ghana","da":"Ghana","de":"Ghana","fr":"Ghana","es":"Ghana","it":"Ghana","nl":"Ghana","sv":"Ghana"},
+      "slug": {"en":"ghana","da":"ghana","de":"ghana","fr":"ghana","es":"ghana","it":"ghana","nl":"ghana","sv":"ghana"}
+    },
+    "GI": {
+      "continent": "europe",
+      "name": {"en":"Gibraltar","da":"Gibraltar","de":"Gibraltar","fr":"Gibraltar","es":"Gibraltar","it":"Gibilterra","nl":"Gibraltar","sv":"Gibraltar"},
+      "slug": {"en":"gibraltar","da":"gibraltar","de":"gibraltar","fr":"gibraltar","es":"gibraltar","it":"gibilterra","nl":"gibraltar","sv":"gibraltar"}
+    },
+    "GL": {
+      "continent": "northAmerica",
+      "name": {"en":"Greenland","da":"Grønland","de":"Grönland","fr":"Groenland","es":"Groenlandia","it":"Groenlandia","nl":"Groenland","sv":"Grönland"},
+      "slug": {"en":"greenland","da":"groenland","de":"groenland","fr":"groenland","es":"groenlandia","it":"groenlandia","nl":"groenland","sv":"gronland"}
+    },
+    "GM": {
+      "continent": "africa",
+      "name": {"en":"Gambia","da":"Gambia","de":"Gambia","fr":"Gambie","es":"Gambia","it":"Gambia","nl":"Gambia","sv":"Gambia"},
+      "slug": {"en":"gambia","da":"gambia","de":"gambia","fr":"gambie","es":"gambia","it":"gambia","nl":"gambia","sv":"gambia"}
+    },
+    "GN": {
+      "continent": "africa",
+      "name": {"en":"Guinea","da":"Guinea","de":"Guinea","fr":"Guinée","es":"Guinea","it":"Guinea","nl":"Guinee","sv":"Guinea"},
+      "slug": {"en":"guinea","da":"guinea","de":"guinea","fr":"guinee","es":"guinea","it":"guinea","nl":"guinee","sv":"guinea"}
+    },
+    "GP": {
+      "continent": "northAmerica",
+      "name": {"en":"Guadeloupe","da":"Guadeloupe","de":"Guadeloupe","fr":"Guadeloupe","es":"Guadalupe","it":"Guadalupa","nl":"Guadeloupe","sv":"Guadeloupe"},
+      "slug": {"en":"guadeloupe","da":"guadeloupe","de":"guadeloupe","fr":"guadeloupe","es":"guadalupe","it":"guadalupa","nl":"guadeloupe","sv":"guadeloupe"},
+      "inCountry": {"da":"på Guadeloupe","nl":"op Guadeloupe","sv":"på Guadeloupe"}
+    },
+    "GQ": {
+      "continent": "africa",
+      "name": {"en":"Equatorial Guinea","da":"Ækvatorialguinea","de":"Äquatorialguinea","fr":"Guinée équatoriale","es":"Guinea Ecuatorial","it":"Guinea Equatoriale","nl":"Equatoriaal-Guinea","sv":"Ekvatorialguinea"},
+      "slug": {"en":"equatorial-guinea","da":"aekvatorialguinea","de":"aequatorialguinea","fr":"guinee-equatoriale","es":"guinea-ecuatorial","it":"guinea-equatoriale","nl":"equatoriaal-guinea","sv":"ekvatorialguinea"}
+    },
+    "GR": {
+      "continent": "europe",
+      "name": {"en":"Greece","da":"Grækenland","de":"Griechenland","fr":"Grèce","es":"Grecia","it":"Grecia","nl":"Griekenland","sv":"Grekland"},
+      "slug": {"en":"greece","da":"graekenland","de":"griechenland","fr":"grece","es":"grecia","it":"grecia","nl":"griekenland","sv":"grekland"}
+    },
+    "GT": {
+      "continent": "northAmerica",
+      "name": {"en":"Guatemala","da":"Guatemala","de":"Guatemala","fr":"Guatemala","es":"Guatemala","it":"Guatemala","nl":"Guatemala","sv":"Guatemala"},
+      "slug": {"en":"guatemala","da":"guatemala","de":"guatemala","fr":"guatemala","es":"guatemala","it":"guatemala","nl":"guatemala","sv":"guatemala"}
+    },
+    "GU": {
+      "continent": "oceania",
+      "name": {"en":"Guam","da":"Guam","de":"Guam","fr":"Guam","es":"Guam","it":"Guam","nl":"Guam","sv":"Guam"},
+      "slug": {"en":"guam","da":"guam","de":"guam","fr":"guam","es":"guam","it":"guam","nl":"guam","sv":"guam"}
+    },
+    "GW": {
+      "continent": "africa",
+      "name": {"en":"Guinea-Bissau","da":"Guinea-Bissau","de":"Guinea-Bissau","fr":"Guinée-Bissau","es":"Guinea-Bisáu","it":"Guinea-Bissau","nl":"Guinee-Bissau","sv":"Guinea-Bissau"},
+      "slug": {"en":"guinea-bissau","da":"guinea-bissau","de":"guinea-bissau","fr":"guinee-bissau","es":"guinea-bisau","it":"guinea-bissau","nl":"guinee-bissau","sv":"guinea-bissau"}
+    },
+    "GY": {
+      "continent": "southAmerica",
+      "name": {"en":"Guyana","da":"Guyana","de":"Guyana","fr":"Guyana","es":"Guyana","it":"Guyana","nl":"Guyana","sv":"Guyana"},
+      "slug": {"en":"guyana","da":"guyana","de":"guyana","fr":"guyana","es":"guyana","it":"guyana","nl":"guyana","sv":"guyana"}
+    },
+    "HK": {
+      "continent": "asia",
+      "name": {"en":"Hong Kong SAR China","da":"SAR Hongkong","de":"Sonderverwaltungsregion Hongkong","fr":"R.A.S. chinoise de Hong Kong","es":"RAE de Hong Kong (China)","it":"RAS di Hong Kong","nl":"Hongkong SAR van China","sv":"Hongkong SAR"},
+      "slug": {"en":"hong-kong-sar-china","da":"sar-hongkong","de":"sonderverwaltungsregion-hongkong","fr":"r-a-s-chinoise-de-hong-kong","es":"rae-de-hong-kong-china","it":"ras-di-hong-kong","nl":"hongkong-sar-van-china","sv":"hongkong-sar"}
+    },
+    "HN": {
+      "continent": "northAmerica",
+      "name": {"en":"Honduras","da":"Honduras","de":"Honduras","fr":"Honduras","es":"Honduras","it":"Honduras","nl":"Honduras","sv":"Honduras"},
+      "slug": {"en":"honduras","da":"honduras","de":"honduras","fr":"honduras","es":"honduras","it":"honduras","nl":"honduras","sv":"honduras"}
+    },
+    "HR": {
+      "continent": "europe",
+      "name": {"en":"Croatia","da":"Kroatien","de":"Kroatien","fr":"Croatie","es":"Croacia","it":"Croazia","nl":"Kroatië","sv":"Kroatien"},
+      "slug": {"en":"croatia","da":"kroatien","de":"kroatien","fr":"croatie","es":"croacia","it":"croazia","nl":"kroatie","sv":"kroatien"}
+    },
+    "HT": {
+      "continent": "northAmerica",
+      "name": {"en":"Haiti","da":"Haiti","de":"Haiti","fr":"Haïti","es":"Haití","it":"Haiti","nl":"Haïti","sv":"Haiti"},
+      "slug": {"en":"haiti","da":"haiti","de":"haiti","fr":"haiti","es":"haiti","it":"haiti","nl":"haiti","sv":"haiti"}
+    },
+    "HU": {
+      "continent": "europe",
+      "name": {"en":"Hungary","da":"Ungarn","de":"Ungarn","fr":"Hongrie","es":"Hungría","it":"Ungheria","nl":"Hongarije","sv":"Ungern"},
+      "slug": {"en":"hungary","da":"ungarn","de":"ungarn","fr":"hongrie","es":"hungria","it":"ungheria","nl":"hongarije","sv":"ungern"}
+    },
+    "ID": {
+      "continent": "asia",
+      "name": {"en":"Indonesia","da":"Indonesien","de":"Indonesien","fr":"Indonésie","es":"Indonesia","it":"Indonesia","nl":"Indonesië","sv":"Indonesien"},
+      "slug": {"en":"indonesia","da":"indonesien","de":"indonesien","fr":"indonesie","es":"indonesia","it":"indonesia","nl":"indonesie","sv":"indonesien"}
+    },
+    "IE": {
+      "continent": "europe",
+      "name": {"en":"Ireland","da":"Irland","de":"Irland","fr":"Irlande","es":"Irlanda","it":"Irlanda","nl":"Ierland","sv":"Irland"},
+      "slug": {"en":"ireland","da":"irland","de":"irland","fr":"irlande","es":"irlanda","it":"irlanda","nl":"ierland","sv":"irland"}
+    },
+    "IL": {
+      "continent": "asia",
+      "name": {"en":"Israel","da":"Israel","de":"Israel","fr":"Israël","es":"Israel","it":"Israele","nl":"Israël","sv":"Israel"},
+      "slug": {"en":"israel","da":"israel","de":"israel","fr":"israel","es":"israel","it":"israele","nl":"israel","sv":"israel"}
+    },
+    "IM": {
+      "continent": "europe",
+      "name": {"en":"Isle of Man","da":"Isle of Man","de":"Isle of Man","fr":"Île de Man","es":"Isla de Man","it":"Isola di Man","nl":"Isle of Man","sv":"Isle of Man"},
+      "slug": {"en":"isle-of-man","da":"isle-of-man","de":"isle-of-man","fr":"ile-de-man","es":"isla-de-man","it":"isola-di-man","nl":"isle-of-man","sv":"isle-of-man"},
+      "inCountry": {"en":"on the Isle of Man","da":"på Isle of Man","es":"en la Isla de Man","it":"sull’Isola di Man","nl":"op het eiland Man","sv":"på Isle of Man"}
+    },
+    "IN": {
+      "continent": "asia",
+      "name": {"en":"India","da":"Indien","de":"Indien","fr":"Inde","es":"India","it":"India","nl":"India","sv":"Indien"},
+      "slug": {"en":"india","da":"indien","de":"indien","fr":"inde","es":"india","it":"india","nl":"india","sv":"indien"}
+    },
+    "IQ": {
+      "continent": "asia",
+      "name": {"en":"Iraq","da":"Irak","de":"Irak","fr":"Irak","es":"Irak","it":"Iraq","nl":"Irak","sv":"Irak"},
+      "slug": {"en":"iraq","da":"irak","de":"irak","fr":"irak","es":"irak","it":"iraq","nl":"irak","sv":"irak"}
+    },
+    "IR": {
+      "continent": "asia",
+      "name": {"en":"Iran","da":"Iran","de":"Iran","fr":"Iran","es":"Irán","it":"Iran","nl":"Iran","sv":"Iran"},
+      "slug": {"en":"iran","da":"iran","de":"iran","fr":"iran","es":"iran","it":"iran","nl":"iran","sv":"iran"}
+    },
+    "IS": {
+      "continent": "europe",
+      "name": {"en":"Iceland","da":"Island","de":"Island","fr":"Islande","es":"Islandia","it":"Islanda","nl":"IJsland","sv":"Island"},
+      "slug": {"en":"iceland","da":"island","de":"island","fr":"islande","es":"islandia","it":"islanda","nl":"ijsland","sv":"island"},
+      "inCountry": {"da":"på Island","sv":"på Island"}
+    },
+    "IT": {
+      "continent": "europe",
+      "name": {"en":"Italy","da":"Italien","de":"Italien","fr":"Italie","es":"Italia","it":"Italia","nl":"Italië","sv":"Italien"},
+      "slug": {"en":"italy","da":"italien","de":"italien","fr":"italie","es":"italia","it":"italia","nl":"italie","sv":"italien"}
+    },
+    "JE": {
+      "continent": "europe",
+      "name": {"en":"Jersey","da":"Jersey","de":"Jersey","fr":"Jersey","es":"Jersey","it":"Jersey","nl":"Jersey","sv":"Jersey"},
+      "slug": {"en":"jersey","da":"jersey","de":"jersey","fr":"jersey","es":"jersey","it":"jersey","nl":"jersey","sv":"jersey"}
+    },
+    "JM": {
+      "continent": "northAmerica",
+      "name": {"en":"Jamaica","da":"Jamaica","de":"Jamaika","fr":"Jamaïque","es":"Jamaica","it":"Giamaica","nl":"Jamaica","sv":"Jamaica"},
+      "slug": {"en":"jamaica","da":"jamaica","de":"jamaika","fr":"jamaique","es":"jamaica","it":"giamaica","nl":"jamaica","sv":"jamaica"}
+    },
+    "JO": {
+      "continent": "asia",
+      "name": {"en":"Jordan","da":"Jordan","de":"Jordanien","fr":"Jordanie","es":"Jordania","it":"Giordania","nl":"Jordanië","sv":"Jordanien"},
+      "slug": {"en":"jordan","da":"jordan","de":"jordanien","fr":"jordanie","es":"jordania","it":"giordania","nl":"jordanie","sv":"jordanien"}
+    },
+    "JP": {
+      "continent": "asia",
+      "name": {"en":"Japan","da":"Japan","de":"Japan","fr":"Japon","es":"Japón","it":"Giappone","nl":"Japan","sv":"Japan"},
+      "slug": {"en":"japan","da":"japan","de":"japan","fr":"japon","es":"japon","it":"giappone","nl":"japan","sv":"japan"}
+    },
+    "KE": {
+      "continent": "africa",
+      "name": {"en":"Kenya","da":"Kenya","de":"Kenia","fr":"Kenya","es":"Kenia","it":"Kenya","nl":"Kenia","sv":"Kenya"},
+      "slug": {"en":"kenya","da":"kenya","de":"kenia","fr":"kenya","es":"kenia","it":"kenya","nl":"kenia","sv":"kenya"}
+    },
+    "KG": {
+      "continent": "asia",
+      "name": {"en":"Kyrgyzstan","da":"Kirgisistan","de":"Kirgisistan","fr":"Kirghizstan","es":"Kirguistán","it":"Kirghizistan","nl":"Kirgizië","sv":"Kirgizistan"},
+      "slug": {"en":"kyrgyzstan","da":"kirgisistan","de":"kirgisistan","fr":"kirghizstan","es":"kirguistan","it":"kirghizistan","nl":"kirgizie","sv":"kirgizistan"}
+    },
+    "KH": {
+      "continent": "asia",
+      "name": {"en":"Cambodia","da":"Cambodja","de":"Kambodscha","fr":"Cambodge","es":"Camboya","it":"Cambogia","nl":"Cambodja","sv":"Kambodja"},
+      "slug": {"en":"cambodia","da":"cambodja","de":"kambodscha","fr":"cambodge","es":"camboya","it":"cambogia","nl":"cambodja","sv":"kambodja"}
+    },
+    "KI": {
+      "continent": "oceania",
+      "name": {"en":"Kiribati","da":"Kiribati","de":"Kiribati","fr":"Kiribati","es":"Kiribati","it":"Kiribati","nl":"Kiribati","sv":"Kiribati"},
+      "slug": {"en":"kiribati","da":"kiribati","de":"kiribati","fr":"kiribati","es":"kiribati","it":"kiribati","nl":"kiribati","sv":"kiribati"}
+    },
+    "KM": {
+      "continent": "africa",
+      "name": {"en":"Comoros","da":"Comorerne","de":"Komoren","fr":"Comores","es":"Comoras","it":"Comore","nl":"Comoren","sv":"Komorerna"},
+      "slug": {"en":"comoros","da":"comorerne","de":"komoren","fr":"comores","es":"comoras","it":"comore","nl":"comoren","sv":"komorerna"}
+    },
+    "KN": {
+      "continent": "northAmerica",
+      "name": {"en":"St. Kitts & Nevis","da":"Saint Kitts og Nevis","de":"St. Kitts und Nevis","fr":"Saint-Christophe-et-Niévès","es":"San Cristóbal y Nieves","it":"Saint Kitts e Nevis","nl":"Saint Kitts en Nevis","sv":"S:t Kitts och Nevis"},
+      "slug": {"en":"st-kitts-nevis","da":"saint-kitts-og-nevis","de":"st-kitts-und-nevis","fr":"saint-christophe-et-nieves","es":"san-cristobal-y-nieves","it":"saint-kitts-e-nevis","nl":"saint-kitts-en-nevis","sv":"s-t-kitts-och-nevis"}
+    },
+    "KP": {
+      "continent": "asia",
+      "name": {"en":"North Korea","da":"Nordkorea","de":"Nordkorea","fr":"Corée du Nord","es":"Corea del Norte","it":"Corea del Nord","nl":"Noord-Korea","sv":"Nordkorea"},
+      "slug": {"en":"north-korea","da":"nordkorea","de":"nordkorea","fr":"coree-du-nord","es":"corea-del-norte","it":"corea-del-nord","nl":"noord-korea","sv":"nordkorea"}
+    },
+    "KR": {
+      "continent": "asia",
+      "name": {"en":"South Korea","da":"Sydkorea","de":"Südkorea","fr":"Corée du Sud","es":"Corea del Sur","it":"Corea del Sud","nl":"Zuid-Korea","sv":"Sydkorea"},
+      "slug": {"en":"south-korea","da":"sydkorea","de":"suedkorea","fr":"coree-du-sud","es":"corea-del-sur","it":"corea-del-sud","nl":"zuid-korea","sv":"sydkorea"}
+    },
+    "KW": {
+      "continent": "asia",
+      "name": {"en":"Kuwait","da":"Kuwait","de":"Kuwait","fr":"Koweït","es":"Kuwait","it":"Kuwait","nl":"Koeweit","sv":"Kuwait"},
+      "slug": {"en":"kuwait","da":"kuwait","de":"kuwait","fr":"koweit","es":"kuwait","it":"kuwait","nl":"koeweit","sv":"kuwait"}
+    },
+    "KY": {
+      "continent": "northAmerica",
+      "name": {"en":"Cayman Islands","da":"Caymanøerne","de":"Kaimaninseln","fr":"Îles Caïmans","es":"Islas Caimán","it":"Isole Cayman","nl":"Kaaimaneilanden","sv":"Caymanöarna"},
+      "slug": {"en":"cayman-islands","da":"caymanoeerne","de":"kaimaninseln","fr":"iles-caimans","es":"islas-caiman","it":"isole-cayman","nl":"kaaimaneilanden","sv":"caymanoarna"}
+    },
+    "KZ": {
+      "continent": "asia",
+      "name": {"en":"Kazakhstan","da":"Kasakhstan","de":"Kasachstan","fr":"Kazakhstan","es":"Kazajistán","it":"Kazakistan","nl":"Kazachstan","sv":"Kazakstan"},
+      "slug": {"en":"kazakhstan","da":"kasakhstan","de":"kasachstan","fr":"kazakhstan","es":"kazajistan","it":"kazakistan","nl":"kazachstan","sv":"kazakstan"}
+    },
+    "LA": {
+      "continent": "asia",
+      "name": {"en":"Laos","da":"Laos","de":"Laos","fr":"Laos","es":"Laos","it":"Laos","nl":"Laos","sv":"Laos"},
+      "slug": {"en":"laos","da":"laos","de":"laos","fr":"laos","es":"laos","it":"laos","nl":"laos","sv":"laos"}
+    },
+    "LB": {
+      "continent": "asia",
+      "name": {"en":"Lebanon","da":"Libanon","de":"Libanon","fr":"Liban","es":"Líbano","it":"Libano","nl":"Libanon","sv":"Libanon"},
+      "slug": {"en":"lebanon","da":"libanon","de":"libanon","fr":"liban","es":"libano","it":"libano","nl":"libanon","sv":"libanon"}
+    },
+    "LC": {
+      "continent": "northAmerica",
+      "name": {"en":"St. Lucia","da":"Saint Lucia","de":"St. Lucia","fr":"Sainte-Lucie","es":"Santa Lucía","it":"Saint Lucia","nl":"Saint Lucia","sv":"S:t Lucia"},
+      "slug": {"en":"st-lucia","da":"saint-lucia","de":"st-lucia","fr":"sainte-lucie","es":"santa-lucia","it":"saint-lucia","nl":"saint-lucia","sv":"s-t-lucia"}
+    },
+    "LI": {
+      "continent": "europe",
+      "name": {"en":"Liechtenstein","da":"Liechtenstein","de":"Liechtenstein","fr":"Liechtenstein","es":"Liechtenstein","it":"Liechtenstein","nl":"Liechtenstein","sv":"Liechtenstein"},
+      "slug": {"en":"liechtenstein","da":"liechtenstein","de":"liechtenstein","fr":"liechtenstein","es":"liechtenstein","it":"liechtenstein","nl":"liechtenstein","sv":"liechtenstein"}
+    },
+    "LK": {
+      "continent": "asia",
+      "name": {"en":"Sri Lanka","da":"Sri Lanka","de":"Sri Lanka","fr":"Sri Lanka","es":"Sri Lanka","it":"Sri Lanka","nl":"Sri Lanka","sv":"Sri Lanka"},
+      "slug": {"en":"sri-lanka","da":"sri-lanka","de":"sri-lanka","fr":"sri-lanka","es":"sri-lanka","it":"sri-lanka","nl":"sri-lanka","sv":"sri-lanka"}
+    },
+    "LR": {
+      "continent": "africa",
+      "name": {"en":"Liberia","da":"Liberia","de":"Liberia","fr":"Liberia","es":"Liberia","it":"Liberia","nl":"Liberia","sv":"Liberia"},
+      "slug": {"en":"liberia","da":"liberia","de":"liberia","fr":"liberia","es":"liberia","it":"liberia","nl":"liberia","sv":"liberia"}
+    },
+    "LS": {
+      "continent": "africa",
+      "name": {"en":"Lesotho","da":"Lesotho","de":"Lesotho","fr":"Lesotho","es":"Lesoto","it":"Lesotho","nl":"Lesotho","sv":"Lesotho"},
+      "slug": {"en":"lesotho","da":"lesotho","de":"lesotho","fr":"lesotho","es":"lesoto","it":"lesotho","nl":"lesotho","sv":"lesotho"}
+    },
+    "LT": {
+      "continent": "europe",
+      "name": {"en":"Lithuania","da":"Litauen","de":"Litauen","fr":"Lituanie","es":"Lituania","it":"Lituania","nl":"Litouwen","sv":"Litauen"},
+      "slug": {"en":"lithuania","da":"litauen","de":"litauen","fr":"lituanie","es":"lituania","it":"lituania","nl":"litouwen","sv":"litauen"}
+    },
+    "LU": {
+      "continent": "europe",
+      "name": {"en":"Luxembourg","da":"Luxembourg","de":"Luxemburg","fr":"Luxembourg","es":"Luxemburgo","it":"Lussemburgo","nl":"Luxemburg","sv":"Luxemburg"},
+      "slug": {"en":"luxembourg","da":"luxembourg","de":"luxemburg","fr":"luxembourg","es":"luxemburgo","it":"lussemburgo","nl":"luxemburg","sv":"luxemburg"}
+    },
+    "LV": {
+      "continent": "europe",
+      "name": {"en":"Latvia","da":"Letland","de":"Lettland","fr":"Lettonie","es":"Letonia","it":"Lettonia","nl":"Letland","sv":"Lettland"},
+      "slug": {"en":"latvia","da":"letland","de":"lettland","fr":"lettonie","es":"letonia","it":"lettonia","nl":"letland","sv":"lettland"}
+    },
+    "LY": {
+      "continent": "africa",
+      "name": {"en":"Libya","da":"Libyen","de":"Libyen","fr":"Libye","es":"Libia","it":"Libia","nl":"Libië","sv":"Libyen"},
+      "slug": {"en":"libya","da":"libyen","de":"libyen","fr":"libye","es":"libia","it":"libia","nl":"libie","sv":"libyen"}
+    },
+    "MA": {
+      "continent": "africa",
+      "name": {"en":"Morocco","da":"Marokko","de":"Marokko","fr":"Maroc","es":"Marruecos","it":"Marocco","nl":"Marokko","sv":"Marocko"},
+      "slug": {"en":"morocco","da":"marokko","de":"marokko","fr":"maroc","es":"marruecos","it":"marocco","nl":"marokko","sv":"marocko"}
+    },
+    "MC": {
+      "continent": "europe",
+      "name": {"en":"Monaco","da":"Monaco","de":"Monaco","fr":"Monaco","es":"Mónaco","it":"Monaco","nl":"Monaco","sv":"Monaco"},
+      "slug": {"en":"monaco","da":"monaco","de":"monaco","fr":"monaco","es":"monaco","it":"monaco","nl":"monaco","sv":"monaco"}
+    },
+    "MD": {
+      "continent": "europe",
+      "name": {"en":"Moldova","da":"Moldova","de":"Republik Moldau","fr":"Moldavie","es":"Moldavia","it":"Moldavia","nl":"Moldavië","sv":"Moldavien"},
+      "slug": {"en":"moldova","da":"moldova","de":"republik-moldau","fr":"moldavie","es":"moldavia","it":"moldavia","nl":"moldavie","sv":"moldavien"}
+    },
+    "ME": {
+      "continent": "europe",
+      "name": {"en":"Montenegro","da":"Montenegro","de":"Montenegro","fr":"Monténégro","es":"Montenegro","it":"Montenegro","nl":"Montenegro","sv":"Montenegro"},
+      "slug": {"en":"montenegro","da":"montenegro","de":"montenegro","fr":"montenegro","es":"montenegro","it":"montenegro","nl":"montenegro","sv":"montenegro"}
+    },
+    "MF": {
+      "continent": "northAmerica",
+      "name": {"en":"St. Martin","da":"Saint Martin","de":"St. Martin","fr":"Saint-Martin","es":"San Martín","it":"Saint Martin","nl":"Saint-Martin","sv":"Saint-Martin"},
+      "slug": {"en":"st-martin","da":"saint-martin","de":"st-martin","fr":"saint-martin","es":"san-martin","it":"saint-martin","nl":"saint-martin","sv":"saint-martin"}
+    },
+    "MG": {
+      "continent": "africa",
+      "name": {"en":"Madagascar","da":"Madagaskar","de":"Madagaskar","fr":"Madagascar","es":"Madagascar","it":"Madagascar","nl":"Madagaskar","sv":"Madagaskar"},
+      "slug": {"en":"madagascar","da":"madagaskar","de":"madagaskar","fr":"madagascar","es":"madagascar","it":"madagascar","nl":"madagaskar","sv":"madagaskar"}
+    },
+    "MH": {
+      "continent": "oceania",
+      "name": {"en":"Marshall Islands","da":"Marshalløerne","de":"Marshallinseln","fr":"Îles Marshall","es":"Islas Marshall","it":"Isole Marshall","nl":"Marshalleilanden","sv":"Marshallöarna"},
+      "slug": {"en":"marshall-islands","da":"marshalloeerne","de":"marshallinseln","fr":"iles-marshall","es":"islas-marshall","it":"isole-marshall","nl":"marshalleilanden","sv":"marshalloarna"}
+    },
+    "MK": {
+      "continent": "europe",
+      "name": {"en":"North Macedonia","da":"Nordmakedonien","de":"Nordmazedonien","fr":"Macédoine du Nord","es":"Macedonia del Norte","it":"Macedonia del Nord","nl":"Noord-Macedonië","sv":"Nordmakedonien"},
+      "slug": {"en":"north-macedonia","da":"nordmakedonien","de":"nordmazedonien","fr":"macedoine-du-nord","es":"macedonia-del-norte","it":"macedonia-del-nord","nl":"noord-macedonie","sv":"nordmakedonien"}
+    },
+    "ML": {
+      "continent": "africa",
+      "name": {"en":"Mali","da":"Mali","de":"Mali","fr":"Mali","es":"Mali","it":"Mali","nl":"Mali","sv":"Mali"},
+      "slug": {"en":"mali","da":"mali","de":"mali","fr":"mali","es":"mali","it":"mali","nl":"mali","sv":"mali"}
+    },
+    "MM": {
+      "continent": "asia",
+      "name": {"en":"Myanmar (Burma)","da":"Myanmar (Burma)","de":"Myanmar","fr":"Myanmar (Birmanie)","es":"Myanmar (Birmania)","it":"Myanmar (Birmania)","nl":"Myanmar (Birma)","sv":"Myanmar (Burma)"},
+      "slug": {"en":"myanmar-burma","da":"myanmar-burma","de":"myanmar","fr":"myanmar-birmanie","es":"myanmar-birmania","it":"myanmar-birmania","nl":"myanmar-birma","sv":"myanmar-burma"}
+    },
+    "MN": {
+      "continent": "asia",
+      "name": {"en":"Mongolia","da":"Mongoliet","de":"Mongolei","fr":"Mongolie","es":"Mongolia","it":"Mongolia","nl":"Mongolië","sv":"Mongoliet"},
+      "slug": {"en":"mongolia","da":"mongoliet","de":"mongolei","fr":"mongolie","es":"mongolia","it":"mongolia","nl":"mongolie","sv":"mongoliet"}
+    },
+    "MO": {
+      "continent": "asia",
+      "name": {"en":"Macao SAR China","da":"SAR Macao","de":"Sonderverwaltungsregion Macau","fr":"R.A.S. chinoise de Macao","es":"RAE de Macao (China)","it":"RAS di Macao","nl":"Macau SAR van China","sv":"Macao SAR"},
+      "slug": {"en":"macao-sar-china","da":"sar-macao","de":"sonderverwaltungsregion-macau","fr":"r-a-s-chinoise-de-macao","es":"rae-de-macao-china","it":"ras-di-macao","nl":"macau-sar-van-china","sv":"macao-sar"}
+    },
+    "MP": {
+      "continent": "oceania",
+      "name": {"en":"Northern Mariana Islands","da":"Nordmarianerne","de":"Nördliche Marianen","fr":"Îles Mariannes du Nord","es":"Islas Marianas del Norte","it":"Isole Marianne Settentrionali","nl":"Noordelijke Marianen","sv":"Nordmarianerna"},
+      "slug": {"en":"northern-mariana-islands","da":"nordmarianerne","de":"noerdliche-marianen","fr":"iles-mariannes-du-nord","es":"islas-marianas-del-norte","it":"isole-marianne-settentrionali","nl":"noordelijke-marianen","sv":"nordmarianerna"}
+    },
+    "MQ": {
+      "continent": "northAmerica",
+      "name": {"en":"Martinique","da":"Martinique","de":"Martinique","fr":"Martinique","es":"Martinica","it":"Martinica","nl":"Martinique","sv":"Martinique"},
+      "slug": {"en":"martinique","da":"martinique","de":"martinique","fr":"martinique","es":"martinica","it":"martinica","nl":"martinique","sv":"martinique"},
+      "inCountry": {"da":"på Martinique","nl":"op Martinique","sv":"på Martinique"}
+    },
+    "MR": {
+      "continent": "africa",
+      "name": {"en":"Mauritania","da":"Mauretanien","de":"Mauretanien","fr":"Mauritanie","es":"Mauritania","it":"Mauritania","nl":"Mauritanië","sv":"Mauretanien"},
+      "slug": {"en":"mauritania","da":"mauretanien","de":"mauretanien","fr":"mauritanie","es":"mauritania","it":"mauritania","nl":"mauritanie","sv":"mauretanien"}
+    },
+    "MS": {
+      "continent": "northAmerica",
+      "name": {"en":"Montserrat","da":"Montserrat","de":"Montserrat","fr":"Montserrat","es":"Montserrat","it":"Montserrat","nl":"Montserrat","sv":"Montserrat"},
+      "slug": {"en":"montserrat","da":"montserrat","de":"montserrat","fr":"montserrat","es":"montserrat","it":"montserrat","nl":"montserrat","sv":"montserrat"}
+    },
+    "MT": {
+      "continent": "europe",
+      "name": {"en":"Malta","da":"Malta","de":"Malta","fr":"Malte","es":"Malta","it":"Malta","nl":"Malta","sv":"Malta"},
+      "slug": {"en":"malta","da":"malta","de":"malta","fr":"malte","es":"malta","it":"malta","nl":"malta","sv":"malta"}
+    },
+    "MU": {
+      "continent": "africa",
+      "name": {"en":"Mauritius","da":"Mauritius","de":"Mauritius","fr":"Maurice","es":"Mauricio","it":"Mauritius","nl":"Mauritius","sv":"Mauritius"},
+      "slug": {"en":"mauritius","da":"mauritius","de":"mauritius","fr":"maurice","es":"mauricio","it":"mauritius","nl":"mauritius","sv":"mauritius"},
+      "inCountry": {"da":"på Mauritius","it":"a Mauritius","nl":"op Mauritius","sv":"på Mauritius"}
+    },
+    "MV": {
+      "continent": "asia",
+      "name": {"en":"Maldives","da":"Maldiverne","de":"Malediven","fr":"Maldives","es":"Maldivas","it":"Maldive","nl":"Maldiven","sv":"Maldiverna"},
+      "slug": {"en":"maldives","da":"maldiverne","de":"malediven","fr":"maldives","es":"maldivas","it":"maldive","nl":"maldiven","sv":"maldiverna"}
+    },
+    "MW": {
+      "continent": "africa",
+      "name": {"en":"Malawi","da":"Malawi","de":"Malawi","fr":"Malawi","es":"Malaui","it":"Malawi","nl":"Malawi","sv":"Malawi"},
+      "slug": {"en":"malawi","da":"malawi","de":"malawi","fr":"malawi","es":"malaui","it":"malawi","nl":"malawi","sv":"malawi"}
+    },
+    "MX": {
+      "continent": "northAmerica",
+      "name": {"en":"Mexico","da":"Mexico","de":"Mexiko","fr":"Mexique","es":"México","it":"Messico","nl":"Mexico","sv":"Mexiko"},
+      "slug": {"en":"mexico","da":"mexico","de":"mexiko","fr":"mexique","es":"mexico","it":"messico","nl":"mexico","sv":"mexiko"}
+    },
+    "MY": {
+      "continent": "asia",
+      "name": {"en":"Malaysia","da":"Malaysia","de":"Malaysia","fr":"Malaisie","es":"Malasia","it":"Malaysia","nl":"Maleisië","sv":"Malaysia"},
+      "slug": {"en":"malaysia","da":"malaysia","de":"malaysia","fr":"malaisie","es":"malasia","it":"malaysia","nl":"maleisie","sv":"malaysia"}
+    },
+    "MZ": {
+      "continent": "africa",
+      "name": {"en":"Mozambique","da":"Mozambique","de":"Mosambik","fr":"Mozambique","es":"Mozambique","it":"Mozambico","nl":"Mozambique","sv":"Moçambique"},
+      "slug": {"en":"mozambique","da":"mozambique","de":"mosambik","fr":"mozambique","es":"mozambique","it":"mozambico","nl":"mozambique","sv":"mocambique"}
+    },
+    "NA": {
+      "continent": "africa",
+      "name": {"en":"Namibia","da":"Namibia","de":"Namibia","fr":"Namibie","es":"Namibia","it":"Namibia","nl":"Namibië","sv":"Namibia"},
+      "slug": {"en":"namibia","da":"namibia","de":"namibia","fr":"namibie","es":"namibia","it":"namibia","nl":"namibie","sv":"namibia"}
+    },
+    "NC": {
+      "continent": "oceania",
+      "name": {"en":"New Caledonia","da":"Ny Kaledonien","de":"Neukaledonien","fr":"Nouvelle-Calédonie","es":"Nueva Caledonia","it":"Nuova Caledonia","nl":"Nieuw-Caledonië","sv":"Nya Kaledonien"},
+      "slug": {"en":"new-caledonia","da":"ny-kaledonien","de":"neukaledonien","fr":"nouvelle-caledonie","es":"nueva-caledonia","it":"nuova-caledonia","nl":"nieuw-caledonie","sv":"nya-kaledonien"}
+    },
+    "NE": {
+      "continent": "africa",
+      "name": {"en":"Niger","da":"Niger","de":"Niger","fr":"Niger","es":"Níger","it":"Niger","nl":"Niger","sv":"Niger"},
+      "slug": {"en":"niger","da":"niger","de":"niger","fr":"niger","es":"niger","it":"niger","nl":"niger","sv":"niger"}
+    },
+    "NF": {
+      "continent": "oceania",
+      "name": {"en":"Norfolk Island","da":"Norfolk Island","de":"Norfolkinsel","fr":"Île Norfolk","es":"Isla Norfolk","it":"Isola Norfolk","nl":"Norfolk","sv":"Norfolkön"},
+      "slug": {"en":"norfolk-island","da":"norfolk-island","de":"norfolkinsel","fr":"ile-norfolk","es":"isla-norfolk","it":"isola-norfolk","nl":"norfolk","sv":"norfolkon"}
+    },
+    "NG": {
+      "continent": "africa",
+      "name": {"en":"Nigeria","da":"Nigeria","de":"Nigeria","fr":"Nigeria","es":"Nigeria","it":"Nigeria","nl":"Nigeria","sv":"Nigeria"},
+      "slug": {"en":"nigeria","da":"nigeria","de":"nigeria","fr":"nigeria","es":"nigeria","it":"nigeria","nl":"nigeria","sv":"nigeria"}
+    },
+    "NI": {
+      "continent": "northAmerica",
+      "name": {"en":"Nicaragua","da":"Nicaragua","de":"Nicaragua","fr":"Nicaragua","es":"Nicaragua","it":"Nicaragua","nl":"Nicaragua","sv":"Nicaragua"},
+      "slug": {"en":"nicaragua","da":"nicaragua","de":"nicaragua","fr":"nicaragua","es":"nicaragua","it":"nicaragua","nl":"nicaragua","sv":"nicaragua"}
+    },
+    "NL": {
+      "continent": "europe",
+      "name": {"en":"Netherlands","da":"Nederlandene","de":"Niederlande","fr":"Pays-Bas","es":"Países Bajos","it":"Paesi Bassi","nl":"Nederland","sv":"Nederländerna"},
+      "slug": {"en":"netherlands","da":"nederlandene","de":"niederlande","fr":"pays-bas","es":"paises-bajos","it":"paesi-bassi","nl":"nederland","sv":"nederlanderna"},
+      "inCountry": {"en":"in the Netherlands","it":"nei Paesi Bassi"}
+    },
+    "NO": {
+      "continent": "europe",
+      "name": {"en":"Norway","da":"Norge","de":"Norwegen","fr":"Norvège","es":"Noruega","it":"Norvegia","nl":"Noorwegen","sv":"Norge"},
+      "slug": {"en":"norway","da":"norge","de":"norwegen","fr":"norvege","es":"noruega","it":"norvegia","nl":"noorwegen","sv":"norge"}
+    },
+    "NP": {
+      "continent": "asia",
+      "name": {"en":"Nepal","da":"Nepal","de":"Nepal","fr":"Népal","es":"Nepal","it":"Nepal","nl":"Nepal","sv":"Nepal"},
+      "slug": {"en":"nepal","da":"nepal","de":"nepal","fr":"nepal","es":"nepal","it":"nepal","nl":"nepal","sv":"nepal"}
+    },
+    "NR": {
+      "continent": "oceania",
+      "name": {"en":"Nauru","da":"Nauru","de":"Nauru","fr":"Nauru","es":"Nauru","it":"Nauru","nl":"Nauru","sv":"Nauru"},
+      "slug": {"en":"nauru","da":"nauru","de":"nauru","fr":"nauru","es":"nauru","it":"nauru","nl":"nauru","sv":"nauru"}
+    },
+    "NU": {
+      "continent": "oceania",
+      "name": {"en":"Niue","da":"Niue","de":"Niue","fr":"Niue","es":"Niue","it":"Niue","nl":"Niue","sv":"Niue"},
+      "slug": {"en":"niue","da":"niue","de":"niue","fr":"niue","es":"niue","it":"niue","nl":"niue","sv":"niue"}
+    },
+    "NZ": {
+      "continent": "oceania",
+      "name": {"en":"New Zealand","da":"New Zealand","de":"Neuseeland","fr":"Nouvelle-Zélande","es":"Nueva Zelanda","it":"Nuova Zelanda","nl":"Nieuw-Zeeland","sv":"Nya Zeeland"},
+      "slug": {"en":"new-zealand","da":"new-zealand","de":"neuseeland","fr":"nouvelle-zelande","es":"nueva-zelanda","it":"nuova-zelanda","nl":"nieuw-zeeland","sv":"nya-zeeland"}
+    },
+    "OM": {
+      "continent": "asia",
+      "name": {"en":"Oman","da":"Oman","de":"Oman","fr":"Oman","es":"Omán","it":"Oman","nl":"Oman","sv":"Oman"},
+      "slug": {"en":"oman","da":"oman","de":"oman","fr":"oman","es":"oman","it":"oman","nl":"oman","sv":"oman"}
+    },
+    "PA": {
+      "continent": "northAmerica",
+      "name": {"en":"Panama","da":"Panama","de":"Panama","fr":"Panama","es":"Panamá","it":"Panama","nl":"Panama","sv":"Panama"},
+      "slug": {"en":"panama","da":"panama","de":"panama","fr":"panama","es":"panama","it":"panama","nl":"panama","sv":"panama"}
+    },
+    "PE": {
+      "continent": "southAmerica",
+      "name": {"en":"Peru","da":"Peru","de":"Peru","fr":"Pérou","es":"Perú","it":"Perù","nl":"Peru","sv":"Peru"},
+      "slug": {"en":"peru","da":"peru","de":"peru","fr":"perou","es":"peru","it":"peru","nl":"peru","sv":"peru"}
+    },
+    "PF": {
+      "continent": "oceania",
+      "name": {"en":"French Polynesia","da":"Fransk Polynesien","de":"Französisch-Polynesien","fr":"Polynésie française","es":"Polinesia Francesa","it":"Polinesia Francese","nl":"Frans-Polynesië","sv":"Franska Polynesien"},
+      "slug": {"en":"french-polynesia","da":"fransk-polynesien","de":"franzoesisch-polynesien","fr":"polynesie-francaise","es":"polinesia-francesa","it":"polinesia-francese","nl":"frans-polynesie","sv":"franska-polynesien"}
+    },
+    "PG": {
+      "continent": "oceania",
+      "name": {"en":"Papua New Guinea","da":"Papua Ny Guinea","de":"Papua-Neuguinea","fr":"Papouasie-Nouvelle-Guinée","es":"Papúa Nueva Guinea","it":"Papua Nuova Guinea","nl":"Papoea-Nieuw-Guinea","sv":"Papua Nya Guinea"},
+      "slug": {"en":"papua-new-guinea","da":"papua-ny-guinea","de":"papua-neuguinea","fr":"papouasie-nouvelle-guinee","es":"papua-nueva-guinea","it":"papua-nuova-guinea","nl":"papoea-nieuw-guinea","sv":"papua-nya-guinea"}
+    },
+    "PH": {
+      "continent": "asia",
+      "name": {"en":"Philippines","da":"Filippinerne","de":"Philippinen","fr":"Philippines","es":"Filipinas","it":"Filippine","nl":"Filipijnen","sv":"Filippinerna"},
+      "slug": {"en":"philippines","da":"filippinerne","de":"philippinen","fr":"philippines","es":"filipinas","it":"filippine","nl":"filipijnen","sv":"filippinerna"},
+      "inCountry": {"en":"in the Philippines","it":"nelle Filippine","nl":"in de Filipijnen"}
+    },
+    "PK": {
+      "continent": "asia",
+      "name": {"en":"Pakistan","da":"Pakistan","de":"Pakistan","fr":"Pakistan","es":"Pakistán","it":"Pakistan","nl":"Pakistan","sv":"Pakistan"},
+      "slug": {"en":"pakistan","da":"pakistan","de":"pakistan","fr":"pakistan","es":"pakistan","it":"pakistan","nl":"pakistan","sv":"pakistan"}
+    },
+    "PL": {
+      "continent": "europe",
+      "name": {"en":"Poland","da":"Polen","de":"Polen","fr":"Pologne","es":"Polonia","it":"Polonia","nl":"Polen","sv":"Polen"},
+      "slug": {"en":"poland","da":"polen","de":"polen","fr":"pologne","es":"polonia","it":"polonia","nl":"polen","sv":"polen"}
+    },
+    "PM": {
+      "continent": "northAmerica",
+      "name": {"en":"St. Pierre & Miquelon","da":"Saint Pierre og Miquelon","de":"St. Pierre und Miquelon","fr":"Saint-Pierre-et-Miquelon","es":"San Pedro y Miquelón","it":"Saint-Pierre e Miquelon","nl":"Saint-Pierre en Miquelon","sv":"S:t Pierre och Miquelon"},
+      "slug": {"en":"st-pierre-miquelon","da":"saint-pierre-og-miquelon","de":"st-pierre-und-miquelon","fr":"saint-pierre-et-miquelon","es":"san-pedro-y-miquelon","it":"saint-pierre-e-miquelon","nl":"saint-pierre-en-miquelon","sv":"s-t-pierre-och-miquelon"}
+    },
+    "PN": {
+      "continent": "oceania",
+      "name": {"en":"Pitcairn Islands","da":"Pitcairn","de":"Pitcairninseln","fr":"Îles Pitcairn","es":"Islas Pitcairn","it":"Isole Pitcairn","nl":"Pitcairneilanden","sv":"Pitcairnöarna"},
+      "slug": {"en":"pitcairn-islands","da":"pitcairn","de":"pitcairninseln","fr":"iles-pitcairn","es":"islas-pitcairn","it":"isole-pitcairn","nl":"pitcairneilanden","sv":"pitcairnoarna"}
+    },
+    "PR": {
+      "continent": "northAmerica",
+      "name": {"en":"Puerto Rico","da":"Puerto Rico","de":"Puerto Rico","fr":"Porto Rico","es":"Puerto Rico","it":"Portorico","nl":"Puerto Rico","sv":"Puerto Rico"},
+      "slug": {"en":"puerto-rico","da":"puerto-rico","de":"puerto-rico","fr":"porto-rico","es":"puerto-rico","it":"portorico","nl":"puerto-rico","sv":"puerto-rico"}
+    },
+    "PS": {
+      "continent": "asia",
+      "name": {"en":"Palestinian Territories","da":"De palæstinensiske områder","de":"Palästinensische Autonomiegebiete","fr":"Territoires palestiniens","es":"Territorios Palestinos","it":"Territori Palestinesi","nl":"Palestijnse gebieden","sv":"Palestinska territorierna"},
+      "slug": {"en":"palestinian-territories","da":"de-palaestinensiske-omraader","de":"palaestinensische-autonomiegebiete","fr":"territoires-palestiniens","es":"territorios-palestinos","it":"territori-palestinesi","nl":"palestijnse-gebieden","sv":"palestinska-territorierna"}
+    },
+    "PT": {
+      "continent": "europe",
+      "name": {"en":"Portugal","da":"Portugal","de":"Portugal","fr":"Portugal","es":"Portugal","it":"Portogallo","nl":"Portugal","sv":"Portugal"},
+      "slug": {"en":"portugal","da":"portugal","de":"portugal","fr":"portugal","es":"portugal","it":"portogallo","nl":"portugal","sv":"portugal"}
+    },
+    "PW": {
+      "continent": "oceania",
+      "name": {"en":"Palau","da":"Palau","de":"Palau","fr":"Palaos","es":"Palaos","it":"Palau","nl":"Palau","sv":"Palau"},
+      "slug": {"en":"palau","da":"palau","de":"palau","fr":"palaos","es":"palaos","it":"palau","nl":"palau","sv":"palau"}
+    },
+    "PY": {
+      "continent": "southAmerica",
+      "name": {"en":"Paraguay","da":"Paraguay","de":"Paraguay","fr":"Paraguay","es":"Paraguay","it":"Paraguay","nl":"Paraguay","sv":"Paraguay"},
+      "slug": {"en":"paraguay","da":"paraguay","de":"paraguay","fr":"paraguay","es":"paraguay","it":"paraguay","nl":"paraguay","sv":"paraguay"}
+    },
+    "QA": {
+      "continent": "asia",
+      "name": {"en":"Qatar","da":"Qatar","de":"Katar","fr":"Qatar","es":"Catar","it":"Qatar","nl":"Qatar","sv":"Qatar"},
+      "slug": {"en":"qatar","da":"qatar","de":"katar","fr":"qatar","es":"catar","it":"qatar","nl":"qatar","sv":"qatar"}
+    },
+    "RE": {
+      "continent": "africa",
+      "name": {"en":"Réunion","da":"Réunion","de":"Réunion","fr":"La Réunion","es":"Reunión","it":"Riunione","nl":"Réunion","sv":"Réunion"},
+      "slug": {"en":"reunion","da":"reunion","de":"reunion","fr":"la-reunion","es":"reunion","it":"riunione","nl":"reunion","sv":"reunion"},
+      "inCountry": {"da":"på Réunion","it":"a Riunione","nl":"op Réunion","sv":"på Réunion"}
+    },
+    "RO": {
+      "continent": "europe",
+      "name": {"en":"Romania","da":"Rumænien","de":"Rumänien","fr":"Roumanie","es":"Rumanía","it":"Romania","nl":"Roemenië","sv":"Rumänien"},
+      "slug": {"en":"romania","da":"rumaenien","de":"rumaenien","fr":"roumanie","es":"rumania","it":"romania","nl":"roemenie","sv":"rumanien"}
+    },
+    "RS": {
+      "continent": "europe",
+      "name": {"en":"Serbia","da":"Serbien","de":"Serbien","fr":"Serbie","es":"Serbia","it":"Serbia","nl":"Servië","sv":"Serbien"},
+      "slug": {"en":"serbia","da":"serbien","de":"serbien","fr":"serbie","es":"serbia","it":"serbia","nl":"servie","sv":"serbien"}
+    },
+    "RU": {
+      "continent": "asia",
+      "name": {"en":"Russia","da":"Rusland","de":"Russland","fr":"Russie","es":"Rusia","it":"Russia","nl":"Rusland","sv":"Ryssland"},
+      "slug": {"en":"russia","da":"rusland","de":"russland","fr":"russie","es":"rusia","it":"russia","nl":"rusland","sv":"ryssland"}
+    },
+    "RW": {
+      "continent": "africa",
+      "name": {"en":"Rwanda","da":"Rwanda","de":"Ruanda","fr":"Rwanda","es":"Ruanda","it":"Ruanda","nl":"Rwanda","sv":"Rwanda"},
+      "slug": {"en":"rwanda","da":"rwanda","de":"ruanda","fr":"rwanda","es":"ruanda","it":"ruanda","nl":"rwanda","sv":"rwanda"}
+    },
+    "SA": {
+      "continent": "asia",
+      "name": {"en":"Saudi Arabia","da":"Saudi-Arabien","de":"Saudi-Arabien","fr":"Arabie saoudite","es":"Arabia Saudí","it":"Arabia Saudita","nl":"Saoedi-Arabië","sv":"Saudiarabien"},
+      "slug": {"en":"saudi-arabia","da":"saudi-arabien","de":"saudi-arabien","fr":"arabie-saoudite","es":"arabia-saudi","it":"arabia-saudita","nl":"saoedi-arabie","sv":"saudiarabien"}
+    },
+    "SB": {
+      "continent": "oceania",
+      "name": {"en":"Solomon Islands","da":"Salomonøerne","de":"Salomonen","fr":"Îles Salomon","es":"Islas Salomón","it":"Isole Salomone","nl":"Salomonseilanden","sv":"Salomonöarna"},
+      "slug": {"en":"solomon-islands","da":"salomonoeerne","de":"salomonen","fr":"iles-salomon","es":"islas-salomon","it":"isole-salomone","nl":"salomonseilanden","sv":"salomonoarna"}
+    },
+    "SC": {
+      "continent": "africa",
+      "name": {"en":"Seychelles","da":"Seychellerne","de":"Seychellen","fr":"Seychelles","es":"Seychelles","it":"Seychelles","nl":"Seychellen","sv":"Seychellerna"},
+      "slug": {"en":"seychelles","da":"seychellerne","de":"seychellen","fr":"seychelles","es":"seychelles","it":"seychelles","nl":"seychellen","sv":"seychellerna"}
+    },
+    "SD": {
+      "continent": "africa",
+      "name": {"en":"Sudan","da":"Sudan","de":"Sudan","fr":"Soudan","es":"Sudán","it":"Sudan","nl":"Soedan","sv":"Sudan"},
+      "slug": {"en":"sudan","da":"sudan","de":"sudan","fr":"soudan","es":"sudan","it":"sudan","nl":"soedan","sv":"sudan"}
+    },
+    "SE": {
+      "continent": "europe",
+      "name": {"en":"Sweden","da":"Sverige","de":"Schweden","fr":"Suède","es":"Suecia","it":"Svezia","nl":"Zweden","sv":"Sverige"},
+      "slug": {"en":"sweden","da":"sverige","de":"schweden","fr":"suede","es":"suecia","it":"svezia","nl":"zweden","sv":"sverige"}
+    },
+    "SG": {
+      "continent": "asia",
+      "name": {"en":"Singapore","da":"Singapore","de":"Singapur","fr":"Singapour","es":"Singapur","it":"Singapore","nl":"Singapore","sv":"Singapore"},
+      "slug": {"en":"singapore","da":"singapore","de":"singapur","fr":"singapour","es":"singapur","it":"singapore","nl":"singapore","sv":"singapore"},
+      "inCountry": {"it":"a Singapore"}
+    },
+    "SH": {
+      "continent": "africa",
+      "name": {"en":"St. Helena","da":"St. Helena","de":"St. Helena","fr":"Sainte-Hélène","es":"Santa Elena","it":"Sant’Elena","nl":"Sint-Helena","sv":"S:t Helena"},
+      "slug": {"en":"st-helena","da":"st-helena","de":"st-helena","fr":"sainte-helene","es":"santa-elena","it":"sant-elena","nl":"sint-helena","sv":"s-t-helena"}
+    },
+    "SI": {
+      "continent": "europe",
+      "name": {"en":"Slovenia","da":"Slovenien","de":"Slowenien","fr":"Slovénie","es":"Eslovenia","it":"Slovenia","nl":"Slovenië","sv":"Slovenien"},
+      "slug": {"en":"slovenia","da":"slovenien","de":"slowenien","fr":"slovenie","es":"eslovenia","it":"slovenia","nl":"slovenie","sv":"slovenien"}
+    },
+    "SJ": {
+      "continent": "europe",
+      "name": {"en":"Svalbard & Jan Mayen","da":"Svalbard og Jan Mayen","de":"Spitzbergen und Jan Mayen","fr":"Svalbard et Jan Mayen","es":"Svalbard y Jan Mayen","it":"Svalbard e Jan Mayen","nl":"Spitsbergen en Jan Mayen","sv":"Svalbard och Jan Mayen"},
+      "slug": {"en":"svalbard-jan-mayen","da":"svalbard-og-jan-mayen","de":"spitzbergen-und-jan-mayen","fr":"svalbard-et-jan-mayen","es":"svalbard-y-jan-mayen","it":"svalbard-e-jan-mayen","nl":"spitsbergen-en-jan-mayen","sv":"svalbard-och-jan-mayen"}
+    },
+    "SK": {
+      "continent": "europe",
+      "name": {"en":"Slovakia","da":"Slovakiet","de":"Slowakei","fr":"Slovaquie","es":"Eslovaquia","it":"Slovacchia","nl":"Slowakije","sv":"Slovakien"},
+      "slug": {"en":"slovakia","da":"slovakiet","de":"slowakei","fr":"slovaquie","es":"eslovaquia","it":"slovacchia","nl":"slowakije","sv":"slovakien"}
+    },
+    "SL": {
+      "continent": "africa",
+      "name": {"en":"Sierra Leone","da":"Sierra Leone","de":"Sierra Leone","fr":"Sierra Leone","es":"Sierra Leona","it":"Sierra Leone","nl":"Sierra Leone","sv":"Sierra Leone"},
+      "slug": {"en":"sierra-leone","da":"sierra-leone","de":"sierra-leone","fr":"sierra-leone","es":"sierra-leona","it":"sierra-leone","nl":"sierra-leone","sv":"sierra-leone"}
+    },
+    "SM": {
+      "continent": "europe",
+      "name": {"en":"San Marino","da":"San Marino","de":"San Marino","fr":"Saint-Marin","es":"San Marino","it":"San Marino","nl":"San Marino","sv":"San Marino"},
+      "slug": {"en":"san-marino","da":"san-marino","de":"san-marino","fr":"saint-marin","es":"san-marino","it":"san-marino","nl":"san-marino","sv":"san-marino"}
+    },
+    "SN": {
+      "continent": "africa",
+      "name": {"en":"Senegal","da":"Senegal","de":"Senegal","fr":"Sénégal","es":"Senegal","it":"Senegal","nl":"Senegal","sv":"Senegal"},
+      "slug": {"en":"senegal","da":"senegal","de":"senegal","fr":"senegal","es":"senegal","it":"senegal","nl":"senegal","sv":"senegal"}
+    },
+    "SO": {
+      "continent": "africa",
+      "name": {"en":"Somalia","da":"Somalia","de":"Somalia","fr":"Somalie","es":"Somalia","it":"Somalia","nl":"Somalië","sv":"Somalia"},
+      "slug": {"en":"somalia","da":"somalia","de":"somalia","fr":"somalie","es":"somalia","it":"somalia","nl":"somalie","sv":"somalia"}
+    },
+    "SR": {
+      "continent": "southAmerica",
+      "name": {"en":"Suriname","da":"Surinam","de":"Suriname","fr":"Suriname","es":"Surinam","it":"Suriname","nl":"Suriname","sv":"Surinam"},
+      "slug": {"en":"suriname","da":"surinam","de":"suriname","fr":"suriname","es":"surinam","it":"suriname","nl":"suriname","sv":"surinam"}
+    },
+    "SS": {
+      "continent": "africa",
+      "name": {"en":"South Sudan","da":"Sydsudan","de":"Südsudan","fr":"Soudan du Sud","es":"Sudán del Sur","it":"Sud Sudan","nl":"Zuid-Soedan","sv":"Sydsudan"},
+      "slug": {"en":"south-sudan","da":"sydsudan","de":"suedsudan","fr":"soudan-du-sud","es":"sudan-del-sur","it":"sud-sudan","nl":"zuid-soedan","sv":"sydsudan"}
+    },
+    "ST": {
+      "continent": "africa",
+      "name": {"en":"São Tomé & Príncipe","da":"São Tomé og Príncipe","de":"São Tomé und Príncipe","fr":"Sao Tomé-et-Principe","es":"Santo Tomé y Príncipe","it":"São Tomé e Príncipe","nl":"Sao Tomé en Principe","sv":"São Tomé och Príncipe"},
+      "slug": {"en":"sao-tome-principe","da":"sao-tome-og-principe","de":"sao-tome-und-principe","fr":"sao-tome-et-principe","es":"santo-tome-y-principe","it":"sao-tome-e-principe","nl":"sao-tome-en-principe","sv":"sao-tome-och-principe"}
+    },
+    "SV": {
+      "continent": "northAmerica",
+      "name": {"en":"El Salvador","da":"El Salvador","de":"El Salvador","fr":"Salvador","es":"El Salvador","it":"El Salvador","nl":"El Salvador","sv":"El Salvador"},
+      "slug": {"en":"el-salvador","da":"el-salvador","de":"el-salvador","fr":"salvador","es":"el-salvador","it":"el-salvador","nl":"el-salvador","sv":"el-salvador"}
+    },
+    "SX": {
+      "continent": "northAmerica",
+      "name": {"en":"Sint Maarten","da":"Sint Maarten","de":"Sint Maarten","fr":"Saint-Martin (partie néerlandaise)","es":"Sint Maarten","it":"Sint Maarten","nl":"Sint-Maarten","sv":"Sint Maarten"},
+      "slug": {"en":"sint-maarten","da":"sint-maarten","de":"sint-maarten","fr":"saint-martin-partie-neerlandaise","es":"sint-maarten","it":"sint-maarten","nl":"sint-maarten","sv":"sint-maarten"}
+    },
+    "SY": {
+      "continent": "asia",
+      "name": {"en":"Syria","da":"Syrien","de":"Syrien","fr":"Syrie","es":"Siria","it":"Siria","nl":"Syrië","sv":"Syrien"},
+      "slug": {"en":"syria","da":"syrien","de":"syrien","fr":"syrie","es":"siria","it":"siria","nl":"syrie","sv":"syrien"}
+    },
+    "SZ": {
+      "continent": "africa",
+      "name": {"en":"Eswatini","da":"Eswatini","de":"Eswatini","fr":"Eswatini","es":"Esuatini","it":"Eswatini","nl":"Eswatini","sv":"Eswatini"},
+      "slug": {"en":"eswatini","da":"eswatini","de":"eswatini","fr":"eswatini","es":"esuatini","it":"eswatini","nl":"eswatini","sv":"eswatini"}
+    },
+    "TC": {
+      "continent": "northAmerica",
+      "name": {"en":"Turks & Caicos Islands","da":"Turks- og Caicosøerne","de":"Turks- und Caicosinseln","fr":"Îles Turques-et-Caïques","es":"Islas Turcas y Caicos","it":"Isole Turks e Caicos","nl":"Turks- en Caicoseilanden","sv":"Turks- och Caicosöarna"},
+      "slug": {"en":"turks-caicos-islands","da":"turks-og-caicosoeerne","de":"turks-und-caicosinseln","fr":"iles-turques-et-caiques","es":"islas-turcas-y-caicos","it":"isole-turks-e-caicos","nl":"turks-en-caicoseilanden","sv":"turks-och-caicosoarna"}
+    },
+    "TD": {
+      "continent": "africa",
+      "name": {"en":"Chad","da":"Tchad","de":"Tschad","fr":"Tchad","es":"Chad","it":"Ciad","nl":"Tsjaad","sv":"Tchad"},
+      "slug": {"en":"chad","da":"tchad","de":"tschad","fr":"tchad","es":"chad","it":"ciad","nl":"tsjaad","sv":"tchad"}
+    },
+    "TG": {
+      "continent": "africa",
+      "name": {"en":"Togo","da":"Togo","de":"Togo","fr":"Togo","es":"Togo","it":"Togo","nl":"Togo","sv":"Togo"},
+      "slug": {"en":"togo","da":"togo","de":"togo","fr":"togo","es":"togo","it":"togo","nl":"togo","sv":"togo"}
+    },
+    "TH": {
+      "continent": "asia",
+      "name": {"en":"Thailand","da":"Thailand","de":"Thailand","fr":"Thaïlande","es":"Tailandia","it":"Thailandia","nl":"Thailand","sv":"Thailand"},
+      "slug": {"en":"thailand","da":"thailand","de":"thailand","fr":"thailande","es":"tailandia","it":"thailandia","nl":"thailand","sv":"thailand"}
+    },
+    "TJ": {
+      "continent": "asia",
+      "name": {"en":"Tajikistan","da":"Tadsjikistan","de":"Tadschikistan","fr":"Tadjikistan","es":"Tayikistán","it":"Tagikistan","nl":"Tadzjikistan","sv":"Tadzjikistan"},
+      "slug": {"en":"tajikistan","da":"tadsjikistan","de":"tadschikistan","fr":"tadjikistan","es":"tayikistan","it":"tagikistan","nl":"tadzjikistan","sv":"tadzjikistan"}
+    },
+    "TK": {
+      "continent": "oceania",
+      "name": {"en":"Tokelau","da":"Tokelau","de":"Tokelau","fr":"Tokelau","es":"Tokelau","it":"Tokelau","nl":"Tokelau","sv":"Tokelauöarna"},
+      "slug": {"en":"tokelau","da":"tokelau","de":"tokelau","fr":"tokelau","es":"tokelau","it":"tokelau","nl":"tokelau","sv":"tokelauoarna"}
+    },
+    "TL": {
+      "continent": "asia",
+      "name": {"en":"Timor-Leste","da":"Timor-Leste","de":"Timor-Leste","fr":"Timor oriental","es":"Timor-Leste","it":"Timor Est","nl":"Oost-Timor","sv":"Östtimor"},
+      "slug": {"en":"timor-leste","da":"timor-leste","de":"timor-leste","fr":"timor-oriental","es":"timor-leste","it":"timor-est","nl":"oost-timor","sv":"osttimor"}
+    },
+    "TM": {
+      "continent": "asia",
+      "name": {"en":"Turkmenistan","da":"Turkmenistan","de":"Turkmenistan","fr":"Turkménistan","es":"Turkmenistán","it":"Turkmenistan","nl":"Turkmenistan","sv":"Turkmenistan"},
+      "slug": {"en":"turkmenistan","da":"turkmenistan","de":"turkmenistan","fr":"turkmenistan","es":"turkmenistan","it":"turkmenistan","nl":"turkmenistan","sv":"turkmenistan"}
+    },
+    "TN": {
+      "continent": "africa",
+      "name": {"en":"Tunisia","da":"Tunesien","de":"Tunesien","fr":"Tunisie","es":"Túnez","it":"Tunisia","nl":"Tunesië","sv":"Tunisien"},
+      "slug": {"en":"tunisia","da":"tunesien","de":"tunesien","fr":"tunisie","es":"tunez","it":"tunisia","nl":"tunesie","sv":"tunisien"}
+    },
+    "TO": {
+      "continent": "oceania",
+      "name": {"en":"Tonga","da":"Tonga","de":"Tonga","fr":"Tonga","es":"Tonga","it":"Tonga","nl":"Tonga","sv":"Tonga"},
+      "slug": {"en":"tonga","da":"tonga","de":"tonga","fr":"tonga","es":"tonga","it":"tonga","nl":"tonga","sv":"tonga"}
+    },
+    "TR": {
+      "continent": "asia",
+      "name": {"en":"Türkiye","da":"Tyrkiet","de":"Türkei","fr":"Turquie","es":"Turquía","it":"Turchia","nl":"Turkije","sv":"Turkiet"},
+      "slug": {"en":"turkiye","da":"tyrkiet","de":"tuerkei","fr":"turquie","es":"turquia","it":"turchia","nl":"turkije","sv":"turkiet"}
+    },
+    "TT": {
+      "continent": "northAmerica",
+      "name": {"en":"Trinidad & Tobago","da":"Trinidad og Tobago","de":"Trinidad und Tobago","fr":"Trinité-et-Tobago","es":"Trinidad y Tobago","it":"Trinidad e Tobago","nl":"Trinidad en Tobago","sv":"Trinidad och Tobago"},
+      "slug": {"en":"trinidad-tobago","da":"trinidad-og-tobago","de":"trinidad-und-tobago","fr":"trinite-et-tobago","es":"trinidad-y-tobago","it":"trinidad-e-tobago","nl":"trinidad-en-tobago","sv":"trinidad-och-tobago"}
+    },
+    "TV": {
+      "continent": "oceania",
+      "name": {"en":"Tuvalu","da":"Tuvalu","de":"Tuvalu","fr":"Tuvalu","es":"Tuvalu","it":"Tuvalu","nl":"Tuvalu","sv":"Tuvalu"},
+      "slug": {"en":"tuvalu","da":"tuvalu","de":"tuvalu","fr":"tuvalu","es":"tuvalu","it":"tuvalu","nl":"tuvalu","sv":"tuvalu"}
+    },
+    "TW": {
+      "continent": "asia",
+      "name": {"en":"Taiwan","da":"Taiwan","de":"Taiwan","fr":"Taïwan","es":"Taiwán","it":"Taiwan","nl":"Taiwan","sv":"Taiwan"},
+      "slug": {"en":"taiwan","da":"taiwan","de":"taiwan","fr":"taiwan","es":"taiwan","it":"taiwan","nl":"taiwan","sv":"taiwan"},
+      "inCountry": {"it":"a Taiwan"}
+    },
+    "TZ": {
+      "continent": "africa",
+      "name": {"en":"Tanzania","da":"Tanzania","de":"Tansania","fr":"Tanzanie","es":"Tanzania","it":"Tanzania","nl":"Tanzania","sv":"Tanzania"},
+      "slug": {"en":"tanzania","da":"tanzania","de":"tansania","fr":"tanzanie","es":"tanzania","it":"tanzania","nl":"tanzania","sv":"tanzania"}
+    },
+    "UA": {
+      "continent": "europe",
+      "name": {"en":"Ukraine","da":"Ukraine","de":"Ukraine","fr":"Ukraine","es":"Ucrania","it":"Ucraina","nl":"Oekraïne","sv":"Ukraina"},
+      "slug": {"en":"ukraine","da":"ukraine","de":"ukraine","fr":"ukraine","es":"ucrania","it":"ucraina","nl":"oekraine","sv":"ukraina"}
+    },
+    "UG": {
+      "continent": "africa",
+      "name": {"en":"Uganda","da":"Uganda","de":"Uganda","fr":"Ouganda","es":"Uganda","it":"Uganda","nl":"Oeganda","sv":"Uganda"},
+      "slug": {"en":"uganda","da":"uganda","de":"uganda","fr":"ouganda","es":"uganda","it":"uganda","nl":"oeganda","sv":"uganda"}
+    },
+    "US": {
+      "continent": "northAmerica",
+      "name": {"en":"United States","da":"USA","de":"Vereinigte Staaten","fr":"États-Unis","es":"Estados Unidos","it":"Stati Uniti","nl":"Verenigde Staten","sv":"USA"},
+      "slug": {"en":"united-states","da":"usa","de":"vereinigte-staaten","fr":"etats-unis","es":"estados-unidos","it":"stati-uniti","nl":"verenigde-staten","sv":"usa"},
+      "inCountry": {"en":"in the United States","it":"negli Stati Uniti","nl":"in de Verenigde Staten"}
+    },
+    "UY": {
+      "continent": "southAmerica",
+      "name": {"en":"Uruguay","da":"Uruguay","de":"Uruguay","fr":"Uruguay","es":"Uruguay","it":"Uruguay","nl":"Uruguay","sv":"Uruguay"},
+      "slug": {"en":"uruguay","da":"uruguay","de":"uruguay","fr":"uruguay","es":"uruguay","it":"uruguay","nl":"uruguay","sv":"uruguay"}
+    },
+    "UZ": {
+      "continent": "asia",
+      "name": {"en":"Uzbekistan","da":"Usbekistan","de":"Usbekistan","fr":"Ouzbékistan","es":"Uzbekistán","it":"Uzbekistan","nl":"Oezbekistan","sv":"Uzbekistan"},
+      "slug": {"en":"uzbekistan","da":"usbekistan","de":"usbekistan","fr":"ouzbekistan","es":"uzbekistan","it":"uzbekistan","nl":"oezbekistan","sv":"uzbekistan"}
+    },
+    "VA": {
+      "continent": "europe",
+      "name": {"en":"Vatican City","da":"Vatikanstaten","de":"Vatikanstadt","fr":"État de la Cité du Vatican","es":"Ciudad del Vaticano","it":"Città del Vaticano","nl":"Vaticaanstad","sv":"Vatikanstaten"},
+      "slug": {"en":"vatican-city","da":"vatikanstaten","de":"vatikanstadt","fr":"etat-de-la-cite-du-vatican","es":"ciudad-del-vaticano","it":"citta-del-vaticano","nl":"vaticaanstad","sv":"vatikanstaten"}
+    },
+    "VC": {
+      "continent": "northAmerica",
+      "name": {"en":"St. Vincent & Grenadines","da":"Saint Vincent og Grenadinerne","de":"St. Vincent und die Grenadinen","fr":"Saint-Vincent-et-les Grenadines","es":"San Vicente y las Granadinas","it":"Saint Vincent e Grenadine","nl":"Saint Vincent en de Grenadines","sv":"S:t Vincent och Grenadinerna"},
+      "slug": {"en":"st-vincent-grenadines","da":"saint-vincent-og-grenadinerne","de":"st-vincent-und-die-grenadinen","fr":"saint-vincent-et-les-grenadines","es":"san-vicente-y-las-granadinas","it":"saint-vincent-e-grenadine","nl":"saint-vincent-en-de-grenadines","sv":"s-t-vincent-och-grenadinerna"}
+    },
+    "VE": {
+      "continent": "southAmerica",
+      "name": {"en":"Venezuela","da":"Venezuela","de":"Venezuela","fr":"Venezuela","es":"Venezuela","it":"Venezuela","nl":"Venezuela","sv":"Venezuela"},
+      "slug": {"en":"venezuela","da":"venezuela","de":"venezuela","fr":"venezuela","es":"venezuela","it":"venezuela","nl":"venezuela","sv":"venezuela"}
+    },
+    "VG": {
+      "continent": "northAmerica",
+      "name": {"en":"British Virgin Islands","da":"De Britiske Jomfruøer","de":"Britische Jungferninseln","fr":"Îles Vierges britanniques","es":"Islas Vírgenes Británicas","it":"Isole Vergini Britanniche","nl":"Britse Maagdeneilanden","sv":"Brittiska Jungfruöarna"},
+      "slug": {"en":"british-virgin-islands","da":"de-britiske-jomfruoeer","de":"britische-jungferninseln","fr":"iles-vierges-britanniques","es":"islas-virgenes-britanicas","it":"isole-vergini-britanniche","nl":"britse-maagdeneilanden","sv":"brittiska-jungfruoarna"}
+    },
+    "VI": {
+      "continent": "northAmerica",
+      "name": {"en":"U.S. Virgin Islands","da":"De Amerikanske Jomfruøer","de":"Amerikanische Jungferninseln","fr":"Îles Vierges des États-Unis","es":"Islas Vírgenes de EE. UU.","it":"Isole Vergini Americane","nl":"Amerikaanse Maagdeneilanden","sv":"Amerikanska Jungfruöarna"},
+      "slug": {"en":"u-s-virgin-islands","da":"de-amerikanske-jomfruoeer","de":"amerikanische-jungferninseln","fr":"iles-vierges-des-etats-unis","es":"islas-virgenes-de-ee-uu","it":"isole-vergini-americane","nl":"amerikaanse-maagdeneilanden","sv":"amerikanska-jungfruoarna"}
+    },
+    "VN": {
+      "continent": "asia",
+      "name": {"en":"Vietnam","da":"Vietnam","de":"Vietnam","fr":"Viêt Nam","es":"Vietnam","it":"Vietnam","nl":"Vietnam","sv":"Vietnam"},
+      "slug": {"en":"vietnam","da":"vietnam","de":"vietnam","fr":"viet-nam","es":"vietnam","it":"vietnam","nl":"vietnam","sv":"vietnam"}
+    },
+    "VU": {
+      "continent": "oceania",
+      "name": {"en":"Vanuatu","da":"Vanuatu","de":"Vanuatu","fr":"Vanuatu","es":"Vanuatu","it":"Vanuatu","nl":"Vanuatu","sv":"Vanuatu"},
+      "slug": {"en":"vanuatu","da":"vanuatu","de":"vanuatu","fr":"vanuatu","es":"vanuatu","it":"vanuatu","nl":"vanuatu","sv":"vanuatu"}
+    },
+    "WF": {
+      "continent": "oceania",
+      "name": {"en":"Wallis & Futuna","da":"Wallis og Futuna","de":"Wallis und Futuna","fr":"Wallis-et-Futuna","es":"Wallis y Futuna","it":"Wallis e Futuna","nl":"Wallis en Futuna","sv":"Wallis- och Futunaöarna"},
+      "slug": {"en":"wallis-futuna","da":"wallis-og-futuna","de":"wallis-und-futuna","fr":"wallis-et-futuna","es":"wallis-y-futuna","it":"wallis-e-futuna","nl":"wallis-en-futuna","sv":"wallis-och-futunaoarna"}
+    },
+    "WS": {
+      "continent": "oceania",
+      "name": {"en":"Samoa","da":"Samoa","de":"Samoa","fr":"Samoa","es":"Samoa","it":"Samoa","nl":"Samoa","sv":"Samoa"},
+      "slug": {"en":"samoa","da":"samoa","de":"samoa","fr":"samoa","es":"samoa","it":"samoa","nl":"samoa","sv":"samoa"}
+    },
+    "XK": {
+      "continent": "europe",
+      "name": {"en":"Kosovo","da":"Kosovo","de":"Kosovo","fr":"Kosovo","es":"Kosovo","it":"Kosovo","nl":"Kosovo","sv":"Kosovo"},
+      "slug": {"en":"kosovo","da":"kosovo","de":"kosovo","fr":"kosovo","es":"kosovo","it":"kosovo","nl":"kosovo","sv":"kosovo"}
+    },
+    "YE": {
+      "continent": "asia",
+      "name": {"en":"Yemen","da":"Yemen","de":"Jemen","fr":"Yémen","es":"Yemen","it":"Yemen","nl":"Jemen","sv":"Jemen"},
+      "slug": {"en":"yemen","da":"yemen","de":"jemen","fr":"yemen","es":"yemen","it":"yemen","nl":"jemen","sv":"jemen"}
+    },
+    "YT": {
+      "continent": "africa",
+      "name": {"en":"Mayotte","da":"Mayotte","de":"Mayotte","fr":"Mayotte","es":"Mayotte","it":"Mayotte","nl":"Mayotte","sv":"Mayotte"},
+      "slug": {"en":"mayotte","da":"mayotte","de":"mayotte","fr":"mayotte","es":"mayotte","it":"mayotte","nl":"mayotte","sv":"mayotte"}
+    },
+    "ZA": {
+      "continent": "africa",
+      "name": {"en":"South Africa","da":"Sydafrika","de":"Südafrika","fr":"Afrique du Sud","es":"Sudáfrica","it":"Sudafrica","nl":"Zuid-Afrika","sv":"Sydafrika"},
+      "slug": {"en":"south-africa","da":"sydafrika","de":"suedafrika","fr":"afrique-du-sud","es":"sudafrica","it":"sudafrica","nl":"zuid-afrika","sv":"sydafrika"}
+    },
+    "ZM": {
+      "continent": "africa",
+      "name": {"en":"Zambia","da":"Zambia","de":"Sambia","fr":"Zambie","es":"Zambia","it":"Zambia","nl":"Zambia","sv":"Zambia"},
+      "slug": {"en":"zambia","da":"zambia","de":"sambia","fr":"zambie","es":"zambia","it":"zambia","nl":"zambia","sv":"zambia"}
+    },
+    "ZW": {
+      "continent": "africa",
+      "name": {"en":"Zimbabwe","da":"Zimbabwe","de":"Simbabwe","fr":"Zimbabwe","es":"Zimbabue","it":"Zimbabwe","nl":"Zimbabwe","sv":"Zimbabwe"},
+      "slug": {"en":"zimbabwe","da":"zimbabwe","de":"simbabwe","fr":"zimbabwe","es":"zimbabue","it":"zimbabwe","nl":"zimbabwe","sv":"zimbabwe"}
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fælles definitioner",
+  "description": "Typer, som de andre skemaer henviser til. \"title\" bruges i fejlbeskeder: \"… er ikke <title>\".",
+  "$defs": {
+    "id": {
+      "title": "et id med små bogstaver, tal og bindestreg",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "noegle": {
+      "title": "en nøgle med bogstaver og tal",
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+    },
+    "tekst": {
+      "title": "ren tekst uden HTML og {felter}",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^<]*$",
+      "x-felter": []
+    },
+    "skabelon": {
+      "title": "ren tekst uden HTML",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^<]*$"
+    },
+    "html": {
+      "title": "tekst med HTML",
+      "type": "string",
+      "minLength": 1,
+      "x-felter": []
+    },
+    "sprogkode": {
+      "title": "en sprogkode med to små bogstaver",
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "landekode": {
+      "title": "en landekode med to store bogstaver",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "wikidataId": {
+      "title": "et Wikidata-id som Q35",
+      "type": "string",
+      "pattern": "^Q[0-9]+$"
+    },
+    "dato": {
+      "title": "en dato som 2026-12-23",
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "tidspunkt": {
+      "title": "et tidspunkt som 2026-12-23T10:00:00.000Z",
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "side": {
+      "title": "en adresse på sitet som /da/quiz.html eller /da/",
+      "type": "string",
+      "pattern": "^/([a-z0-9-]+/)*([a-z0-9-]+\\.html)?$"
+    },
+    "mappe": {
+      "title": "en mappe på sitet som /da/termer/",
+      "type": "string",
+      "pattern": "^/([a-z0-9-]+/)+$"
+    },
+    "link": {
+      "title": "et link, der begynder med https:// eller http:// og har et domæne",
+      "type": "string",
+      "pattern": "^https?://([^\\s/?#@]+@)?[^\\s/?#@.]+(\\.[^\\s/?#@.]+)+([/?#]\\S*)?$"
+    },
+    "sikkertLink": {
+      "title": "et link, der begynder med https:// og har et domæne",
+      "type": "string",
+      "pattern": "^https://[^\\s/?#@.]+(\\.[^\\s/?#@.]+)+([/?#]\\S*)?$"
+    },
+    "breddegrad": {
+      "title": "en breddegrad",
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "laengdegrad": {
+      "title": "en længdegrad",
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    }
+  }
+}

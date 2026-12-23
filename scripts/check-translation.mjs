@@ -1,24 +1,23 @@
 #!/usr/bin/env node
 // Checks the translation files for one language against the English source:
 //   node scripts/check-translation.mjs de
-// - content/terms/<lang>.json: every category and every term id, non-empty term/definition/example,
+// - indhold/ord/<lang>.json: every category and every term id, non-empty term/definition/example,
 //   no two terms with the same URL slug, no leftover English-only placeholders
-// - src/pages/<id>.<lang>.html: front matter with title + description, the same {{placeholders}} as English,
+// - indhold/artikler/<id>.<lang>.html: front matter with title + description, the same {{placeholders}} as English,
 //   and the same sequence of HTML tags (so layout and links stay intact)
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, slugify } from './lib/site.mjs';
-import { createRequire } from 'node:module';
+import { contentFile, readContent } from './lib/indhold.mjs';
 
-const require = createRequire(import.meta.url);
 const lang = process.argv[2];
 if (!lang) {
     console.error('usage: node scripts/check-translation.mjs <lang>');
     process.exit(2);
 }
 const problems = [];
-const data = require(path.join(ROOT, 'data.js'));
-const file = path.join(ROOT, 'content', 'terms', `${lang}.json`);
+const { categories, terms } = readContent('ord', 'ord.json');
+const file = contentFile('ord', `${lang}.json`);
 if (!fs.existsSync(file)) problems.push(`missing ${path.relative(ROOT, file)}`);
 else {
     let tr;
@@ -28,14 +27,14 @@ else {
         problems.push(`invalid JSON in ${file}: ${err.message}`);
     }
     if (tr) {
-        for (const id of Object.keys(data.categories)) {
+        for (const { id } of categories) {
             const c = tr.categories?.[id];
             if (!c?.name?.trim() || !c?.description?.trim()) problems.push(`category ${id}: name and description required`);
         }
-        for (const id of Object.keys(tr.categories || {})) if (!data.categories[id]) problems.push(`unknown category ${id}`);
+        for (const id of Object.keys(tr.categories || {})) if (!categories.some((c) => c.id === id)) problems.push(`unknown category ${id}`);
         const slugs = new Map();
-        const ids = new Set(data.cards.map((c) => c.id));
-        for (const card of data.cards) {
+        const ids = new Set(terms.map((c) => c.id));
+        for (const card of terms) {
             const t = tr.terms?.[card.id];
             if (!t) {
                 problems.push(`term ${card.id}: missing`);
@@ -59,12 +58,12 @@ else {
 
 const tagSeq = (html) => [...html.matchAll(/<\/?([a-z0-9]+)/gi)].map((m) => m[0].toLowerCase()).join(' ');
 const placeholders = (html) => [...html.matchAll(/\{\{[^}]+\}\}/g)].map((m) => m[0]).sort().join(' ');
-const pagesDir = path.join(ROOT, 'src', 'pages');
+const pagesDir = contentFile('artikler');
 for (const en of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.en.html'))) {
     const id = en.replace(/\.en\.html$/, '');
     const target = path.join(pagesDir, `${id}.${lang}.html`);
     if (!fs.existsSync(target)) {
-        problems.push(`missing src/pages/${id}.${lang}.html`);
+        problems.push(`missing indhold/artikler/${id}.${lang}.html`);
         continue;
     }
     const raw = fs.readFileSync(target, 'utf8');
@@ -88,4 +87,4 @@ if (problems.length) {
     console.error(`${lang}: ${problems.length} problem(s)\n  ${problems.slice(0, 60).join('\n  ')}`);
     process.exit(1);
 }
-console.log(`${lang}: OK (${data.cards.length} terms, ${Object.keys(data.categories).length} categories, articles complete)`);
+console.log(`${lang}: OK (${terms.length} terms, ${categories.length} categories, articles complete)`);

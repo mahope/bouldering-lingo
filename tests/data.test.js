@@ -5,12 +5,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const gymsData = require('../gyms.js');
+const gymsData = require('../indhold/haller/manuelle.json');
+const { countries } = require('../indhold/lande.json');
 const CARD_FIELDS = ['term', 'definition', 'example'];
 // The site's languages. Kept literal here on purpose: dropping a language from config.mjs must be a visible change.
 const LANGS = ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'];
 
-// data.js (en + da) merged with content/terms/<lang>.json, exactly as the build sees it.
+// indhold/ord/ord.json merged with indhold/ord/<lang>.json, exactly as the build sees it.
 let data;
 let slugify;
 test.before(async () => {
@@ -114,7 +115,7 @@ test('UI strings have exactly the same keys and placeholders in every language',
 });
 
 test('every content page exists in every language with title and description', () => {
-    const dir = path.join(root, 'src', 'pages');
+    const dir = path.join(root, 'indhold', 'artikler');
     const ids = new Set(fs.readdirSync(dir).map((f) => f.split('.')[0]));
     for (const id of ids) {
         for (const lang of LANGS) {
@@ -128,14 +129,13 @@ test('every content page exists in every language with title and description', (
 });
 
 test('gym data follows the world-ready schema', () => {
-    assert.equal(gymsData.schemaVersion, 1);
     const ids = new Set();
     for (const g of gymsData.gyms) {
         assert.match(g.id, /^[a-z]{2}-[a-z0-9-]+$/, `ugyldigt id ${g.id}`);
         assert.ok(!ids.has(g.id), `dublet ${g.id}`);
         ids.add(g.id);
         assert.ok(g.id.startsWith(g.country.toLowerCase() + '-'), `${g.id}: id skal starte med landekoden`);
-        assert.ok(gymsData.countries[g.country], `${g.id}: ukendt land ${g.country}`);
+        assert.ok(countries[g.country], `${g.id}: ukendt land ${g.country}`);
         assert.ok(gymsData.regions[g.region] && gymsData.regions[g.region].country === g.country, `${g.id}: ukendt region ${g.region}`);
         assert.ok(gymsData.sources[g.source], `${g.id}: ukendt kilde ${g.source}`);
         assert.ok(gymsData.licenses[g.license], `${g.id}: ukendt licens ${g.license}`);

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ord/<sprog>.json",
+  "description": "Ordenes og kategoriernes tekst på ét sprog. Nøglerne er id fra ord.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categories",
+    "terms"
+  ],
+  "properties": {
+    "categories": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "title": "en kategori",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "description": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          }
+        }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "title": "et ord",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term",
+          "definition",
+          "example"
+        ],
+        "properties": {
+          "term": {
+            "$ref": "faelles.schema.json#/$defs/tekst",
+            "description": "Ordet. Sidens adresse laves af det."
+          },
+          "definition": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          },
+          "example": {
+            "title": "en sætning uden anførselstegn omkring",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^\"“„«»”<][^<]*$",
+            "x-felter": []
+          }
+        }
+      }
+    }
+  }
+}

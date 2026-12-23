@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const SKIP = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor', 'content']);
+const SKIP = new Set(['node_modules', '.git', 'src', 'tests', 'scripts', 'docs', 'vendor', 'indhold', 'generator', 'klient']);
 function files(ext, base = '') {
     return fs.readdirSync(path.join(root, base), { withFileTypes: true }).flatMap((e) => {
         const rel = path.posix.join(base, e.name);

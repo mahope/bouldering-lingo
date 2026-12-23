@@ -1,0 +1,1404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tekster/<sprog>.json",
+  "description": "Brugerfladens tekster på ét sprog. {felt} udfyldes af generatoren eller browseren; \"x-felter\" er de felter, teksten kan få. Nøgler, der ender på Html, må indeholde HTML. En nøgle med One er teksten for antallet 1, og nøglen uden One er resten.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "self",
+    "langMenu",
+    "skip",
+    "openMenu",
+    "menu",
+    "darkTheme",
+    "mainNav",
+    "footerNav",
+    "tagline",
+    "madeBy",
+    "nav",
+    "navLong",
+    "home",
+    "quiz",
+    "terms",
+    "categories",
+    "beginners",
+    "term",
+    "gyms",
+    "notFound",
+    "client",
+    "world",
+    "extras",
+    "practice",
+    "apeIndex"
+  ],
+  "properties": {
+    "self": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suggest",
+        "switchTo",
+        "dismiss"
+      ],
+      "properties": {
+        "suggest": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "switchTo": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dismiss": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "langMenu": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "skip": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "openMenu": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "menu": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "darkTheme": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "mainNav": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "footerNav": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "tagline": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "madeBy": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "nav": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "home",
+        "quiz",
+        "terms",
+        "categories",
+        "beginners",
+        "gyms",
+        "grades",
+        "what",
+        "guide",
+        "about",
+        "ape-index"
+      ],
+      "properties": {
+        "home": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quiz": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "terms": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "categories": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "beginners": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "gyms": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "grades": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "what": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "guide": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "about": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "ape-index": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "navLong": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guide"
+      ],
+      "properties": {
+        "guide": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "home": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "intro",
+        "noscript",
+        "moreHeading",
+        "moreText"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "noscript": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "moreHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "moreText": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "quiz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "intro",
+        "noscript"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "noscript": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "intro",
+        "searchLabel",
+        "searchPlaceholder"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "categories"
+          ]
+        },
+        "searchLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "searchPlaceholder": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "intro",
+        "seeTerms"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "categories"
+          ]
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "seeTerms": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "beginners": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "intro",
+        "ctaHeading",
+        "ctaText"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "ctaHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "ctaText": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "total"
+          ]
+        }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "inTheGym",
+        "related",
+        "category",
+        "practice",
+        "quiz",
+        "allTerms",
+        "prev",
+        "next",
+        "breadcrumb",
+        "otherLangs"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "term"
+          ]
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "term",
+            "definition"
+          ]
+        },
+        "inTheGym": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "related": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "category": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "practice": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quiz": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "allTerms": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "prev": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "next": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "breadcrumb": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "otherLangs": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "gyms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "h1",
+        "mapLabel",
+        "mapLoading",
+        "searchLabel",
+        "searchPlaceholder",
+        "filterLabel",
+        "all",
+        "boulder",
+        "rope",
+        "both",
+        "website",
+        "noResults",
+        "countLabel"
+      ],
+      "properties": {
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "mapLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "mapLoading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "searchLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "searchPlaceholder": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "filterLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "all": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "boulder": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "rope": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "both": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "website": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "noResults": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "countLabel": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n"
+          ]
+        }
+      }
+    },
+    "notFound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "text"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "text": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "termLabel",
+        "meaningLabel",
+        "exampleLabel",
+        "flipHint",
+        "flipHintKeys",
+        "flipCard",
+        "again",
+        "knew",
+        "readMore",
+        "category",
+        "all",
+        "dueNew",
+        "doneTitle",
+        "doneText",
+        "practiceAnyway",
+        "progressHeading",
+        "learned",
+        "learnedShort",
+        "boxHelp",
+        "resetProgress",
+        "confirmReset",
+        "storageNote",
+        "quizStart",
+        "quizQuestion",
+        "quizWhatMeans",
+        "quizCorrect",
+        "quizWrong",
+        "quizNext",
+        "quizSeeResult",
+        "quizResult",
+        "quizResult100",
+        "quizResult80",
+        "quizResult50",
+        "quizResult0",
+        "quizAgain",
+        "quizMissedNote",
+        "quizNotEnough",
+        "searchResults",
+        "searchResultsOne",
+        "noResults",
+        "mapPopupWebsite",
+        "mapUnavailable"
+      ],
+      "properties": {
+        "termLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "meaningLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "exampleLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "flipHint": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "flipHintKeys": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "flipCard": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "again": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "knew": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "readMore": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "term"
+          ]
+        },
+        "category": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "all": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dueNew": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "due",
+            "new"
+          ]
+        },
+        "doneTitle": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "doneText": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "practiceAnyway": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "progressHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "learned": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "learned",
+            "total"
+          ]
+        },
+        "learnedShort": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "pct"
+          ]
+        },
+        "boxHelp": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "resetProgress": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "confirmReset": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "storageNote": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizStart": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizQuestion": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n",
+            "total"
+          ]
+        },
+        "quizWhatMeans": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "term"
+          ]
+        },
+        "quizCorrect": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizWrong": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizNext": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizSeeResult": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizResult": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "score",
+            "total"
+          ]
+        },
+        "quizResult100": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizResult80": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizResult50": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizResult0": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizAgain": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizMissedNote": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "quizNotEnough": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "searchResults": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n"
+          ]
+        },
+        "searchResultsOne": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "noResults": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "mapPopupWebsite": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "mapUnavailable": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "h1",
+        "intro",
+        "countriesHeading",
+        "searchLabel",
+        "searchPlaceholder",
+        "noResults",
+        "nearMe",
+        "nearMeNote",
+        "nearMeLoading",
+        "nearMeDenied",
+        "nearMeFailed",
+        "nearMeNone",
+        "nearMeHeading",
+        "km",
+        "countLabelOne",
+        "countryTitle",
+        "countryDescription",
+        "countryH1",
+        "countryIntro",
+        "countryDescriptionOne",
+        "countryIntroOne",
+        "cityTitle",
+        "cityDescription",
+        "cityH1",
+        "cityIntro",
+        "citiesHeading",
+        "otherPlaces",
+        "unknownType",
+        "directions",
+        "reportError",
+        "reportErrorLabel",
+        "allCountries",
+        "continents",
+        "creditHtml",
+        "dataLink",
+        "fixHeading",
+        "fixText",
+        "dataTitle",
+        "dataDescription",
+        "dataH1",
+        "dataIntro",
+        "dataLicenseHeading",
+        "dataLicenseHtml",
+        "dataFilesHeading",
+        "dataFilesText",
+        "dataWorld",
+        "dataFieldsHeading",
+        "dataFields",
+        "dataUpdated"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count"
+          ]
+        },
+        "description": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "countries"
+          ]
+        },
+        "h1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "intro": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "countries"
+          ]
+        },
+        "countriesHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "searchLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "searchPlaceholder": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "noResults": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "nearMe": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "nearMeNote": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "nearMeLoading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "nearMeDenied": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "nearMeFailed": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "nearMeNone": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "km"
+          ]
+        },
+        "nearMeHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "km": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "km"
+          ]
+        },
+        "countLabelOne": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n"
+          ]
+        },
+        "countryTitle": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "country",
+            "inCountry"
+          ]
+        },
+        "countryDescription": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "country",
+            "inCountry"
+          ]
+        },
+        "countryH1": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "country",
+            "inCountry"
+          ]
+        },
+        "countryIntro": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "country",
+            "inCountry"
+          ]
+        },
+        "countryDescriptionOne": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "country",
+            "inCountry"
+          ]
+        },
+        "countryIntroOne": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "country",
+            "inCountry"
+          ]
+        },
+        "cityTitle": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "city",
+            "country"
+          ]
+        },
+        "cityDescription": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "city",
+            "country"
+          ]
+        },
+        "cityH1": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "city"
+          ]
+        },
+        "cityIntro": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "city",
+            "country"
+          ]
+        },
+        "citiesHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "otherPlaces": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "unknownType": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "directions": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "reportError": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "reportErrorLabel": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "name"
+          ]
+        },
+        "allCountries": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "continents": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "europe",
+            "asia",
+            "africa",
+            "northAmerica",
+            "southAmerica",
+            "oceania"
+          ],
+          "properties": {
+            "europe": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "asia": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "africa": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "northAmerica": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "southAmerica": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "oceania": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            }
+          }
+        },
+        "creditHtml": {
+          "$ref": "faelles.schema.json#/$defs/html"
+        },
+        "dataLink": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "fixHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "fixText": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataTitle": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataDescription": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "count",
+            "countries"
+          ]
+        },
+        "dataH1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataIntro": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataLicenseHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataLicenseHtml": {
+          "$ref": "faelles.schema.json#/$defs/html"
+        },
+        "dataFilesHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataFilesText": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataWorld": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataFieldsHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataFields": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dataUpdated": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "date"
+          ]
+        }
+      }
+    },
+    "extras": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dailyHeading",
+        "dailyMore",
+        "converterHeading",
+        "converterIntro",
+        "converterLabel",
+        "converterChoose",
+        "converterResult",
+        "boulderCaption",
+        "routeCaption",
+        "scales",
+        "caveat",
+        "sourceHtml"
+      ],
+      "properties": {
+        "dailyHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dailyMore": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "converterHeading": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "converterIntro": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "converterLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "converterChoose": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "converterResult": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "grade",
+            "scale",
+            "list"
+          ]
+        },
+        "boulderCaption": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "routeCaption": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "scales": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "font",
+            "v",
+            "french",
+            "uiaa",
+            "yds",
+            "british"
+          ],
+          "properties": {
+            "font": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "v": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "french": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "uiaa": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "yds": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "british": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            }
+          }
+        },
+        "caveat": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "sourceHtml": {
+          "$ref": "faelles.schema.json#/$defs/html"
+        }
+      }
+    },
+    "practice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modeLabel",
+        "modePractice",
+        "modeDaily",
+        "levelLabel",
+        "levelAll",
+        "level1",
+        "level2",
+        "level3",
+        "meaningFirst",
+        "whichTerm",
+        "showTerm",
+        "swipeHint",
+        "keyboardHint",
+        "dailyTitle",
+        "dailyIntro",
+        "dailyContinueText",
+        "dailyStart",
+        "dailyContinue",
+        "dailyProgress",
+        "dailyDone",
+        "dailyScore",
+        "dailyTomorrow",
+        "dailyKeepGoing",
+        "streakNone",
+        "streakOne",
+        "streakMany",
+        "streakBest",
+        "resetDone"
+      ],
+      "properties": {
+        "modeLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "modePractice": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "modeDaily": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "levelLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "levelAll": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "level1": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "level2": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "level3": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "meaningFirst": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "whichTerm": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "showTerm": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "swipeHint": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "keyboardHint": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dailyTitle": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dailyIntro": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "total"
+          ]
+        },
+        "dailyContinueText": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "answered",
+            "total"
+          ]
+        },
+        "dailyStart": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dailyContinue": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dailyProgress": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n",
+            "total"
+          ]
+        },
+        "dailyDone": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dailyScore": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "knew",
+            "total"
+          ]
+        },
+        "dailyTomorrow": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "dailyKeepGoing": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "streakNone": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "streakOne": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "streakMany": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n"
+          ]
+        },
+        "streakBest": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "n"
+          ]
+        },
+        "resetDone": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "apeIndex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calculatorLabel",
+        "termLink",
+        "unitLabel",
+        "unitCm",
+        "unitIn",
+        "height",
+        "span",
+        "feet",
+        "inches",
+        "inchesShort",
+        "calculate",
+        "result",
+        "longer",
+        "equal",
+        "shorter",
+        "errorEmpty",
+        "errorNumber",
+        "errorRangeCm",
+        "errorRangeIn",
+        "errorApart",
+        "share",
+        "copyLink",
+        "shareText",
+        "shareNote",
+        "shareLinkLabel",
+        "copied",
+        "copyFailed",
+        "noscript",
+        "tableCaption",
+        "tableGroup",
+        "tableDifference",
+        "tableRatio",
+        "groups"
+      ],
+      "properties": {
+        "calculatorLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "termLink": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "unitLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "unitCm": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "unitIn": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "height": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "span": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "feet": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "inches": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "inchesShort": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "calculate": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "result": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "difference",
+            "ratio"
+          ]
+        },
+        "longer": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "equal": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "shorter": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "errorEmpty": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "errorNumber": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "errorRangeCm": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "errorRangeIn": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "errorApart": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "share": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "copyLink": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "shareText": {
+          "$ref": "faelles.schema.json#/$defs/skabelon",
+          "x-felter": [
+            "result"
+          ]
+        },
+        "shareNote": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "shareLinkLabel": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "copied": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "copyFailed": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "noscript": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "tableCaption": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "tableGroup": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "tableDifference": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "tableRatio": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "groups": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "danishMen",
+            "danishWomen",
+            "usArmyMen",
+            "usArmyWomen"
+          ],
+          "properties": {
+            "danishMen": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "danishWomen": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "usArmyMen": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "usArmyWomen": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            }
+          }
+        }
+      }
+    }
+  }
+}

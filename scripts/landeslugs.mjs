@@ -1,25 +1,29 @@
 #!/usr/bin/env node
-// Adds missing countries to content/country-slugs.json, the table the country page URLs are built from
-// (/gyms/<slug>.html, /da/haller/<slug>.html, …). The proposal comes from Node's country names (ICU), which can change
-// between Node versions. That is why the result is committed, and why an existing slug is never changed here:
-// changing one by hand moves public pages and needs a 301 redirect in scripts/lib/nginx.mjs.
+// Fills in missing country names and slugs in indhold/lande.json, for a new country ("XX": { "continent": "asia" }) or a
+// new language. The country page URLs are built from the slugs (/gyms/<slug>.html, /da/haller/<slug>.html, …). The
+// proposal comes from Node's country names (ICU), which can change between Node versions. That is why the result is
+// committed, and why an existing name or slug is never changed here: changing a slug by hand moves public pages and needs
+// a 301 redirect in "redirects" in indhold/sider.json.
 //
 //   node scripts/landeslugs.mjs
 import fs from 'node:fs';
-import { ALL_COUNTRIES, countryName } from './lib/countries.mjs';
-import { COUNTRY_SLUGS, COUNTRY_SLUGS_FILE } from './lib/country-slugs.mjs';
 import { LANGS, slugify } from './lib/site.mjs';
+import { contentFile, readContent } from './lib/indhold.mjs';
 
+const { continents, countries } = readContent('lande.json');
+const names = Object.fromEntries(LANGS.map((l) => [l, new Intl.DisplayNames([l], { type: 'region' })]));
 let added = 0;
-const table = {};
-for (const cc of ALL_COUNTRIES) {
-    table[cc] = {};
+const rows = Object.keys(countries).sort().map((cc) => {
+    const country = countries[cc];
+    const name = {};
+    const slug = {};
     for (const lang of LANGS) {
-        const existing = COUNTRY_SLUGS[cc]?.[lang];
-        table[cc][lang] = existing ?? slugify(countryName(cc, lang), lang);
-        if (!existing) added++;
+        name[lang] = country.name?.[lang] ?? names[lang].of(cc);
+        slug[lang] = country.slug?.[lang] ?? slugify(name[lang], lang);
+        if (!country.slug?.[lang]) added++;
     }
-}
-const rows = Object.entries(table).map(([cc, slugs]) => ` ${JSON.stringify(cc)}: ${JSON.stringify(slugs)}`);
-fs.writeFileSync(COUNTRY_SLUGS_FILE, `{\n${rows.join(',\n')}\n}\n`);
-console.log(`${ALL_COUNTRIES.length} countries, ${added} slugs added.`);
+    const fields = { continent: country.continent, name, slug, ...(country.inCountry ? { inCountry: country.inCountry } : {}) };
+    return `    ${JSON.stringify(cc)}: {\n${Object.entries(fields).map(([k, v]) => `      ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n    }`;
+});
+fs.writeFileSync(contentFile('lande.json'), `{\n  "continents": ${JSON.stringify(continents)},\n  "countries": {\n${rows.join(',\n')}\n  }\n}\n`);
+console.log(`${rows.length} countries, ${added} slugs added.`);

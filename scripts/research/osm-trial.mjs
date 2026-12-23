@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Trial fetch for docs/plan-haller-i-hele-verden.md: compares OpenStreetMap with the hand-verified gyms in gyms.js.
+// Trial fetch for docs/plan-haller-i-hele-verden.md: compares OpenStreetMap with the hand-verified gyms in indhold/haller/manuelle.json.
 // Research tool, not the production importer. One Overpass query per run, at most MAX_ATTEMPTS requests,
 // never retries 401/403/429, and re-uses the cached answer if it exists.
 //
@@ -10,10 +10,10 @@
 // Output data is © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright).
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
+import { loadGyms } from '../lib/site.mjs';
 import { matchGyms } from './match.mjs';
 
-const gymsData = createRequire(import.meta.url)('../../gyms.js');
+const gymsData = loadGyms();
 
 const ENDPOINTS = {
     overpass: 'https://overpass-api.de/api/interpreter',

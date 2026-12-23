@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lande.json",
+  "description": "Lande og områder: ISO 3166-1 plus Kosovo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "continents",
+    "countries"
+  ],
+  "properties": {
+    "continents": {
+      "type": "array",
+      "items": {
+        "$ref": "faelles.schema.json#/$defs/noegle"
+      },
+      "uniqueItems": true,
+      "description": "Kontinenter i den rækkefølge, de vises. Navnene står i tekster/<sprog>.json under world.continents."
+    },
+    "countries": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/landekode"
+      },
+      "additionalProperties": {
+        "title": "et land",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "continent",
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "continent": {
+            "$ref": "faelles.schema.json#/$defs/noegle"
+          },
+          "name": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "faelles.schema.json#/$defs/sprogkode"
+            },
+            "additionalProperties": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "x-sprog": "alle"
+          },
+          "slug": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "faelles.schema.json#/$defs/sprogkode"
+            },
+            "additionalProperties": {
+              "$ref": "faelles.schema.json#/$defs/id"
+            },
+            "x-sprog": "alle",
+            "description": "Filnavnet på landesiden. En ændring flytter en offentlig side og kræver en redirect i sider.json."
+          },
+          "inCountry": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "faelles.schema.json#/$defs/sprogkode"
+            },
+            "additionalProperties": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "x-sprog": "nogle",
+            "description": "\"i <land>\" som hel frase, når landet ikke følger sprogets skabelon i sprog.json."
+          }
+        }
+      }
+    }
+  }
+}

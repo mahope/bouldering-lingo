@@ -18,9 +18,41 @@ jobs:
           node scripts/build.mjs --check
           npm test
 
+  # The data in indhold/ and data/haller/, checked by the Blood program in generator/. See docs/nyt-site.md.
+  blood:
+    runs-on: docker
+    timeout-minutes: 15
+    # Debian trixie has a Clang that is new enough for Blood.
+    container:
+      image: node:24.24.0-trixie@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5
+    env:
+      BLOOD_ARCHIVE_DIR: /tmp/blood-archive
+    steps:
+      - uses: actions/checkout@v4
+      # The installer checks the checksum of the cached archive on every run, so a bad cache is never used.
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/blood-archive
+          key: blood-archive-${{ hashFiles('scripts/install-blood.sh') }}
+      - name: Install Clang
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends clang lld time
+      - name: Test the installer
+        run: scripts/test-install-blood.sh
+      - name: Install the pinned Blood
+        run: scripts/install-blood.sh >> "$GITHUB_PATH"
+      # One after another: Blood commands that share a store cancel each other. Blood 0.0.19 has no formatter yet, so
+      # `blood fmt --check` is added here when it gets one.
+      - name: Test the generator
+        working-directory: generator
+        run: |
+          blood pkg fetch
+          command time -v blood test
+      - name: Check all data
+        run: command time -v scripts/tjek.sh
+
   docker:
     runs-on: docker-build
-    needs: test
+    needs: [test, blood]
     steps:
       - uses: actions/checkout@v4
       - name: Build image (runs nginx -t)

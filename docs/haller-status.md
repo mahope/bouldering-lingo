@@ -1,6 +1,6 @@
 # Klatrehaller: status
 
-Genereres af `node scripts/haller-status.mjs` ud fra `data/haller/` og `gyms.js`. Ret ikke i hånden.
+Genereres af `node scripts/haller-status.mjs` ud fra `data/haller/` og `indhold/haller/manuelle.json`. Ret ikke i hånden.
 
 Senest hentet: 2026-12-21. Lande hentet: 243 af 243. Objekter i cachen: 12722. Haller vist på sitet: 2717 i 81 lande.
 

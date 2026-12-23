@@ -1,0 +1,16 @@
+namespace bl
+
+test "træet husker rækkefølge, dubletter og dansk tekst" {
+    let j = Json.parse("{\"b\": [1, null, true], \"a\": \"rød \\u00e6\", \"b\": -2.5}")?
+    assert j.members.len() == 3
+    assert j.members[0].key == "b" && j.members[2].key == "b"
+    assert j.members[0].value.items.len() == 3
+    assert j.members[2].value.number == -2.5
+    assert j.text_at("a") == "rød æ"
+}
+
+test "ugyldig JSON og ekstra tekst efter værdien afvises" {
+    assert (try Json.parse("{\"a\": }")) is .Err(_)
+    assert (try Json.parse("{} {}")) is .Err(_)
+    assert (try Json.parse("")) is .Err(_)
+}

@@ -1,11 +1,9 @@
-// Which languages of a country or city gym page search engines may index, from content/gym-index.json: the country's own
+// Which languages of a country or city gym page search engines may index, from indhold/haller/indeks.json: the country's own
 // languages and English. The other versions are still built and linked, but get noindex and stay out of the sitemap.
-import fs from 'node:fs';
-import path from 'node:path';
 import { LANGS, DEFAULT_LANG } from '../config.mjs';
-import { ROOT } from './site.mjs';
+import { readContent } from './indhold.mjs';
 
-const RULES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'gym-index.json'), 'utf8'));
+const RULES = readContent('haller', 'indeks.json');
 
 // c and city are entries from buildWorld(). A thin country is never indexed, and has no city pages.
 export function countryIndexLangs(c) {

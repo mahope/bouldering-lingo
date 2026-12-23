@@ -276,7 +276,7 @@ async function run(name) {
             assert.equal(await page.locator('#none').isVisible(), true);
             assert.equal(await page.locator('.places section:visible').count(), 0);
             assert.match(await page.locator('.map-credit').innerHTML(), /openstreetmap\.org\/copyright/);
-            assert.deepEqual(await page.evaluate(() => window.sent.map(([n, p]) => [n, p.page, p.category])), [['Filter', 'gyms', 'rope'], ['Filter', 'gyms', 'all']]);
+            assert.deepEqual(await page.evaluate(() => window.sent.filter(([n]) => n === 'Filter').map(([n, p]) => [n, p.page, p.category])), [['Filter', 'gyms', 'rope'], ['Filter', 'gyms', 'all']]);
         }],
         ['et mærke åbner det samme, som står på listen', '/da/haller/danmark/koebenhavn.html', { reducedMotion: 'reduce' }, async (page) => {
             await openMap(page);

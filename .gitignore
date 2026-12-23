@@ -4,3 +4,4 @@ data/haller/hent.log
 generator/build/
 klient/build/
 dist/
+dist.*/

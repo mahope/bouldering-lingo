@@ -137,7 +137,7 @@ test('every language cites the same studies, and every study in the text is on t
 
 test('the numbers from the studies are the same in every language', () => {
     // Values as they stand in the studies; decimal sign and spacing follow the language.
-    const facts = ['44', '58.9', '0.3', '41', '46', '21', '1.05', '1.02', '30', '1.01', '0.02', '688', '908', '177.9', '180.7', '175.62', '181.42', '162.85', '166.03', '+2.8', '+5.8', '+3.2'];
+    const facts = ['44', '58.9', '0.3', '41', '46', '21', '1.05', '1.02', '30', '1.01', '0.02', '77', '688', '908', '177.9', '180.7', '175.62', '181.42', '162.85', '166.03', '+2.8', '+5.8', '+3.2'];
     for (const lang of LANGS) {
         const text = mainOf(read(PAGES[lang])).replace(/<[^>]+>/g, ' ');
         for (const fact of facts) {
@@ -145,6 +145,18 @@ test('the numbers from the studies are the same in every language', () => {
             assert.ok(new RegExp(`(^|[^\\d.,])${wanted.replace(/[.+]/g, '\\$&')}(?![\\d]|[.,]\\d)`).test(text), `${lang}: ${wanted} mangler`);
         }
     }
+});
+
+test('the answer to "does it make you better" includes the study that points the other way', () => {
+    for (const lang of LANGS) {
+        const better = mainOf(read(PAGES[lang])).match(/<section id="better">[\s\S]*?<\/section>/)[0];
+        const item = better.split('<li>').find((li) => li.includes('10.2478/hukin-2013-0011'));
+        assert.ok(item && /77\s?%/.test(item), lang);
+    }
+});
+
+test('the statistics script is told to leave out the fragment, also when page-extras.js fails', () => {
+    for (const lang of LANGS) assert.match(read(PAGES[lang]), /<script[^>]*data-website-id=[^>]*data-exclude-hash="true"/, lang);
 });
 
 test('without JavaScript the page shows the formula and a worked example', () => {

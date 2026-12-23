@@ -183,7 +183,8 @@ The texts are in `scripts/lib/i18n/practice.mjs`.
 - Accepts cm or feet and inches, comma or point. Lengths are kept exact in cm, so switching units never adds up rounding.
 - Shows the difference in the chosen unit and the ratio (arm span divided by height). The numbers must be 80–250 cm.
 - A shared link holds the numbers in the fragment (`#h=180&s=185&u=cm`), which browsers never send to a server.
-  Nothing is stored, and statistics only get the unit.
+  Nothing is stored, and statistics only get the unit. `page-extras.js` strips the fragment, and the page also sets Umami's
+  own `data-exclude-hash` (`excludeHash` in `renderPage`), so the numbers stay out even if `page-extras.js` fails to load.
 - Without JavaScript the page shows the formula and a worked example.
 
 ## Gym data

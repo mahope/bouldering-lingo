@@ -30,7 +30,7 @@ assert.match(umamiSource, /data-before-send|before-send/, 'Umami-scriptet blev i
 
 const browser = await chromium.launch({ chromiumSandbox: true });
 
-async function open(lang, { width = 390, height = 844, dark = false, locale = lang, hash = '', init, context: extra = {} } = {}) {
+async function open(lang, { width = 390, height = 844, dark = false, locale = lang, hash = '', init, block, context: extra = {} } = {}) {
     const context = await browser.newContext({ viewport: { width, height }, colorScheme: dark ? 'dark' : 'light', locale, serviceWorkers: 'block', ...extra });
     const calls = [];
     const problems = [];
@@ -38,6 +38,7 @@ async function open(lang, { width = 390, height = 844, dark = false, locale = la
         const request = route.request();
         const url = new URL(request.url());
         calls.push({ method: request.method(), url: request.url(), body: request.postData() || '', headers: JSON.stringify(request.headers()) });
+        if (block && url.pathname === block) return route.abort();
         if (url.origin === SITE) {
             const file = path.join(root, url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
             if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
@@ -90,6 +91,36 @@ check('tallene forlader aldrig siden: alle kald gennemgås fra delt link til del
     ]);
     assert.deepEqual(problems, []);
     assert.equal(await page.evaluate(() => JSON.stringify(localStorage)).then((s) => /187|176|171|193/.test(s)), false);
+    await context.close();
+});
+
+check('et delt link sender ikke tallene, selv om page-extras.js ikke kan hentes', async () => {
+    const { context, page, calls } = await open('da', { hash: '#h=187.31&s=193.47&u=cm', block: '/page-extras.js' });
+    assert.equal(await value(page), '+6,2\u00a0cm, forhold 1,03');
+    assert.equal(await page.evaluate(() => typeof window.umamiBeforeSend), 'undefined', 'page-extras.js blev indlæst, så testen beviser intet');
+    // The same page opened with other numbers, and a real page view after it.
+    await page.evaluate(() => { location.hash = '#h=176.83&s=171.29&u=cm'; });
+    await page.waitForTimeout(600);
+    await page.click('.breadcrumb a');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(600);
+    const sent = events(calls);
+    assert.ok(sent.some((p) => p.url.includes(PAGES.da)), 'ingen sidevisning blev sendt, så testen beviser intet');
+    for (const secret of ['187.31', '193.47', '176.83', '171.29', '#h']) {
+        assert.ok(!calls.some((c) => `${c.url} ${c.body} ${c.headers}`.includes(secret)), `"${secret}" blev sendt`);
+    }
+    await context.close();
+});
+
+check('et ugyldigt tal forsvinder ikke uden besked, når enheden skiftes', async () => {
+    const { context, page } = await open('en', { locale: 'en-GB' });
+    await page.fill('#heightCm', '1.80');
+    for (const [unit, text] of [['in', 'between 2 ft 8 in'], ['cm', 'between 80 and 250 cm']]) {
+        await page.click(`button[data-unit="${unit}"]`);
+        assert.ok(await page.isVisible('#heightError'), `${unit}: ingen fejl`);
+        assert.ok((await page.textContent('#heightError')).includes(text), unit);
+        assert.equal(await page.isVisible('#spanError'), false, 'et felt, der ikke er rørt, har ingen fejl');
+    }
     await context.close();
 });
 

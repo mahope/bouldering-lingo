@@ -95,7 +95,7 @@ export function renderPage(page) {
     <script>${THEME_BOOT}</script>
     ${styles}${jsonLd && `\n    ${jsonLd}`}
     <script defer src="${asset('/page-extras.js')}"></script>
-    <script defer src="${UMAMI.src}" data-website-id="${UMAMI.websiteId}" data-domains="${UMAMI.domains.join(',')}" data-before-send="umamiBeforeSend"></script>
+    <script defer src="${UMAMI.src}" data-website-id="${UMAMI.websiteId}" data-domains="${UMAMI.domains.join(',')}" data-before-send="umamiBeforeSend"${page.excludeHash ? ' data-exclude-hash="true"' : ''}></script>
 </head>
 <body data-page="${page.id}">
 <a class="skip-link" href="#main">${esc(ui.skip)}</a>

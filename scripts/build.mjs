@@ -250,12 +250,15 @@ function buildApeIndex(lang) {
     const ui = UI[lang];
     const url = pageUrl('ape-index', lang);
     const name = ui.nav['ape-index'];
-    const { noscript, groups, ...strings } = ui.apeIndex;
+    // Only the texts ape-index-page.js uses; the rest is already in the HTML.
+    const strings = Object.fromEntries(['result', 'unitCm', 'inchesShort', 'longer', 'equal', 'shorter', 'errorEmpty', 'errorNumber', 'errorRangeCm',
+        'errorRangeIn', 'errorApart', 'share', 'copyLink', 'shareText', 'copied', 'copyFailed'].map((key) => [key, ui.apeIndex[key]]));
     const main = `<div class="container">
 <nav class="breadcrumb" aria-label="${esc(ui.term.breadcrumb)}"><ol><li><a href="${pageUrl('home', lang)}">${SITE_NAME}</a></li><li aria-current="page">${esc(name)}</li></ol></nav>
 ${html}</div>`;
     out(url, renderPage({
         id: 'ape-index', lang, path: url, alternates: alternates('ape-index'), title: meta.title, description: meta.description, active: 'ape-index',
+        excludeHash: true, // a shared link has the visitor's numbers in the fragment; this holds even if page-extras.js fails to load
         jsonLd: [{
             '@type': 'WebApplication', '@id': abs(url) + '#calculator', name, description: meta.description, url: abs(url), inLanguage: lang,
             applicationCategory: 'SportsApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true,

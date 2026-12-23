@@ -23,7 +23,7 @@
     // cm: the exact length, or null. edited: the visible fields hold something newer than `cm`.
     function createLength(name) {
         var length = {
-            cm: null, edited: true,
+            cm: null, edited: true, errorCode: null,
             cmInput: byId(name + 'Cm'), feetInput: byId(name + 'Ft'), inchesInput: byId(name + 'In'), error: byId(name + 'Error')
         };
         length.inputs = [length.cmInput, length.feetInput, length.inchesInput];
@@ -54,6 +54,7 @@
 
     function setError(length, code) {
         var key = code === 'range' ? (unit === 'cm' ? 'errorRangeCm' : 'errorRangeIn') : { empty: 'errorEmpty', number: 'errorNumber', apart: 'errorApart' }[code];
+        length.errorCode = code || null;
         length.error.textContent = code ? s[key] : '';
         length.error.hidden = !code;
         length.inputs.forEach(function (input) {
@@ -116,13 +117,15 @@
             var next = button.getAttribute('data-unit');
             if (next === unit) return;
             var hadResult = current !== null;
-            lengths.forEach(function (length) {
-                var value = read(length);
-                length.cm = value.error ? null : value.cm;
-                write(length);
-                setError(length, null);
-            });
+            var values = lengths.map(read);
             showUnit(next);
+            // A number that cannot be converted leaves an empty field, so its error stays, in the new unit.
+            lengths.forEach(function (length, i) {
+                var error = values[i].error;
+                length.cm = error ? null : values[i].cm;
+                write(length);
+                setError(length, error === 'empty' ? length.errorCode : error);
+            });
             if (hadResult) calculate();
         });
     });

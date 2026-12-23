@@ -1,0 +1,82 @@
+/// Fejl i data: hvor de står, og hvad der er galt.
+namespace bl
+
+/// `field` er stien ned gennem filen, fx `terms[crimp].level`. Den er tom, når fejlen gælder hele filen.
+pub struct Problem { pub file: str, pub field: str, pub fault: Fault }
+
+@derive(std.Eq)
+pub enum Fault {
+    /// Filen er ikke gyldig JSON, eller en artikels hoved kan ikke læses.
+    Unreadable { why: str }
+    MissingFile
+    UnknownFile
+    /// Skemaet selv bruger noget, `tjek` ikke forstår.
+    BadSchema { why: str }
+    Missing { what: str }
+    Unknown
+    Twice
+    Empty
+    WrongType { want: str, got: str }
+    /// Værdien har ikke den form, skemaet kræver.
+    NotA { what: str, value: str }
+    NotOneOf { allowed: str, value: str }
+    OutOfRange { what: str, value: str, low: str, high: str }
+    WrongCount { want: str, got: u64 }
+    MissingLanguage { lang: str }
+    UnknownLanguage { lang: str }
+    UnknownPlaceholder { name: str, allowed: str }
+    MissingPlaceholder { name: str }
+    LooseBrace
+    /// Sproget har ingen skabelon for "i <land>", så `{inCountry}` kan ikke udfyldes.
+    NoInCountry { lang: str }
+    UnknownReference { what: str, id: str }
+    PointsAtItself
+    SameId { id: str, other: str }
+    SameAddress { address: str, other: str }
+    OutsideLanguage { address: str, prefix: str }
+    NoAddress { value: str }
+    DeadLink { link: str }
+    BeginnerNotEasy
+    NoTermsAt { level: str }
+    FarFromCountry { country: str }
+    Disagrees { what: str, want: str, got: str }
+}
+
+pub fn Problem.line(p: Problem) -> str {
+    if p.field.is_empty() { "${p.file}: ${p.fault.message()}" } else { "${p.file}: ${p.field}: ${p.fault.message()}" }
+}
+
+pub fn Fault.message(f: Fault) -> str {
+    match f {
+        .Unreadable { why } => "kan ikke læses: $why"
+        .MissingFile => "filen mangler"
+        .UnknownFile => "ukendt fil: den passer ikke til noget skema"
+        .BadSchema { why } => "fejl i skemaet: $why"
+        .Missing { what } => if what.is_empty() { "mangler" } else { "mangler, skal være $what" }
+        .Unknown => "ukendt felt"
+        .Twice => "står to gange"
+        .Empty => "er tom"
+        .WrongType { want, got } => "skal være $want, men er $got"
+        .NotA { what, value } => "\"$value\" er ikke $what"
+        .NotOneOf { allowed, value } => "\"$value\" er ikke tilladt, vælg mellem $allowed"
+        .OutOfRange { what, value, low, high } => "$value er ikke $what, skal være mellem $low og $high"
+        .WrongCount { want, got } => "har $got, skal have $want"
+        .MissingLanguage { lang } => "mangler på sproget $lang"
+        .UnknownLanguage { lang } => "\"$lang\" er ikke et af sitets sprog her"
+        .UnknownPlaceholder { name, allowed } => if allowed.is_empty() { "ukendt pladsholder $name, teksten kan ikke få nogen" } else { "ukendt pladsholder $name, vælg mellem $allowed" }
+        .MissingPlaceholder { name } => "mangler pladsholderen $name, som standardsproget har"
+        .LooseBrace => "har en { eller } uden sin makker"
+        .NoInCountry { lang } => "bruger {inCountry}, men $lang har ingen inCountry i sprog.json"
+        .UnknownReference { what, id } => "henviser til $what \"$id\", som ikke findes"
+        .PointsAtItself => "henviser til sig selv"
+        .SameId { id, other } => "id'et \"$id\" er allerede brugt i $other"
+        .SameAddress { address, other } => "får adressen $address, som allerede er brugt af $other"
+        .OutsideLanguage { address, prefix } => "$address ligger ikke under sprogets mappe $prefix"
+        .NoAddress { value } => "\"$value\" kan ikke blive til en adresse"
+        .DeadLink { link } => "linker til \"$link\", som hverken er en side på sitet eller et helt link"
+        .BeginnerNotEasy => "er på listen til begyndere, så level skal være 1 (let)"
+        .NoTermsAt { level } => "har ingen ord med level $level, så filteret viser en tom liste"
+        .FarFromCountry { country } => "ligger langt fra alle kendte haller i $country, er lat og lng byttet om?"
+        .Disagrees { what, want, got } => "$what er \"$got\", men skal være \"$want\""
+    }
+}

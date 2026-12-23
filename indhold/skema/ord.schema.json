@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ord/ord.json",
+  "description": "Ordene uden tekst: id, kategori, sværhedsgrad og henvisninger.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categories",
+    "terms"
+  ],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "items": {
+        "title": "en kategori",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "icon"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          },
+          "icon": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "title": "et ord",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "level",
+          "related"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "faelles.schema.json#/$defs/id",
+            "description": "Fast for altid: browserens gemte fremgang bruger det."
+          },
+          "category": {
+            "$ref": "faelles.schema.json#/$defs/id"
+          },
+          "level": {
+            "title": "en sværhedsgrad: 1 let, 2 mellem, 3 svær",
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          },
+          "beginner": {
+            "type": "boolean",
+            "description": "Med på listen til begyndere. Kræver level 1."
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "$ref": "faelles.schema.json#/$defs/id"
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "artikler/<side>.<sprog>.html",
+  "description": "Hovedet på en artikel, linjerne \"navn: værdi\" mellem de to linjer med ---. Resten af filen er HTML med {{pladsholdere}}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "description"
+  ],
+  "properties": {
+    "title": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "description": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    }
+  }
+}

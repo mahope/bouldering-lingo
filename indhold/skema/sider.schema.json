@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sider.json",
+  "description": "Alle faste adresser pr. sprog.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pages",
+    "termDir",
+    "gymDir",
+    "redirects"
+  ],
+  "properties": {
+    "pages": {
+      "type": "object",
+      "propertyNames": {
+        "title": "et side-id",
+        "type": "string",
+        "pattern": "^[a-z][a-zA-Z-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "faelles.schema.json#/$defs/sprogkode"
+        },
+        "additionalProperties": {
+          "$ref": "faelles.schema.json#/$defs/side"
+        },
+        "x-sprog": "alle"
+      },
+      "description": "Side-id til adresse pr. sprog. Rækkefølgen er rækkefølgen i sitemappet."
+    },
+    "termDir": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/sprogkode"
+      },
+      "additionalProperties": {
+        "$ref": "faelles.schema.json#/$defs/mappe"
+      },
+      "x-sprog": "alle",
+      "description": "Mappen med en side pr. ord. Filnavnet laves af ordets navn på sproget."
+    },
+    "gymDir": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/sprogkode"
+      },
+      "additionalProperties": {
+        "$ref": "faelles.schema.json#/$defs/mappe"
+      },
+      "x-sprog": "alle",
+      "description": "Mappen med landesider (<land>.html) og bysider (<land>/<by>.html)."
+    },
+    "redirects": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/side"
+      },
+      "additionalProperties": {
+        "$ref": "faelles.schema.json#/$defs/side"
+      },
+      "description": "Gamle adresser, der sendes videre med 301."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "haller/indeks.json",
+  "description": "Hvilke lande- og bysider søgemaskiner må vise.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "about",
+    "englishCityMinGyms",
+    "countries"
+  ],
+  "properties": {
+    "about": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "englishCityMinGyms": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Så mange haller skal en by have, før den engelske byside vises."
+    },
+    "countries": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/sprogkode"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "faelles.schema.json#/$defs/landekode"
+        },
+        "uniqueItems": true
+      },
+      "x-sprog": "andre",
+      "description": "Landene, hvis sider vises på sproget. Engelsk viser alle lande."
+    }
+  }
+}

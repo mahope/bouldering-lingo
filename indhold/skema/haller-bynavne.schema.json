@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "haller/bynavne.json",
+  "description": "Fra Wikidatas steder til sitets bynavne.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "variants",
+    "regions"
+  ],
+  "properties": {
+    "variants": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/landekode"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additionalProperties": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      },
+      "description": "Wikidatas engelske navn til OpenStreetMaps stavemåde."
+    },
+    "regions": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "faelles.schema.json#/$defs/landekode"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "faelles.schema.json#/$defs/wikidataId"
+        },
+        "additionalProperties": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      },
+      "description": "Delstater og provinser, som ikke er byer."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "grader.json",
+  "description": "Omtrentlige omregninger mellem gradskalaer. Boulder og rute omregnes ikke til hinanden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boulder",
+    "route"
+  ],
+  "properties": {
+    "boulder": {
+      "title": "en tabel med grader",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scales",
+        "rows"
+      ],
+      "properties": {
+        "scales": {
+          "type": "array",
+          "items": {
+            "$ref": "faelles.schema.json#/$defs/noegle"
+          },
+          "uniqueItems": true,
+          "minItems": 2
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 1,
+          "description": "Én række pr. trin fra let til svær, i samme rækkefølge som scales. Tom tekst: skalaen bruges ikke her."
+        }
+      }
+    },
+    "route": {
+      "title": "en tabel med grader",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scales",
+        "rows"
+      ],
+      "properties": {
+        "scales": {
+          "type": "array",
+          "items": {
+            "$ref": "faelles.schema.json#/$defs/noegle"
+          },
+          "uniqueItems": true,
+          "minItems": 2
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 1,
+          "description": "Én række pr. trin fra let til svær, i samme rækkefølge som scales. Tom tekst: skalaen bruges ikke her."
+        }
+      }
+    }
+  }
+}

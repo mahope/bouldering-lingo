@@ -1,0 +1,185 @@
+/// Sitets adresser: hver side har sin egen, og alle links i artiklerne fører til en side, der findes.
+namespace bl
+
+/// Samler alle adresser og melder dem, to sider deles om. Værdien i svaret er stedet, adressen kommer fra.
+pub fn check_addresses(d: Data, mut out: Vec<Problem>) -> Map<str, str> {
+    let seen: Map<str, str> = Map.new()
+    if d.part(PAGES, "pages") is .Some(pages) {
+        for p in pages.members {
+            for a in p.value.members {
+                inside(d, a.key, a.value.text, "pages.${p.key}.${a.key}", mut out)
+                claim(mut seen, a.value.text, PAGES, "pages.${p.key}.${a.key}", mut out)
+            }
+        }
+    }
+    for l in d.languages {
+        let terms = dir(d, "termDir", l)
+        let gyms = dir(d, "gymDir", l)
+        inside(d, l, terms, "termDir.$l", mut out)
+        inside(d, l, gyms, "gymDir.$l", mut out)
+        if d.part(term_file(l), "terms") is .Some(list) {
+            for t in list.members {
+                let name = t.value.text_at("term")
+                if name.is_empty() { continue }
+                let slug = slugify(name, l)
+                if slug.is_empty() { report(mut out, term_file(l), "terms.${t.key}.term", .NoAddress { value: name }) } else { claim(mut seen, "$terms$slug.html", term_file(l), "terms.${t.key}.term", mut out) }
+            }
+        }
+        if d.part(COUNTRIES, "countries") is .Some(countries) {
+            for c in countries.members {
+                if c.value.get("slug") is .Some(slugs) && !slugs.text_at(l).is_empty() { claim(mut seen, "$gyms${slugs.text_at(l)}.html", COUNTRIES, "countries.${c.key}.slug.$l", mut out) }
+            }
+        }
+    }
+    if d.part(PAGES, "redirects") is .Some(redirects) {
+        for r in redirects.members {
+            if !r.value.text.is_empty() && !seen.contains_str(r.value.text) { report(mut out, PAGES, "redirects.${r.key}", .DeadLink { link: r.value.text.clone() }) }
+        }
+        for r in redirects.members { claim(mut seen, r.key, PAGES, "redirects.${r.key}", mut out) }
+    }
+    seen
+}
+
+priv fn claim(mut seen: Map<str, str>, address: str, file: str, field: str, mut out: Vec<Problem>) {
+    if address.is_empty() { return }
+    match seen.lookup_str(address) {
+        .Some(other) => report(mut out, file, field, .SameAddress { address: address.clone(), other })
+        .None => seen.insert(address.clone(), "$file $field")
+    }
+}
+
+priv fn dir(d: Data, key: str, lang: str) -> str {
+    match d.part(PAGES, key) {
+        .Some(dirs) => dirs.text_at(lang)
+        .None => ""
+    }
+}
+
+/// `/da/quiz.html` skal ligge under `/da/`, og en engelsk side må ikke ligge under et andet sprogs mappe.
+priv fn inside(d: Data, lang: str, address: str, field: str, mut out: Vec<Problem>) {
+    if address.is_empty() { return }
+    if d.part(LANGUAGES, "languages") is .Some(langs) {
+        for l in langs.items {
+            let prefix = "${l.text_at("prefix")}/"
+            let own = l.text_at("code") == lang
+            if own && !address.starts_with(prefix) { report(mut out, PAGES, field, .OutsideLanguage { address: address.clone(), prefix }) } else if !own && prefix != "/" && address.starts_with(prefix) {
+                report(mut out, PAGES, field, .OutsideLanguage { address: address.clone(), prefix: "for $lang" })
+            }
+        }
+    }
+}
+
+/// Artiklerne findes på alle sprog med de samme pladsholdere som på standardsproget, og alt, de peger på, findes.
+pub fn check_articles(d: Data, addresses: Map<str, str>, mut out: Vec<Problem>) {
+    let pages: Set<str> = Set.new()
+    for a in d.articles.values_view() { pages.insert(a.page.clone()) }
+    for p in pages.items_view() {
+        if !d.has(PAGES, "pages", p) { report(mut out, article_file(p, d.main_language), "", .UnknownReference { what: "siden", id: p.clone() }) }
+        for l in d.languages { if !d.articles.contains_str(article_file(p, l)) { report(mut out, article_file(p, l), "", .MissingFile) } }
+    }
+    for path in d.articles.keys_view() {
+        let .Some(a) = d.articles.get_view_str(path) else { continue }
+        if !d.languages.contains(a.lang) { report(mut out, path, "", .UnknownLanguage { lang: a.lang.clone() }) }
+        let found = tags_in(a.body)
+        for t in found { check_tag(d, path, t, mut out) }
+        if d.articles.get_view_str(article_file(a.page, d.main_language)) is .Some(main) {
+            let wanted = tags_in(main.body)
+            for t in wanted { if !found.contains(t) { report(mut out, path, "", .MissingPlaceholder { name: "{{$t}}" }) } }
+        }
+        check_links(a.body, path, "", addresses, mut out)
+    }
+    for l in d.languages {
+        if d.trees.get_view_str(text_file(l)) is .Some(tree) { check_text_links(tree, text_file(l), "", addresses, mut out) }
+    }
+}
+priv fn check_text_links(j: Json, file: str, at: str, addresses: Map<str, str>, mut out: Vec<Problem>) {
+    if at.ends_with("Html") { check_links(j.text, file, at, addresses, mut out) }
+    for m in j.members { check_text_links(m.value, file, step(at, m.key), addresses, mut out) }
+}
+
+/// Det mellem `{{` og `}}`: `term:crimp`, `count`.
+priv fn tags_in(body: str) -> Vec<str> {
+    let out: Vec<str> = []
+    for part in body.split("{{") { out.push(part[0..(part.find("}}") ?? part.len())].clone()) }
+    out.remove(0) ?? ""
+    out
+}
+
+const PLAIN_TAGS: str = "count, categories, calculator, averages, sources, url:<side>, term:<ord>, source:<kilde>"
+
+priv fn check_tag(d: Data, file: str, tag: str, mut out: Vec<Problem>) {
+    let colon = tag.find(":") ?? tag.len()
+    let kind = tag[0..colon].clone()
+    let id = if colon == tag.len() { "" } else { tag[colon + 1..].clone() }
+    let fault: Option<Fault> = match kind {
+        "url" => if d.has(PAGES, "pages", id) { .None } else { .Some(.UnknownReference { what: "siden", id }) }
+        "term" => if listed(d, TERMS, "terms", id) { .None } else { .Some(.UnknownReference { what: "ordet", id }) }
+        "source" => if listed(d, APE_INDEX, "sources", id) { .None } else { .Some(.UnknownReference { what: "kilden", id }) }
+        "count" | "categories" | "calculator" | "averages" | "sources" if colon == tag.len() => .None
+        _ => .Some(.UnknownPlaceholder { name: "{{$tag}}", allowed: PLAIN_TAGS })
+    }
+    if fault is .Some(f) { report(mut out, file, "{{$tag}}", f.clone()) }
+}
+/// Om listen `key` i en fil har et element med dette id.
+pub fn listed(d: Data, file: str, key: str, id: str) -> bool {
+    if d.part(file, key) is .Some(list) { for x in list.items { if x.text_at("id") == id { return true } } }
+    false
+}
+
+/// Links i HTML: `{{…}}` og `#…` er i orden, `/…` skal være en side på sitet, og resten skal være hele links.
+priv fn check_links(html: str, file: str, field: str, addresses: Map<str, str>, mut out: Vec<Problem>) {
+    let parts = html.split("href=\"")
+    for i in 1..parts.len() {
+        let link = parts[i][0..(parts[i].find("\"") ?? parts[i].len())].clone()
+        let ok = link.starts_with("{{") || link.starts_with("#") || link.starts_with("mailto:") || addresses.contains_str(link) || whole_link(link)
+        if !ok { report(mut out, file, field, .DeadLink { link }) }
+    }
+}
+priv fn whole_link(link: str) -> bool {
+    if !link.starts_with("https://") || link.contains(" ") { return false }
+    let host = link[8..(link.find_from("/", 8) ?? link.len())].clone()
+    host.contains(".") && !host.starts_with(".") && !host.ends_with(".")
+}
+
+/// Et ords filnavn: æ, ø og å m.fl. skrives ud, øvrige accenter fjernes, og resten bliver til bindestreger. Samme regler
+/// som `slugify` i `scripts/lib/site.mjs`.
+pub fn slugify(text: str, lang: str) -> str {
+    let out = ""
+    let dash = false
+    for c in text.lower().chars() {
+        let latin = letter(c, lang)
+        if latin.is_empty() {
+            dash = true
+        } else {
+            if dash && !out.is_empty() { out.push("-") }
+            dash = false
+            out.push(latin)
+        }
+    }
+    out
+}
+/// Blood har ingen NFD-normalisering, så bogstaverne på de otte sprog står her.
+priv fn letter(c: std.text.Char, lang: str) -> str {
+    if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') { return std.text.from_scalar(c) }
+    let german = lang == "de"
+    match c {
+        0xE6 => "ae"
+        0xF8 => "oe"
+        0x153 => if lang == "fr" { "oe" } else { "" }
+        0x133 => if lang == "nl" { "ij" } else { "" }
+        0xDF => if german { "ss" } else { "" }
+        0xE4 => if german { "ae" } else { "a" }
+        0xF6 => if german { "oe" } else { "o" }
+        0xFC => if german { "ue" } else { "u" }
+        0xE5 => if lang == "sv" { "a" } else { "aa" }
+        0xE0 | 0xE1 | 0xE2 | 0xE3 => "a"
+        0xE7 => "c"
+        0xE8 | 0xE9 | 0xEA | 0xEB => "e"
+        0xEC | 0xED | 0xEE | 0xEF => "i"
+        0xF1 => "n"
+        0xF2 | 0xF3 | 0xF4 | 0xF5 => "o"
+        0xF9 | 0xFA | 0xFB => "u"
+        0xFD | 0xFF => "y"
+        _ => ""
+    }
+}

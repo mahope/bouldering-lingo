@@ -1,0 +1,269 @@
+/// Kontrol af én fil mod et JSON Schema fra `indhold/skema/`. Kun de nøgleord, vores skemaer bruger, er bygget, og et
+/// ukendt nøgleord er en fejl, så intet krav bliver sprunget over i stilhed. To nøgleord er vores egne: `x-sprog`
+/// (nøglerne er sprogkoder) og `x-felter` (de `{felter}`, en tekst kan få).
+namespace bl
+
+/// Ét skema, læst og klar til brug. Lister med højst ét element står for "måske".
+pub struct Rule {
+    priv title: str = ""
+    priv link: str = ""
+    priv types: Vec<str> = []
+    priv fields: Vec<Named> = []
+    priv required: Vec<str> = []
+    priv closed: bool = false
+    priv others: Vec<Rule> = []
+    priv names: Vec<Rule> = []
+    priv items: Vec<Rule> = []
+    priv least: u64 = 0
+    priv most: u64 = 18_446_744_073_709_551_615
+    priv unique: bool = false
+    priv allowed: Vec<str> = []
+    priv pattern: Vec<regex.Matcher> = []
+    priv filled: bool = false
+    priv low: Option<f64> = .None
+    priv high: Option<f64> = .None
+    priv languages: str = ""
+    priv placeholders: Option<Vec<str>> = .None
+}
+priv struct Named { name: str, rule: Rule }
+
+/// Alle skemaer. Nøglen er filnavnet, eller `fil#/$defs/navn` for en fælles definition.
+pub struct Schemas { priv rules: Map<str, Rule>, pub languages: Vec<str>, pub main_language: str }
+
+pub fn Schemas.new(move languages: Vec<str>, move main_language: str) -> Schemas { Schemas { rules: Map.new(), languages, main_language } }
+
+pub fn Schemas.add(mut s: Schemas, file: str, j: Json, mut out: Vec<Problem>) {
+    if j.get("$$defs") is .Some(defs) {
+        for d in defs.members { s.rules.insert("$file#/$$defs/${d.key}", read_rule(d.value, file, d.key, mut out)) }
+    }
+    s.rules.insert(file.clone(), read_rule(j, file, "", mut out))
+}
+
+priv fn read_rule(j: Json, file: str, at: str, mut out: Vec<Problem>) -> Rule {
+    let r = Rule {}
+    for m in j.members {
+        let here = step(at, m.key)
+        match m.key {
+            "$$schema" | "$$defs" | "description" => {}
+            "title" => r.title = m.value.text.clone()
+            "$$ref" => r.link = if m.value.text.starts_with("#") { "$file${m.value.text}" } else { m.value.text.clone() }
+            "type" => r.types = if m.value.kind is .Str { [m.value.text.clone()] } else { texts(m.value) }
+            "properties" => for p in m.value.members { r.fields.push(Named { name: p.key.clone(), rule: read_rule(p.value, file, step(here, p.key), mut out) }) }
+            "required" => r.required = texts(m.value)
+            "additionalProperties" => if m.value.kind is .Bool { r.closed = !m.value.flag } else { r.others.push(read_rule(m.value, file, here, mut out)) }
+            "propertyNames" => r.names.push(read_rule(m.value, file, here, mut out))
+            "items" => r.items.push(read_rule(m.value, file, here, mut out))
+            "minItems" => r.least = m.value.number.to_u64()
+            "maxItems" => r.most = m.value.number.to_u64()
+            "uniqueItems" => r.unique = m.value.flag
+            "enum" => r.allowed = [scalar(x) for x in m.value.items]
+            "minLength" => if m.value.number == 1.0 { r.filled = true } else { out.push(bad_schema(file, here, "minLength kan kun være 1")) }
+            "minimum" => r.low = .Some(m.value.number)
+            "maximum" => r.high = .Some(m.value.number)
+            "pattern" => {
+                let p = m.value.text.clone()
+                // `Matcher.matches` kræver, at hele teksten passer, så uden ankre ville vi mene noget andet end JSON Schema.
+                if !(p.starts_with("^") && p.ends_with("$$")) { out.push(bad_schema(file, here, "mønsteret skal begynde med ^ og slutte med $$")) }
+                try { r.pattern.push(regex.Matcher.compile(p, regex.CompileOptions {})?) } catch {
+                    regex.Refused { why, .. } => out.push(bad_schema(file, here, "mønsteret kan ikke bruges: $why"))
+                }
+            }
+            "x-sprog" => {
+                r.languages = m.value.text.clone()
+                if !(r.languages == "alle" || r.languages == "andre" || r.languages == "nogle") { out.push(bad_schema(file, here, "vælg mellem alle, andre og nogle")) }
+            }
+            "x-felter" => r.placeholders = .Some(texts(m.value))
+            _ => out.push(bad_schema(file, here, "ukendt nøgleord"))
+        }
+    }
+    r
+}
+
+priv fn bad_schema(file: str, field: str, why: str) -> Problem { Problem { file: "indhold/skema/$file", field: field.clone(), fault: .BadSchema { why: why.clone() } } }
+priv fn texts(j: Json) -> Vec<str> { [x.text.clone() for x in j.items] }
+
+/// En tekst, et tal, en sandhedsværdi eller null, som den vises i en besked.
+pub fn scalar(j: Json) -> str {
+    match j.kind {
+        .Null => "null"
+        .Bool => "${j.flag}"
+        .Number => show_number(j.number)
+        .Str => j.text.clone()
+        .Array => "en liste"
+        .Object => "et objekt"
+    }
+}
+priv fn show_number(n: f64) -> str {
+    let s = ""
+    std.text.push_f64_shortest_compact(mut s, n)
+    s
+}
+priv fn type_name(j: Json) -> str {
+    match j.kind {
+        .Null => "null"
+        .Bool => "boolean"
+        .Number => if j.number == j.number.trunc() { "integer" } else { "number" }
+        .Str => "string"
+        .Array => "array"
+        .Object => "object"
+    }
+}
+priv fn danish_type(t: str) -> str {
+    match t {
+        "null" => "null"
+        "boolean" => "true eller false"
+        "integer" => "et helt tal"
+        "number" => "et tal"
+        "string" => "en tekst"
+        "array" => "en liste"
+        _ => "et objekt"
+    }
+}
+
+/// Næste led i en sti: `terms` + `crimp` giver `terms.crimp`.
+pub fn step(at: str, key: str) -> str { if at.is_empty() { key.clone() } else { "$at.$key" } }
+/// Et element i en liste kaldes ved sit id, når det har et, for det kan man søge efter i filen.
+pub fn nth(at: str, i: u64, item: Json) -> str {
+    let id = if item.text_at("id").is_empty() { item.text_at("code") } else { item.text_at("id") }
+    if id.is_empty() { "$at[$i]" } else { "$at[$id]" }
+}
+
+/// Melder alt, der ikke passer til skemaet `name`.
+pub fn Schemas.check(s: Schemas, name: str, file: str, j: Json, mut out: Vec<Problem>) {
+    match s.rules.get_view_str(name) {
+        .Some(r) => s.walk(r, .None, file, "", j, mut out)
+        .None => out.push(Problem { file: "indhold/skema/$name", field: "", fault: .MissingFile })
+    }
+}
+
+priv fn Schemas.walk(s: Schemas, r: Rule, given: Option<Vec<str>>, file: str, at: str, j: Json, mut out: Vec<Problem>) {
+    let placeholders = if given is .Some(_) { given.clone() } else { r.placeholders.clone() }
+    if !r.link.is_empty() {
+        match s.rules.get_view_str(r.link) {
+            .Some(target) => s.walk(target, placeholders, file, at, j, mut out)
+            .None => out.push(Problem { file: file.clone(), field: at.clone(), fault: .BadSchema { why: "${r.link} findes ikke" } })
+        }
+    }
+    let t = type_name(j)
+    if r.types.len() > 0 && !r.types.any({ want => want == t || (want == "number" && t == "integer") }) {
+        let want = std.text.join([danish_type(x) for x in r.types], " eller ")
+        out.push(Problem { file: file.clone(), field: at.clone(), fault: .WrongType { want, got: danish_type(t) } })
+        return
+    }
+    if r.allowed.len() > 0 && !r.allowed.contains(scalar(j)) {
+        out.push(Problem { file: file.clone(), field: at.clone(), fault: .NotOneOf { allowed: std.text.join(r.allowed, ", "), value: scalar(j) } })
+    }
+    match j.kind {
+        .Str => s.walk_text(r, placeholders, file, at, j.text, mut out)
+        .Number => if j.number < (r.low ?? j.number) || j.number > (r.high ?? j.number) {
+            out.push(Problem { file: file.clone(), field: at.clone(), fault: .OutOfRange { what: r.title.clone(), value: show_number(j.number), low: show_number(r.low ?? j.number), high: show_number(r.high ?? j.number) } })
+        }
+        .Array => {
+            if j.items.len() < r.least || j.items.len() > r.most {
+                let want = if r.least == r.most { "${r.least}" } else { "mindst ${r.least}" }
+                out.push(Problem { file: file.clone(), field: at.clone(), fault: .WrongCount { want, got: j.items.len() } })
+            }
+            let seen: Set<str> = Set.new()
+            for i in 0..j.items.len() {
+                let here = nth(at, i, j.items[i])
+                if r.unique && !seen.insert(scalar(j.items[i])) { out.push(Problem { file: file.clone(), field: "$at.${scalar(j.items[i])}", fault: .Twice }) }
+                for rule in r.items { s.walk(rule, .None, file, here, j.items[i], mut out) }
+            }
+        }
+        .Object => s.walk_object(r, file, at, j.members, mut out)
+        _ => {}
+    }
+}
+
+priv fn Schemas.walk_text(s: Schemas, r: Rule, placeholders: Option<Vec<str>>, file: str, at: str, text: str, mut out: Vec<Problem>) {
+    if r.filled && text.trim().is_empty() {
+        out.push(Problem { file: file.clone(), field: at.clone(), fault: .Empty })
+        return
+    }
+    for p in r.pattern {
+        if !p.matches(text) { out.push(Problem { file: file.clone(), field: at.clone(), fault: .NotA { what: r.title.clone(), value: text.clone() } }) }
+    }
+    // Med et link til en anden regel er teksten allerede kontrolleret dér, med de samme felter.
+    if placeholders is .Some(allowed) && r.link.is_empty() {
+        let found = placeholders_in(text)
+        if found.loose { out.push(Problem { file: file.clone(), field: at.clone(), fault: .LooseBrace }) }
+        for name in found.names {
+            if !allowed.contains(name) {
+                let list = std.text.join([braced(a) for a in allowed], ", ")
+                out.push(Problem { file: file.clone(), field: at.clone(), fault: .UnknownPlaceholder { name: braced(name), allowed: list } })
+            }
+        }
+    }
+}
+
+priv fn Schemas.walk_object(s: Schemas, r: Rule, file: str, at: str, members: Vec<Member>, mut out: Vec<Problem>) {
+    let seen: Set<str> = Set.new()
+    for m in members {
+        let here = step(at, m.key)
+        if !seen.insert(m.key.clone()) { out.push(Problem { file: file.clone(), field: here.clone(), fault: .Twice }) }
+        let known = false
+        for f in r.fields {
+            if f.name == m.key {
+                known = true
+                s.walk(f.rule, .None, file, here, m.value, mut out)
+            }
+        }
+        if known { continue }
+        if r.closed { out.push(Problem { file: file.clone(), field: here.clone(), fault: .Unknown }) }
+        for rule in r.names { s.walk(rule, .None, file, here, Json.of_text(m.key), mut out) }
+        for rule in r.others { s.walk(rule, .None, file, here, m.value, mut out) }
+    }
+    for name in r.required {
+        if !seen.contains(name) {
+            let what = ""
+            for f in r.fields { if f.name == name { what = s.title_of(f.rule) } }
+            out.push(Problem { file: file.clone(), field: step(at, name), fault: .Missing { what } })
+        }
+    }
+    if r.languages.is_empty() { return }
+    for l in s.languages {
+        let wanted = r.languages == "alle" || (r.languages == "andre" && l != s.main_language)
+        if wanted && !seen.contains(l) { out.push(Problem { file: file.clone(), field: at.clone(), fault: .MissingLanguage { lang: l.clone() } }) }
+    }
+    for m in members {
+        if !s.languages.contains(m.key) || (r.languages == "andre" && m.key == s.main_language) {
+            out.push(Problem { file: file.clone(), field: at.clone(), fault: .UnknownLanguage { lang: m.key.clone() } })
+        }
+    }
+}
+
+priv fn Schemas.title_of(s: Schemas, r: Rule) -> str {
+    if !r.title.is_empty() || r.link.is_empty() { return r.title.clone() }
+    match s.rules.get_view_str(r.link) {
+        .Some(target) => target.title.clone()
+        .None => ""
+    }
+}
+
+pub struct Placeholders { pub names: Vec<str>, pub loose: bool }
+priv fn braced(name: str) -> str { "{$name}" }
+
+/// `{navne}` i en tekst. `loose` betyder, at en krølleparentes ikke hører til et navn.
+pub fn placeholders_in(text: str) -> Placeholders {
+    let names: Vec<str> = []
+    let loose = false
+    let bytes: [u8] = text
+    let start: Option<u64> = .None
+    for i in 0..bytes.len() {
+        let c = bytes[i]
+        if c == '{' {
+            if start is .Some(_) { loose = true }
+            start = .Some(i + 1)
+        } else if c == '}' {
+            match start {
+                .Some(from) => if from == i { loose = true } else { names.push(text[from..i].clone()) }
+                .None => loose = true
+            }
+            start = .None
+        } else if start is .Some(_) && !(std.text.is_ascii_alnum(c) || c == '_') {
+            loose = true
+            start = .None
+        }
+    }
+    Placeholders { names, loose: loose || start is .Some(_) }
+}

@@ -1,0 +1,7 @@
+Package {
+    name: "bl_program"
+    version: "0.1.0"
+    entry: "bl_program.main"
+    caps: [.Env, .Fs, .Stdio]
+    deps: [Dep { name: "bl", source: .Path { path: "../kerne" }, caps: [] }]
+}

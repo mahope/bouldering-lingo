@@ -1,0 +1,58 @@
+/// JSON som et træ, der husker alle felter i filens rækkefølge, også et felt, der står to gange.
+namespace bl
+
+/// Kun feltet, der hører til `kind`, er udfyldt. Resten er tomt, så en løkke over `items` eller `members` bare ikke
+/// gør noget, når værdien har en anden type. Skemaet melder den slags fejl.
+pub struct Json {
+    pub kind: std.json.Kind
+    pub flag: bool = false
+    pub number: f64 = 0.0
+    pub text: str = ""
+    pub items: Vec<Json> = []
+    pub members: Vec<Member> = []
+}
+pub struct Member { pub key: str, pub value: Json }
+
+pub fn Json.parse(bytes: [u8]) -> Json fails { std.json.Bad } {
+    let docs = std.json.Cursor.new(bytes)
+    let .Some(first) = docs.next_doc()? else { fail std.json.Bad { at: 0, expected: "JSON", found: .End } }
+    let tree = Json.read(first)?
+    if docs.next_doc()? is .Some(extra) { fail std.json.Bad { at: extra.offset(), expected: "slut på filen", found: .Other } }
+    tree
+}
+
+priv fn Json.read(c: std.json.Cursor) -> Json fails { std.json.Bad } {
+    let j = Json { kind: c.kind()? }
+    match j.kind {
+        .Null => c.as_null()?
+        .Bool => j.flag = c.as_bool()?
+        .Number => j.number = c.as_f64()?
+        .Str => j.text = c.as_str()?
+        .Array => {
+            let rest = c.clone()
+            while rest.next_elem()? is .Some(e) { j.items.push(Json.read(e)?) }
+        }
+        .Object => {
+            let rest = c.clone()
+            while rest.next_field()? is .Some(f) { j.members.push(Member { key: f.key_str()?, value: Json.read(f.value)? }) }
+        }
+    }
+    j
+}
+
+pub fn Json.of_text(text: str) -> Json { Json { kind: .Str, text: text.clone() } }
+
+pub fn Json.get(j: Json, key: str) -> Option<view Json> from { j } {
+    for i in 0..j.members.len() {
+        if j.members[i].key == key { return .Some(j.members[i].value) }
+    }
+    .None
+}
+pub fn Json.has(j: Json, key: str) -> bool { j.get(key) is .Some(_) }
+/// Teksten i et felt, eller en tom tekst.
+pub fn Json.text_at(j: Json, key: str) -> str {
+    match j.get(key) {
+        .Some(v) => v.text.clone()
+        .None => ""
+    }
+}

@@ -6,7 +6,11 @@
     "check": "node scripts/build.mjs --check",
     "images": "node scripts/build-images.mjs",
     "test": "node --test \"tests/*.test.js\"",
-    "test:browser": "node tests/browser/ape-index.mjs"
+    "test:browser": "node tests/browser/ape-index.mjs",
+    "nyt:byg": "scripts/byg.sh",
+    "nyt:test": "node --test \"tests/nyt/*.test.mjs\"",
+    "nyt:browser": "node tests/browser/nyt.mjs",
+    "nyt:sammenlign": "node scripts/sammenlign.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

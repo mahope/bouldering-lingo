@@ -4,7 +4,7 @@
     python3 -m venv /tmp/font && /tmp/font/bin/pip install --only-binary :all: fonttools==4.69.1 brotli==1.2.1
     /tmp/font/bin/python scripts/byg-skrift.py
 
-Only needed when a page gets a new character; tests/nyt-site.test.js fails when a page uses one the font lacks.
+Only needed when a page gets a new character; tests/nyt/site.test.mjs fails when a page uses one the font lacks.
 """
 import os
 import pathlib

@@ -1,7 +1,7 @@
 /*
  * Råb fra måtten: grønt fra væggen, måtten som bund, sætninger i talebobler og gult på det, man trykker på.
  * Det mørke tema er hallen om aftenen. Farverne står to gange, fordi de både kan komme fra systemet og fra knappen;
- * tests/nyt-site.test.js holder øje med, at de to er ens.
+ * tests/nyt/site.test.mjs holder øje med, at de to er ens.
  */
 @font-face {
     font-family: Lexend; src: url("/skrift/lexend.woff2") format("woff2"); font-weight: 400 700; font-display: swap;
@@ -10,7 +10,7 @@
     color-scheme: light;
     --bund: #fff; --blaek: #0a2d25; --svag: #3f5f56; --maatte: #d9efe5; --streg: #b9d8cb; --kant: #5b7f73;
     --top: #0a3b30; --skov: #0f5a47; --boble: #fff; --gul: #ffc83d; --gul-tryk: #f5b70f; --lilla: #5b3f98;
-    --v: #cfe3da; --k: #8fb5a6; --h: #0f7a5f; --s: #0a5744; --m: #062a22; --f: #f3b98d; --o: #7a3f1d; --p: #5b3f98;
+    --v: #cfe3da; --k: #8fb5a6; --h: #0f7a5f; --s: #0a5744; --m: #021a14; --f: #f3b98d; --o: #7a3f1d; --p: #5b3f98;
     --luft: clamp(1rem, 5vw, 4rem);
     --fokus: var(--lilla);
 }

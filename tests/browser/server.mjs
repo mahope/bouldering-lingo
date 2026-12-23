@@ -4,8 +4,8 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 
-const root = path.join(import.meta.dirname, '../..');
-const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png' };
+const root = path.resolve(import.meta.dirname, '../..');
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json' };
 
 export function policy() {
     const found = readFileSync(path.join(root, 'nginx.conf'), 'utf8').match(/Content-Security-Policy "([^"]+)"/);
@@ -18,8 +18,10 @@ export async function serve(dir) {
     const csp = policy();
     const server = createServer((req, res) => {
         const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-        const file = path.join(dir, url.endsWith('/') ? `${url}index.html` : url);
-        if (!file.startsWith(dir + path.sep) || !existsSync(file) || !statSync(file).isFile()) return res.writeHead(404).end();
+        // The manifests are built in a later step, so the ones from the old site stand in for them.
+        const from = url.endsWith('/manifest.webmanifest') ? root : dir;
+        const file = path.join(from, url.endsWith('/') ? `${url}index.html` : url);
+        if (!file.startsWith(from + path.sep) || !existsSync(file) || !statSync(file).isFile()) return res.writeHead(404).end();
         res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream', 'Content-Security-Policy': csp });
         createReadStream(file).pipe(res);
     });

@@ -1,5 +1,5 @@
 /** Quizzen: ti spørgsmål med fire svar. Svarene tæller med i de samme kasser som kortene. Reglerne er i `quizregler.ts`. */
-import { get, pageWords, press, say, steps } from './dom.ts';
+import { get, pageWords, press, reveal, say, steps } from './dom.ts';
 import { createStore } from './gentagelse.ts';
 import { browserStorage } from './lager.ts';
 import { known, type Term } from './oevelse.ts';
@@ -50,7 +50,9 @@ function ask(): void {
         li.append(button);
         return li;
     }));
-    question.focus();
+    question.focus({ preventScroll: true });
+    // Sætningen står over spørgsmålet og skal også kunne ses.
+    reveal(get('quizPlay'));
 }
 
 function reply(term: Term, picked: Term, button: HTMLButtonElement): void {
@@ -91,7 +93,8 @@ function finish(): void {
     }));
     show('quizResult');
     track('Quiz', { action: 'complete', category, lang, score_band: band });
-    get('quizScore').focus();
+    get('quizScore').focus({ preventScroll: true });
+    reveal(get('quizResult'));
 }
 
 for (const b of buttons) b.addEventListener('click', () => choose(b.dataset['category'] ?? null));

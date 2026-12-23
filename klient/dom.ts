@@ -22,6 +22,8 @@ export function say(into: HTMLElement, sentence: string, mark: string): void {
 
 /** Trinnene over et kort: de klarede, det, man er i gang med, og resten. */
 export function steps(list: HTMLElement, done: number, total: number): void {
+    // "Kort 4 af 10" står ved siden af som tekst.
+    list.setAttribute('aria-hidden', 'true');
     list.replaceChildren(...Array.from({ length: total }, (_, i) => {
         const li = document.createElement('li');
         if (i <= done) li.className = i < done ? 'past' : 'now';
@@ -32,4 +34,9 @@ export function steps(list: HTMLElement, done: number, total: number): void {
 /** Markerer den valgte af en gruppe knapper. */
 export function press(buttons: Iterable<HTMLElement>, isChosen: (b: HTMLElement) => boolean): void {
     for (const b of buttons) b.setAttribute('aria-pressed', String(isChosen(b)));
+}
+
+/** Ruller op til det, der lige er skiftet ud, hvis det begynder over skærmens kant. Ellers bliver siden stående. */
+export function reveal(node: HTMLElement): void {
+    if (node.getBoundingClientRect().top < 0) node.scrollIntoView();
 }

@@ -78,7 +78,7 @@ pub fn practice(s: Site, l: Local) -> Html {
     <div class="desk">
     <div class="modes" role="group" aria-label="${p.mode_label}"><button type="button" data-mode="daily" aria-pressed="false">${p.mode_daily}</button><button type="button" data-mode="practice" aria-pressed="false">${p.mode_practice}</button></div>
     <p id="trainerStatus"></p>
-    <ol class="steps" id="roundTrack" aria-hidden="true" hidden></ol>
+    <ol class="steps" id="roundTrack" hidden></ol>
     <div class="choices" id="practiceFilters">
     <label>${c.category}<select id="category">$categories</select></label>
     <label>${p.level_label}<select id="level"><option value="all">${p.level_all}</option><option value="1">${p.level1}</option><option value="2">${p.level2}</option><option value="3">${p.level3}</option></select></label>
@@ -165,16 +165,16 @@ pub fn quiz_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     <p class="actions"><button type="button" class="button go" id="quizStart">${c.quiz_start}</button></p>
     </div>
     <div id="quizPlay" hidden>
-    <div class="desk"><p id="quizProgress"></p><ol class="steps" id="quizTrack" aria-hidden="true"></ol></div>
+    <div class="desk"><p id="quizProgress"></p><ol class="steps" id="quizTrack"></ol></div>
     <div class="bubble">
     <p class="said" id="quizSaid"></p>
-    <h2 id="quizQuestion" tabindex="-1"></h2>
+    <h2 id="quizQuestion" tabindex="-1">${l.label(.Quiz)}</h2>
     </div>
     <ul class="options" id="quizOptions"></ul>
     <div class="replies"><p class="verdict" id="quizFeedback" role="status"></p><button type="button" class="button go" id="quizNext" hidden>${c.quiz_next}</button></div>
     </div>
     <div class="bubble" id="quizResult" hidden>
-    <h2 id="quizScore" tabindex="-1"></h2>
+    <h2 id="quizScore" tabindex="-1">${l.label(.Quiz)}</h2>
     <p id="quizMessage"></p>
     <p id="quizMissed"></p>
     <ul class="samples" id="quizMissedList"></ul>

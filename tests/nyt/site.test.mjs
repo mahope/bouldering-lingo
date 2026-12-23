@@ -370,3 +370,70 @@ test('two builds give the same bytes, whatever the clock and the language of the
         }
     } finally { for (const d of [a, b]) rmSync(d, { recursive: true, force: true }); }
 });
+
+// ---------- the exercises ----------
+
+const wordsOf = (id, lang) => JSON.parse(pageOf(id, lang).match(/id="page-data">(.*?)<\/script>/)[1]);
+
+test('every text the exercises write is on the page in every language, and none is sent without being used', () => {
+    for (const [id, file] of [['home', 'oev.ts'], ['quiz', 'quiz.ts']]) {
+        const code = readFileSync(path.join(root, 'klient', file), 'utf8');
+        const listed = id === 'home' ? code.match(/type Words = ([\s\S]*?);/)[1] : code.match(/pageWords<([\s\S]*?)>\(\)/)[1].replace('ScoreBand', "'0-49' | '50-79' | '80-99' | '100'");
+        const wanted = [...listed.matchAll(/'([\w-]+)'/g)].map((m) => m[1]).sort();
+        assert.ok(wanted.length > 10, file);
+        for (const { code: lang } of languages) {
+            const words = wordsOf(id, lang);
+            assert.deepEqual(Object.keys(words).sort(), wanted, `${id} ${lang}`);
+            for (const [k, v] of Object.entries(words)) {
+                assert.ok(v.trim(), `${id} ${lang} ${k}`);
+                // The same places to fill in as in English, so no number is lost in a translation.
+                const holes = (t) => (t.match(/\{\w+\}/g) ?? []).sort().join(' ');
+                assert.equal(holes(v), holes(wordsOf(id, 'en')[k]), `${id} ${lang} ${k}`);
+            }
+        }
+    }
+});
+
+test('the words for the exercises are the ones in indhold/, and each address leads to its page', () => {
+    const { terms } = json('ord', 'ord.json');
+    for (const { code } of languages) {
+        const list = JSON.parse(readFileSync(path.join(dist, `terms-data/${code}.js`), 'utf8').match(/^var terms=(.*);\n$/)[1]);
+        const texts = json('ord', `${code}.json`).terms;
+        assert.deepEqual(list.map((t) => [t.id, t.category, t.level, t.term, t.definition, t.example]), terms.map((t) => [t.id, t.category, t.level, texts[t.id].term, texts[t.id].definition, texts[t.id].example]), code);
+        for (const t of list) assert.ok(pages.get(t.url.slice(1))?.includes(`>${t.term.replace(/&/g, '&amp;')}</h1>`), `${code} ${t.url}`);
+        // Most sentences use the word itself, so most cards have it underlined.
+        assert.ok(list.every((t) => t.example.includes(t.mark)) && list.filter((t) => t.mark).length > list.length * 0.7, code);
+    }
+});
+
+test('the front page and the quiz with everything they load weigh less than on the old site', () => {
+    const old = ['styles.css', 'page-scripts.js', 'page-extras.js', 'learn.js'];
+    const now = ['stil.css', 'oev.css', 'side.js'];
+    const sum = (dir, list) => list.reduce((n, f) => n + packed(readFileSync(path.join(dir, f))), 0);
+    for (const { code } of languages) for (const [id, before, after] of [['home', ['app.js', 'daily-round.js', 'daily-term.js'], ['oev.js']], ['quiz', ['quiz.js'], ['quiz.js']]]) {
+        const page = addresses[id][code].slice(1).replace(/(^|\/)$/, '$1index.html');
+        const [a, b] = [sum(root, [page, `terms-data/${code}.js`, ...old, ...before]), sum(dist, [page, `terms-data/${code}.js`, ...now, ...after])];
+        assert.ok(b < a, `${id} ${code}: ${b} >= ${a}`);
+    }
+});
+
+test('the first sentence on the front page has the word people search for, as the title has', () => {
+    const search = { en: 'climbing terms', da: 'klatretermer', de: 'Kletterbegriffe', fr: 'escalade', es: 'escalada', it: 'arrampicata', nl: 'klimtermen', sv: 'klättertermer' };
+    for (const { code } of languages) {
+        const [, title] = pageOf('home', code).match(/<title>(.*?)<\/title>/);
+        const [, h1, intro] = pageOf('home', code).match(/<h1>(.*?)<\/h1>\s*<p>(.*?)<\/p>/);
+        for (const place of [title, intro]) assert.ok(place.toLowerCase().includes(search[code].toLowerCase()), `${code}: ${place}`);
+        assert.equal(text(h1), text(json('tekster', `${code}.json`).front.h1.replace(/&/g, '&amp;')), code);
+    }
+});
+
+test('Danish has no dash between two parts of a sentence', () => {
+    const dash = / [–—] /;
+    const { terms, categories } = json('ord', 'da.json');
+    const { title, ...rest } = json('tekster', 'da.json').home;
+    const all = [...Object.values(terms), ...Object.values(categories)].flatMap((t) => Object.values(t));
+    for (const part of ['front', 'client', 'practice', 'extras', 'term', 'quiz']) all.push(...Object.entries(json('tekster', 'da.json')[part]).filter(([k]) => k !== 'title').map(([, v]) => (typeof v === 'string' ? v : JSON.stringify(v))));
+    all.push(...Object.values(rest));
+    assert.ok(all.length > 500 && title);
+    assert.deepEqual(all.filter((t) => dash.test(t)), []);
+});

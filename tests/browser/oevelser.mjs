@@ -543,6 +543,26 @@ async function run(name) {
             await page.locator('#knewBtn').click();
         }
     });
+    add('ny: kort og spørgsmål kan ses, også når man trykkede langt nede', { width: 390 }, async (page) => {
+        const top = async (selector) => { const { y } = await page.locator(selector).boundingBox(); assert.ok(y >= -1 && y < 500, `${selector} ${y}`); };
+        await go(page, '/da/?mode=daily#practice');
+        for (const button of ['#roundBtn', '#practiceBtn']) {
+            await page.locator(button).evaluate((b) => b.scrollIntoView());
+            await page.locator(button).click();
+            await top('#cardSaid');
+            await page.reload();
+        }
+        await go(page, '/da/quiz.html');
+        await page.locator('#quizStart').click();
+        for (let i = 0; i < 9; i++) {
+            await page.locator('#quizOptions button').last().click();
+            await page.locator('#quizNext').click();
+            await top('#quizSaid');
+        }
+        await page.locator('#quizOptions button').last().click();
+        await page.locator('#quizNext').click();
+        await top('#quizScore');
+    });
     add('ny: mellemrum ruller siden, når kortet ikke er på skærmen', {}, async (page) => {
         await go(page, '/da/?category=wall');
         await page.evaluate(() => scrollTo(0, 0));

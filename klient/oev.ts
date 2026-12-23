@@ -2,7 +2,7 @@
  * Kortene på forsiden: dagens runde, fri øvelse, dagens ord og den besøgendes fremgang. Reglerne er i `gentagelse.ts`,
  * `runde.ts` og `oevelse.ts`; her er det, der ses og trykkes på.
  */
-import { get, pageWords, press, say, steps } from './dom.ts';
+import { get, pageWords, press, reveal, say, steps } from './dom.ts';
 import { createStore, PROGRESS_KEY, shuffle } from './gentagelse.ts';
 import { browserStorage } from './lager.ts';
 import { afterAnswer, dailyTermIndex, filterTerms, known, maskTerm, swipeDirection, type Term } from './oevelse.ts';
@@ -112,6 +112,7 @@ function openTrainer(mode: 'daily' | 'practice'): void {
     get('practiceFilters').hidden = mode === 'daily';
     panel.hidden = true;
     trainer.hidden = false;
+    reveal(trainer);
 }
 
 function practice(all = false): void {
@@ -190,7 +191,7 @@ function answer(knew: boolean): void {
     if (result?.state === 'done') {
         showPanel(result);
         focus(roundTitle);
-        panel.scrollIntoView({ block: 'nearest' });
+        reveal(panel);
         return;
     }
     if (round) round.answered++;

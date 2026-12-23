@@ -20,4 +20,5 @@ generator
 klient
 statisk
 dist
+dist.*
 data/haller

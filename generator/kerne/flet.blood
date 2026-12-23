@@ -56,7 +56,7 @@ pub struct Manual {
 @derive(std.Json)
 pub struct Manuals { gyms: Vec<Manual> }
 @derive(std.Json)
-pub struct Fetched { fetched: str, gyms: Vec<Gym> }
+pub struct Fetched { @std.Json(default: true) country: Option<str>, fetched: str, gyms: Vec<Gym> }
 /// To haller, der ligner hinanden, men er to steder.
 @derive(std.Json)
 pub struct Pair { manual: Text, other: Text }
@@ -77,6 +77,8 @@ pub struct City {
 }
 pub struct Country {
     pub cc: str
+    /// Dagen, hallerne blev hentet: `2026-12-21`.
+    pub fetched: str
     pub gyms: Vec<Gym>
     pub cities: Vec<City>
     /// Vest, syd, øst og nord.
@@ -357,12 +359,16 @@ pub fn World.of(a: Alphabet, letters: Letters, move all: Vec<Gym>, fetched: Vec<
     let groups: Map<str, Vec<Gym>> = Map.new()
     for g in gyms { groups.push_entry(g.country.raw().to_owned(), g.clone()) }
     let countries: Vec<Country> = []
-    for cc in groups.keys_view() { countries.push(country(a, letters, cc, at(groups, cc))) }
+    let days: Map<str, str> = Map.new()
+    for f in fetched { if f.country is .Some(cc) { days.insert(cc.clone(), day(f.fetched)) } }
+    for cc in groups.keys_view() { countries.push(country(a, letters, cc, days.lookup_str(cc) ?? day(updated), at(groups, cc))) }
     countries.sort_by { x, y => if x.gyms.len() == y.gyms.len() { x.cc.cmp(y.cc) } else { y.gyms.len().cmp(x.gyms.len()) } }
-    World { gyms, countries, updated: updated[0..std.num.min(updated.len(), 10)].clone() }
+    World { gyms, countries, updated: day(updated) }
 }
+/// Dagen i `2026-12-21T10:18:21.404Z`.
+priv fn day(time: str) -> str { time[0..std.num.min(time.len(), 10)].clone() }
 
-priv fn country(a: Alphabet, letters: Letters, cc: str, unsorted: Vec<Gym>) -> Country {
+priv fn country(a: Alphabet, letters: Letters, cc: str, fetched: str, unsorted: Vec<Gym>) -> Country {
     let gyms = sorted(unsorted, { g => "${a.full_key(g.title().raw(), "en")}\u{1}${a.full_key(g.id.raw(), "en")}" })
     let cities: Map<str, City> = Map.new()
     let edge: (f64, f64, f64, f64) = (180.0, 90.0, -180.0, -90.0)
@@ -391,7 +397,7 @@ priv fn country(a: Alphabet, letters: Letters, cc: str, unsorted: Vec<Gym>) -> C
         }
         list.push(picked)
     }
-    Country { cc: cc.clone(), cities: sorted(list, { c => a.full_key(c.name.raw(), "en") }), gyms, box: [Degrees { v: edge.0 }, Degrees { v: edge.1 }, Degrees { v: edge.2 }, Degrees { v: edge.3 }] }
+    Country { cc: cc.clone(), fetched: fetched.clone(), cities: sorted(list, { c => a.full_key(c.name.raw(), "en") }), gyms, box: [Degrees { v: edge.0 }, Degrees { v: edge.1 }, Degrees { v: edge.2 }, Degrees { v: edge.3 }] }
 }
 
 /// En sorteret kopi. Står to lige, bliver de i den rækkefølge, de havde.

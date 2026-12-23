@@ -6,7 +6,7 @@ namespace bl
 priv struct WebSiteLd { @std.Json(rename: "@type") kind: str = "WebSite", @std.Json(rename: "@id") id: Text, url: Text, name: Text, in_language: Vec<Text> }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-priv struct OfferLd { @std.Json(rename: "@type") kind: str = "Offer", price: str = "0", price_currency: str = "EUR" }
+pub struct OfferLd { @std.Json(rename: "@type") kind: str = "Offer", price: str = "0", price_currency: str = "EUR" }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 priv struct AppLd {
@@ -100,7 +100,7 @@ pub fn home_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     })?
 }
 
-/// Alle sider, den nye generator kan lave indtil nu.
+/// Alle sider på sitet.
 pub fn pages(s: Site, a: Assets) -> Vec<Output> fails { Missing } {
     let out: Vec<Output> = []
     for l in s.locals {
@@ -108,6 +108,11 @@ pub fn pages(s: Site, a: Assets) -> Vec<Output> fails { Missing } {
         out.push(terms_page(s, a, l)?)
         out.push(categories_page(s, a, l)?)
         out.push(beginners_page(s, a, l)?)
+        let articles: Vec<Page> = [.What, .Guide, .Grades, .About]
+        for p in articles { out.push(article_page(s, a, l, p)?) }
+        out.push(ape_page(s, a, l)?)
+        out.push(quiz_page(s, a, l)?)
+        out.push(not_found_page(s, a, l)?)
         out.push(world_page(s, a, l)?)
         out.push(data_page(s, a, l)?)
         for c in s.world.countries {

@@ -8,6 +8,7 @@
     "url",
     "name",
     "author",
+    "securityMail",
     "legacyHosts",
     "statistics"
   ],
@@ -40,6 +41,12 @@
           "$ref": "faelles.schema.json#/$defs/tekst"
         }
       }
+    },
+    "securityMail": {
+      "title": "en mailadresse",
+      "type": "string",
+      "pattern": "^[^@ ]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+      "description": "Hvem man skriver til om et sikkerhedshul. Står i security.txt."
     },
     "legacyHosts": {
       "type": "array",

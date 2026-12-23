@@ -130,3 +130,21 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Typen har både farve, form og tekst**, så den kan ses uden at kende forskel på farver. Ved vi den ikke, står der "Type ikke oplyst".
 - **Forslaget om et andet sprog læser menuen og ikke hreflang.** Ellers fik man det ikke på de halsider, Google ikke må vise.
 - **Filerne skrives uden at vente på disken.** Bloods almindelige skrivning venter to gange pr. fil, og sitet har over 3.300. Hele mappen byttes først ind, når bygget er færdigt, så et afbrudt byg ødelægger ikke noget.
+
+## Artiklerne og filerne rundt om siderne (nyt site, trin 4)
+
+- **Artiklerne er de samme filer som på det gamle site.** De har det gamle designs klassenavne, og generatoren skifter dem ud med det nyes. En prøve fejler, hvis en artikel får en klasse, det nye design ikke kender. Klassenavnene kan rettes i selve artiklerne efter skiftet.
+- **Omregneren står efter artiklen om grader**, som før, så sidens tekst kommer i samme rækkefølge. Tabellerne kan læses uden JavaScript, og kun valget af grad er skjult.
+- **Statistikken får kun, om det var en boulder- eller rutegrad**, der blev regnet om, og hvilken enhed der blev brugt til ape index. Aldrig graden, tallene eller resultatet. Den gamle browserprøve med det rigtige statistikscript kører mod begge sites.
+- **Tallene i ape index bliver stående, når man skifter enhed**, fordi det præcise mål huskes ved siden af det afrundede. Man kan skifte frem og tilbage uden at tallet flytter sig.
+- **En forfatters navn skrives, som forfatteren selv skriver det**, også når skriften mangler et bogstav (ę). Så tegner browserens egen skrift det ene bogstav.
+- **Quizzens side er kun en ramme indtil trin 5.** Adressen, titlen og teksten er på plads, så alle links virker, og sammenligneren kan holde øje med den.
+- **404-siden har ingen strukturerede data og ingen canonical.** Den viser vej til de fem sider, folk oftest leder efter, på det sprog, adressen har.
+- **Service workeren er skrevet om i TypeScript**, og generatoren sætter tre konstanter foran den: version, liste og forsider. Så er selve koden den samme fil, der bliver typetjekket.
+- **En ny version af service workeren henter sine filer uden om browserens eget lager.** Skrift og ikoner har faste adresser, så ellers kunne de gamle ikoner blive gemt igen efter skiftet. Den gemmer også den side, man kom ind på. Forsidens store billede er ikke med: uden net kan det mangle, men teksten er der.
+- **Service workeren gemmer sider uden det, der står efter `#` i adressen.** Et delt link til ape index har højde og armspænd dér, og siden lover, at tallene ikke bliver gemt. Det gamle sites `src/sw.js` gemmer dem stadig ved et besøg. Den forsvinder ved skiftet, og den nye rydder det gamle lager.
+- **Sikkerhedspolitikken i `nginx.conf` er uændret.** Sammenligneren fejler, hvis en enkelt blok får et andet hoved.
+- **Ikonet er en gul taleboble med en lilla bølget streg.** Det er de to ting, man genkender sitet på, og de kan ses på 16 px. Ikonet til Android har luft nok til at blive skåret rundt.
+- **Delingsbilledet viser en sætning fra hallen på sidens eget sprog**, med det samme ord streget under som på forsiden. Billederne er gemt med 192 farver, så de fylder cirka 110 kB i stedet for flere gange så meget.
+- **De gamle prøver af det færdige site ligger nu i `tests/faelles/`** og kører mod både rodmappen og `dist/`. De kræver det samme af begge. Prøver, der kun dækker den gamle generators indre, er blevet ved den.
+- **HTML-tjekkeren får altid en side med en fejl med**, så "ingen fejl" betyder, at den faktisk har kigget.

@@ -9,7 +9,7 @@ pub struct Author { pub name: Text, pub url: Text, pub company: Text }
 pub struct Statistics { pub src: Text, pub website_id: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct About { pub url: Text, pub name: Text, pub author: Author, pub legacy_hosts: Vec<Text>, pub statistics: Statistics }
+pub struct About { pub url: Text, pub name: Text, pub author: Author, pub security_mail: Text, pub legacy_hosts: Vec<Text>, pub statistics: Statistics }
 
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
@@ -19,6 +19,8 @@ pub struct Lang {
     @std.Json(default: true) pub in_country: Option<Text>
     /// Skilletegnet i 2.717, og hvor mange cifre et tal skal have for at få det.
     pub thousands: Text, pub thousands_from: u64
+    /// Tegnet i 1,03.
+    pub decimal: Text
     /// "{day}. {month} {year}" og månedernes navne.
     pub date: Text, pub months: Vec<Text>
 }
@@ -27,10 +29,10 @@ pub struct Languages { @std.Json(rename: "default") pub main: Text, pub language
 
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct Addresses { pub pages: Map<str, Map<str, Text>>, pub term_dir: Map<str, Text>, pub gym_dir: Map<str, Text> }
+pub struct Addresses { pub pages: Map<str, Map<str, Text>>, pub term_dir: Map<str, Text>, pub gym_dir: Map<str, Text>, pub redirects: Map<str, Text> }
 
 @derive(Copy, std.Eq)
-pub enum Page { Home, Quiz, Terms, Categories, Beginners, Gyms, Grades, ApeIndex, What, Guide, About, Data }
+pub enum Page { Home, Quiz, Terms, Categories, Beginners, Gyms, Grades, ApeIndex, What, Guide, About, Data, NotFound }
 
 /// Sidens nøgle i `sider.json` og under `nav` i teksterne.
 pub fn Page.key(p: Page) -> str {
@@ -47,6 +49,7 @@ pub fn Page.key(p: Page) -> str {
         .Guide => "guide"
         .About => "about"
         .Data => "data"
+        .NotFound => "notFound"
     }
 }
 
@@ -76,9 +79,19 @@ pub struct Drawing { pub id: Text, pub section: Text, pub caption: Map<str, Text
 @derive(std.Json)
 pub struct Holds { pub views: Map<str, Map<str, Text>>, pub drawings: Vec<Drawing> }
 @derive(std.Json)
-pub struct GradeTable { pub rows: Vec<Vec<Text>> }
+pub struct GradeTable { pub scales: Vec<Text>, pub rows: Vec<Vec<Text>> }
 @derive(std.Json)
-pub struct Grades { pub boulder: GradeTable }
+pub struct Grades { pub boulder: GradeTable, pub route: GradeTable }
+
+// ---------- ape index ----------
+
+@derive(std.Json)
+pub struct ApeSource { pub id: Text, pub authors: Text, pub year: u64, pub title: Text, pub container: Text, pub url: Text }
+/// Gennemsnitlig højde og armspænd i centimeter.
+@derive(std.Json)
+pub struct ApeAverage { pub group: Text, pub source: Text, pub height: Degrees, pub span: Degrees }
+@derive(std.Json)
+pub struct ApeData { pub sources: Vec<ApeSource>, pub averages: Vec<ApeAverage> }
 
 // ---------- lande ----------
 
@@ -126,10 +139,23 @@ pub struct ClientUi { pub category: Text, pub all: Text, pub read_more: Text, pu
 pub struct PracticeUi { pub daily_start: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct ExtrasUi { pub boulder_caption: Text, pub scales: Map<str, Text> }
+pub struct ExtrasUi {
+    pub converter_heading: Text, pub converter_intro: Text, pub converter_label: Text, pub converter_choose: Text, pub converter_result: Text
+    pub boulder_caption: Text, pub route_caption: Text, pub scales: Map<str, Text>, pub caveat: Text, pub source_html: Text
+}
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct ApeUi { pub term_link: Text }
+pub struct ApeUi {
+    pub term_link: Text, pub calculator_label: Text, pub unit_label: Text, pub unit_cm: Text, pub unit_in: Text, pub height: Text, pub span: Text
+    pub feet: Text, pub inches: Text, pub inches_short: Text, pub calculate: Text, pub result: Text, pub longer: Text, pub equal: Text, pub shorter: Text
+    pub error_empty: Text, pub error_number: Text, pub error_range_cm: Text, pub error_range_in: Text, pub error_apart: Text
+    pub share: Text, pub copy_link: Text, pub share_text: Text, pub share_note: Text, pub share_link_label: Text, pub copied: Text, pub copy_failed: Text
+    pub noscript: Text, pub table_caption: Text, pub table_group: Text, pub table_difference: Text, pub table_ratio: Text, pub groups: Map<str, Text>
+}
+@derive(std.Json)
+pub struct QuizUi { pub title: Text, pub description: Text, pub h1: Text, pub intro: Text, pub noscript: Text }
+@derive(std.Json)
+pub struct NotFoundUi { pub title: Text, pub description: Text, pub h1: Text, pub text: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 pub struct GymsUi {
@@ -158,7 +184,7 @@ pub struct Ui {
     pub nav: Map<str, Text>
     @std.Json(default: true) pub nav_long: Map<str, Text>
     pub home: HomeUi, pub front: FrontUi, pub term: TermUi, pub terms: TermsUi, pub categories: CategoriesUi, pub beginners: BeginnersUi
-    pub client: ClientUi, pub practice: PracticeUi, pub extras: ExtrasUi, pub ape_index: ApeUi, pub gyms: GymsUi, pub world: WorldUi
+    pub client: ClientUi, pub practice: PracticeUi, pub extras: ExtrasUi, pub ape_index: ApeUi, pub quiz: QuizUi, pub not_found: NotFoundUi, pub gyms: GymsUi, pub world: WorldUi
 }
 
 // ---------- samlet ----------
@@ -178,6 +204,8 @@ pub struct Site {
     pub front: Front
     pub holds: Holds
     pub grades: Grades
+    pub ape: ApeData
+    priv articles: Map<str, Article>
     pub locals: Vec<Local>
     priv main: str
     pub alphabet: Alphabet
@@ -223,7 +251,7 @@ pub fn Site.read(sources: Vec<Source>) -> Site fails { BadFile } {
     }
     Site {
         about: read_as<About>(sources, SITE)?, addresses: read_as<Addresses>(sources, PAGES)?, terms, front: read_as<Front>(sources, FRONT)?
-        holds: read_as<Holds>(sources, HOLDS)?, grades: read_as<Grades>(sources, GRADES)?, world: read_world(sources, alphabet)?, lands: read_as<Lands>(sources, COUNTRIES)?, gym_index: read_as<GymIndex>(sources, GYM_INDEX)?, alphabet, main: languages.main.raw().to_owned(), locals, term_at
+        holds: read_as<Holds>(sources, HOLDS)?, grades: read_as<Grades>(sources, GRADES)?, ape: read_as<ApeData>(sources, APE_INDEX)?, articles: read_articles(sources), world: read_world(sources, alphabet)?, lands: read_as<Lands>(sources, COUNTRIES)?, gym_index: read_as<GymIndex>(sources, GYM_INDEX)?, alphabet, main: languages.main.raw().to_owned(), locals, term_at
     }
 }
 
@@ -252,6 +280,13 @@ priv fn read_world(sources: Vec<Source>, a: Alphabet) -> World fails { BadFile }
 }
 
 pub fn Site.term(s: Site, id: Text) -> view Term from { s } { s.terms.terms[s.term_at.get(id.raw()) ?? std.u64.MAX] }
+pub fn Site.article(s: Site, p: Page, l: Local) -> Article fails { Missing } {
+    let path = article_file(p.key(), l.lang.code.raw())
+    match s.articles.lookup_str(path) {
+        .Some(found) => found
+        .None => fail Missing { what: "artiklen $path" }
+    }
+}
 pub fn Site.url(s: Site, p: Page, l: Local) -> Text { at(at(s.addresses.pages, p.key()), l.lang.code.raw()).to_owned() }
 pub fn Site.term_url(s: Site, t: Term, l: Local) -> Text {
     let code = l.lang.code.raw()

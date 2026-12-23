@@ -17,12 +17,6 @@ test.before(async () => {
     ({ LANGS } = await import('../scripts/config.mjs'));
 });
 
-// Every country and city page below the gym directory of a language, relative to that directory.
-function gymPages(base, lang) {
-    const dir = path.join(base, site.GYM_DIR[lang].slice(1));
-    return fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => f.split(path.sep).join('/')).sort();
-}
-
 test('the table has one unique, URL-safe slug per country and language', () => {
     assert.deepEqual(Object.keys(table).sort(), countries.ALL_COUNTRIES);
     for (const lang of LANGS) {
@@ -32,19 +26,6 @@ test('the table has one unique, URL-safe slug per country and language', () => {
             assert.ok(!seen.has(slugs[lang]), `${lang}: ${cc} og ${seen.get(slugs[lang])} har samme slug (${slugs[lang]})`);
             seen.set(slugs[lang], cc);
         }
-    }
-});
-
-test('every generated country URL is the one in the table, and there are no other country or city pages', () => {
-    const published = fs.readdirSync(path.join(root, 'data', 'gyms')).filter((f) => /^[A-Z]{2}\.geojson$/.test(f)).map((f) => f.slice(0, 2));
-    for (const lang of LANGS) {
-        const html = fs.readFileSync(path.join(root, site.PAGES.gyms[lang].slice(1)), 'utf8');
-        const data = JSON.parse(html.match(/<script type="application\/json" id="page-data">([\s\S]*?)<\/script>/)[1]);
-        const expected = Object.fromEntries(published.map((cc) => [cc, `${site.GYM_DIR[lang]}${table[cc][lang]}.html`]));
-        assert.deepEqual(Object.fromEntries(data.countries.map((c) => [c.cc, c.url])), expected, lang);
-        const slugs = new Set(published.map((cc) => table[cc][lang]));
-        const found = new Set(gymPages(root, lang).map((f) => f.replace(/\.html$/, '').split('/')[0]));
-        assert.deepEqual([...found].sort(), [...slugs].sort(), lang);
     }
 });
 

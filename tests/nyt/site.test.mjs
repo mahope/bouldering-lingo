@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import zlib from 'node:zlib';
+import { calculate } from '../../klient/armspaend.ts';
 import { THEME_BOOT } from '../../scripts/lib/layout.mjs';
 import { parsePage } from '../../scripts/lib/laes-side.mjs';
 import { loadGyms } from '../../scripts/lib/site.mjs';
@@ -20,18 +21,24 @@ const names = files(dist);
 const pages = new Map(names.filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(path.join(dist, f), 'utf8')]));
 const css = readFileSync(path.join(dist, 'stil.css'), 'utf8');
 const source = readFileSync(path.join(root, 'klient/stil.css'), 'utf8');
+const json = (...f) => JSON.parse(readFileSync(path.join(root, 'indhold', ...f), 'utf8'));
+const languages = json('sprog.json').languages;
+const addresses = json('sider.json').pages;
+/** The HTML of one of the pages in indhold/sider.json. */
+const pageOf = (id, lang) => pages.get(addresses[id][lang].slice(1).replace(/(^|\/)$/, '$1index.html'));
 const world = buildWorld(loadGyms().gyms, readOsmCache(root), readWikidata(root), readNotDuplicates());
 /** Pages with links out of the site and names in every script. */
 const GYMS = new Set(['gyms', 'gymCountry', 'gymCity', 'data']);
+/** Other pages with links out of the site: the studies behind the ape index and the source of the grade tables. */
+const SOURCES = new Set([...GYMS, 'ape-index', 'grades', 'about']);
 const packed = (data) => zlib.gzipSync(data, { level: 9 }).length;
 
 test('the site has every page in eight languages', () => {
     const types = Map.groupBy(pages, ([, html]) => parsePage(html).type);
-    assert.deepEqual(Object.fromEntries([...types].map(([t, list]) => [t, list.length])), { home: 8, terms: 8, categories: 8, beginners: 8, term: 8 * 163, gyms: 8, data: 8, gymCountry: 8 * world.countries.length, gymCity: 8 * world.countries.flatMap((c) => c.bigCities).length });
+    assert.deepEqual(Object.fromEntries([...types].map(([t, list]) => [t, list.length])), { home: 8, terms: 8, categories: 8, beginners: 8, term: 8 * 163, what: 8, guide: 8, grades: 8, about: 8, 'ape-index': 8, quiz: 8, notFound: 8, gyms: 8, data: 8, gymCountry: 8 * world.countries.length, gymCity: 8 * world.countries.flatMap((c) => c.bigCities).length });
 });
 
 test('the front page has the six sentences from indhold/forside.json, each with its own word and explanation', () => {
-    const json = (...f) => JSON.parse(readFileSync(path.join(root, 'indhold', ...f), 'utf8'));
     const text = (html) => html.replace(/<[^>]*>/g, '').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
     const { phrases } = json('forside.json');
     assert.equal(Object.keys(phrases).length, 8);
@@ -45,8 +52,8 @@ test('the front page has the six sentences from indhold/forside.json, each with 
     }
 });
 
-test('the Content-Security-Policy does not have to change: nothing inline but the theme script', () => {
-    const policy = readFileSync(path.join(root, 'nginx.conf'), 'utf8');
+test('the pages keep to the Content-Security-Policy: nothing inline but the theme script', () => {
+    const policy = readFileSync(path.join(dist, 'nginx.conf'), 'utf8');
     for (const [file, html] of pages) {
         const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
         assert.deepEqual(inline, [THEME_BOOT], file);
@@ -77,29 +84,32 @@ test('links between the pages lead to a page and to a place on it', () => {
         assert.equal(new Set(page.ids).size, page.ids.length, `${file}: an id is used twice`);
         for (const m of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g)) assert.ok(ids.get(file).has(m[1]), `${file}: ${m[1]}`);
         for (const href of page.links) {
-            if (!href.startsWith('/')) { if (!GYMS.has(page.type)) assert.match(href, /^https:\/\/mahoje\.dk$|^#main$/, file); continue; }
+            if (!href.startsWith('/')) { if (href.startsWith('#')) assert.ok(ids.get(file).has(href.slice(1)), `${file}: ${href}`); else if (!SOURCES.has(page.type)) assert.equal(href, 'https://mahoje.dk', file); continue; }
             if (/\.geojson$/.test(href)) { assert.ok(names.includes(href.slice(1)), `${file}: ${href}`); continue; }
             const url = new URL(href, 'http://x');
             const target = `${url.pathname.slice(1)}${url.pathname.endsWith('/') ? 'index.html' : ''}`;
-            // The other page types are built in later steps, and scripts/sammenlign.mjs knows their addresses.
-            if (!ids.has(target)) continue;
+            assert.ok(ids.has(target), `${file}: ${href}`);
             followed++;
             if (url.hash) assert.ok(ids.get(target).has(url.hash.slice(1)), `${file}: ${href}`);
         }
     }
-    assert.ok(followed > 20000, String(followed));
+    assert.ok(followed > 80000, String(followed));
 });
 
 test('the font has every character on every page', () => {
     const have = fontCharacters(readFileSync(path.join(dist, 'skrift/lexend.woff2')));
     assert.ok(have.has('å'.codePointAt(0)) && !have.has('ж'.codePointAt(0)));
+    // Authors are written as they write themselves, so a letter like ę comes from the reader's own font.
+    const authors = new Set(readFileSync(path.join(root, 'indhold/ape-index.json'), 'utf8').match(/"authors": "[^"]*"/g).join(''));
     const missing = new Map();
     for (const [file, html] of pages) {
         // Names of gyms and cities can be in any script, and the reader's own font draws them.
         if (GYMS.has(parsePage(html).type)) continue;
-        const body = html.slice(html.indexOf('<body')).replace(/<[^>]*>/g, (tag) => (tag.match(/(?:placeholder|data-text|data-one|data-many)="[^"]*"/g) ?? []).join(''));
+        const body = html.slice(html.indexOf('<body')).replace(/<[^>]*>/g, (tag) => (tag.match(/(?:placeholder|data-text|data-one|data-many|data-result|label)="[^"]*"/g) ?? []).join(''))
+            // What the calculator writes is in the page's own data.
+            + (html.match(/id="page-data">(.*?)<\/script>/)?.[1] ?? '');
         // A space has no shape, so it may come from another font (French has a narrow one before ! and ?).
-        for (const c of new Set(body)) if (/\S/.test(c) && !have.has(c.codePointAt(0)) && !missing.has(c)) missing.set(c, file);
+        for (const c of new Set(body)) if (/\S/.test(c) && !have.has(c.codePointAt(0)) && !authors.has(c) && !missing.has(c)) missing.set(c, file);
     }
     assert.deepEqual([...missing], []);
 });
@@ -121,6 +131,134 @@ test('the pages, the styles and the script weigh less than on the old site', () 
     // A word with a drawing has it in the page itself, so the page is weighed with its styles and script.
     const [shared, sharedBefore] = [packed(css) + script, packed(old('styles.css')) + before];
     for (const [file, html] of pages) assert.ok(packed(html) + shared < packed(old(file)) + sharedBefore, file);
+});
+
+// ---------- articles ----------
+
+const text = (html) => html.replace(/<[^>]*>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+test('the articles have only class names the design knows, and a table that scrolls can be reached and has a name', () => {
+    const known = new Set([...source.matchAll(/\.([a-z][\w-]*)/gi)].map((m) => m[1]));
+    for (const id of ['what', 'guide', 'grades', 'about', 'ape-index', 'quiz', 'notFound']) for (const { code } of languages) {
+        const html = pageOf(id, code);
+        const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+        for (const [, list] of main.matchAll(/class="([^"]+)"/g)) for (const name of list.split(' ')) if (!['faq', 'info-card', 'grade-table'].includes(name)) assert.ok(known.has(name), `${id} ${code}: ${name}`);
+        assert.doesNotMatch(main, /\{\{|\}\}/);
+        for (const [, region, table] of main.matchAll(/<div class="scroll"([^>]*)>([\s\S]*?)<\/table>/g)) {
+            const caption = text(table.match(/<caption[^>]*>([\s\S]*?)<\/caption>/)[1]);
+            assert.ok(region.includes('tabindex="0" role="region"') && text(region.match(/aria-label="([^"]*)"/)[1]) === caption && caption, `${id} ${code}`);
+        }
+        assert.equal(main.split('<table').length, main.split('class="scroll"').length, `${id} ${code}: a table that does not scroll`);
+    }
+});
+
+test('the grade tables and the list to choose from are the ones in indhold/grader.json', () => {
+    const grades = json('grader.json');
+    for (const { code } of languages) {
+        const html = pageOf('grades', code);
+        const x = json('tekster', `${code}.json`).extras;
+        for (const kind of ['boulder', 'route']) {
+            const table = html.match(new RegExp(`<table id="grades-${kind}">[\\s\\S]*?</table>`))[0];
+            const rows = [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map((c) => text(c[1])));
+            assert.deepEqual(rows, [grades[kind].scales.map((s) => x.scales[s]), ...grades[kind].rows.map((r) => r.map((v) => v || '–'))], code);
+        }
+        const options = [...html.matchAll(/<option value="(\w+):(\d):([^"]+)">([^<]*)</g)].map((m) => m.slice(1));
+        const wanted = Object.entries(grades).flatMap(([kind, t]) => t.scales.flatMap((s, i) => [...new Set(t.rows.map((r) => r[i]).filter(Boolean))].map((v) => [kind, String(i), v, `${v} (${x.scales[s]})`])));
+        assert.deepEqual(options, wanted, code);
+        assert.ok(html.includes(`data-result="${x.converterResult}"`), code);
+        assert.ok(text(html).includes(text(x.caveat)), code);
+    }
+});
+
+test('the averages of height and arm span are rounded and written as the language writes them', () => {
+    const { averages } = json('ape-index.json');
+    for (const { code } of languages) {
+        const n = (value, least, most = least) => new Intl.NumberFormat(code, { minimumFractionDigits: least, maximumFractionDigits: most }).format(value);
+        const table = pageOf('ape-index', code).match(/<section id="average">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)[1];
+        const rows = [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map((c) => text(c[1])));
+        assert.deepEqual(rows, averages.map((a) => {
+            const { difference, ratio, sign } = calculate(a.height, a.span, 'cm');
+            return [json('tekster', `${code}.json`).apeIndex.groups[a.group], n(a.height, 1, 2), n(a.span, 1, 2), `${sign > 0 ? '+' : sign < 0 ? '−' : ''}${n(Math.abs(difference), 1)}`, n(ratio, 2)];
+        }), code);
+    }
+});
+
+test('the questions in the structured data are the ones on the page', () => {
+    let found = 0;
+    for (const [file, html] of pages) {
+        const asked = [...html.matchAll(/<summary><span>(.*?)<\/span><\/summary><div class="answer">([\s\S]*?)<\/div>/g)].map((m) => [text(m[1]), text(m[2]).replace(/ ([.,])/g, '$1')]);
+        const ld = parsePage(html).ld.map((d) => (d.startsWith('{') ? JSON.parse(d) : {})).find((d) => d['@type'] === 'FAQPage');
+        if (!ld) { if (parsePage(html).type !== 'home') assert.equal(asked.length, 0, file); continue; }
+        found++;
+        assert.deepEqual(ld.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), asked, file);
+    }
+    assert.equal(found, 8);
+});
+
+test('a page that is not there says so in the language of its address, with links that work and nothing for search engines', () => {
+    for (const { code, prefix } of languages) {
+        const html = pages.get(`${prefix.slice(1)}${prefix && '/'}404.html`);
+        const page = parsePage(html);
+        assert.deepEqual([page.robots, page.canonical, page.hreflang, page.ld], [['noindex'], [], [], []], code);
+        assert.deepEqual([...html.slice(html.indexOf('class="ways"'), html.indexOf('</main>')).matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['home', 'terms', 'quiz', 'gyms', 'guide'].map((id) => addresses[id][code]));
+    }
+});
+
+test('the icons and the shared pictures have the size the pages and the manifests say', () => {
+    const size = (url) => { const b = readFileSync(path.join(dist, url)); assert.equal(b.toString('latin1', 1, 4), 'PNG', url); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
+    const shared = new Set([...pages.values()].map((html) => html.match(/property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1]).filter(Boolean));
+    assert.equal(shared.size, 8);
+    for (const url of shared) assert.equal(size(url), '1200x630', url);
+    const { icons } = JSON.parse(readFileSync(path.join(dist, 'manifest.webmanifest'), 'utf8'));
+    assert.equal(icons.length, 3);
+    for (const { src, sizes } of icons) assert.equal(size(src), sizes, src);
+    assert.equal(size('/images/favicon-32x32.png'), '32x32');
+    assert.equal(size('/images/apple-touch-icon.png'), '180x180');
+});
+
+test('the app opens in its own language, and the pages a climber needs without a net are kept from the first visit', () => {
+    const { pages: addresses } = json('sider.json');
+    const core = JSON.parse(readFileSync(path.join(dist, 'sw.js'), 'utf8').match(/CORE=(\[.*?\])/)[1]);
+    // The icons keep their addresses, so a new version must ask past the browser's own cache.
+    assert.match(readFileSync(path.join(dist, 'sw.js'), 'utf8'), /cache: ?"reload"/);
+    for (const { code, prefix } of json('sprog.json').languages) {
+        assert.equal(JSON.parse(readFileSync(path.join(dist, prefix, 'manifest.webmanifest'), 'utf8')).start_url, addresses.home[code]);
+        for (const id of ['home', 'quiz', 'terms', 'ape-index']) assert.ok(core.includes(addresses[id][code]), `${code} ${id}`);
+    }
+});
+
+test('building for another domain changes every whole address', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-'));
+    try {
+        const [from, out] = ['rod', 'ud'].map((d) => path.join(dir, d));
+        mkdirSync(from);
+        for (const d of ['data', 'statisk', 'vendor']) symlinkSync(path.join(root, d), path.join(from, d));
+        cpSync(path.join(root, 'indhold'), path.join(from, 'indhold'), { recursive: true });
+        const about = json('site.json');
+        writeFileSync(path.join(from, 'indhold/site.json'), JSON.stringify({ ...about, url: 'https://example.test' }));
+        execFileSync(path.join(root, 'generator/build/bl'), ['byg', from, path.join(root, 'klient/build'), out], { stdio: 'pipe' });
+        const host = new URL(about.url).host;
+        for (const f of files(out)) if (/\.(?:html|xml|txt|webmanifest|js|conf)$|CNAME$/.test(f) && !f.startsWith('vendor/')) assert.ok(!readFileSync(path.join(out, f), 'utf8').includes(host), f);
+        assert.equal(readFileSync(path.join(out, 'CNAME'), 'utf8'), 'example.test\n');
+        assert.match(readFileSync(path.join(out, 'index.html'), 'utf8'), /<link rel="canonical" href="https:\/\/example\.test\/">/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a change to a page, a script or an icon gives the service worker a new version, and nothing else does', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-'));
+    const version = (d) => readFileSync(path.join(d, 'sw.js'), 'utf8').match(/^const VERSION="(\w+)"/)[1];
+    try {
+        const from = path.join(dir, 'rod');
+        mkdirSync(from);
+        for (const d of ['data', 'vendor']) symlinkSync(path.join(root, d), path.join(from, d));
+        for (const d of ['indhold', 'statisk']) cpSync(path.join(root, d), path.join(from, d), { recursive: true });
+        let n = 0;
+        const build = () => { const out = path.join(dir, String(n++)); execFileSync(path.join(root, 'generator/build/bl'), ['byg', from, path.join(root, 'klient/build'), out], { stdio: 'pipe' }); return version(out); };
+        const change = (file, edit) => { const at = path.join(from, file); const before = readFileSync(at); writeFileSync(at, edit(before)); const v = build(); writeFileSync(at, before); return v; };
+        const seen = [version(dist), change('indhold/artikler/guide.sv.html', (b) => b.toString().replace('</h1>', '!</h1>')), change('statisk/images/icon-192.png', (b) => Buffer.concat([b, Buffer.from('x')]))];
+        assert.equal(build(), seen[0]);
+        assert.equal(new Set(seen).size, 3, seen.join(' '));
+    } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 // ---------- gyms ----------
@@ -162,6 +300,8 @@ test('a gym without a stated type says so and is under neither filter', () => {
 });
 
 test('the map files are the ones in vendor/, with the checksum the browser needs', () => {
+    // The page has the checksums, and the script must hand them to the browser: one for the styles and one for the code.
+    assert.equal(readFileSync(path.join(root, 'klient/kort.ts'), 'utf8').match(/\.integrity = file\.sri/g)?.length, 2);
     const { map } = JSON.parse(pages.get('gyms.html').match(/id="page-data">(.*?)<\/script>/)[1]);
     assert.equal(Object.keys(map).length, 4);
     for (const { url, sri } of Object.values(map)) {
@@ -195,9 +335,9 @@ const luminance = (hex) => {
 const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 test('text has a contrast of 4.5, and lines, edges, focus rings and drawings that carry meaning have 3', () => {
-    const TEXT = [['--blaek', '--bund'], ['--blaek', '--maatte'], ['--blaek', '--boble'], ['--svag', '--bund'], ['--svag', '--maatte'], ['--svag', '--boble'], ['--lilla', '--bund'], ['--lilla', '--maatte'], ['--lilla', '--boble'],
+    const TEXT = [['--blaek', '--bund'], ['--blaek', '--maatte'], ['--blaek', '--boble'], ['--svag', '--bund'], ['--svag', '--maatte'], ['--svag', '--boble'], ['--lilla', '--bund'], ['--lilla', '--maatte'], ['--lilla', '--boble'], ['--fejl', '--maatte'],
         ['#fff', '--top'], ['#fff', '--skov'], ['--gul', '--top'], ['#d5e8e0', '--top'], ['#0a2d25', '--gul'], ['#0a2d25', '--gul-tryk']];
-    const SHAPES = [['--kant', '--bund'], ['--kant', '--maatte'], ['--fokus', '--bund'], ['--fokus', '--maatte'], ['--fokus', '--boble'], ['--gul', '--top'], ['--gul', '--skov'], ['#5b3f98', '--gul'],
+    const SHAPES = [['--kant', '--bund'], ['--kant', '--maatte'], ['--kant', '--boble'], ['--fejl', '--boble'], ['--h', '--maatte'], ['--fokus', '--bund'], ['--fokus', '--maatte'], ['--fokus', '--boble'], ['--gul', '--top'], ['--gul', '--skov'], ['#5b3f98', '--gul'],
         ['--h', '--bund'], ['--h', '--v'], ['--h', '--streg'], ['--m', '--h'], ['--p', '--bund'], ['--p', '--v']];
     for (const [name, theme] of [['light', light], ['dark', { ...light, ...dark }]]) {
         const value = (k) => { const v = k.startsWith('--') ? theme[k] : k; return v.startsWith('var(') ? value(v.slice(4, -1)) : v; };

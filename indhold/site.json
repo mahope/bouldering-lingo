@@ -2,6 +2,7 @@
   "url": "https://boulderlingo.com",
   "name": "Bouldering Lingo",
   "author": {"name": "Mads Holst Jensen", "url": "https://mahoje.dk", "company": "Mahope"},
+  "securityMail": "mads@mahoje.dk",
   "legacyHosts": ["boulder.holstjensen.nu"],
   "statistics": {"src": "https://stats.mahoje.dk/s.js", "websiteId": "b8fa3d63-c118-4879-a6fe-437dc6c82614"}
 }

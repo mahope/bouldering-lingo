@@ -9,6 +9,7 @@ import { boxDistance, distanceKm, type Box, type Point } from './afstand.ts';
 import { createMap, loadMap, type GymMap, type MapFiles, type Place } from './kort.ts';
 import { FILTERED } from './liste.ts';
 import { track } from './statistik.ts';
+import { fill } from './tekst.ts';
 
 type Kind = 'boulder' | 'rope' | 'both' | 'unknown';
 interface Country { cc: string; n: number; lat: number; lng: number; bbox: Box; name: string; url: string; geo: string }
@@ -23,7 +24,6 @@ interface Page {
 interface Feature { geometry: { coordinates: [number, number] }; properties: { name: string; city: string | null; type: Kind; website: string } }
 
 const lang = document.documentElement.lang;
-const fill = (text: string | undefined, values: Record<string, string>): string => (text ?? '').replace(/\{(\w+)\}/g, (all, key: string) => values[key] ?? all);
 
 function make(tag: string, className: string, ...content: (Node | string)[]): HTMLElement {
     const node = document.createElement(tag);

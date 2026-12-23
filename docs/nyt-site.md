@@ -9,7 +9,7 @@ Sitet skrives om i syv trin. Designet er valgt og ligger i [nyt-design/](nyt-des
 | `indhold/` | Alle ord, tekster, adresser og haller som JSON med skemaer. Kender ingen generator. Se [indhold/LAES-MIG.md](../indhold/LAES-MIG.md) |
 | `generator/` | Den nye generator i Blood. `kerne/` regner og har ingen adgang til filer eller net. `program/` læser og skriver filer |
 | `klient/` | Stil og kode i browseren: `stil.css` og TypeScript uden ramme. Pakkes med esbuild til `klient/build/`, som ikke er i git |
-| `statisk/` | Skriften og de færdige billeder, som de skal ligge på sitet |
+| `statisk/` | Skriften, billederne, ikonerne og delingsbillederne, som de skal ligge på sitet |
 | `dist/` | Det byggede site. Kommer aldrig i git |
 
 Blood bruges kun, når sitet bygges. Serveren får færdige filer.
@@ -21,7 +21,7 @@ Blood bruges kun, når sitet bygges. Serveren får færdige filer.
 | 1 | `nyt/data` | Data i `indhold/`, skemaer og `tjek` | Færdig, klar til PR |
 | 2 | `nyt/ord` | Designet, forsiden, ordsiderne, ordlisten, kategorierne og begyndernes ordliste | Færdig, klar til PR |
 | 3 | `nyt/haller` | Halsiderne, kortet, "nær mig" og de åbne data | Færdig, klar til PR |
-| 4 | `nyt/sider` | Artiklerne og resten af siderne | |
+| 4 | `nyt/sider` | Artiklerne, omregneren, ape index, 404 og filerne rundt om siderne | Færdig, klar til PR |
 | 5 | `nyt/oevelser` | Øvelserne | |
 | 6 | `nyt/deling` | Deling | |
 | 7 | `nyt/skift` | Det nye site tager over, og den gamle generator slettes | |
@@ -72,12 +72,17 @@ scripts/byg.sh               # skriver hele sitet i dist/
 npm run nyt:test             # det byggede site, browserkodens funktioner og sammenligneren
 npm run nyt:sammenlign       # hver adresse mod det gamle site
 npx playwright install chromium firefox webkit
-npm run nyt:browser          # layout, axe, tastatur og temaer i tre browsere. Kør én ad gangen med -- firefox
+npm run nyt:browser          # layout, axe, tastatur, temaer og siden uden net i tre browsere. Kør én ad gangen med -- firefox
+NYT=1 npm run test:browser   # ape index-beregneren med det rigtige statistikscript: tallene må aldrig forlade siden
+npm run nyt:nginx            # alle adresser, 301, 404, hoveder, pakning og cache i en rigtig nginx. Kræver Docker
+npm run nyt:html             # hver side gennem den HTML-tjekker, der ligger bag validator.w3.org. Kræver Docker
 ```
+
+Browserprøverne kan deles, så delene kører samtidig: `-- chromium part=1/2` og `-- chromium part=2/2`. De to prøver med Docker bruger et tilfældigt navn og en ledig port og rydder op efter sig selv.
 
 `bl_program byg ROD KLIENT UD` kontrollerer først data som `tjek` og stopper ved fejl. To byg giver de samme bytes.
 
-Skriften og billederne laves sjældent om: `scripts/byg-skrift.py` skærer Lexend til de tegn og vægte, sitet bruger, og `scripts/byg-billeder.mjs` laver billederne i `statisk/` ud fra dem i `docs/nyt-design/img/`. En prøve fejler, hvis en side bruger et tegn, skriften ikke har.
+Skriften og billederne laves sjældent om: `scripts/byg-skrift.py` skærer Lexend til de tegn og vægte, sitet bruger, og `scripts/byg-billeder.mjs` laver billederne i `statisk/billeder/` ud fra dem i `docs/nyt-design/img/`. `scripts/byg-deling.mjs` laver ikonerne og de otte delingsbilleder i `statisk/images/`. Ordene på delingsbillederne kommer fra de byggede forsider, så kør det igen, når forsidens overskrift ændrer sig. En prøve fejler, hvis en side bruger et tegn, skriften ikke har. Navne på haller, byer og forfattere er undtaget.
 
 ## Sammenligningen med det gamle site
 
@@ -99,7 +104,28 @@ Alt, der er anderledes, får den til at fejle, medmindre det står i `scripts/af
 | Landesider | By og adresse er skilt med et komma i stedet for en midterprik | Sådan skriver man en adresse |
 | Bysider | Pilen mellem links i stien er væk fra teksten | Den sættes af stilen, så en skærmlæser ikke læser den op |
 | Halsider | "Brug to fingre til at flytte kortet" og krediteringen "© OpenStreetMap" står under kortet | Én finger ruller siden, og krediteringen kan ikke dække et mærke |
+| Quizzens side | Kun overskrift, tekst og teksten til dem uden JavaScript. Knapperne til valg af kategori mangler | De kommer med selve quizzen i trin 5 |
 | Kategorier og begyndere | Ingen emoji foran kategorien. De var skjult for skærmlæsere, så sammenligneren ser dem ikke | De ser forskellige ud på hver telefon og passer ikke til tegningerne |
+
+Artiklerne, siden om grader, ape index, om-siden og 404 har ingen afvigelser: titel, beskrivelse, strukturerede data, links, overskrifter og tekst er de samme som før.
+
+Filer, der ikke er sider, skal være ens byte for byte. Reglerne for dem, der ikke er det, står under `files` i `scripts/afvigelser.mjs` og sammenligner resten af indholdet:
+
+| Fil | Afvigelse | Hvorfor |
+|---|---|---|
+| Sitemaps, `robots.txt` og `security.txt` | Linjen om, at filen er skrevet af `scripts/build.mjs`, er væk | Den passer ikke længere. Adresserne og resten er ens |
+| Manifesterne | Farverne er det nye designs mørkegrønne, `#0a3b30` | Det valgte design |
+| `sw.js` | Skrevet om i TypeScript. Listen over filer har det nye designs filer | Den gemmer de samme sider og falder tilbage til de samme forsider |
+| `nginx.conf` | GeoJSON bliver pakket, og `.woff2` caches i 30 dage som billederne. Kommentarerne er andre | Hallerne på kortet fylder mindre, og skriften bliver ikke spurgt efter ved hvert besøg. Hoveder, CSP og alle 301 er ens |
+| Ikoner og delingsbilleder | Nye billeder på de gamle adresser | Det valgte design. Adresserne er ens, så ingen, der har delt en side, får et dødt billede |
+
+## Filerne rundt om siderne
+
+`generator/kerne/drift.blood` skriver sitemaps, `robots.txt`, `CNAME`, `security.txt`, `nginx.conf`, manifesterne og de tre konstanter øverst i `sw.js`. De kommer af de samme data som siderne: sitemaps har præcis de sider, der har en canonical, og omdirigeringerne står i `indhold/sider.json`.
+
+Service workerens version er en hash af alle sider og filer, den kan gemme. En ændring af en side, et script eller et ikon giver et nyt lager, og det samme byg giver den samme version. Navnet begynder som på det gamle site, så det gamle lager bliver ryddet væk ved det første besøg.
+
+`nginx.conf` ligger i `dist/` sammen med siderne. Den må ikke ligge blandt de filer, serveren viser. `tests/drift/nginx.mjs` flytter den, som trin 7 skal gøre det.
 
 ## Hallerne
 
@@ -142,7 +168,10 @@ Tallene er medianen af fem kørsler på telefon og to på computer med Lighthous
 ## Næste skridt
 
 - **Trin 5** skal få forsiden til at åbne øvelsen på `/?mode=daily#practice`, `/?category=<kategori>` og `/?level=<niveau>`. Links fra ordsider, kategorier og menuen peger allerede dertil, og afsnittet med `id="practice"` er pladsen til den.
-- **Trin 7** skal have service worker, manifester, sitemap, robots.txt og `nginx.conf` med. GeoJSON-filerne bliver ikke pakket, fordi `application/geo+json` mangler i `gzip_types`. `/skrift/` og `/billeder/` skal have en cache-regel dér: uden den bliver de spurgt efter ved hvert besøg. Farverne i manifesterne skal passe til det nye design.
+- **Trin 5** skal også have quizzen ind på `quiz.html`, hvor der nu kun er en ramme, og `terms-data/` i `dist/`. Service workeren skal gemme de filer, øvelserne henter (`support_files` i `drift.blood`).
+- **Trin 7:** Dockerfilen skal hente siderne fra `dist/`, lægge `dist/nginx.conf` i `/etc/nginx/conf.d/default.conf` og fjerne den blandt siderne. `images/`, `scripts/build-images.mjs` og de gamle udgaver af testene slettes sammen med den gamle generator. `tests/drift/nginx.mjs` læser hoveder og omdirigeringer i den gamle `nginx.conf` og skal have dem fra `indhold/` i stedet.
+- **CI** kører endnu ikke `nyt:nginx` og `nyt:html`. De kræver Docker, og jobbet, der bygger `dist/`, har det ikke. Når trin 7 bygger imaget fra `dist/`, kan de køre dér.
+- **Tekster, der bør rettes, men er ens med det gamle site:** den engelske artikel om bouldering siger, at kortet kun dækker Danmark indtil videre, og om-siden har børnenes alder skrevet ind.
 - Browserprøverne kører ikke i CI, fordi runneren ikke har browserne. Kør dem lokalt ved ændringer i `klient/` eller i sidernes opbygning. `only=kort` kører kun de prøver, hvis navn indeholder ordet.
 - Bliver store landesider for tunge på en telefon, er listens layout stedet at begynde (`.gyms` i `stil.css`). `content-visibility` er ikke prøvet.
 - Testen "slugify giver de samme adresser som den gamle generator" læser de gamle ordsider i git. Den skal skiftes ud, når de sider forsvinder i trin 7. Det samme gælder prøverne af vægt og af gemt fremgang i `tests/nyt/`, som læser de gamle filer.

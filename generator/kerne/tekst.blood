@@ -92,19 +92,21 @@ pub fn fill(t: Text, vars: Vec<(str, Text)>) -> Text fails { Missing } {
     Text { s: out }
 }
 
-/// Tekst fra `indhold/`, der har links i sig. Kun `<a href="https://…">` bliver til markup; alt andet bliver escapet.
+/// Tekst fra `indhold/`, der har links i sig. Kun `<a href="https://…">`, også med `rel="noopener"`, bliver til markup; alt
+/// andet bliver escapet.
 pub fn with_links(t: Text) -> Html {
     let parts = t.s.split("<a href=\"https://")
     let out = Html.of("${Text.of(parts[0].clone())}")
     for i in 1..parts.len() {
-        let quote = parts[i].find("\">") ?? parts[i].len()
+        let quote = parts[i].find("\"") ?? parts[i].len()
         let end = parts[i].find("</a>") ?? parts[i].len()
-        if quote >= end || end == parts[i].len() {
+        let from = if parts[i].matches_at(quote, "\">") { quote + 2 } else if parts[i].matches_at(quote, "\" rel=\"noopener\">") { quote + 17 } else { end + 1 }
+        if from > end || end == parts[i].len() {
             out.add(Html.of("${Text.of(parts[i].clone())}"))
             continue
         }
         let link = Text.of("https://${parts[i][0..quote]}")
-        out.add(Html.of("<a href=\"$link\">${Text.of(parts[i][quote + 2..end].clone())}</a>${Text.of(parts[i][end + 4..].clone())}"))
+        out.add(Html.of("<a href=\"$link\">${Text.of(parts[i][from..end].clone())}</a>${Text.of(parts[i][end + 4..].clone())}"))
     }
     out
 }

@@ -1,5 +1,6 @@
 // The ape index calculator in a real browser: every network call, the keyboard, the live region, sharing and axe.
 //   npm install --no-save --ignore-scripts playwright axe-core && npm run test:browser
+// NYT=1 runs it on the new site in dist/ instead (see docs/nyt-site.md).
 // PW_DIR=<dir with node_modules> uses packages installed somewhere else; SHOTS=<dir> also writes the screenshots,
 // and ONLY=<text> runs only the checks whose name contains it.
 // Not part of `npm test`, which needs no packages. The site is served from the repo as https://boulderlingo.com with
@@ -10,7 +11,11 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const nyt = Boolean(process.env.NYT);
+const root = nyt ? path.join(repo, 'dist') : repo;
+// What the two sites call the same things.
+const [SHARE, BACK, SCRIPT] = nyt ? ['#apeShareButton', '.trail a', '/side.js'] : ['#apeShareBtn', '.breadcrumb a', '/page-extras.js'];
 const require = createRequire(process.env.PW_DIR ? path.join(process.env.PW_DIR, 'x.js') : import.meta.url);
 const { chromium } = require('playwright');
 const axePath = require.resolve('axe-core/axe.min.js');
@@ -22,7 +27,7 @@ const PAGES = {
     nl: '/nl/ape-index-berekenen.html', sv: '/sv/ape-index-kalkylator.html'
 };
 const csp = fs.readFileSync(path.join(root, 'nginx.conf'), 'utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp' };
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2' };
 
 // The real tracker is a static file; fetching it registers nothing.
 const umamiSource = await (await fetch('https://stats.mahoje.dk/s.js', { signal: AbortSignal.timeout(15000) })).text();
@@ -73,9 +78,9 @@ check('tallene forlader aldrig siden: alle kald gennemgås fra delt link til del
     assert.equal(await value(page), '−5,5\u00a0cm, forhold 0,97');
     await page.click('button[data-unit="in"]');
     await page.click('#apeForm button[type=submit]');
-    await page.click('#apeShareBtn');
+    await page.click(SHARE);
     assert.match(await page.evaluate(() => window.copied), /^https:\/\/boulderlingo\.com\/da\/ape-index-beregner\.html#h=176\.83&s=171\.29&u=in$/);
-    await page.click('.breadcrumb a'); // the next page view, with this page as referrer
+    await page.click(BACK); // the next page view, with this page as referrer
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(300);
     const sent = events(calls);
@@ -94,14 +99,14 @@ check('tallene forlader aldrig siden: alle kald gennemgås fra delt link til del
     await context.close();
 });
 
-check('et delt link sender ikke tallene, selv om page-extras.js ikke kan hentes', async () => {
-    const { context, page, calls } = await open('da', { hash: '#h=187.31&s=193.47&u=cm', block: '/page-extras.js' });
+check('et delt link sender ikke tallene, selv om scriptet ikke kan hentes', async () => {
+    const { context, page, calls } = await open('da', { hash: '#h=187.31&s=193.47&u=cm', block: SCRIPT });
     assert.equal(await value(page), '+6,2\u00a0cm, forhold 1,03');
-    assert.equal(await page.evaluate(() => typeof window.umamiBeforeSend), 'undefined', 'page-extras.js blev indlæst, så testen beviser intet');
+    assert.equal(await page.evaluate(() => typeof window.umamiBeforeSend), 'undefined', 'scriptet blev indlæst, så testen beviser intet');
     // The same page opened with other numbers, and a real page view after it.
     await page.evaluate(() => { location.hash = '#h=176.83&s=171.29&u=cm'; });
     await page.waitForTimeout(600);
-    await page.click('.breadcrumb a');
+    await page.click(BACK);
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(600);
     const sent = events(calls);
@@ -200,7 +205,7 @@ check('fejl, deling med Web Share, amerikansk enhed og siden uden JavaScript', a
     await share.page.fill('#spanCm', '180');
     await share.page.keyboard.press('Enter');
     assert.equal(await value(share.page), '0\u00a0cm, ratio 1.00');
-    await share.page.click('#apeShareBtn');
+    await share.page.click(SHARE);
     const data = await share.page.evaluate(() => window.shared);
     assert.equal(data.url, SITE + PAGES.en + '#h=180&s=180&u=cm');
     assert.equal(data.text, 'My ape index: 0\u00a0cm, ratio 1.00');

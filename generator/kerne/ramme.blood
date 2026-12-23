@@ -3,7 +3,7 @@ namespace bl
 
 /// Sætter det gemte tema og klassen `js`, før siden tegnes. nginx tillader netop denne tekst med dens sha256, så den skal
 /// være den samme som `THEME_BOOT` i `scripts/lib/layout.mjs`.
-const THEME_BOOT: str = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();"
+pub const THEME_BOOT: str = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();"
 const THEME_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="moon" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>"#
 const MENU_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>"#
 
@@ -31,8 +31,11 @@ pub struct View {
     pub article: bool = false
     /// Sprogene, Google må vise siden på. Uden en liste er det alle.
     pub indexed: Option<Vec<str>> = .None
-    /// Siden har et kort, så den skal også have `haller.js` og data til den.
-    pub map: Option<Html> = .None
+    /// Sidens egne filer ud over `side.js`, og de data, de læser.
+    pub scripts: Vec<str> = []
+    pub data: Option<Html> = .None
+    /// Det efter `#` i adressen er den besøgendes egne tal, så statistikken må aldrig se det.
+    pub private_hash: bool = false
     pub ld: Vec<Raw>
     pub main: Html
 }
@@ -116,12 +119,11 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     let url = v.urls[here].clone()
     let canonical = s.abs(url)
     let search = Html.of(if indexed.contains(code.raw()) { "<link rel=\"canonical\" href=\"$canonical\">" } else { "<meta name=\"robots\" content=\"noindex\">" })
-    let map_script = Html.empty()
-    let map_data = Html.empty()
-    if v.map is .Some(data) {
-        map_script = Html.of("\n<script defer src=\"${a.url("/haller.js")?}\"></script>")
-        map_data = Html.of("\n<script type=\"application/json\" id=\"page-data\">$data</script>")
-    }
+    let scripts = Html.empty()
+    for file in v.scripts { scripts.add(Html.of("\n<script defer src=\"${a.url(file)?}\"></script>")) }
+    let page_data = Html.empty()
+    if v.data is .Some(data) { page_data = Html.of("\n<script type=\"application/json\" id=\"page-data\">$data</script>") }
+    let no_hash = Html.of(if v.private_hash { " data-exclude-hash=\"true\"" } else { "" })
     let hosts = s.about.url.raw().to_owned().replace("https://", "")
     for h in s.about.legacy_hosts { hosts.push(",${h.raw()}") }
     let footer = Html.empty()
@@ -160,9 +162,9 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <script>${Html.of(THEME_BOOT.clone())}</script>
     <link rel="preload" href="/skrift/lexend.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${a.url("/stil.css")?}">
-    <script type="application/ld+json">${structured(v.ld)}</script>
-    <script defer src="${a.url("/side.js")?}"></script>$map_script
-    <script defer src="${s.about.statistics.src}" data-website-id="${s.about.statistics.website_id}" data-domains="${Text.of(hosts)}" data-before-send="umamiBeforeSend"></script>
+    ${structured(v.ld)}
+    <script defer src="${a.url("/side.js")?}"></script>$scripts
+    <script defer src="${s.about.statistics.src}" data-website-id="${s.about.statistics.website_id}" data-domains="${Text.of(hosts)}" data-before-send="umamiBeforeSend"$no_hash></script>
     </head>
     <body data-page="${v.id}">
     <a class="skip" href="#main">${ui.skip}</a>
@@ -186,7 +188,7 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <nav aria-label="${ui.lang_menu}"><ul class="foot-languages">$links</ul></nav>
     <p>${ui.made_by} <a href="${s.about.author.url}">${s.about.author.company}</a></p>
     </footer>
-    <script type="application/json" id="lang-data">${script_json(own)}</script>$map_data
+    <script type="application/json" id="lang-data">${script_json(own)}</script>$page_data
     </body>
     </html>
 
@@ -194,5 +196,9 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     Output { url, html }
 }
 
-/// Én post står alene, flere står samlet i en graf.
-priv fn structured(ld: Vec<Raw>) -> Html { if ld.len() == 1 { script_json(ld[0].with_context()) } else { script_json(Graph { items: ld.clone() }) } }
+/// Én post står alene, flere står samlet i en graf. En side, der ikke findes, har ingen.
+priv fn structured(ld: Vec<Raw>) -> Html {
+    if ld.is_empty() { return Html.empty() }
+    let json = if ld.len() == 1 { script_json(ld[0].with_context()) } else { script_json(Graph { items: ld.clone() }) }
+    Html.of("<script type=\"application/ld+json\">$json</script>")
+}

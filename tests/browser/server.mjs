@@ -4,25 +4,25 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 
-const root = path.resolve(import.meta.dirname, '../..');
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', webp: 'image/webp', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', geojson: 'application/geo+json' };
 
-export function policy() {
-    const found = readFileSync(path.join(root, 'nginx.conf'), 'utf8').match(/Content-Security-Policy "([^"]+)"/);
+export function policy(dir) {
+    const found = readFileSync(path.join(dir, 'nginx.conf'), 'utf8').match(/Content-Security-Policy "([^"]+)"/);
     if (!found) throw new Error('nginx.conf has no Content-Security-Policy');
     // localhost has no certificate.
     return found[1].replace(/;?\s*upgrade-insecure-requests/, '');
 }
 
 export async function serve(dir) {
-    const csp = policy();
+    const csp = policy(dir);
     const server = createServer((req, res) => {
         const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-        // The manifests are built in a later step, so the ones from the old site stand in for them.
-        const from = url.endsWith('/manifest.webmanifest') ? root : dir;
-        const file = path.join(from, url.endsWith('/') ? `${url}index.html` : url);
-        if (!file.startsWith(from + path.sep) || !existsSync(file) || !statSync(file).isFile()) return res.writeHead(404).end();
-        res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream', 'Content-Security-Policy': csp });
+        const isFile = (f) => f.startsWith(dir + path.sep) && existsSync(f) && statSync(f).isFile();
+        const asked = path.join(dir, url.endsWith('/') ? `${url}index.html` : url);
+        // Like nginx: a page that is missing gets the 404 page of its language.
+        const own = path.join(dir, url.split('/')[1] ?? '', '404.html');
+        const file = isFile(asked) ? asked : isFile(own) ? own : path.join(dir, '404.html');
+        res.writeHead(file === asked ? 200 : 404, { 'Content-Type': TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream', 'Content-Security-Policy': csp });
         createReadStream(file).pipe(res);
     });
     await new Promise((done) => server.listen(0, '127.0.0.1', done));

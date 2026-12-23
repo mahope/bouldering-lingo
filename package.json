@@ -10,7 +10,10 @@
     "nyt:byg": "scripts/byg.sh",
     "nyt:test": "node --test \"tests/nyt/*.test.mjs\"",
     "nyt:browser": "node tests/browser/nyt.mjs",
-    "nyt:sammenlign": "node scripts/sammenlign.mjs"
+    "nyt:sammenlign": "node scripts/sammenlign.mjs",
+    "nyt:html": "node tests/drift/html.mjs",
+    "nyt:nginx": "node tests/drift/nginx.mjs",
+    "nyt:billeder": "node scripts/byg-billeder.mjs && node scripts/byg-deling.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

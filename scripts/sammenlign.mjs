@@ -7,7 +7,8 @@
 // --gammel  an old site that is already built; by default it is built into a temporary directory
 // --alle    print every deviation instead of the first few of each kind
 //
-// Files that are not pages, such as the GeoJSON files, must have the same bytes.
+// Files that are not pages, such as the GeoJSON files, must have the same bytes, unless a rule under `files` says what is
+// different about them.
 //
 // Wanted deviations are listed with a reason in scripts/afvigelser.mjs. Exit code 1 on any other difference, on a wanted
 // deviation that no longer happens, and on a page that only one of the sites has.
@@ -78,7 +79,7 @@ export function compareSites(oldDir, newDir, rules) {
     const oldSet = new Set(oldFiles);
     const rows = new Map();
     const faults = [];
-    const accepted = new Map(deviations.map((d) => [d, new Set()]));
+    const accepted = new Map([...deviations, ...(rules.files ?? [])].map((d) => [d, new Set()]));
     const waiting = new Map();
     const row = (type) => {
         if (!rows.has(type)) rows.set(type, { pages: 0, ...Object.fromEntries(Object.keys(COLUMNS).map((c) => [c, { wanted: 0, faults: 0 }])) });
@@ -102,7 +103,10 @@ export function compareSites(oldDir, newDir, rules) {
         row(type).pages++;
         if (!exists) { fault(type, file, 'address', 'missing', `/${file}`); continue; }
         if (!isPage) {
-            if (!readFileSync(path.join(oldDir, file)).equals(readFileSync(path.join(newDir, file)))) fault(type, file, 'text', 'missing', 'filen har ikke de samme bytes');
+            const [a, b] = [oldDir, newDir].map((dir) => readFileSync(path.join(dir, file)));
+            if (a.equals(b)) continue;
+            const rule = (rules.files ?? []).find((r) => r.files.test(file));
+            if (rule?.same(a.toString(), b.toString())) { row(type).text.wanted++; accepted.get(rule).add(type); } else fault(type, file, 'text', 'missing', `filen har ikke de samme bytes${rule ? ', heller ikke efter reglen i afvigelser.mjs' : ''}`);
             continue;
         }
         const after = parsePage(readFileSync(path.join(newDir, file), 'utf8'));
@@ -115,7 +119,7 @@ export function compareSites(oldDir, newDir, rules) {
     for (const file of newFiles) if (!oldSet.has(file) && !rules.added.some((a) => a.files.test(file))) fault('fil', file, 'address', 'extra', `/${file}`);
     for (const a of rules.added) if (![...newFiles].some((f) => !oldSet.has(f) && a.files.test(f))) faults.push({ type: '-', file: 'afvigelser.mjs', column: 'address', way: 'stale', value: a.reason });
     for (const [rule, seen] of accepted) {
-        for (const type of rule.pages) if (!seen.has(type)) faults.push({ type, file: 'afvigelser.mjs', column: rule.column, way: 'stale', value: rule.reason });
+        for (const type of rule.pages ?? ['fil']) if (!seen.has(type)) faults.push({ type, file: 'afvigelser.mjs', column: rule.column ?? 'text', way: 'stale', value: rule.reason });
     }
     return { rows, faults, accepted, waiting };
 }
@@ -130,7 +134,7 @@ export function report({ rows, faults, accepted, waiting }, { all = false } = {}
     const width = lines[0].map((_, i) => Math.max(...lines.map((l) => l[i].length)));
     const out = lines.map((l) => l.map((c, i) => c.padEnd(width[i])).join('  ').trimEnd());
     out.push('', 'Tal i parentes er ønskede afvigelser. De er begrundet i scripts/afvigelser.mjs:');
-    for (const [rule, seen] of accepted) if (seen.size) out.push(`- ${COLUMNS[rule.column]} (${[...seen].join(', ')}): ${rule.reason}`);
+    for (const [rule, seen] of accepted) if (seen.size) out.push(`- ${COLUMNS[rule.column ?? 'text']} (${[...seen].join(', ')}): ${rule.reason}`);
     if (waiting.size) out.push('', 'Bygges senere:', ...[...waiting].map(([step, n]) => `- ${step}: ${n} filer`));
     if (faults.length) {
         out.push('', `${faults.length} afvigelser, der ikke er ønskede:`);

@@ -53,6 +53,7 @@ test "marked streger under og escaper alle tre dele" {
 
 test "links i en tekst bliver til links, og alt andet bliver escapet" {
     assert "${with_links(Text.of("© <a href=\"https://x.dk/a\">X & Y</a>, og <b>fed</b>"))}" == "© <a href=\"https://x.dk/a\">X &amp; Y</a>, og &lt;b&gt;fed&lt;/b&gt;"
+    assert "${with_links(Text.of("<a href=\"https://x.dk/(a)\" rel=\"noopener\">X</a>."))}" == "<a href=\"https://x.dk/(a)\">X</a>."
     for bad in ["<a href=\"javascript:x\">x</a>", "<a href=\"https://x.dk\" onclick=\"x\">x</a>", "<a href=\"https://x.dk\">x", "<a href=\"https://x.dk"] {
         let html = with_links(Text.of(bad.clone()))
         if html.contains("<a href=\"javascript") || html.contains(" onclick=\"") || (html.contains("<a") && !html.contains("</a>")) { std.r#test.fail_msg("$bad blev til $html") }

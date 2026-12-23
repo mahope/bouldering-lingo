@@ -28,9 +28,9 @@ after(() => rmSync(dir, { recursive: true, force: true }));
 // A small part of the site does not use every rule, so rules without a match are tested for themselves below.
 const faults = (list = rules) => compareSites(oldDir(), newDir(), list).faults.filter((f) => f.way !== 'stale').map((f) => `${COLUMNS[f.column]} ${f.way} ${f.file}`);
 
-/** Runs `check` while `file` on the new site has `old` replaced with `text`. */
-function broken(file, old, text, check) {
-    const full = path.join(newDir(), file);
+/** Runs `check` while `file` on the new site (or the one in `site`) has `old` replaced with `text`. */
+function broken(file, old, text, check, site = newDir()) {
+    const full = path.join(site, file);
     const html = readFileSync(full, 'utf8');
     assert.ok(html.includes(old), `${file} no longer has ${old}`);
     writeFileSync(full, html.replace(old, () => text));
@@ -73,6 +73,13 @@ test('a paragraph that is gone, or there twice, is found', () => {
 test('a wanted deviation is wanted only on the page it is for', () => {
     broken(CRUX, '</article>', '<p>Forfra</p></article>', () => assert.deepEqual(faults(), [`brødtekst extra ${CRUX}`]));
     broken(CRUX, '</article>', '<a href="/?mode=daily#practice">x</a></article>', () => assert.deepEqual(faults(), [`links extra ${CRUX}`, `brødtekst extra ${CRUX}`]));
+});
+
+test('the front page may only miss the texts of the old practice, and only have the new texts that are in indhold/', () => {
+    const front = 'da/index.html';
+    const main = readFileSync(path.join(oldDir(), front), 'utf8').match(/<main[^>]*>/)[0];
+    for (const text of ['Vigtig tekst, som mangler.', '12 ting, som mangler']) broken(front, main, `${main}<p>${text}</p>`, () => assert.deepEqual(faults(), [`brødtekst missing ${front}`], text), oldDir());
+    for (const text of ['Noget helt andet', 'Læs mere om Noget andet']) broken(front, '</main>', `<p>${text}</p></main>`, () => assert.deepEqual(faults().filter((f) => f.startsWith('brødtekst')), [`brødtekst extra ${front}`], text));
 });
 
 test('a page only one of the sites has is found, and so is a page that is built but still listed as later', () => {

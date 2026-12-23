@@ -24,16 +24,22 @@ export const COLUMNS = {
     lang: 'lang', share: 'deling', ld: 'data', links: 'links', headings: 'overskrifter', text: 'brødtekst', order: 'rækkefølge',
 };
 
-/** Every value that is in only one of the two lists, counted, so a paragraph that is there twice must be there twice. */
-export function difference(before, after) {
+/** Splits `from` into what is also in `other` and what is not. Counted, so a paragraph that is there twice must be there twice. */
+function split(from, other) {
     const left = new Map();
-    for (const v of after) left.set(v, (left.get(v) ?? 0) + 1);
-    const missing = before.filter((v) => {
+    for (const v of other) left.set(v, (left.get(v) ?? 0) + 1);
+    const [shared, only] = [[], []];
+    for (const v of from) {
         const n = left.get(v) ?? 0;
         if (n > 0) left.set(v, n - 1);
-        return n === 0;
-    });
-    const extra = [...left].flatMap(([v, n]) => Array(n).fill(v));
+        (n > 0 ? shared : only).push(v);
+    }
+    return { shared, only };
+}
+
+/** Every value that is in only one of the two lists. */
+export function difference(before, after) {
+    const [missing, extra] = [split(before, after).only, split(after, before).only];
     return [...missing.map((value) => ({ way: 'missing', value })), ...extra.map((value) => ({ way: 'extra', value }))];
 }
 
@@ -43,13 +49,8 @@ export function comparePage(before, after) {
     for (const column of Object.keys(COLUMNS).slice(1)) {
         if (column === ORDER) {
             // Only what both pages have can be out of order; the rest is already reported under text and headings.
-            const shared = (from, other) => {
-                const left = new Map();
-                for (const v of other) left.set(v, (left.get(v) ?? 0) + 1);
-                return from.filter((v) => { const n = left.get(v) ?? 0; if (n > 0) left.set(v, n - 1); return n > 0; });
-            };
-            const a = shared(before.order, after.order);
-            const b = shared(after.order, before.order);
+            const a = split(before.order, after.order).shared;
+            const b = split(after.order, before.order).shared;
             const at = a.findIndex((v, i) => v !== b[i]);
             if (at > -1) out.push({ column, way: 'moved', value: `${a[at]} <> ${b[at]}` });
         } else out.push(...difference(before[column], after[column]).map((d) => ({ column, ...d })));

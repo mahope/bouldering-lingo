@@ -21,11 +21,11 @@ const categories = (lang) => Object.values(of(lang).words.categories).map((c) =>
 const strings = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
 const normal = (text) => text.replace(/\s+/g, ' ').trim();
 
-/** Is `value` one of these texts? A `{field}` in a text can be anything. */
+/** Is `value` one of these texts? A `{field}` in a text can only be a number: as anything at all, '{n}' would match every text. */
 function isOneOf(value, texts) {
     return texts.some((text) => {
         const parts = normal(text).split(/\{\w+\}/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-        return new RegExp(`^${parts.join('.+')}$`).test(value);
+        return new RegExp(`^${parts.join('\\d+')}$`).test(value);
     });
 }
 /** Do the pages have the same order, apart from the pieces that `moved` picks out? */
@@ -41,7 +41,7 @@ const frontTexts = (lang) => {
     const { ui } = of(lang);
     return [
         ...Object.values(ui.front), ...grades, ui.extras.boulderCaption, ui.extras.scales.font, ui.extras.scales.v, ui.practice.dailyStart, ui.term.quiz,
-        ...front.phrases[lang].flatMap((p) => [word(lang, p.term).term, word(lang, p.term).example, word(lang, p.term).definition, ui.client.readMore]),
+        ...front.phrases[lang].flatMap((p) => [word(lang, p.term).term, word(lang, p.term).example, word(lang, p.term).definition, ui.client.readMore.replace('{term}', () => word(lang, p.term).term)]),
         ...front.holds.flatMap((id) => [word(lang, id).term, holds.drawings.find((d) => d.id === id).caption[lang]]),
     ];
 };

@@ -57,6 +57,7 @@ const oldFrontTexts = (lang) => {
 };
 
 /** The word a page is about. */
+const idOf = ({ lang, after }) => Object.entries(of(lang).words.terms).find(([, t]) => after.headings[0] === `h1 ${normal(t.term)}`)?.[0];
 const wordOf = ({ lang, after }) => Object.values(of(lang).words.terms).find((t) => after.headings[0] === `h1 ${normal(t.term)}`);
 const count = (list, value) => list.filter((v) => v === value).length;
 /** The row of filters on a page with gyms, as the reader gets it: each kind with its number. `null` when it is not whole. */
@@ -114,7 +115,7 @@ const deviations = [
         reason: 'Billedet viser sætningen fra hallen, og den står også som billedets tekst.',
         match: (v, c) => {
             const [before, after] = quotes[c.lang];
-            return normal(v) === normal(`og:image:alt: ${before}${wordOf(c).example}${after}`) || new RegExp(`^og:image: ${SITE_URL}/images/ord/${c.lang}/[a-z0-9-]+-[0-9a-f]{10}\\.png$`).test(v);
+            return normal(v) === normal(`og:image:alt: ${before}${wordOf(c).example}${after}`) || new RegExp(`^og:image: ${SITE_URL}/images/ord/${c.lang}/${idOf(c)}-[0-9a-f]{10}\\.png$`).test(v);
         },
     },
     {

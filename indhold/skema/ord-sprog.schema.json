@@ -60,6 +60,10 @@
             "minLength": 1,
             "pattern": "^[^\"“„«»”<][^<]*$",
             "x-felter": []
+          },
+          "mark": {
+            "$ref": "faelles.schema.json#/$defs/tekst",
+            "description": "Ordet, som det står i eksemplet, når det er bøjet, delt eller sat sammen, så det ikke findes af sig selv. Skal stå i eksemplet præcis én gang. Udelades, når ordet slet ikke står i sætningen."
           }
         }
       }

@@ -72,6 +72,7 @@ test "forsiden og tegningerne: fejl i valget bliver fundet" {
             ] }
             Case { file: "indhold/site.json", old: "https://boulderlingo.com", new: "http://boulderlingo.com", want: ["indhold/site.json: url: \"http://boulderlingo.com\" er ikke et domæne som https://boulderlingo.com uden skråstreg til sidst"] }
             Case { file: "indhold/forside.json", old: "\"mark\": \"Cruxet\"", new: "\"mark\": \"cruxet\"", want: ["indhold/forside.json: phrases.da[0].mark: \"cruxet\" skal stå én gang i \"Cruxet er det store træk til sloperen.\", men står der 0 gange"] }
+            Case { file: "indhold/ord/da.json", old: "\"mark\": \"Skift fod\"", new: "\"mark\": \"skift fod\"", want: ["indhold/ord/da.json: terms.foot-swap.mark: \"skift fod\" skal stå én gang i \"Skift fod på listen, og flag så.\", men står der 0 gange"] }
             Case { file: "indhold/forside.json", old: "{\"term\": \"dyno\", \"mark\": \"dyno\"},\n      {\"term\": \"heel-hook\"", new: "{\"term\": \"crux\", \"mark\": \"Cruxet\"},\n      {\"term\": \"heel-hook\"", want: ["indhold/forside.json: phrases.da[1].term: står to gange"] }
         ])?
     }

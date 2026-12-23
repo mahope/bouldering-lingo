@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import playwright from 'playwright';
 import { readPdf } from './pdf.mjs';
-import { serve } from './server.mjs';
+import { isMissingPicture, serve } from './server.mjs';
 
 const root = path.join(import.meta.dirname, '../..');
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -47,8 +47,7 @@ async function run(name) {
         await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (r) => r.fulfill({ contentType: 'image/svg+xml', body: TILE }));
         if (broken) await context.route(broken, (r) => r.abort());
         const page = await context.newPage();
-        // Without a net WebKit reports each picture that is not kept as two errors on the page: "Load failed" and its address.
-        page.on('pageerror', (e) => { if (!(name === 'webkit' && expected?.test(e.message) && /^TypeError: Load failed$|\/billeder\/[\w-]+\.webp/.test(e.message))) problems.push(e.message); });
+        page.on('pageerror', (e) => { if (!(expected?.test(e.message) && isMissingPicture(name, e.message))) problems.push(e.message); });
         page.on('console', (m) => { if (m.type() === 'error' && !expected?.test(m.text())) problems.push(m.text()); });
         page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
         if (options.javaScriptEnabled !== false) await page.addInitScript((s) => { if (!sessionStorage.getItem('begun')) { sessionStorage.setItem('begun', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, saved);

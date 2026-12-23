@@ -98,7 +98,8 @@
     "sidepull": {
       "term": "Prise latérale",
       "definition": "Une prise verticale sur laquelle tu tires sur le côté, en t’opposant avec le corps et les pieds pour rester sur le mur.",
-      "example": "Tire sur la latérale et décale-toi pour attraper la prise suivante."
+      "example": "Tire sur la latérale et décale-toi pour attraper la prise suivante.",
+      "mark": "latérale"
     },
     "gaston": {
       "term": "Gaston",
@@ -118,7 +119,8 @@
     "incut": {
       "term": "Prise creusée",
       "definition": "Une prise ou une réglette inclinée vers l’intérieur, si bien que les doigts se bloquent derrière le bord. C’est l’inverse d’un plat. Certains disent aussi incut.",
-      "example": "Elle a l’air petite, mais elle est creusée. Fais-lui confiance."
+      "example": "Elle a l’air petite, mais elle est creusée. Fais-lui confiance.",
+      "mark": "creusée"
     },
     "positive": {
       "term": "Franche",
@@ -223,7 +225,8 @@
     "barn-door": {
       "term": "Faire la porte",
       "definition": "Quand ton corps pivote et s’écarte du mur comme une porte qui s’ouvre, en général parce que tes mains et tes pieds sont tous alignés.",
-      "example": "J’ai fait la porte trois fois dans le crux."
+      "example": "J’ai fait la porte trois fois dans le crux.",
+      "mark": "fait la porte"
     },
     "campus": {
       "term": "Campus",
@@ -253,7 +256,8 @@
     "foot-swap": {
       "term": "Changement de pied",
       "definition": "Changer le pied posé sur une prise sans en descendre, par exemple en faisant glisser un pied pendant que l’autre arrive.",
-      "example": "Change de pied sur la réglette, puis fais un drapeau."
+      "example": "Change de pied sur la réglette, puis fais un drapeau.",
+      "mark": "Change de pied"
     },
     "high-step": {
       "term": "Pied haut",
@@ -298,7 +302,8 @@
     "cut-loose": {
       "term": "Pieds qui partent",
       "definition": "Quand tes pieds quittent le mur et que tu te balances sur les bras, par accident ou exprès dans les mouvements raides. On dit aussi lâcher les pieds.",
-      "example": "Reste gainé, sinon tes pieds vont partir."
+      "example": "Reste gainé, sinon tes pieds vont partir.",
+      "mark": "pieds vont partir"
     },
     "figure-four": {
       "term": "Figure 4",
@@ -323,7 +328,8 @@
     "spotting": {
       "term": "Parade",
       "definition": "Se placer derrière un grimpeur, les mains levées, prêt à guider sa chute vers le tapis. On protège sa tête et son dos, on ne le rattrape pas. On dit parer quelqu’un.",
-      "example": "Tu peux me parer sur le highball ?"
+      "example": "Tu peux me parer sur le highball ?",
+      "mark": "parer"
     },
     "sit-start": {
       "term": "Départ assis",
@@ -353,7 +359,8 @@
     "hips-in": {
       "term": "Bassin au mur",
       "definition": "Garder le bassin près du mur pour que ton poids soit au-dessus des pieds et que les bras travaillent moins.",
-      "example": "Rentre le bassin, tu pends trop loin du mur."
+      "example": "Rentre le bassin, tu pends trop loin du mur.",
+      "mark": "Rentre le bassin"
     },
     "straight-arms": {
       "term": "Bras tendus",
@@ -398,7 +405,8 @@
     "reading": {
       "term": "Lecture",
       "definition": "Étudier un bloc depuis le sol et prévoir ta méthode avant de l’essayer. On dit lire le bloc.",
-      "example": "Prends une minute pour le lire, ça t’économise des essais."
+      "example": "Prends une minute pour le lire, ça t’économise des essais.",
+      "mark": "lire"
     },
     "ape-index": {
       "term": "Ape index",
@@ -473,7 +481,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "Un pan d’entraînement à LED réglable, avec une disposition de prises standard et des blocs dans une appli. On peut changer l’inclinaison, en général de la verticale jusqu’à 70 degrés.",
-      "example": "Mets la Kilter à 40, aujourd’hui je veux bosser la force."
+      "example": "Mets la Kilter à 40, aujourd’hui je veux bosser la force.",
+      "mark": "Kilter"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -498,12 +507,14 @@
     "competition-wall": {
       "term": "Mur de compétition",
       "definition": "Un mur construit pour les compétitions de bloc, en général avec de gros volumes, des inclinaisons variées et de la place pour les sauts et les mouvements de coordination.",
-      "example": "Le mur de compète a d’énormes volumes en 3D."
+      "example": "Le mur de compète a d’énormes volumes en 3D.",
+      "mark": "mur de compète"
     },
     "grade": {
       "term": "Cotation",
       "definition": "Un chiffre ou une lettre qui indique la difficulté d’un bloc ou d’une voie. On dit aussi la cote. Les cotations sont des avis qui reposent sur un consensus, elles varient donc d’une salle ou d’un site à l’autre.",
-      "example": "Il est coté combien, le bleu ?"
+      "example": "Il est coté combien, le bleu ?",
+      "mark": "coté"
     },
     "v-scale": {
       "term": "Cotation V",
@@ -513,7 +524,8 @@
     "font-scale": {
       "term": "Cotation Font",
       "definition": "L’échelle de bloc venue de Fontainebleau, en France, écrite avec des chiffres, des lettres et des plus (6A, 6B+, 7C). C’est la référence en Europe et dans une grande partie du monde ; les blocs les plus durs sont cotés 9A.",
-      "example": "Il fait 7A en cotation Font."
+      "example": "Il fait 7A en cotation Font.",
+      "mark": "cotation Font"
     },
     "color-grade": {
       "term": "Cotation par couleur",
@@ -558,7 +570,8 @@
     "upgrade": {
       "term": "Cote revue à la hausse",
       "definition": "Proposer qu’un bloc mérite une cote plus haute, ou la hausse de sa cote, par exemple après la casse d’une prise. On dit qu’il a été recoté à la hausse. Attention : « surcoté » veut dire l’inverse, un bloc plus facile que sa cote.",
-      "example": "Une prise a cassé, alors sa cote a été revue à la hausse."
+      "example": "Une prise a cassé, alors sa cote a été revue à la hausse.",
+      "mark": "cote a été revue à la hausse"
     },
     "chalk": {
       "term": "Magnésie",
@@ -578,7 +591,8 @@
     "chalk-ball": {
       "term": "Boule de magnésie",
       "definition": "De la magnésie enfermée dans une boule de tissu poreux, ce qui limite la poussière. Certaines salles n’autorisent que les boules ou la magnésie liquide.",
-      "example": "Dans cette salle, seules les boules de magnésie sont autorisées."
+      "example": "Dans cette salle, seules les boules de magnésie sont autorisées.",
+      "mark": "boules de magnésie"
     },
     "brush": {
       "term": "Brosse",
@@ -588,7 +602,8 @@
     "climbing-shoes": {
       "term": "Chaussons d’escalade",
       "definition": "Des chaussures bien ajustées avec une semelle en gomme adhérente. Les chaussons plats et confortables conviennent aux débutants ; les modèles cambrés et agressifs conviennent aux murs raides.",
-      "example": "Mes chaussons agressifs, c’est en dévers qu’ils sont les meilleurs."
+      "example": "Mes chaussons agressifs, c’est en dévers qu’ils sont les meilleurs.",
+      "mark": "chaussons"
     },
     "downturned": {
       "term": "Cambré",
@@ -598,7 +613,8 @@
     "resole": {
       "term": "Ressemelage",
       "definition": "Remplacer la gomme usée des chaussons au lieu d’en racheter. Fais-le avant que la gomme soit usée jusqu’au rand.",
-      "example": "Fais-les ressemeler avant que le trou s’agrandisse."
+      "example": "Fais-les ressemeler avant que le trou s’agrandisse.",
+      "mark": "ressemeler"
     },
     "crash-pad": {
       "term": "Crash pad",
@@ -633,7 +649,8 @@
     "bouldering": {
       "term": "Escalade de bloc",
       "definition": "Grimper de courts passages près du sol, sans corde ni baudrier, avec des tapis ou des crash pads pour se réceptionner. On dit simplement faire du bloc.",
-      "example": "Le bloc, c’est la façon la plus simple de commencer l’escalade."
+      "example": "Le bloc, c’est la façon la plus simple de commencer l’escalade.",
+      "mark": "bloc"
     },
     "problem": {
       "term": "Bloc",
@@ -643,7 +660,8 @@
     "send": {
       "term": "Enchaîner",
       "definition": "Réussir un bloc ou une voie du début à la fin sans tomber ni poser le pied par terre. On dit aussi sortir un bloc, et certains disent send.",
-      "example": "J’ai enfin enchaîné mon projet aujourd’hui !"
+      "example": "J’ai enfin enchaîné mon projet aujourd’hui !",
+      "mark": "enchaîné"
     },
     "flash": {
       "term": "Flash",
@@ -673,7 +691,8 @@
     "spray": {
       "term": "Se la raconter",
       "definition": "Se vanter ou parler sans arrêt de ses propres réalisations. En anglais : spray.",
-      "example": "Il se la raconte tout le temps avec ses blocs enchaînés."
+      "example": "Il se la raconte tout le temps avec ses blocs enchaînés.",
+      "mark": "se la raconte"
     },
     "project": {
       "term": "Projet",
@@ -803,7 +822,8 @@
     "flapper": {
       "term": "Peau arrachée",
       "definition": "Un lambeau de peau arraché sur un doigt ou la paume, en général à cause d’une prise coupante ou rugueuse. Les anglophones parlent de flapper.",
-      "example": "Je me suis arraché la peau sur cette réglette."
+      "example": "Je me suis arraché la peau sur cette réglette.",
+      "mark": "arraché la peau"
     },
     "zone": {
       "term": "Zone",
@@ -833,7 +853,8 @@
     "allez": {
       "term": "Allez !",
       "definition": "Le cri d’encouragement des grimpeurs pour pousser quelqu’un dans un mouvement dur. Il vient du français et s’entend dans les salles du monde entier.",
-      "example": "Allez, allez, tu l’as !"
+      "example": "Allez, allez, tu l’as !",
+      "mark": "Allez, allez"
     },
     "psyched": {
       "term": "Chaud",

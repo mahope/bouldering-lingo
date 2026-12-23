@@ -57,7 +57,14 @@ pub fn Page.key(p: Page) -> str {
 // ---------- ord ----------
 
 @derive(std.Json)
-pub struct TermText { pub term: Text, pub definition: Text, pub example: Text }
+pub struct TermText { pub term: Text, pub definition: Text, pub example: Text, @std.Json(default: true) pub mark: Option<Text> }
+/// Ordet, som det står i eksemplet. Tom, når sætningen siger det med andre ord.
+pub fn TermText.marked_as(d: TermText) -> Text {
+    match d.mark {
+        .Some(m) => m.clone()
+        .None => used_in(d.term, d.example)
+    }
+}
 @derive(std.Json)
 pub struct CategoryText { pub name: Text, pub description: Text }
 @derive(std.Json)

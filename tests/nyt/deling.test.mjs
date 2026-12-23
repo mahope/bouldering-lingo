@@ -41,6 +41,24 @@ test('every word has a picture of its own sentence, and no picture is left over'
     assert.ok(bytes / used.size < 20_000, `${Math.round(bytes / used.size)} bytes i snit`);
 });
 
+test('the word is marked in its sentence, as a whole word, and only a few sentences say it in other words', () => {
+    let without = 0;
+    for (const { code } of languages) {
+        const { terms: texts } = json('ord', `${code}.json`);
+        for (const w of wordsOf(code)) {
+            if (!w.mark) { without++; continue; }
+            if (texts[w.id].mark) assert.equal(w.mark, texts[w.id].mark, `${code} ${w.id}`);
+            const at = w.example.indexOf(w.mark);
+            assert.ok(at >= 0, `${code} ${w.id}: ${w.mark}`);
+            assert.doesNotMatch(w.example.slice(0, at), /\p{L}$/u, `${code} ${w.id}: ${w.mark}`);
+            assert.doesNotMatch(w.example.slice(at + w.mark.length), /^\p{L}/u, `${code} ${w.id}: ${w.mark}`);
+            assert.equal(text(read(w.url).match(/<blockquote[^>]*><p>.*?<mark>(.*?)<\/mark>/)[1]), w.mark, `${code} ${w.id}`);
+        }
+    }
+    // The number in docs/beslutninger.md. A new sentence with the word in another form needs `mark` in indhold/ord/.
+    assert.equal(without, 48);
+});
+
 test('the button on a word has the sentence and the texts of its language, and the script is only where there is a button', () => {
     for (const { code, quote } of languages) {
         const { term, apeIndex } = json('tekster', `${code}.json`);

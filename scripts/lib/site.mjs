@@ -14,7 +14,11 @@ export function loadData() {
     for (const lang of LANGS) {
         const text = readContent('ord', `${lang}.json`);
         for (const [id, cat] of Object.entries(data.categories)) if (text.categories[id]) cat[lang] = text.categories[id];
-        for (const card of data.cards) if (text.terms[card.id]) card[lang] = text.terms[card.id];
+        for (const card of data.cards) if (text.terms[card.id]) {
+            // `mark` is for the new site only. Here it would end up in terms-data/.
+            const { mark: _, ...words } = text.terms[card.id];
+            card[lang] = words;
+        }
     }
     return data;
 }

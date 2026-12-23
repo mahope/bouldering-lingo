@@ -253,7 +253,8 @@
     "foot-swap": {
       "term": "Fodskift",
       "definition": "At skifte fod på et fodtrin uden at træde væk, fx ved at lade den ene fod glide af, mens den anden kommer på.",
-      "example": "Skift fod på listen, og flag så."
+      "example": "Skift fod på listen, og flag så.",
+      "mark": "Skift fod"
     },
     "high-step": {
       "term": "High step",
@@ -283,12 +284,14 @@
     "palming": {
       "term": "Palming",
       "definition": "At presse på væggen eller en form med den åbne håndflade i stedet for at gribe. Almindeligt på slab og i hjørner.",
-      "example": "Der er ikke flere greb. Palm volumen, og træd op."
+      "example": "Der er ikke flere greb. Palm volumen, og træd op.",
+      "mark": "Palm"
     },
     "stemming": {
       "term": "Stemming",
       "definition": "At presse udad med fødderne og nogle gange hænderne mod to modstående vægge, fx i et hjørne. På dansk siger man også at stemme sig op.",
-      "example": "Stem mellem de to volumener, og hvil armene."
+      "example": "Stem mellem de to volumener, og hvil armene.",
+      "mark": "Stem"
     },
     "layback": {
       "term": "Layback",
@@ -473,7 +476,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "Et justerbart LED-træningsboard med fast greblayout og problemer i en app. Vinklen kan ændres, typisk fra lodret op til 70 grader.",
-      "example": "Sæt Kilteren på 40. Jeg vil træne power i dag."
+      "example": "Sæt Kilteren på 40. Jeg vil træne power i dag.",
+      "mark": "Kilteren"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -583,7 +587,8 @@
     "brush": {
       "term": "Børste",
       "definition": "En stiv børste til at fjerne kalk og fedt fra grebene, så de holder bedre. Det er god skik at børste grebene efter dit forsøg.",
-      "example": "Børst lige crimpsene. De er helt fedtede."
+      "example": "Børst lige crimpsene. De er helt fedtede.",
+      "mark": "Børst"
     },
     "climbing-shoes": {
       "term": "Klatresko",
@@ -608,7 +613,8 @@
     "mats": {
       "term": "Måtter",
       "definition": "Det tykke, polstrede gulv i en boulderhal, som du lander på. Sid eller gå aldrig under en, der klatrer.",
-      "example": "Sid ikke på måtten under en, der klatrer."
+      "example": "Sid ikke på måtten under en, der klatrer.",
+      "mark": "måtten"
     },
     "tape": {
       "term": "Tape",
@@ -688,7 +694,8 @@
     "top-out": {
       "term": "Top out",
       "definition": "At klatre helt op på toppen af en boulder i stedet for bare at røre eller matche det sidste greb.",
-      "example": "Husk at toppe ud. Den er ikke færdig, før du står oppe."
+      "example": "Husk at toppe ud. Den er ikke færdig, før du står oppe.",
+      "mark": "toppe ud"
     },
     "highball": {
       "term": "Highball",
@@ -723,7 +730,8 @@
     "reset": {
       "term": "Ombygning",
       "definition": "Når hallen skruer grebene af en væg og sætter nye problemer på den.",
-      "example": "Sektion B bliver bygget om på mandag."
+      "example": "Sektion B bliver bygget om på mandag.",
+      "mark": "bygget om"
     },
     "session": {
       "term": "Session",
@@ -763,7 +771,8 @@
     "downclimb": {
       "term": "Nedklatring",
       "definition": "At klatre ned igen i stedet for at hoppe, hvilket skåner knæ og ankler.",
-      "example": "Klatr ned fra de høje problemer i stedet for at hoppe."
+      "example": "Klatr ned fra de høje problemer i stedet for at hoppe.",
+      "mark": "Klatr ned"
     },
     "warm-up": {
       "term": "Opvarmning",

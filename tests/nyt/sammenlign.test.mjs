@@ -55,6 +55,8 @@ for (const [column, [file, old, text, ways]] of Object.entries(CASES)) {
     test(`a mistake in ${column} is found`, () => broken(file, old, text, () => assert.deepEqual(faults(), ways.map((w) => `${column} ${w} ${file}`))));
 }
 
+test('the picture of another word is found', () => broken(CRUX, '/images/ord/da/crux-', '/images/ord/da/crimp-', () => assert.deepEqual(faults(), [`deling extra ${CRUX}`])));
+
 test('a mistake in lang is found', () => broken(CRUX, '<html lang="da"', '<html lang="en"', () => assert.deepEqual(faults().slice(0, 2), [`lang missing ${CRUX}`, `lang extra ${CRUX}`])));
 
 test('two paragraphs that have changed places are found, also on a page where the order may differ', () => {

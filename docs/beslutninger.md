@@ -181,7 +181,9 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
   Tallene med "cirka" er regnet ud fra ét sprog. 16 og 32 farver kan ikke ses fra hinanden på dette motiv.
 - **Billederne ligger i git og laves ikke, når sitet bygges.** De kræver en browser, og bygget skal give de samme bytes hver gang. Bygget kopierer dem på 0,1 sekund. `npm run nyt:ordbilleder` laver kun dem, der mangler, og sletter dem, der ikke bruges mere.
 - **Navnet på et billede har en hash af ordet og sætningen.** Bliver en tekst rettet, kan det gamle billede ikke komme til at vise den forkerte sætning: siden får sprogets fælles billede, og en prøve fejler, til det nye er lavet.
-- **I nogle sætninger er ordet bøjet, så det ikke kan streges under** (15 på dansk, 46 på italiensk). Ordet står altid stort nederst på billedet.
+- **Er ordet bøjet, delt eller sat sammen i sætningen, står formen som `mark` i `indhold/ord/<sprog>.json`** ("Skift fod" for Fodskift, "prese" for Presa). Generatoren finder selv ordet i 1.068 af de 1.304 sætninger, og `mark` dækker 188 mere. `tjek` kræver, at `mark` står i sætningen præcis én gang.
+- **48 sætninger har ingen markering, og det er med vilje** (en 4, da 6, de 7, fr 6, es 7, it 6, nl 7, sv 5). De siger det med andre ord, fx "min første V6" for V-skala. Det ville være misvisende at fremhæve noget, der ikke er ordet. Ordet står altid stort nederst på billedet. En prøve holder øje med tallet.
+- **Det gamle site får ikke `mark` med i sine datafiler**, så dets output er uændret.
 - **Der bliver delt sidens faste adresse**, uden det, man selv er kommet med i adressen. Statistikken får, om der blev delt eller kopieret, og sproget. Aldrig hvilket ord.
 - **Ordlisten til print er en almindelig side med link fra ordlisten.** Så kan den findes og læses på en telefon, og browserens egen udskrift giver det samme som knappen.
 - **Hver kategori begynder på en ny side**, så man kan nøjes med at printe dem, man skal bruge. Et ord bliver aldrig delt mellem to sider. På dansk fylder listen 10 sider A4.

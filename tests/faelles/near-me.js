@@ -172,6 +172,35 @@ test('no link on the list knows the position, whatever filter is chosen', async 
     assert.deepEqual(structuredClone(calls.track), [...tracked('found'), ...chosen]);
 });
 
+test('a filter without gyms near you says so, and its button gives the whole list back', { skip: !site.filters && 'the old site has no filters here' }, async () => {
+    // Only the gyms for bouldering answer, so there is nowhere to climb with a rope.
+    const fetchImpl = async (url) => {
+        const { features } = await (await fromDisk(url)).json();
+        return { ok: true, status: 200, json: async () => ({ features: features.filter((f) => f.properties.type === 'boulder') }) };
+    };
+    const { ids, click, filters, reset, showsNear } = boot({ fetchImpl });
+    let focused = 0;
+    filters.all.focus = () => focused++;
+    await click();
+    const all = ids.nearList.textContent;
+    assert.ok(ids.nearList.children.length > 0);
+    assert.equal(ids.nearNone.hidden, true);
+
+    filters.rope.listeners.click();
+    assert.equal(ids.nearList.children.length, 0);
+    assert.equal(ids.nearNone.hidden, false, 'en tom liste uden forklaring');
+    assert.equal(ids.nearCount.textContent, words.countLabel.replace('{n}', '0'));
+    assert.equal(filters.rope.attributes['aria-pressed'], 'true');
+
+    reset.listeners.click();
+    assert.equal(ids.nearNone.hidden, true);
+    assert.equal(ids.nearList.textContent, all);
+    assert.equal(filters.all.attributes['aria-pressed'], 'true');
+    assert.equal(filters.rope.attributes['aria-pressed'], 'false');
+    assert.equal(focused, 1, 'knappen forsvinder, så fokus skal flyttes');
+    assert.ok(showsNear());
+});
+
 test('a failed download, no gyms and a refused position each get their own message, and old results disappear', async () => {
     let fetchImpl = fromDisk;
     let locate = (success) => success({ coords: OULU });

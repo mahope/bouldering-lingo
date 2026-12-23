@@ -68,7 +68,8 @@
     "open-hand": {
       "term": "Open hand",
       "definition": "Holding with the fingers only slightly bent, letting friction and a relaxed hand do the work. The kindest grip for your fingers and the natural choice on slopers and rounded edges.",
-      "example": "Open-hand the rail and keep your arm straight."
+      "example": "Open-hand the rail and keep your arm straight.",
+      "mark": "Open-hand"
     },
     "sloper": {
       "term": "Sloper",
@@ -223,7 +224,8 @@
     "barn-door": {
       "term": "Barn door",
       "definition": "When your body swings away from the wall like an opening door, usually because your hands and feet are all in a line.",
-      "example": "I barn-doored off the crux three times."
+      "example": "I barn-doored off the crux three times.",
+      "mark": "barn-doored"
     },
     "campus": {
       "term": "Campus",
@@ -238,7 +240,8 @@
     "edging": {
       "term": "Edging",
       "definition": "Standing precisely on a small edge with the inside or outside edge of your shoe.",
-      "example": "Edge on the chip with your big toe."
+      "example": "Edge on the chip with your big toe.",
+      "mark": "Edge"
     },
     "match": {
       "term": "Match",
@@ -253,7 +256,8 @@
     "foot-swap": {
       "term": "Foot swap",
       "definition": "Switching which foot is on a foothold without stepping off, for example by sliding one foot out as the other comes in.",
-      "example": "Swap feet on the edge, then flag."
+      "example": "Swap feet on the edge, then flag.",
+      "mark": "Swap feet"
     },
     "high-step": {
       "term": "High step",
@@ -263,12 +267,14 @@
     "rockover": {
       "term": "Rockover",
       "definition": "Shifting all your weight over a high foot and pushing up on it, rocking your hips over the foot.",
-      "example": "Rock over your right foot and press up to the edge."
+      "example": "Rock over your right foot and press up to the edge.",
+      "mark": "Rock over"
     },
     "cross-through": {
       "term": "Cross-through",
       "definition": "Reaching across your body so one hand passes the other on the way to the next hold, instead of matching.",
-      "example": "Cross through to the sidepull instead of matching."
+      "example": "Cross through to the sidepull instead of matching.",
+      "mark": "Cross through"
     },
     "rose-move": {
       "term": "Rose move",
@@ -283,12 +289,14 @@
     "palming": {
       "term": "Palming",
       "definition": "Pushing on the wall or a feature with your open palm instead of gripping. Common on slabs and in corners.",
-      "example": "No holds left – palm the volume and step up."
+      "example": "No holds left – palm the volume and step up.",
+      "mark": "palm"
     },
     "stemming": {
       "term": "Stemming",
       "definition": "Pushing outwards with your feet, and sometimes your hands, against two opposing walls, such as in a corner.",
-      "example": "Stem between the two volumes and rest your arms."
+      "example": "Stem between the two volumes and rest your arms.",
+      "mark": "Stem"
     },
     "layback": {
       "term": "Layback",
@@ -323,7 +331,8 @@
     "spotting": {
       "term": "Spotting",
       "definition": "Standing behind a climber with your hands up, ready to guide their fall onto the mat. You protect their head and back – you don't catch them.",
-      "example": "Can you spot me on the highball?"
+      "example": "Can you spot me on the highball?",
+      "mark": "spot"
     },
     "sit-start": {
       "term": "Sit start",
@@ -473,7 +482,8 @@
     "kilter-board": {
       "term": "Kilter Board",
       "definition": "An adjustable LED training board with a standard hold layout and problems in an app. The angle can be changed, typically from vertical up to 70 degrees.",
-      "example": "Put the Kilter at 40 – I want to train power today."
+      "example": "Put the Kilter at 40 – I want to train power today.",
+      "mark": "Kilter"
     },
     "tension-board": {
       "term": "Tension Board",
@@ -498,7 +508,8 @@
     "competition-wall": {
       "term": "Competition wall",
       "definition": "A wall built for bouldering competitions, usually with big volumes, varied angles and room for jumping, coordination-style moves.",
-      "example": "The comp wall has huge 3D volumes."
+      "example": "The comp wall has huge 3D volumes.",
+      "mark": "comp wall"
     },
     "grade": {
       "term": "Grade",
@@ -553,7 +564,8 @@
     "downgrade": {
       "term": "Downgrade",
       "definition": "Suggesting a problem deserves a lower grade, or the grade being lowered after more people have climbed it.",
-      "example": "People keep downgrading it, but I found it hard."
+      "example": "People keep downgrading it, but I found it hard.",
+      "mark": "downgrading"
     },
     "upgrade": {
       "term": "Upgrade",
@@ -588,7 +600,8 @@
     "climbing-shoes": {
       "term": "Climbing shoes",
       "definition": "Tight-fitting shoes with sticky rubber soles. Flat, comfortable shoes suit beginners; downturned, aggressive shoes suit steep walls.",
-      "example": "My aggressive shoes are best on overhangs."
+      "example": "My aggressive shoes are best on overhangs.",
+      "mark": "shoes"
     },
     "downturned": {
       "term": "Downturned",
@@ -603,7 +616,8 @@
     "crash-pad": {
       "term": "Crash pad",
       "definition": "A thick folding foam mat you carry like a backpack and place under outdoor boulders to land on.",
-      "example": "We need at least three pads for that highball."
+      "example": "We need at least three pads for that highball.",
+      "mark": "pads"
     },
     "mats": {
       "term": "Mats",
@@ -628,7 +642,8 @@
     "campus-board": {
       "term": "Campus board",
       "definition": "An overhanging board with wooden rungs that you climb without feet to train power. Hard on the fingers and meant for experienced climbers.",
-      "example": "Campus rungs wreck your fingers – warm up properly."
+      "example": "Campus rungs wreck your fingers – warm up properly.",
+      "mark": "Campus"
     },
     "bouldering": {
       "term": "Bouldering",
@@ -643,7 +658,8 @@
     "send": {
       "term": "Send",
       "definition": "Completing a problem or route from start to finish without falling or stepping off.",
-      "example": "Finally sent my project today!"
+      "example": "Finally sent my project today!",
+      "mark": "sent"
     },
     "flash": {
       "term": "Flash",
@@ -718,7 +734,8 @@
     "route-setter": {
       "term": "Route setter",
       "definition": "The person who designs and sets the problems in a gym.",
-      "example": "The setters made some really creative moves."
+      "example": "The setters made some really creative moves.",
+      "mark": "setters"
     },
     "reset": {
       "term": "Reset",
@@ -833,7 +850,8 @@
     "allez": {
       "term": "Allez!",
       "definition": "French for 'go!' – shouted by climbers everywhere to cheer someone through a hard move.",
-      "example": "Allez, allez, you've got this!"
+      "example": "Allez, allez, you've got this!",
+      "mark": "Allez, allez"
     },
     "psyched": {
       "term": "Psyched",

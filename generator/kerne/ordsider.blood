@@ -65,7 +65,7 @@ priv fn hold_figure(s: Site, l: Local, d: Drawing) -> Html {
 /// bliver brugt. `scripts/byg-ordbilleder.mjs` laver filerne og regner den samme hash ud.
 pub fn Local.picture_url(l: Local, t: Term) -> Text {
     let d = l.text(t)
-    let hash = std.text.to_hex(std.crypto.sha256(std.bytes.of_str("${d.term.raw()}\n${d.example.raw()}\n${used_in(d.term, d.example).raw()}"))[0..5].to_vec())
+    let hash = std.text.to_hex(std.crypto.sha256(std.bytes.of_str("${d.term.raw()}\n${d.example.raw()}\n${d.marked_as().raw()}"))[0..5].to_vec())
     Text.of("/images/ord/${l.lang.code.raw()}/${t.id.raw()}-$hash.png")
 }
 /// `None`, indtil billedet er lavet. Så bliver sprogets fælles billede brugt.
@@ -89,7 +89,7 @@ pub fn term_page(s: Site, a: Assets, l: Local, place: u64) -> Output fails { Mis
     let sentence = Html.of("""
     <figure class="heard">
     <figcaption>${x.in_the_gym}</figcaption>
-    <blockquote$long><p>${marked(d.example, used_in(d.term, d.example))}</p></blockquote>
+    <blockquote$long><p>${marked(d.example, d.marked_as())}</p></blockquote>
     <p class="actions live"><button class="button" type="button" id="share" data-text="${l.quoted(d.example)}" data-copy="${x.copy_link}" data-copied="${l.ui.ape_index.copied}" data-failed="${l.ui.ape_index.copy_failed}">${x.share}</button></p>
     <p id="shareStatus" role="status"></p>
     <input type="text" id="shareLink" readonly hidden aria-label="${x.link_label}">
@@ -308,7 +308,7 @@ pub fn beginners_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } 
             items.add(Html.of("""
             <li>
             <h3><a href="${s.term_url(t, l)}">${d.term}</a></h3>
-            <p class="line">${marked(l.quoted(d.example), used_in(d.term, d.example))}</p>
+            <p class="line">${marked(l.quoted(d.example), d.marked_as())}</p>
             <p>${d.definition}</p>
             </li>
             """))

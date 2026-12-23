@@ -23,7 +23,7 @@ Hver filtype har et JSON Schema i `skema/`, og alle felter er beskrevet dér. Sk
 | `alfabet.json` | Bogstavernes rækkefølge på hvert sprog og bogstavet uden accent. Skrives af `scripts/lav-alfabet.mjs`. Ret den ikke i hånden |
 | `sider.json` | Adressen på hver side på hvert sprog, mapperne til ordsider og halsider og omdirigeringer fra gamle adresser |
 | `ord/ord.json` | Kategorier og ord: id, kategori, niveau og beslægtede ord. Fælles for alle sprog |
-| `ord/<sprog>.json` | Navn, forklaring og eksempel for hvert ord og navn og beskrivelse for hver kategori |
+| `ord/<sprog>.json` | Navn, forklaring og eksempel for hvert ord og navn og beskrivelse for hver kategori. `mark` er ordet, som det står i eksemplet, når det er bøjet eller delt ("Skift fod" for Fodskift). Det bliver fremhævet på ordets side, i øvelserne og på billedet. Uden `mark` leder generatoren selv efter ordet |
 | `tekster/<sprog>.json` | Alle tekster i brugerfladen |
 | `artikler/<side>.<sprog>.html` | Artikler. Øverst titel og beskrivelse mellem to linjer med `---`, derefter HTML |
 | `lande.json` | Verdensdele og lande: navn og adressedel på hvert sprog |

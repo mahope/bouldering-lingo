@@ -50,7 +50,8 @@ else {
                 slugs.set(slug, card.id);
             }
             if (/^\s*["“„«»”]/.test(t.example || '')) problems.push(`term ${card.id}: example must be written without surrounding quotes`);
-            for (const k of Object.keys(t)) if (!['term', 'definition', 'example'].includes(k)) problems.push(`term ${card.id}: unknown field ${k}`);
+            if (t.mark !== undefined && (t.mark === '' || String(t.example).split(t.mark).length !== 2)) problems.push(`term ${card.id}: mark must be in the example exactly once`);
+            for (const k of Object.keys(t)) if (!['term', 'definition', 'example', 'mark'].includes(k)) problems.push(`term ${card.id}: unknown field ${k}`);
         }
         for (const id of Object.keys(tr.terms || {})) if (!ids.has(id)) problems.push(`unknown term id ${id}`);
     }

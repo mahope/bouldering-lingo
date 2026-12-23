@@ -16,6 +16,9 @@ export function policy(dir) {
 
 const cached = (file) => (/sw\.js$|\.html$/.test(file) ? 'no-cache' : /\.(css|js)$/.test(file) ? 'public, max-age=31536000, immutable' : /\.webmanifest$/.test(file) ? 'public, max-age=86400' : 'public, max-age=2592000');
 
+// Without a net WebKit reports each picture that is not kept as two errors on the page: "Load failed" and its address.
+export const isMissingPicture = (browser, message) => browser === 'webkit' && /^TypeError: Load failed$|\/billeder\/[\w-]+\.webp/.test(message);
+
 export async function serve(dir) {
     let csp = policy(dir);
     const moves = new Map([...readFileSync(path.join(dir, 'nginx.conf'), 'utf8').matchAll(/location = (\S+) \{ return 301 (\/\S+); \}/g)].map((m) => [m[1], m[2]]));

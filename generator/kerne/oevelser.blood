@@ -16,7 +16,7 @@ pub fn term_files(s: Site) -> Vec<DataFile> {
             let d = l.text(t)
             list.push(TermData {
                 id: t.id.clone(), category: t.category.clone(), level: t.level, url: s.term_url(t, l)
-                term: d.term.clone(), definition: d.definition.clone(), example: d.example.clone(), mark: used_in(d.term, d.example)
+                term: d.term.clone(), definition: d.definition.clone(), example: d.example.clone(), mark: d.marked_as()
             })
         }
         out.push(DataFile { url: terms_url(l), text: "var terms=${std.json.encode(list)};\n" })

@@ -26,9 +26,8 @@ export function initLanguage(): void {
     if (!data || !top) return;
     const strings = JSON.parse(data) as Record<string, Strings>;
     const links = new Map<string, string>();
-    for (const l of document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')) {
-        if (strings[l.hreflang]) links.set(l.hreflang, new URL(l.href).pathname);
-    }
+    // Fra menuen og ikke fra <head>: en halside, som Google ikke må vise, har ingen hreflang dér, men findes på alle sprog.
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.languages a[hreflang]')) links.set(a.hreflang, a.pathname);
     const target = pickLanguage(navigator.languages, current, [...links.keys()]);
     const text = target && strings[target];
     const href = target && links.get(target);

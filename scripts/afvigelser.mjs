@@ -54,20 +54,20 @@ const oldFrontTexts = (lang) => {
 };
 
 const later = [
-    { step: 'nyt/haller', pages: ['gyms', 'gymCountry', 'gymCity', 'data'], files: /^data\/gyms\// },
     { step: 'nyt/sider', pages: ['about', 'ape-index', 'grades', 'guide', 'what', 'notFound'] },
     { step: 'nyt/oevelser', pages: ['quiz'], files: /^terms-data\// },
     { step: 'nyt/skift', files: /^(sitemaps\/.*|sitemap\.xml|robots\.txt|sw\.js|CNAME|nginx\.conf|\.well-known\/.*|(..\/)?manifest\.webmanifest)$/ },
 ];
 
 const added = [
-    { files: /^(stil\.css|side\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
+    { files: /^(stil\.css|side\.js|haller\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
+    { files: /^vendor\/leaflet/, reason: 'Kortbiblioteket med licenser. Det ligger også på det gamle site, men bliver ikke skrevet af scripts/build.mjs.' },
     { files: /^images\/[\w-]+\.(png|webp|svg)$/, reason: 'Billeder, der også ligger på det gamle site, men ikke bliver skrevet af scripts/build.mjs.' },
 ];
 
 const deviations = [
     {
-        column: 'links', way: 'extra', pages: ['term', 'terms', 'categories', 'beginners', 'home'],
+        column: 'links', way: 'extra', pages: ['term', 'terms', 'categories', 'beginners', 'home', 'gyms', 'gymCountry', 'gymCity', 'data'],
         reason: 'Menuens første punkt er "Øv" og går til dagens runde. Logoet går til forsiden, som ikke længere er selve øvelsen.',
         match: (v, { lang }) => v === `${lang === 'en' ? '/' : `/${lang}/`}?mode=daily#practice`,
     },
@@ -139,6 +139,45 @@ const deviations = [
             const from = (page) => { const i = page.order.indexOf(normal(of(lang).ui.home.moreHeading)); return i < 0 ? NaN : page.order.slice(i).join('\n'); };
             return from(before) === from(after);
         },
+    },
+    {
+        column: 'text', way: 'extra', pages: ['gyms', 'gymCountry', 'gymCity'],
+        reason: 'På en telefon ruller én finger siden, så kortet flyttes med to. Det står under kortet.',
+        match: (v, { lang }) => v === of(lang).ui.world.mapTouch,
+    },
+    {
+        column: 'text', way: 'missing', pages: ['gymCountry', 'gymCity'],
+        reason: 'Når kilden ikke siger, om det er bouldering eller reb, stod der bare "Klatrehal". Det lignede et svar.',
+        match: (v, { lang }) => v === of(lang).ui.world.unknownType,
+    },
+    {
+        column: 'text', way: 'extra', pages: ['gymCountry', 'gymCity'],
+        reason: 'Nu står der "Type ikke oplyst". Antallet er det samme som af det, der er væk.',
+        match: (v, { lang, before, after }) => {
+            const { unknownType, typeNotStated } = of(lang).ui.world;
+            const count = (page, text) => page.text.filter((t) => t === text).length;
+            return v === typeNotStated && count(after, v) === count(before, unknownType) - count(after, unknownType);
+        },
+    },
+    {
+        column: 'order', way: 'moved', pages: ['gymCountry'],
+        reason: 'Det samme ord på tysk: enkelte haller hedder selv "Kletterhalle". Resten står i samme rækkefølge.',
+        match: (_, c) => sameExcept(c, (v) => v === of(c.lang).ui.world.unknownType),
+    },
+    {
+        column: 'text', way: 'missing', pages: ['gymCity'],
+        reason: 'Pilen mellem to links i stien. Den sættes nu af stilen, så en skærmlæser ikke læser den op.',
+        match: (v) => v === '›',
+    },
+    {
+        column: 'text', way: 'missing', pages: ['gymCountry'],
+        reason: 'By og adresse var skilt med en midterprik.',
+        match: (v, { after }) => v.includes(' · ') && after.text.includes(v.replace(' · ', ', ')),
+    },
+    {
+        column: 'text', way: 'extra', pages: ['gymCountry'],
+        reason: 'By og adresse er skilt med et komma, som man skriver en adresse.',
+        match: (v, { before }) => before.text.some((t) => t.includes(' · ') && t.replace(' · ', ', ') === v),
     },
 ];
 

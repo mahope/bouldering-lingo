@@ -363,7 +363,7 @@ pub fn World.of(a: Alphabet, letters: Letters, move all: Vec<Gym>, fetched: Vec<
 }
 
 priv fn country(a: Alphabet, letters: Letters, cc: str, unsorted: Vec<Gym>) -> Country {
-    let gyms = sorted(unsorted, { g => "${a.full_key(g.title().raw())}\u{1}${a.full_key(g.id.raw())}" })
+    let gyms = sorted(unsorted, { g => "${a.full_key(g.title().raw(), "en")}\u{1}${a.full_key(g.id.raw(), "en")}" })
     let cities: Map<str, City> = Map.new()
     let edge: (f64, f64, f64, f64) = (180.0, 90.0, -180.0, -90.0)
     for i in 0..gyms.len() {
@@ -382,7 +382,7 @@ priv fn country(a: Alphabet, letters: Letters, cc: str, unsorted: Vec<Gym>) -> C
     for c in cities.values_view() {
         let best: u64 = 0
         let picked = c.clone()
-        for s in sorted(c.spellings, { s => a.full_key(s.raw()) }) {
+        for s in sorted(c.spellings, { s => a.full_key(s.raw(), "en") }) {
             let n = c.gyms.count { i => gyms[i].city == .Some(s.clone()) }
             if n > best {
                 best = n
@@ -391,7 +391,7 @@ priv fn country(a: Alphabet, letters: Letters, cc: str, unsorted: Vec<Gym>) -> C
         }
         list.push(picked)
     }
-    Country { cc: cc.clone(), cities: sorted(list, { c => a.full_key(c.name.raw()) }), gyms, box: [Degrees { v: edge.0 }, Degrees { v: edge.1 }, Degrees { v: edge.2 }, Degrees { v: edge.3 }] }
+    Country { cc: cc.clone(), cities: sorted(list, { c => a.full_key(c.name.raw(), "en") }), gyms, box: [Degrees { v: edge.0 }, Degrees { v: edge.1 }, Degrees { v: edge.2 }, Degrees { v: edge.3 }] }
 }
 
 /// En sorteret kopi. Står to lige, bliver de i den rækkefølge, de havde.

@@ -108,6 +108,12 @@ pub fn pages(s: Site, a: Assets) -> Vec<Output> fails { Missing } {
         out.push(terms_page(s, a, l)?)
         out.push(categories_page(s, a, l)?)
         out.push(beginners_page(s, a, l)?)
+        out.push(world_page(s, a, l)?)
+        out.push(data_page(s, a, l)?)
+        for c in s.world.countries {
+            out.push(country_page(s, a, l, c)?)
+            for city in c.cities { if city.big() { out.push(city_page(s, a, l, c, city)?) } }
+        }
         for i in 0..l.order.len() { out.push(term_page(s, a, l, i)?) }
     }
     out

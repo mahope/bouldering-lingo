@@ -20,8 +20,8 @@ test "alfabetet følger sproget" {
         }
         assert a.sort_key("Aabne", "da") == a.sort_key("åbne", "da")
         assert a.sort_key("Resume", "en") == a.sort_key("résumé", "en")
-        assert a.full_key("resume") < a.full_key("Resume")
-        assert a.full_key("Resume") < a.full_key("résumé")
+        assert a.full_key("resume", "en") < a.full_key("Resume", "en")
+        assert a.full_key("Resume", "en") < a.full_key("résumé", "en")
     }
 }
 

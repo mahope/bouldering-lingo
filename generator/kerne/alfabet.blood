@@ -65,8 +65,8 @@ priv fn Alphabet.letter(a: Alphabet, text: str) -> u32 {
 pub fn Alphabet.sort_key(a: Alphabet, text: str, lang: str) -> str { a.levels(text, lang).0 }
 
 /// Nøglen med det hele: ved samme bogstaver afgør accenten, og derefter kommer små bogstaver først.
-pub fn Alphabet.full_key(a: Alphabet, text: str) -> str {
-    let k = a.levels(text, "en")
+pub fn Alphabet.full_key(a: Alphabet, text: str, lang: str) -> str {
+    let k = a.levels(text, lang)
     "${k.0}\u{1}${k.1}\u{1}${k.2}"
 }
 

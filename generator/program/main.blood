@@ -67,9 +67,10 @@ priv fn walk(root: str, dir: str, mut out: Vec<bl.Source>) needs { std.sys.Fs } 
 /// Kopierer de statiske filer og skriver siderne. Svaret er antallet af filer.
 priv fn build(sources: Vec<bl.Source>, root: str, client: str, out: str) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, bl.BadFile, bl.Missing, SameFile } {
     let written: Set<str> = Set.new()
-    let assets = bl.Assets { version: Map.new() }
+    let assets = bl.Assets { version: Map.new(), integrity: Map.new() }
     bl_program.copy(std.path.join(root, "statisk"), "", out, mut assets, mut written)?
     bl_program.copy(std.path.join(root, "images"), "/images", out, mut assets, mut written)?
+    bl_program.copy(std.path.join(root, "vendor"), "/vendor", out, mut assets, mut written)?
     bl_program.copy(client, "", out, mut assets, mut written)?
     let site = bl.Site.read(sources)?
     for f in bl.geo_files(site.world) {
@@ -92,6 +93,7 @@ priv fn copy(from: str, url: str, out: str, mut assets: bl.Assets, mut written: 
         if e.kind is .Dir { bl_program.copy(std.path.join(from, e.name), path, out, mut assets, mut written)? } else {
             let bytes = std.sys.Fs.read(std.path.join(from, e.name))?
             assets.version.insert(path.clone(), bl_program.short_hash(bytes))
+            if path.starts_with("/vendor/") { assets.integrity.insert(path.clone(), "sha384-${std.enc.base64_str(std.crypto.sha384(bytes), .Standard)}") }
             bl_program.write(out, path, bytes, mut written)?
         }
     }
@@ -100,5 +102,14 @@ priv fn write(out: str, url: str, bytes: Vec<u8>, mut written: Set<str>) needs {
     if !written.insert(url.clone()) { fail SameFile { path: url.clone() } }
     let path = "$out$url"
     std.sys.Fs.make_dir_all(std.path.parent(path) ?? out)?
-    std.sys.Fs.write(path, bytes)?
+    // `Fs.write` venter på disken to gange pr. fil og laver filer, kun ejeren kan læse. Et afbrudt byg bliver alligevel
+    // smidt væk af scripts/byg.sh, og serveren kører som en anden bruger.
+    let f = std.sys.AtomicFile.create(path, 0o644)?
+    try { f.write_all(bytes)? } catch {
+        std.sys.IoError { kind, path: at } => {
+            f.abort()
+            fail std.sys.IoError { kind, path: at }
+        }
+    }
+    f.commit_with(.None)?
 }

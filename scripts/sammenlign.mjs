@@ -7,6 +7,8 @@
 // --gammel  an old site that is already built; by default it is built into a temporary directory
 // --alle    print every deviation instead of the first few of each kind
 //
+// Files that are not pages, such as the GeoJSON files, must have the same bytes.
+//
 // Wanted deviations are listed with a reason in scripts/afvigelser.mjs. Exit code 1 on any other difference, on a wanted
 // deviation that no longer happens, and on a page that only one of the sites has.
 import { execFileSync } from 'node:child_process';
@@ -99,7 +101,10 @@ export function compareSites(oldDir, newDir, rules) {
         }
         row(type).pages++;
         if (!exists) { fault(type, file, 'address', 'missing', `/${file}`); continue; }
-        if (!isPage) continue;
+        if (!isPage) {
+            if (!readFileSync(path.join(oldDir, file)).equals(readFileSync(path.join(newDir, file)))) fault(type, file, 'text', 'missing', 'filen har ikke de samme bytes');
+            continue;
+        }
         const after = parsePage(readFileSync(path.join(newDir, file), 'utf8'));
         const context = { type, lang: before.lang[0], file, before, after };
         for (const d of comparePage(before, after)) {
@@ -120,7 +125,7 @@ const WAY = { missing: 'mangler', extra: 'er kommet til', moved: 'står i en and
 export function report({ rows, faults, accepted, waiting }, { all = false } = {}) {
     const names = Object.values(COLUMNS);
     const lines = [['sidetype', 'antal', ...names], ...[...rows].sort(([a], [b]) => a.localeCompare(b)).map(([type, r]) => [
-        type, String(r.pages), ...Object.keys(COLUMNS).map((c) => (type === 'fil' && c !== 'address' ? '' : r[c].faults ? `FEJL ${r[c].faults}` : r[c].wanted ? `ok (${r[c].wanted})` : 'ok')),
+        type, String(r.pages), ...Object.keys(COLUMNS).map((c) => (type === 'fil' && c !== 'address' && c !== 'text' ? '' : r[c].faults ? `FEJL ${r[c].faults}` : r[c].wanted ? `ok (${r[c].wanted})` : 'ok')),
     ])];
     const width = lines[0].map((_, i) => Math.max(...lines.map((l) => l[i].length)));
     const out = lines.map((l) => l.map((c, i) => c.padEnd(width[i])).join('  ').trimEnd());

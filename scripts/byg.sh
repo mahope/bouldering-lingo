@@ -10,7 +10,7 @@ cd "$root"
 
 node_modules/.bin/tsc -p klient
 rm -rf klient/build
-node_modules/.bin/esbuild klient/side.ts klient/stil.css --bundle --minify --target=es2020,chrome111,firefox113,safari16.2 \
+node_modules/.bin/esbuild klient/side.ts klient/haller.ts klient/stil.css --bundle --minify --target=es2020,chrome111,firefox113,safari16.2 \
     --external:/billeder/* --external:/skrift/* --outdir=klient/build --log-level=warning
 
 mkdir -p generator/build

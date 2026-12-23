@@ -122,19 +122,19 @@ function init(): void {
     const { countries } = page;
     let map: GymMap | null = null;
     let near: Place[] | null = null;
+    let places: Place[] | null = null;
 
     const draw = (): void => {
         if (near) map?.show(near, true);
         else if (countries) map?.show(countries.map((c) => ({ name: c.name, kind: 'country', lat: c.lat, lng: c.lng, count: c.n, url: c.url })), false);
-        else map?.show(places.filter((p) => !p.li?.hidden), false);
+        else map?.show((places ??= listed()).filter((p) => !p.li?.hidden), false);
     };
-    const places = countries ? [] : listed();
     if (countries) initNear(page, (found) => { near = found; draw(); });
     else document.addEventListener(FILTERED, draw);
 
     const start = (): void => {
         loadMap(page.map).then((L) => {
-            map = createMap(L, holder, countries ? null : places, (n) => fill(n === 1 ? page.words?.["countLabelOne"] : page.words?.["countLabel"], { n: new Intl.NumberFormat(lang).format(n) }));
+            map = createMap(L, holder, countries ? null : (places ??= listed()), (n) => fill(n === 1 ? page.words?.["countLabelOne"] : page.words?.["countLabel"], { n: new Intl.NumberFormat(lang).format(n) }));
             draw();
         }).catch(() => {
             const p = make('p', 'map-text', page.mapUnavailable);

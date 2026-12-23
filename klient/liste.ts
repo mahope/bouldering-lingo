@@ -18,22 +18,27 @@ export function initFinder(): void {
     const input = finder.querySelector<HTMLInputElement>('#search');
     const page = finder.dataset['page'] as Events['Filter']['page'];
     const lang = document.documentElement.lang;
-    const number = new Intl.NumberFormat(lang);
     const buttons = [...finder.querySelectorAll<HTMLButtonElement>('button[data-category]')];
-    const items = [...document.querySelectorAll<HTMLElement>('[data-find] > li')].map((li) => ({
+    // Bygges først, når nogen søger eller filtrerer: et stort land har over 700 haller, og de fleste vil bare læse.
+    const read = () => [...document.querySelectorAll<HTMLElement>('[data-find] > li')].map((li) => ({
         li,
         categories: (li.dataset['category'] ?? '').split(' '),
         // Kategorien står på hvert punkt som tekst, men den har sin egen knap og skal ikke give fund i søgningen. Det samme
         // gælder links til andre sider.
         text: normalize(`${li.dataset['names'] ?? ''} ${[...li.children].filter((c) => !c.matches('.kind, .links')).map((c) => c.textContent).join(' ')}`),
     }));
-    const sections = [...document.querySelectorAll<HTMLElement>('section:has(> [data-find])')];
+    let items: ReturnType<typeof read> | null = null;
+    let sections: HTMLElement[] = [];
     let category = 'all';
     let timer = 0;
 
     const render = (): number => {
         const q = normalize(input?.value.trim() ?? '');
         let shown = 0;
+        if (!items) {
+            items = read();
+            sections = [...document.querySelectorAll<HTMLElement>('section:has(> [data-find])')];
+        }
         for (const it of items) {
             const match = (category === 'all' || it.categories.includes(category)) && it.text.includes(q);
             it.li.hidden = !match;
@@ -43,7 +48,7 @@ export function initFinder(): void {
         none.hidden = shown > 0;
         const count = shown === 1 ? finder.dataset['one'] : finder.dataset['many'];
         // Uden et antal på siden får en skærmlæser kun at vide, når der ikke er noget.
-        found.textContent = count ? count.replace('{n}', number.format(shown)) : shown > 0 ? '' : none.textContent;
+        found.textContent = count ? count.replace('{n}', shown.toLocaleString(lang)) : shown > 0 ? '' : none.textContent;
         document.dispatchEvent(new Event(FILTERED));
         return shown;
     };

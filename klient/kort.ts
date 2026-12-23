@@ -92,17 +92,6 @@ function popup(place: Place, countText: string): HTMLElement {
     return box;
 }
 
-/** Krediteringen står lige under kortet og ikke oven på det, hvor den kunne dække et mærke. */
-function credit(): HTMLElement {
-    const p = document.createElement('p');
-    p.className = 'map-credit';
-    const a = document.createElement('a');
-    a.href = 'https://www.openstreetmap.org/copyright';
-    a.textContent = 'OpenStreetMap';
-    p.append('© ', a);
-    return p;
-}
-
 /** Laver kortet. `all` er de haller, det skal åbne med at vise; uden dem viser det hele verden. */
 export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[] | null, countText: (n: number) => string): GymMap {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,14 +105,16 @@ export function createMap(L: Leaflet, holder: HTMLElement, all: readonly Place[]
     for (const type of ['pointerover', 'pointerdown']) {
         holder.addEventListener(type, (e) => { map.dragging[(e as PointerEvent).pointerType === 'touch' ? 'disable' : 'enable'](); }, true);
     }
+    // Krediteringen står fast i siden lige under kortet og ikke oven på det, hvor den kunne dække et mærke.
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19, detectRetina: true,
     }).addTo(map);
-    holder.after(credit());
 
     const bubble = (n: number): object => {
+        // Under 1.000 skrives tallet ens på alle sprog, og browserens talformat er dyrt at hente på en telefon.
+        const digits = n < 1000 ? String(n) : n.toLocaleString(document.documentElement.lang);
         const size = n < 10 ? 36 : n < 100 ? 42 : 50;
-        return L.divIcon({ className: 'gym-group', html: new Intl.NumberFormat(document.documentElement.lang).format(n), iconSize: [size, size] });
+        return L.divIcon({ className: 'gym-group', html: digits, iconSize: [size, size] });
     };
     // Mærkerne kan ikke nås med Tab: listen på siden har de samme links og er hurtigere at gå igennem.
     const marker = (p: Place): Layer => L.marker([p.lat, p.lng], {

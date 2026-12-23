@@ -146,6 +146,11 @@ const deviations = [
         match: (v, { lang }) => v === of(lang).ui.world.mapTouch,
     },
     {
+        column: 'text', way: 'extra', pages: ['gyms', 'gymCountry', 'gymCity'],
+        reason: 'Kortets kreditering står i siden lige under kortet. Før lagde kortet den oven på sig selv, når det var hentet.',
+        match: (v) => v === '©' || v === 'OpenStreetMap',
+    },
+    {
         column: 'text', way: 'missing', pages: ['gymCountry', 'gymCity'],
         reason: 'Når kilden ikke siger, om det er bouldering eller reb, stod der bare "Klatrehal". Det lignede et svar.',
         match: (v, { lang }) => v === of(lang).ui.world.unknownType,

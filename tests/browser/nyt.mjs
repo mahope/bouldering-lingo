@@ -1,6 +1,6 @@
 // The new site in dist/ in a real browser: layout, axe, keyboard, themes, search and saved progress.
 //
-//   node tests/browser/nyt.mjs [chromium|firefox|webkit]…     default: all three
+//   node tests/browser/nyt.mjs [chromium|firefox|webkit]… [only=text]     default: all three browsers, everything
 //
 // Needs `npm ci --ignore-scripts`, `npx playwright install` and a site built with scripts/byg.sh. The pages get the
 // Content-Security-Policy from nginx.conf, and statistics are recorded here and never sent.
@@ -49,6 +49,7 @@ async function run(name) {
         return { page, problems, close: () => context.close() };
     }
     async function check(title, url, options, job) {
+        if (!title.includes(only)) return;
         const o = await open(url, options);
         try {
             await job(o.page);
@@ -231,7 +232,7 @@ async function run(name) {
             assert.equal(await page.evaluate(() => { document.querySelector('.shout summary').click(); return document.getAnimations().length; }), 0);
             assert.equal(await page.locator('.answer').first().isVisible(), true);
         }],
-        ['kortet: intet mærke er for lille eller ligger oven på et andet', '/da/haller.html', { reducedMotion: 'reduce' }, async (page) => {
+        ['kortet: intet mærke er for lille eller ligger oven på et andet', '/da/', { reducedMotion: 'reduce' }, async (page) => {
             for (const [url, width] of [['/da/haller.html', 390], ['/da/haller.html', 1366], ['/gyms/germany.html', 390], ['/gyms/germany.html', 1366], ['/gyms/united-kingdom/london.html', 390], ['/gyms/france/paris.html', 1366]]) {
                 await page.setViewportSize({ width, height: 844 });
                 await page.goto(site.url + url);
@@ -386,7 +387,8 @@ async function run(name) {
     return failed.length;
 }
 
-const wanted = process.argv.slice(2);
+const only = process.argv.slice(2).find((a) => a.startsWith('only='))?.slice(5) ?? '';
+const wanted = process.argv.slice(2).filter((a) => !a.startsWith('only='));
 let bad = 0;
 for (const name of wanted.length ? wanted : ['chromium', 'firefox', 'webkit']) bad += await run(name);
 await site.close();

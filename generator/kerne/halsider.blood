@@ -188,6 +188,7 @@ priv fn gym_entry(l: Local, g: Gym, city: Option<Text>) -> Html fails { Missing 
 priv fn map_box(l: Local) -> Html {
     Html.of("""
     <div class="map" id="gymMap" role="region" aria-label="${l.ui.gyms.map_label}"><p class="map-text">${l.ui.gyms.map_loading}</p></div>
+    <p class="map-credit">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>
     <p class="map-touch">${l.ui.world.map_touch}</p>
     """)
 }

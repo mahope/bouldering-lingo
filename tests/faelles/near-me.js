@@ -26,8 +26,6 @@ function node(tag) {
         get textContent() { return text + this.children.map((c) => c.textContent).join(' '); },
         set textContent(value) { text = String(value); this.children = []; },
         appendChild(child) { this.children.push(child); return child; },
-        append(...all) { this.children.push(...all.map((n) => (typeof n === 'string' ? { textContent: n } : n))); },
-        after() {},
         addEventListener(type, fn) { this.listeners[type] = fn; },
         setAttribute(name, value) { this.attributes[name] = value; },
         getAttribute(name) { return this.attributes[name] ?? null; },

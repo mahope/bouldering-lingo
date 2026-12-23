@@ -55,8 +55,6 @@ function sandbox(position) {
             child.parentNode = this;
             return child;
         }
-        append(...all) { for (const n of all) this.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); }
-        after(node) { const at = this.parentNode.children.indexOf(this); this.parentNode.insertBefore(node, this.parentNode.children[at + 1] ?? null); }
         removeChild(child) { this.children = this.children.filter((c) => c !== child); child.parentNode = null; return child; }
         remove() { if (this.parentNode) this.parentNode.removeChild(this); }
         contains(other) { for (let n = other; n; n = n.parentNode) if (n === this) return true; return false; }

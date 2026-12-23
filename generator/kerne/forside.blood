@@ -65,14 +65,8 @@ pub fn home_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     <h2 class="unseen">${f.phrases}</h2>
     $phrases
     </section>
-    <section class="round" id="practice">
-    <div class="round-picture"><img src="/billeder/spring.webp" width="720" height="540" alt="" loading="lazy"></div>
-    <div class="round-text">
-    <h2>${f.round_heading}</h2>
-    <p>${f.round_text}</p>
-    <p class="actions"><a class="button go" href="${s.daily_url(l)}">${ui.practice.daily_start}</a> <a class="button" href="${s.url(.Quiz, l)}">${ui.term.quiz}</a></p>
-    </div>
-    </section>
+    ${practice(s, l)}
+    ${own_words(s, l)}
     <section class="holds">
     <h2>${f.holds_heading}</h2>
     <p>${f.holds_text}</p>
@@ -97,6 +91,7 @@ pub fn home_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     render(s, a, l, View {
         id: Text.of("home"), active: .Home, urls: [s.url(.Home, o) for o in s.locals]
         title: ui.home.title.clone(), description: fill(ui.home.description, [("count", s.count())])?, ld: [Raw.of(site), Raw.of(app)], main
+        styles: ["/oev.css"], scripts: exercise_scripts(l, "/oev.js"), data: .Some(practice_words(l))
     })?
 }
 

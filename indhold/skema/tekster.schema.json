@@ -1414,7 +1414,7 @@
     },
     "front": {
       "type": "object",
-      "description": "Forsiden i det nye design. Kun den nye generator bruger dem.",
+      "description": "Forsiden og øvelserne i det nye design. Kun den nye generator bruger dem.",
       "additionalProperties": false,
       "required": [
         "practiceNav",
@@ -1423,6 +1423,7 @@
         "phrases",
         "roundHeading",
         "roundText",
+        "wordsFailed",
         "holdsHeading",
         "holdsText",
         "gradesHeading",
@@ -1445,6 +1446,9 @@
           "$ref": "faelles.schema.json#/$defs/tekst"
         },
         "roundText": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "wordsFailed": {
           "$ref": "faelles.schema.json#/$defs/tekst"
         },
         "holdsHeading": {

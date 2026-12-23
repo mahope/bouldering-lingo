@@ -8,7 +8,7 @@ Sitet skrives om i syv trin. Designet er valgt og ligger i [nyt-design/](nyt-des
 |---|---|
 | `indhold/` | Alle ord, tekster, adresser og haller som JSON med skemaer. Kender ingen generator. Se [indhold/LAES-MIG.md](../indhold/LAES-MIG.md) |
 | `generator/` | Den nye generator i Blood. `kerne/` regner og har ingen adgang til filer eller net. `program/` læser og skriver filer |
-| `klient/` | Stil og kode i browseren: `stil.css` og TypeScript uden ramme. Pakkes med esbuild til `klient/build/`, som ikke er i git |
+| `klient/` | Stil og kode i browseren: `stil.css` til alle sider, `oev.css` til forsiden og quizzen, og TypeScript uden ramme. Pakkes med esbuild til `klient/build/`, som ikke er i git |
 | `statisk/` | Skriften, billederne, ikonerne og delingsbillederne, som de skal ligge på sitet |
 | `dist/` | Det byggede site. Kommer aldrig i git |
 
@@ -22,7 +22,7 @@ Blood bruges kun, når sitet bygges. Serveren får færdige filer.
 | 2 | `nyt/ord` | Designet, forsiden, ordsiderne, ordlisten, kategorierne og begyndernes ordliste | Færdig, klar til PR |
 | 3 | `nyt/haller` | Halsiderne, kortet, "nær mig" og de åbne data | Færdig, klar til PR |
 | 4 | `nyt/sider` | Artiklerne, omregneren, ape index, 404 og filerne rundt om siderne | Færdig, klar til PR |
-| 5 | `nyt/oevelser` | Øvelserne | |
+| 5 | `nyt/oevelser` | Kort, dagens runde, quiz, gentagelse og dagens term | Færdig, klar til PR |
 | 6 | `nyt/deling` | Deling | |
 | 7 | `nyt/skift` | Det nye site tager over, og den gamle generator slettes | |
 
@@ -73,6 +73,7 @@ npm run nyt:test             # det byggede site, browserkodens funktioner og sam
 npm run nyt:sammenlign       # hver adresse mod det gamle site
 npx playwright install chromium firefox webkit
 npm run nyt:browser          # layout, axe, tastatur, temaer og siden uden net i tre browsere. Kør én ad gangen med -- firefox
+npm run nyt:oevelser         # øvelserne på begge sites, gemt fremgang og skift frem og tilbage på samme adresse
 NYT=1 npm run test:browser   # ape index-beregneren med det rigtige statistikscript: tallene må aldrig forlade siden
 npm run nyt:nginx            # alle adresser, 301, 404, hoveder, pakning og cache i en rigtig nginx. Kræver Docker
 npm run nyt:html             # hver side gennem den HTML-tjekker, der ligger bag validator.w3.org. Kræver Docker
@@ -96,7 +97,9 @@ Alt, der er anderledes, får den til at fejle, medmindre det står i `scripts/af
 |---|---|---|
 | Alle | Menuens første punkt hedder "Øv" og går til dagens runde. Før hed det "Flashcards" og gik til forsiden | Forsiden er ikke længere selve øvelsen. Logoet går stadig til forsiden |
 | Forsiden | Ny overskrift og nyt indhold: seks sætninger med forklaring, dagens runde, fire greb og omregning af grader. Titel, beskrivelse og strukturerede data er uændret | Det valgte design |
-| Forsiden | Øvelsen, "Dagens term" og "Din fremgang" er der ikke | De bygges i trin 5 |
+| Forsiden | Først vises dagens runde. Kortet kommer frem, når man begynder, eller når adressen har en kategori eller et niveau | Forsiden er ikke længere selve øvelsen |
+| Forsiden | Kategori og sværhedsgrad vælges i to lister i stedet for med knapper | De fylder to linjer på en telefon i stedet for en halv skærm |
+| Forsiden | "Din fremgang" vises først, når der er gemt noget | Syv tomme bjælker siger ikke en ny besøgende noget |
 | Ordsider | Forklaringen kommer lige efter ordet, og sætningen fra hallen kommer senere eller ved siden af | Det valgte design |
 | Syv ordsider pr. sprog | Tegning med tekst | Se [nyt-design/greb.md](nyt-design/greb.md) |
 | Begyndernes ordliste | Kategorien gentages ikke på hvert ord, og sætningen står før forklaringen | Kategorien er overskriften lige over |
@@ -104,7 +107,7 @@ Alt, der er anderledes, får den til at fejle, medmindre det står i `scripts/af
 | Landesider | By og adresse er skilt med et komma i stedet for en midterprik | Sådan skriver man en adresse |
 | Bysider | Pilen mellem links i stien er væk fra teksten | Den sættes af stilen, så en skærmlæser ikke læser den op |
 | Halsider | "Brug to fingre til at flytte kortet" og krediteringen "© OpenStreetMap" står under kortet | Én finger ruller siden, og krediteringen kan ikke dække et mærke |
-| Quizzens side | Kun overskrift, tekst og teksten til dem uden JavaScript. Knapperne til valg af kategori mangler | De kommer med selve quizzen i trin 5 |
+| Quizzens side | Tre knapper til at begynde, gå videre og prøve igen står i siden fra start, men er skjult, til de skal bruges | Det gamle site lavede dem i browseren |
 | Kategorier og begyndere | Ingen emoji foran kategorien. De var skjult for skærmlæsere, så sammenligneren ser dem ikke | De ser forskellige ud på hver telefon og passer ikke til tegningerne |
 
 Artiklerne, siden om grader, ape index, om-siden og 404 har ingen afvigelser: titel, beskrivelse, strukturerede data, links, overskrifter og tekst er de samme som før.
@@ -114,6 +117,7 @@ Filer, der ikke er sider, skal være ens byte for byte. Reglerne for dem, der ik
 | Fil | Afvigelse | Hvorfor |
 |---|---|---|
 | Sitemaps, `robots.txt` og `security.txt` | Linjen om, at filen er skrevet af `scripts/build.mjs`, er væk | Den passer ikke længere. Adresserne og resten er ens |
+| `terms-data/<sprog>.js` | Hvert ord har også sin adresse og den del af sætningen, der skal fremhæves. Resten er ens | Så skal browseren ikke regne det ud |
 | Manifesterne | Farverne er det nye designs mørkegrønne, `#0a3b30` | Det valgte design |
 | `sw.js` | Skrevet om i TypeScript. Listen over filer har det nye designs filer | Den gemmer de samme sider og falder tilbage til de samme forsider |
 | `nginx.conf` | GeoJSON bliver pakket, og `.woff2` caches i 30 dage som billederne. Kommentarerne er andre | Hallerne på kortet fylder mindre, og skriften bliver ikke spurgt efter ved hvert besøg. Hoveder, CSP og alle 301 er ens |
@@ -165,14 +169,29 @@ Positionen fra "Nær mig" bruges kun til at regne afstande i browseren. Prøvern
 
 Tallene er medianen af fem kørsler på telefon og to på computer med Lighthouse 13.9.1 mod en lokal server. Kortbilleder og statistik var slået fra. Den nye side er lettere, men blokerer længere, fordi browseren bruger mere tid på at stille den lange liste op i spalter. Det svinger mellem kørsler, men forskellen var der hver gang.
 
+## Øvelserne
+
+| Fil i `klient/` | Indhold |
+|---|---|
+| `gentagelse.ts` | Kasserne, og hvornår et ord skal ses igen |
+| `runde.ts` | Dagens runde og streak |
+| `oevelse.ts` og `quizregler.ts` | Udvalg, sværhedsgrad, swipe, dagens term og quizzens spørgsmål |
+| `lager.ts` | Læser og skriver `localStorage` og klarer sig uden |
+| `oev.ts` og `quiz.ts` | Det, man ser og trykker på |
+
+De fire første regner kun: de rører aldrig siden, og de får lageret og uret udefra. Prøverne i `tests/faelles/` (`gentagelse`, `runde` og `dagens-ord`) kører mod både den gamle og den nye kode.
+
+`tests/browser/oevelser.mjs` kører de samme forløb på begge sites og sammenligner. Den laver fremgang på det ene site, skifter til det andet på samme adresse og kræver de samme tal, også den anden vej og med ødelagte eller fulde lagre. Den prøver også skiftet med den gamle service worker installeret: siden selv er ny ved det første besøg, og den nye service worker tager over cirka et sekund efter.
+
+Ved et skift kan to ting ses kortvarigt. Billeder gemmes først, når de har været vist, så uden net kan de mangle lige efter skiftet. Går man tilbage til det gamle site, kan de nye ikoner blive hængende i browserens eget lager i op til 30 dage.
+
 ## Næste skridt
 
-- **Trin 5** skal få forsiden til at åbne øvelsen på `/?mode=daily#practice`, `/?category=<kategori>` og `/?level=<niveau>`. Links fra ordsider, kategorier og menuen peger allerede dertil, og afsnittet med `id="practice"` er pladsen til den.
-- **Trin 5** skal også have quizzen ind på `quiz.html`, hvor der nu kun er en ramme, og `terms-data/` i `dist/`. Service workeren skal gemme de filer, øvelserne henter (`support_files` i `drift.blood`).
+- **Trin 7 og øvelserne:** `terms-data/` kommer fra `dist/`. `tests/browser/oevelser.mjs` og `tests/faelles/` bruger det gamle site og de gamle scripts. Behold en kopi af gemt fremgang fra det gamle site som prøvedata, før de slettes.
 - **Trin 7:** Dockerfilen skal hente siderne fra `dist/`, lægge `dist/nginx.conf` i `/etc/nginx/conf.d/default.conf` og fjerne den blandt siderne. `images/`, `scripts/build-images.mjs` og de gamle udgaver af testene slettes sammen med den gamle generator. `tests/drift/nginx.mjs` læser hoveder og omdirigeringer i den gamle `nginx.conf` og skal have dem fra `indhold/` i stedet.
 - **CI** kører endnu ikke `nyt:nginx` og `nyt:html`. De kræver Docker, og jobbet, der bygger `dist/`, har det ikke. Når trin 7 bygger imaget fra `dist/`, kan de køre dér.
 - **Tekster, der bør rettes, men er ens med det gamle site:** den engelske artikel om bouldering siger, at kortet kun dækker Danmark indtil videre, og om-siden har børnenes alder skrevet ind.
-- Browserprøverne kører ikke i CI, fordi runneren ikke har browserne. Kør dem lokalt ved ændringer i `klient/` eller i sidernes opbygning. `only=kort` kører kun de prøver, hvis navn indeholder ordet.
+- **Browserprøverne** (`nyt:browser` og `nyt:oevelser`) kører ikke i CI, fordi runneren ikke har browserne. `app.js`, `quiz.js`, `page-scripts.js`, `gyms-page.js` og skærmdelen af `oev.ts` og `quiz.ts` er kun dækket af `nyt:oevelser`, så en fejl dér bliver først opdaget, når nogen kører den. Giv CI et image med browserne. Indtil da: kør dem lokalt ved ændringer i `klient/` eller i sidernes opbygning. `only=kort` kører kun de prøver, hvis navn indeholder ordet.
 - Bliver store landesider for tunge på en telefon, er listens layout stedet at begynde (`.gyms` i `stil.css`). `content-visibility` er ikke prøvet.
 - Testen "slugify giver de samme adresser som den gamle generator" læser de gamle ordsider i git. Den skal skiftes ud, når de sider forsvinder i trin 7. Det samme gælder prøverne af vægt og af gemt fremgang i `tests/nyt/`, som læser de gamle filer.
 - `tjek` kender ikke `format`, `oneOf` og andre dele af JSON Schema, som vores skemaer ikke bruger. Et ukendt nøgleord er en fejl, så intet krav bliver sprunget over.

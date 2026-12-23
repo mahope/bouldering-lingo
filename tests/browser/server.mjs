@@ -1,5 +1,6 @@
 // A small static server for dist/ that sends the site's real Content-Security-Policy, so a blocked style or script shows up
-// in the browser tests. It listens on a free port on localhost.
+// in the browser tests, and nginx's caching, which decides what a browser keeps when the site changes. It listens on a free
+// port on localhost. `use` puts another built site on the same address.
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -13,8 +14,10 @@ export function policy(dir) {
     return found[1].replace(/;?\s*upgrade-insecure-requests/, '');
 }
 
+const cached = (file) => (/sw\.js$|\.html$/.test(file) ? 'no-cache' : /\.(css|js)$/.test(file) ? 'public, max-age=31536000, immutable' : /\.webmanifest$/.test(file) ? 'public, max-age=86400' : 'public, max-age=2592000');
+
 export async function serve(dir) {
-    const csp = policy(dir);
+    let csp = policy(dir);
     const server = createServer((req, res) => {
         const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
         const isFile = (f) => f.startsWith(dir + path.sep) && existsSync(f) && statSync(f).isFile();
@@ -22,9 +25,9 @@ export async function serve(dir) {
         // Like nginx: a page that is missing gets the 404 page of its language.
         const own = path.join(dir, url.split('/')[1] ?? '', '404.html');
         const file = isFile(asked) ? asked : isFile(own) ? own : path.join(dir, '404.html');
-        res.writeHead(file === asked ? 200 : 404, { 'Content-Type': TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream', 'Content-Security-Policy': csp });
+        res.writeHead(file === asked ? 200 : 404, { 'Content-Type': TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream', 'Content-Security-Policy': csp, 'Cache-Control': cached(file) });
         createReadStream(file).pipe(res);
     });
     await new Promise((done) => server.listen(0, '127.0.0.1', done));
-    return { url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }) };
+    return { url: `http://127.0.0.1:${server.address().port}`, use: (other) => { csp = policy(other); dir = other; }, close: () => new Promise((done) => { server.closeAllConnections(); server.close(done); }) };
 }

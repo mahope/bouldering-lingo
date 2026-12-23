@@ -1,0 +1,84 @@
+/*
+ * Øvelserne på forsiden og quizzen. Kun de to slags sider henter filen; farver, knapper og resten er i stil.css.
+ * Al tekst står på en ensfarvet bund og aldrig på selve væggen.
+ */
+.wall { padding: 2.5rem var(--luft) 3.5rem; background: var(--skov) url("/billeder/vaeg.webp") 100% 100% / cover; }
+.wall > * { max-width: 700px; margin-inline: auto; }
+.desk { --fokus: var(--gul); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; max-width: 700px; padding: .9rem 1.3rem; border-radius: 26px; background: var(--top); color: #fff; }
+.modes, .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choices { flex-basis: 100%; align-items: end; }
+.choices label { flex: 1 1 8rem; min-width: 0; }
+.choices select { display: block; width: 100%; min-height: 44px; margin-top: .2rem; padding: .4rem .3rem .4rem .7rem; border: 2px solid var(--kant); border-radius: 16px 16px 16px 4px; background: var(--boble); color: var(--blaek); }
+.desk button { min-height: 44px; padding: .4rem 1rem; border: 2px solid #fff; border-radius: 99px; background: none; color: #fff; }
+.desk button:hover { text-decoration: underline; }
+.desk [aria-pressed="true"] { border-color: var(--gul); background: var(--gul); color: #0a2d25; font-weight: 600; }
+.steps { display: flex; flex-basis: 100%; gap: .35rem; }
+.steps li { flex: 1; height: 10px; border-radius: 9px; background: #ffffff40; }
+.steps .past { background: var(--gul); }
+.steps .now { background: #fff; }
+.bubble { max-width: 700px; margin-top: 1rem; padding: clamp(1.4rem, 5vw, 2.4rem); border-radius: 34px 34px 34px 6px; background: var(--boble); }
+.bubble h2 + p, .bubble .samples:not(:empty) { margin-top: .6rem; }
+.bubble > .filters { margin-top: 0; }
+#quizQuestion { margin-top: .9rem; font-size: 1.4rem; }
+.said { font-size: clamp(1.45rem, 4.5vw, 2.1rem); font-weight: 500; line-height: 1.35; hyphens: auto; }
+/* De to sider ligger oven på hinanden, så knapperne ikke flytter sig, når kortet bliver vendt. */
+.card { display: grid; align-items: center; min-height: 19rem; cursor: pointer; touch-action: pan-y; }
+.card > * { grid-area: 1 / 1; min-width: 0; }
+.card p + p { margin-top: .8rem; }
+.card:not(.open) .card-back, .open .card-front { visibility: hidden; }
+.card.open { --fokus: #5b3f98; background: var(--gul); color: #0a2d25; cursor: auto; }
+.open mark { color: inherit; }
+#cardAsk, #cardDefinition { font-size: 1.15rem; }
+#cardTerm { font-weight: 700; }
+#cardMore { display: inline-block; padding: .25rem 0; font-weight: 600; }
+.meaning-first #cardSaid { font-size: 1.3rem; }
+.replies { margin-top: 1rem; }
+.replies .button { width: 100%; }
+.replies .button:not(.go) { background: var(--top); color: #fff; }
+.replies > div { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.replies, .options { --fokus: var(--blaek); }
+.replies :focus-visible, .options :focus-visible { box-shadow: 0 0 0 3px var(--bund), 0 0 0 7px var(--fokus); outline-color: transparent; }
+.button.aim { text-decoration: underline; text-decoration-thickness: 3px; }
+.help { width: fit-content; margin: 1rem auto 0; padding: .5rem 1.1rem; border-radius: 16px; background: var(--top); color: #fff; }
+@media (hover: none) { .keys { display: none; } }
+@media (hover: hover) { .swipes { display: none; } }
+.options { display: grid; gap: .7rem; margin-top: 1rem; }
+.options button { width: 100%; min-height: 56px; padding: .9rem 1.4rem; border: 3px solid var(--kant); border-radius: 22px 22px 22px 4px; background: var(--boble); color: inherit; line-height: 1.45; text-align: left; }
+.options button:enabled:hover { border-color: var(--lilla); }
+.options button:disabled { cursor: auto; }
+.options .right { border-color: var(--gul); background: var(--gul); color: #0a2d25; font-weight: 600; }
+.options .right::before { content: ""; display: inline-block; width: .5rem; height: .95rem; margin: 0 .8rem .05rem .2rem; border: solid; border-width: 0 3px 3px 0; rotate: 42deg; }
+.options .not-right { border-color: var(--fejl); }
+.options .not-right::before { content: ""; display: inline-block; width: 1rem; height: 1rem; margin: 0 .7rem -.1rem 0; background: linear-gradient(45deg, #0000 42%, var(--fejl) 0 58%, #0000 0), linear-gradient(-45deg, #0000 42%, var(--fejl) 0 58%, #0000 0); }
+.verdict:not(:empty) { max-width: none; margin-bottom: .7rem; padding: .7rem 1.3rem; border-radius: 22px 22px 22px 4px; background: var(--top); color: #fff; font-weight: 600; }
+
+/* Dagens runde, dagens ord og fremgangen */
+.streak { margin-top: .8rem; font-size: 1.25rem; font-weight: 700; }
+.own { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); padding: 3.5rem var(--luft); border-top: 2px solid var(--maatte); }
+.own :is(h2, .said) + p { margin-top: .6rem; }
+.own a { display: inline-block; padding: .3rem 0; font-weight: 600; }
+.own .said { color: var(--lilla); }
+#progressList { margin: 1rem 0; }
+#progressList li { display: grid; grid-template-columns: 9.5rem 1fr 3.5rem; align-items: center; gap: 1rem; padding: .25rem 0; font-variant-numeric: tabular-nums; }
+#progressList progress { max-width: none; }
+#resetStatus:not(:empty) { margin-top: 1rem; font-weight: 600; }
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wall { background-image: url("/billeder/vaeg-aften.webp"); } }
+:root[data-theme="dark"] .wall { background-image: url("/billeder/vaeg-aften.webp"); }
+@media (max-width: 820px) {
+    .own { padding-block: 2.5rem; }
+    .wall { padding-block: 1.2rem 2rem; }
+    .card { min-height: 17rem; }
+}
+/* Navnet på bevægelsen er i stil.css. */
+@media (prefers-reduced-motion: no-preference) {
+    .card.open .card-back, .verdict:not(:empty) { animation: svar .24s cubic-bezier(.2, .8, .3, 1); }
+}
+@media (forced-colors: active) {
+    .bubble { border: 2px solid; }
+    .desk [aria-pressed="true"] { border-color: Highlight; }
+    .replies :focus-visible, .options :focus-visible { outline-color: Highlight; }
+    .steps li { border: 1px solid; }
+    .steps .past { background: Highlight; forced-color-adjust: none; }
+    .options .right { border-style: double; border-width: 6px; }
+}

@@ -20,7 +20,8 @@ const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }
 const names = files(dist);
 const pages = new Map(names.filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(path.join(dist, f), 'utf8')]));
 const css = readFileSync(path.join(dist, 'stil.css'), 'utf8');
-const source = readFileSync(path.join(root, 'klient/stil.css'), 'utf8');
+const exerciseCss = readFileSync(path.join(dist, 'oev.css'), 'utf8');
+const source = ['stil.css', 'oev.css'].map((f) => readFileSync(path.join(root, 'klient', f), 'utf8')).join('\n');
 const json = (...f) => JSON.parse(readFileSync(path.join(root, 'indhold', ...f), 'utf8'));
 const languages = json('sprog.json').languages;
 const addresses = json('sider.json').pages;
@@ -62,12 +63,12 @@ test('the pages keep to the Content-Security-Policy: nothing inline but the them
         assert.deepEqual(loaded.filter((u) => !u.startsWith('/')), ['https://stats.mahoje.dk/s.js'], file);
     }
     assert.ok(policy.includes(`'sha256-${crypto.createHash('sha256').update(THEME_BOOT).digest('base64')}'`));
-    assert.doesNotMatch(css, /https?:|@import|data:/);
+    assert.doesNotMatch(css + exerciseCss, /https?:|@import|data:/);
 });
 
 test('every file a page loads is there, and ?v= is the hash of what it says', () => {
     const wanted = new Set([...pages.values()].flatMap((html) => [...html.matchAll(/<(?:script|img|link rel="(?:stylesheet|preload|icon|apple-touch-icon)")[^>]*?(?:src|href)="(\/[^"]+)"/g)].map((m) => m[1])));
-    for (const m of css.matchAll(/url\(["']?([^"')]+)/g)) wanted.add(m[1]);
+    for (const m of (css + exerciseCss).matchAll(/url\(["']?([^"')]+)/g)) wanted.add(m[1]);
     assert.ok(wanted.size >= 9, [...wanted].join(' '));
     for (const url of wanted) {
         const [file, version] = url.slice(1).split('?v=');
@@ -82,7 +83,7 @@ test('links between the pages lead to a page and to a place on it', () => {
     for (const [file, html] of pages) {
         const page = parsePage(html);
         assert.equal(new Set(page.ids).size, page.ids.length, `${file}: an id is used twice`);
-        for (const m of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g)) assert.ok(ids.get(file).has(m[1]), `${file}: ${m[1]}`);
+        for (const m of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g)) for (const id of m[1].split(' ')) assert.ok(ids.get(file).has(id), `${file}: ${id}`);
         for (const href of page.links) {
             if (!href.startsWith('/')) { if (href.startsWith('#')) assert.ok(ids.get(file).has(href.slice(1)), `${file}: ${href}`); else if (!SOURCES.has(page.type)) assert.equal(href, 'https://mahoje.dk', file); continue; }
             if (/\.geojson$/.test(href)) { assert.ok(names.includes(href.slice(1)), `${file}: ${href}`); continue; }
@@ -101,6 +102,8 @@ test('the font has every character on every page', () => {
     assert.ok(have.has('å'.codePointAt(0)) && !have.has('ж'.codePointAt(0)));
     // Authors are written as they write themselves, so a letter like ę comes from the reader's own font.
     const authors = new Set(readFileSync(path.join(root, 'indhold/ape-index.json'), 'utf8').match(/"authors": "[^"]*"/g).join(''));
+    // The two arrow keys in the help under the flashcards.
+    const keys = new Set('←→');
     const missing = new Map();
     for (const [file, html] of pages) {
         // Names of gyms and cities can be in any script, and the reader's own font draws them.
@@ -109,7 +112,7 @@ test('the font has every character on every page', () => {
             // What the calculator writes is in the page's own data.
             + (html.match(/id="page-data">(.*?)<\/script>/)?.[1] ?? '');
         // A space has no shape, so it may come from another font (French has a narrow one before ! and ?).
-        for (const c of new Set(body)) if (/\S/.test(c) && !have.has(c.codePointAt(0)) && !authors.has(c) && !missing.has(c)) missing.set(c, file);
+        for (const c of new Set(body)) if (/\S/.test(c) && !have.has(c.codePointAt(0)) && !authors.has(c) && !(keys.has(c) && parsePage(html).type === 'home') && !missing.has(c)) missing.set(c, file);
     }
     assert.deepEqual([...missing], []);
 });
@@ -348,7 +351,7 @@ test('text has a contrast of 4.5, and lines, edges, focus rings and drawings tha
 });
 
 test('nothing moves for a reader who has asked for less motion', () => {
-    const outside = source.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/, '').replace(/@keyframes[^\n]*/, '');
+    const outside = source.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '').replace(/@keyframes[^\n]*/, '');
     assert.notEqual(outside, source);
     assert.doesNotMatch(outside, /\b(?:animation|transition|transform|scroll-behavior)\s*:/);
 });
@@ -366,4 +369,71 @@ test('two builds give the same bytes, whatever the clock and the language of the
             assert.ok(data.equals(readFileSync(path.join(a, f))) && data.equals(readFileSync(path.join(b, f))), f);
         }
     } finally { for (const d of [a, b]) rmSync(d, { recursive: true, force: true }); }
+});
+
+// ---------- the exercises ----------
+
+const wordsOf = (id, lang) => JSON.parse(pageOf(id, lang).match(/id="page-data">(.*?)<\/script>/)[1]);
+
+test('every text the exercises write is on the page in every language, and none is sent without being used', () => {
+    for (const [id, file] of [['home', 'oev.ts'], ['quiz', 'quiz.ts']]) {
+        const code = readFileSync(path.join(root, 'klient', file), 'utf8');
+        const listed = id === 'home' ? code.match(/type Words = ([\s\S]*?);/)[1] : code.match(/pageWords<([\s\S]*?)>\(\)/)[1].replace('ScoreBand', "'0-49' | '50-79' | '80-99' | '100'");
+        const wanted = [...listed.matchAll(/'([\w-]+)'/g)].map((m) => m[1]).sort();
+        assert.ok(wanted.length > 10, file);
+        for (const { code: lang } of languages) {
+            const words = wordsOf(id, lang);
+            assert.deepEqual(Object.keys(words).sort(), wanted, `${id} ${lang}`);
+            for (const [k, v] of Object.entries(words)) {
+                assert.ok(v.trim(), `${id} ${lang} ${k}`);
+                // The same places to fill in as in English, so no number is lost in a translation.
+                const holes = (t) => (t.match(/\{\w+\}/g) ?? []).sort().join(' ');
+                assert.equal(holes(v), holes(wordsOf(id, 'en')[k]), `${id} ${lang} ${k}`);
+            }
+        }
+    }
+});
+
+test('the words for the exercises are the ones in indhold/, and each address leads to its page', () => {
+    const { terms } = json('ord', 'ord.json');
+    for (const { code } of languages) {
+        const list = JSON.parse(readFileSync(path.join(dist, `terms-data/${code}.js`), 'utf8').match(/^var terms=(.*);\n$/)[1]);
+        const texts = json('ord', `${code}.json`).terms;
+        assert.deepEqual(list.map((t) => [t.id, t.category, t.level, t.term, t.definition, t.example]), terms.map((t) => [t.id, t.category, t.level, texts[t.id].term, texts[t.id].definition, texts[t.id].example]), code);
+        for (const t of list) assert.ok(pages.get(t.url.slice(1))?.includes(`>${t.term.replace(/&/g, '&amp;')}</h1>`), `${code} ${t.url}`);
+        // Most sentences use the word itself, so most cards have it underlined.
+        assert.ok(list.every((t) => t.example.includes(t.mark)) && list.filter((t) => t.mark).length > list.length * 0.7, code);
+    }
+});
+
+test('the front page and the quiz with everything they load weigh less than on the old site', () => {
+    const old = ['styles.css', 'page-scripts.js', 'page-extras.js', 'learn.js'];
+    const now = ['stil.css', 'oev.css', 'side.js'];
+    const sum = (dir, list) => list.reduce((n, f) => n + packed(readFileSync(path.join(dir, f))), 0);
+    for (const { code } of languages) for (const [id, before, after] of [['home', ['app.js', 'daily-round.js', 'daily-term.js'], ['oev.js']], ['quiz', ['quiz.js'], ['quiz.js']]]) {
+        const page = addresses[id][code].slice(1).replace(/(^|\/)$/, '$1index.html');
+        const [a, b] = [sum(root, [page, `terms-data/${code}.js`, ...old, ...before]), sum(dist, [page, `terms-data/${code}.js`, ...now, ...after])];
+        assert.ok(b < a, `${id} ${code}: ${b} >= ${a}`);
+    }
+});
+
+test('the first sentence on the front page has the word people search for, as the title has', () => {
+    const search = { en: 'climbing terms', da: 'klatretermer', de: 'Kletterbegriffe', fr: 'escalade', es: 'escalada', it: 'arrampicata', nl: 'klimtermen', sv: 'klättertermer' };
+    for (const { code } of languages) {
+        const [, title] = pageOf('home', code).match(/<title>(.*?)<\/title>/);
+        const [, h1, intro] = pageOf('home', code).match(/<h1>(.*?)<\/h1>\s*<p>(.*?)<\/p>/);
+        for (const place of [title, intro]) assert.ok(place.toLowerCase().includes(search[code].toLowerCase()), `${code}: ${place}`);
+        assert.equal(text(h1), text(json('tekster', `${code}.json`).front.h1.replace(/&/g, '&amp;')), code);
+    }
+});
+
+test('Danish has no dash between two parts of a sentence', () => {
+    const dash = / [–—] /;
+    const { terms, categories } = json('ord', 'da.json');
+    const { title, ...rest } = json('tekster', 'da.json').home;
+    const all = [...Object.values(terms), ...Object.values(categories)].flatMap((t) => Object.values(t));
+    for (const part of ['front', 'client', 'practice', 'extras', 'term', 'quiz']) all.push(...Object.entries(json('tekster', 'da.json')[part]).filter(([k]) => k !== 'title').map(([, v]) => (typeof v === 'string' ? v : JSON.stringify(v))));
+    all.push(...Object.values(rest));
+    assert.ok(all.length > 500 && title);
+    assert.deepEqual(all.filter((t) => dash.test(t)), []);
 });

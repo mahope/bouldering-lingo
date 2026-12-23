@@ -124,7 +124,7 @@ priv fn manifest(s: Site, l: Local) -> str fails { Missing } {
 // ---------- service worker ----------
 
 /// Det, der skal til for at bruge sitet uden net: forsiden, quizzen, ordlisten, ape index og 404 på alle sprog med stil,
-/// kode, skrift og ikoner. Alle andre sider bliver gemt, når man besøger dem.
+/// kode, ord, skrift og ikoner. Alle andre sider bliver gemt, når man besøger dem.
 priv fn service_worker(s: Site, a: Assets, pages: Vec<Output>, manifests: Vec<DataFile>, worker: str) -> str fails { Missing } {
     let core: Vec<Text> = []
     let homes: Map<str, Text> = Map.new()
@@ -133,7 +133,8 @@ priv fn service_worker(s: Site, a: Assets, pages: Vec<Output>, manifests: Vec<Da
         for p in kept { core.push(s.url(p, l)) }
         homes.insert("${l.lang.prefix.raw()}/", s.url(.Home, l))
     }
-    for file in ["/stil.css", "/side.js", "/haller.js", "/grader.js", "/ape-index.js"] { core.push(a.url(file)?) }
+    for file in ["/stil.css", "/oev.css", "/side.js", "/haller.js", "/grader.js", "/ape-index.js", "/oev.js", "/quiz.js"] { core.push(a.url(file)?) }
+    for f in term_files(s) { core.push(a.url(f.url)?) }
     for file in a.version.keys_view() { if file.starts_with("/vendor/") && a.linked(file) { core.push(a.url(file)?) } }
     // Skriften og ikonerne har ingen version i adressen, så lageret skiftes, når de ændrer sig.
     for file in ["/skrift/lexend.woff2", "/images/favicon.svg", "/images/favicon-32x32.png", "/images/apple-touch-icon.png", "/images/icon-192.png", "/images/icon-512.png", "/images/mads-profile.webp"] {

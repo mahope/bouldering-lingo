@@ -49,14 +49,26 @@ function evening(L, a, b) {
     ];
 }
 
+function darkened(data) {
+    const dark = Buffer.alloc(data.length);
+    for (let i = 0; i < data.length; i += 3) dark.set(fromLab(...evening(...toLab(data[i], data[i + 1], data[i + 2]))), i);
+    return dark;
+}
+
 async function hall() {
     const file = path.join(FROM, 'hal.webp');
     const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-    const dark = Buffer.alloc(data.length);
-    for (let i = 0; i < data.length; i += 3) dark.set(fromLab(...evening(...toLab(data[i], data[i + 1], data[i + 2]))), i);
+    const dark = darkened(data);
     for (const [name, image] of [['hal', () => sharp(file)], ['hal-aften', () => sharp(dark, { raw: { width: info.width, height: info.height, channels: 3 } })]]) {
         for (const width of HALL_WIDTHS) await image().resize({ width }).webp({ quality: 76, effort: 6 }).toFile(path.join(TO, `${name}-${width}.webp`));
     }
+}
+// The wall behind the exercises, by day and in the evening.
+async function wall() {
+    const file = path.join(FROM, 'vaeg.webp');
+    const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    await sharp(file).webp({ quality: 76, effort: 6 }).toFile(path.join(TO, 'vaeg.webp'));
+    await sharp(darkened(data), { raw: { width: info.width, height: info.height, channels: 3 } }).webp({ quality: 76, effort: 6 }).toFile(path.join(TO, 'vaeg-aften.webp'));
 }
 
 // The two small drawings lose their cream paper, so they stand on the page's own colour in both themes. Only paper that
@@ -87,6 +99,7 @@ async function cutOut(name, width) {
 
 fs.mkdirSync(TO, { recursive: true });
 await hall();
+await wall();
 await cutOut('sko', 480);
 await cutOut('spring', 720);
 for (const f of fs.readdirSync(TO)) console.log(f, fs.statSync(path.join(TO, f)).size);

@@ -2,6 +2,7 @@
 // other difference, and also on a rule that no longer matches anything, so the list cannot get longer than it has to be.
 //
 // A rule matches as narrowly as it can: against the texts in indhold/, not against "anything on this page".
+import vm from 'node:vm';
 import { readContent } from './lib/indhold.mjs';
 import { slugify, TERM_DIR } from './lib/site.mjs';
 
@@ -53,12 +54,11 @@ const oldFrontTexts = (lang) => {
     ];
 };
 
-const later = [
-    { step: 'nyt/oevelser', files: /^terms-data\// },
-];
+/** What a coming step builds: `{ step, pages, files }`. */
+const later = [];
 
 const added = [
-    { files: /^(stil\.css|side\.js|haller\.js|grader\.js|ape-index\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
+    { files: /^((?:stil|oev)\.css|side\.js|oev\.js|quiz\.js|haller\.js|grader\.js|ape-index\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
     { files: /^vendor\/leaflet/, reason: 'Kortbiblioteket med licenser. Det ligger også på det gamle site, men bliver ikke skrevet af scripts/build.mjs.' },
     { files: /^images\/[\w-]+\.(png|webp|svg)$/, reason: 'Ikoner og delingsbilleder i det nye design på de gamle adresser. Det gamle byg skriver dem ikke, så de står ikke på dets liste.' },
 ];
@@ -102,8 +102,8 @@ const deviations = [
     },
     {
         column: 'headings', way: 'missing', pages: ['home'],
-        reason: 'Forsiden åbner med sætninger fra hallen. Øvelsen, dagens term og fremgangen bygges i trin 5.',
-        match: (v, { lang }) => { const { ui } = of(lang); return ['h2', `h1 ${ui.home.h1}`, `h2 ${ui.extras.dailyHeading}`, `h2 ${ui.client.progressHeading}`].includes(v.trim()); },
+        reason: 'Forsiden åbner med sætninger fra hallen i stedet for kortene. Fremgangen vises først, når den besøgende har noget gemt, og en tom overskrift er væk.',
+        match: (v, { lang }) => ['h2', `h1 ${of(lang).ui.home.h1}`, `h2 ${of(lang).ui.client.progressHeading}`].includes(v.trim()),
     },
     {
         column: 'headings', way: 'extra', pages: ['home'],
@@ -112,7 +112,7 @@ const deviations = [
     },
     {
         column: 'text', way: 'missing', pages: ['home'],
-        reason: 'Teksten til øvelsen på den gamle forside. Den kommer med øvelserne i trin 5.',
+        reason: 'Den gamle forsides indledning, pladsholdere og de knapper, der nu er lister at vælge fra.',
         match: (v, { lang }) => isOneOf(v, oldFrontTexts(lang)),
     },
     {
@@ -139,9 +139,9 @@ const deviations = [
         },
     },
     {
-        column: 'text', way: 'missing', pages: ['quiz'],
-        reason: 'Knapperne til valg af kategori. De kommer med selve quizzen i trin 5.',
-        match: (v, { lang }) => v === of(lang).ui.client.all || categories(lang).includes(v) || /^\d+$/.test(v),
+        column: 'text', way: 'extra', pages: ['quiz'],
+        reason: 'Teksten på knapperne står i siden. Før skrev JavaScript den.',
+        match: (v, { lang }) => { const c = of(lang).ui.client; return [c.quizStart, c.quizNext, c.quizAgain].includes(v); },
     },
     {
         column: 'text', way: 'extra', pages: ['gyms', 'gymCountry', 'gymCity'],
@@ -195,6 +195,19 @@ const homes = (worker) => JSON.stringify(JSON.parse(worker.match(/(?:OFFLINE|HOM
 
 // Files that are not pages. `same` gets the old and the new text and says whether the rest is as it was.
 const files = [
+    {
+        files: /^terms-data\/\w+\.js$/,
+        reason: 'Ordene til øvelserne. De samme ord med de samme tekster, kategorier og niveauer, nu med adressen og ordets form i sætningen.',
+        same: (before, after) => {
+            const read = (text, name) => vm.runInNewContext(`${text}\nJSON.stringify(${name})`);
+            const { categories, cards } = JSON.parse(read(before, 'flashcardsData'));
+            const lang = Object.keys(Object.values(categories)[0]).find((k) => k !== 'icon');
+            const words = JSON.parse(read(after, 'terms'));
+            const old = cards.map((c) => [c.id, c.category, c.level, c[lang].term, c[lang].definition, c[lang].example]);
+            return JSON.stringify(old) === JSON.stringify(words.map((w) => [w.id, w.category, w.level, w.term, w.definition, w.example]))
+                && words.every((w) => w.url === termUrl(lang, w.id) && w.example.includes(w.mark));
+        },
+    },
     {
         files: /^(sitemaps\/.*|sitemap\.xml|robots\.txt|\.well-known\/security\.txt)$/,
         reason: 'Linjen om, at filen er skrevet af scripts/build.mjs, er væk. Resten af sitemaps, robots.txt og security.txt er ens.',

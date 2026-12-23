@@ -10,6 +10,7 @@
     "nyt:byg": "scripts/byg.sh",
     "nyt:test": "node --test \"tests/nyt/*.test.mjs\"",
     "nyt:browser": "node tests/browser/nyt.mjs",
+    "nyt:oevelser": "node tests/browser/oevelser.mjs",
     "nyt:sammenlign": "node scripts/sammenlign.mjs",
     "nyt:html": "node tests/drift/html.mjs",
     "nyt:nginx": "node tests/drift/nginx.mjs",

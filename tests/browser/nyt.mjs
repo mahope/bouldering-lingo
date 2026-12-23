@@ -221,7 +221,11 @@ async function run(name) {
             // The word in another language finds the Danish one.
             await search.fill('klemmgriff');
             assert.ok((await shown()) < 5);
-            await search.fill('findesikke');
+            // Two searches right after each other count once. On a slow machine the ones above may already have been counted.
+            await search.evaluate((input) => {
+                for (const typed of ['crimp', 'findesikke']) { input.value = typed; input.dispatchEvent(new Event('input', { bubbles: true })); }
+                window.sent.length = 0;
+            });
             assert.equal(await shown(), 0);
             assert.equal(await page.locator('#none').isVisible(), true);
             assert.equal(await page.locator('#found').textContent(), '0 termer');
@@ -425,8 +429,8 @@ async function run(name) {
             assert.equal(await page.locator('#heightCm').getAttribute('aria-invalid'), 'true');
             assert.match(await page.locator('#heightError').textContent(), /80/);
             assert.equal(await value(), '');
-            // Chromium asks for the icon whenever it likes.
-            assert.deepEqual(asked.filter((u) => !u.includes('/images/favicon')), []);
+            // The browser asks for the page's icon whenever it likes. The address must be the bare one.
+            assert.deepEqual(asked.filter((u) => !/\/images\/(favicon|apple-touch-icon)[\w-]*\.\w+ $/.test(u)), []);
             assert.doesNotMatch(JSON.stringify(await page.evaluate(() => [window.sent, { ...localStorage }])), /17[16]|0,97|5,5/);
         }],
         ['et delt ape index åbner med resultatet', '/da/ape-index-beregner.html#h=180&s=185&u=cm', {}, async (page) => {
@@ -434,7 +438,8 @@ async function run(name) {
             await page.evaluate(() => { location.hash = '#h=180&s=180&u=cm'; });
             await page.waitForFunction(() => document.getElementById('apeValue').textContent.startsWith('0'));
         }],
-        ['et delt ape index bliver ikke gemt i service workerens lager', '/da/ape-index-beregner.html#h=187.31&s=193.47&u=cm', { serviceWorkers: 'allow', ownServer: true, expected: /stats\.mahoje\.dk/ }, async (page, own) => {
+        // Firefox reports an icon it was still fetching when the page was left.
+        ['et delt ape index bliver ikke gemt i service workerens lager', '/da/ape-index-beregner.html#h=187.31&s=193.47&u=cm', { serviceWorkers: 'allow', ownServer: true, expected: /stats\.mahoje\.dk|\/images\/[\w-]+\.\w+’\. A ServiceWorker intercepted/ }, async (page, own) => {
             const kept = () => page.evaluate(async () => {
                 const all = await Promise.all((await caches.keys()).map(async (name) => (await caches.open(name)).keys()));
                 return all.flat().map((r) => r.url);

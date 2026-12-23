@@ -368,6 +368,6 @@
     var wantedLevel = params.get('level');
     progressPanel.hidden = false;
     renderProgress();
-    selectFilter(data.categories[wantedCategory] ? wantedCategory : 'all', /^[123]$/.test(wantedLevel) ? wantedLevel : 'all');
+    selectFilter(Object.prototype.hasOwnProperty.call(data.categories, wantedCategory) ? wantedCategory : 'all', /^[123]$/.test(wantedLevel) ? wantedLevel : 'all');
     if (params.get('mode') === 'daily') selectMode('daily');
 })();

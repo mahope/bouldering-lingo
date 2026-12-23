@@ -160,8 +160,6 @@ pub fn terms_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
         list.add(list_entry(s, l, t))
         entries.push(EntryLd { name: l.text(t).term.clone(), url: s.abs(s.term_url(t, l)) })
     }
-    let filters = Html.of("<button type=\"button\" data-category=\"all\" aria-pressed=\"true\">${c.all} <span>$count</span></button>")
-    for g in s.terms.categories { filters.add(Html.of("\n<button type=\"button\" data-category=\"${g.id}\" aria-pressed=\"false\">${l.category(g.id).name} <span>${s.count_in(g.id)}</span></button>")) }
     let main = Html.of("""
     <header class="opening">
     <h1>${x.h1}</h1>
@@ -170,7 +168,7 @@ pub fn terms_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     <div class="finder" id="finder" data-page="terms" data-one="${c.search_results_one}" data-many="${c.search_results}">
     <label for="search" class="unseen">${x.search_label}</label>
     <input type="search" id="search" placeholder="${x.search_placeholder}" autocomplete="off" spellcheck="false">
-    <div class="filters" role="group" aria-label="${c.category}">$filters</div>
+    <div class="filters" role="group" aria-label="${c.category}">${category_buttons(s, l)}</div>
     <p id="found" role="status">${fill(c.search_results, [("n", count.clone())])?}</p>
     </div>
     <ul class="dictionary" id="dictionary" data-find>

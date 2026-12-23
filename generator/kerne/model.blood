@@ -64,7 +64,7 @@ pub struct Words { pub categories: Map<str, CategoryText>, pub terms: Map<str, T
 @derive(std.Json)
 pub struct Category { pub id: Text }
 @derive(std.Json)
-pub struct Term { pub id: Text, pub category: Text, @std.Json(default: true) pub beginner: bool, pub related: Vec<Text> }
+pub struct Term { pub id: Text, pub category: Text, pub level: u64, @std.Json(default: true) pub beginner: bool, pub related: Vec<Text> }
 @derive(std.Json)
 pub struct Terms { pub categories: Vec<Category>, pub terms: Vec<Term> }
 
@@ -109,11 +109,11 @@ pub struct GymIndex { pub english_city_min_gyms: u64, pub countries: Map<str, Ve
 
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct HomeUi { pub title: Text, pub description: Text, pub more_heading: Text, pub more_text: Text }
+pub struct HomeUi { pub title: Text, pub description: Text, pub noscript: Text, pub more_heading: Text, pub more_text: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 pub struct FrontUi {
-    pub practice_nav: Text, pub h1: Text, pub intro: Text, pub phrases: Text, pub round_heading: Text, pub round_text: Text
+    pub practice_nav: Text, pub h1: Text, pub intro: Text, pub phrases: Text, pub round_heading: Text, pub round_text: Text, pub words_failed: Text
     pub holds_heading: Text, pub holds_text: Text, pub grades_heading: Text, pub grades_link: Text
 }
 @derive(std.Json)
@@ -133,13 +133,26 @@ pub struct CategoriesUi { pub title: Text, pub description: Text, pub h1: Text, 
 pub struct BeginnersUi { pub title: Text, pub description: Text, pub h1: Text, pub intro: Text, pub cta_heading: Text, pub cta_text: Text }
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct ClientUi { pub category: Text, pub all: Text, pub read_more: Text, pub learned: Text, pub search_results: Text, pub search_results_one: Text, pub no_results: Text, pub map_unavailable: Text }
+pub struct ClientUi {
+    pub category: Text, pub all: Text, pub read_more: Text, pub learned: Text, pub search_results: Text, pub search_results_one: Text, pub no_results: Text, pub map_unavailable: Text
+    pub term_label: Text, pub meaning_label: Text, pub flip_card: Text, pub again: Text, pub knew: Text, pub due_new: Text, pub done_title: Text, pub done_text: Text, pub practice_anyway: Text
+    pub progress_heading: Text, pub box_help: Text, pub storage_note: Text, pub reset_progress: Text, pub confirm_reset: Text
+    pub quiz_start: Text, pub quiz_question: Text, pub quiz_what_means: Text, pub quiz_correct: Text, pub quiz_wrong: Text, pub quiz_next: Text, pub quiz_see_result: Text, pub quiz_again: Text
+    pub quiz_result: Text, pub quiz_result100: Text, pub quiz_result80: Text, pub quiz_result50: Text, pub quiz_result0: Text, pub quiz_missed_note: Text
+}
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
-pub struct PracticeUi { pub daily_start: Text }
+pub struct PracticeUi {
+    pub mode_label: Text, pub mode_practice: Text, pub mode_daily: Text, pub level_label: Text, pub level_all: Text, pub level1: Text, pub level2: Text, pub level3: Text
+    pub meaning_first: Text, pub which_term: Text, pub show_term: Text, pub swipe_hint: Text, pub keyboard_hint: Text
+    pub daily_title: Text, pub daily_intro: Text, pub daily_continue_text: Text, pub daily_start: Text, pub daily_continue: Text, pub daily_progress: Text
+    pub daily_done: Text, pub daily_score: Text, pub daily_tomorrow: Text, pub daily_keep_going: Text
+    pub streak_one: Text, pub streak_many: Text, pub streak_best: Text, pub reset_done: Text
+}
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 pub struct ExtrasUi {
+    pub daily_heading: Text, pub daily_more: Text
     pub converter_heading: Text, pub converter_intro: Text, pub converter_label: Text, pub converter_choose: Text, pub converter_result: Text
     pub boulder_caption: Text, pub route_caption: Text, pub scales: Map<str, Text>, pub caveat: Text, pub source_html: Text
 }

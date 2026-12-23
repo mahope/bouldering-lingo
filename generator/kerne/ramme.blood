@@ -31,7 +31,8 @@ pub struct View {
     pub article: bool = false
     /// Sprogene, Google må vise siden på. Uden en liste er det alle.
     pub indexed: Option<Vec<str>> = .None
-    /// Sidens egne filer ud over `side.js`, og de data, de læser.
+    /// Sidens egne filer ud over `stil.css` og `side.js`, og de data, de læser.
+    pub styles: Vec<str> = []
     pub scripts: Vec<str> = []
     pub data: Option<Html> = .None
     /// Det efter `#` i adressen er den besøgendes egne tal, så statistikken må aldrig se det.
@@ -121,6 +122,8 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     let search = Html.of(if indexed.contains(code.raw()) { "<link rel=\"canonical\" href=\"$canonical\">" } else { "<meta name=\"robots\" content=\"noindex\">" })
     let scripts = Html.empty()
     for file in v.scripts { scripts.add(Html.of("\n<script defer src=\"${a.url(file)?}\"></script>")) }
+    let styles = Html.empty()
+    for file in v.styles { styles.add(Html.of("\n<link rel=\"stylesheet\" href=\"${a.url(file)?}\">")) }
     let page_data = Html.empty()
     if v.data is .Some(data) { page_data = Html.of("\n<script type=\"application/json\" id=\"page-data\">$data</script>") }
     let no_hash = Html.of(if v.private_hash { " data-exclude-hash=\"true\"" } else { "" })
@@ -161,7 +164,7 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <link rel="manifest" href="${l.lang.prefix}/manifest.webmanifest">
     <script>${Html.of(THEME_BOOT.clone())}</script>
     <link rel="preload" href="/skrift/lexend.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="${a.url("/stil.css")?}">
+    <link rel="stylesheet" href="${a.url("/stil.css")?}">$styles
     ${structured(v.ld)}
     <script defer src="${a.url("/side.js")?}"></script>$scripts
     <script defer src="${s.about.statistics.src}" data-website-id="${s.about.statistics.website_id}" data-domains="${Text.of(hosts)}" data-before-send="umamiBeforeSend"$no_hash></script>

@@ -36,7 +36,7 @@ const packed = (data) => zlib.gzipSync(data, { level: 9 }).length;
 
 test('the site has every page in eight languages', () => {
     const types = Map.groupBy(pages, ([, html]) => parsePage(html).type);
-    assert.deepEqual(Object.fromEntries([...types].map(([t, list]) => [t, list.length])), { home: 8, terms: 8, categories: 8, beginners: 8, term: 8 * 163, what: 8, guide: 8, grades: 8, about: 8, 'ape-index': 8, quiz: 8, notFound: 8, gyms: 8, data: 8, gymCountry: 8 * world.countries.length, gymCity: 8 * world.countries.flatMap((c) => c.bigCities).length });
+    assert.deepEqual(Object.fromEntries([...types].map(([t, list]) => [t, list.length])), { home: 8, terms: 8, categories: 8, beginners: 8, print: 8, term: 8 * 163, what: 8, guide: 8, grades: 8, about: 8, 'ape-index': 8, quiz: 8, notFound: 8, gyms: 8, data: 8, gymCountry: 8 * world.countries.length, gymCity: 8 * world.countries.flatMap((c) => c.bigCities).length });
 });
 
 test('the front page has the six sentences from indhold/forside.json, each with its own word and explanation', () => {
@@ -131,9 +131,19 @@ test('the pages, the styles and the script weigh less than on the old site', () 
     const script = packed(readFileSync(path.join(dist, 'side.js')));
     const before = packed(old('page-scripts.js')) + packed(old('page-extras.js'));
     assert.ok(script < before, `side.js ${script} >= ${before}`);
-    // A word with a drawing has it in the page itself, so the page is weighed with its styles and script.
-    const [shared, sharedBefore] = [packed(css) + script, packed(old('styles.css')) + before];
-    for (const [file, html] of pages) assert.ok(packed(html) + shared < packed(old(file)) + sharedBefore, file);
+    // Each page with all the styles and scripts it asks for itself.
+    const sizes = new Map();
+    const weight = (dir, html) => [...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="\/([^"?]+\.(?:js|css))(?:\?[^"]*)?"/g)].reduce((sum, [, f]) => {
+        const at = path.join(dir, f);
+        if (!sizes.has(at)) sizes.set(at, packed(readFileSync(at)));
+        return sum + sizes.get(at);
+    }, packed(html));
+    // The list for print is new. It has the same words as the list to search in, so it may weigh no more than that one did.
+    const print = Object.fromEntries(languages.map(({ code }) => [addresses.print[code].slice(1), addresses.terms[code].slice(1)]));
+    for (const [file, html] of pages) {
+        const [now, then] = [weight(dist, html), weight(root, old(print[file] ?? file).toString())];
+        assert.ok(now < then, `${file}: ${now} >= ${then}`);
+    }
 });
 
 // ---------- articles ----------
@@ -210,7 +220,8 @@ test('a page that is not there says so in the language of its address, with link
 test('the icons and the shared pictures have the size the pages and the manifests say', () => {
     const size = (url) => { const b = readFileSync(path.join(dist, url)); assert.equal(b.toString('latin1', 1, 4), 'PNG', url); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
     const shared = new Set([...pages.values()].map((html) => html.match(/property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1]).filter(Boolean));
-    assert.equal(shared.size, 8);
+    // One for each word in each language, and one for each language on all other pages.
+    assert.equal(shared.size, 8 * 163 + 8);
     for (const url of shared) assert.equal(size(url), '1200x630', url);
     const { icons } = JSON.parse(readFileSync(path.join(dist, 'manifest.webmanifest'), 'utf8'));
     assert.equal(icons.length, 3);
@@ -290,16 +301,28 @@ test('every page with gyms credits OpenStreetMap and links to the data', () => {
     }
 });
 
-test('a gym without a stated type says so and is under neither filter', () => {
+test('each filter says how many gyms it gives, and a gym without a stated type is counted on its own', () => {
     const w = (lang) => JSON.parse(readFileSync(path.join(root, 'indhold/tekster', `${lang}.json`), 'utf8')).world;
     for (const [file, lang] of [['gyms/germany.html', 'en'], ['da/haller/tyskland.html', 'da'], ['de/kletterhallen/deutschland.html', 'de']]) {
         const gyms = [...pages.get(file).matchAll(/<li data-category="([^"]*)"[^>]*>[\s\S]*?<p class="kind kind-(\w+)">([^<]*)/g)];
         assert.equal(gyms.length, world.byCode.get('DE').gyms.length);
         const unknown = gyms.filter((g) => g[2] === 'unknown');
         assert.equal(unknown.length, world.byCode.get('DE').gyms.filter((g) => g.type === 'unknown').length);
-        for (const g of unknown) assert.deepEqual([g[1], g[3]], ['', w(lang).typeNotStated]);
-        for (const g of gyms) if (g[2] !== 'unknown') assert.equal(g[1], g[2] === 'both' ? 'boulder rope' : g[2]);
+        for (const g of unknown) assert.deepEqual([g[1], g[3]], ['unknown', w(lang).typeNotStated]);
+        for (const g of gyms) assert.equal(g[1], g[2] === 'both' ? 'boulder rope both' : g[2]);
     }
+    // Every country and city: the numbers come from the gyms and not from the list on the page.
+    let checked = 0;
+    const row = (html) => Object.fromEntries([...html.slice(html.indexOf('class="filters"')).matchAll(/<button type="button" data-category="(\w+)"[^>]*>[^<]+ <span>([^<]*)<\/span>/g)].map((m) => [m[1], m[2]]));
+    for (const [file, html] of pages) {
+        if (!['gymCountry', 'gymCity'].includes(parsePage(html).type)) continue;
+        const kinds = [...html.matchAll(/<p class="kind kind-(\w+)">/g)].map((m) => m[1]);
+        const n = (...of) => kinds.filter((k) => of.includes(k)).length;
+        const wanted = { all: kinds.length, boulder: n('boulder', 'both'), rope: n('rope', 'both'), both: n('both'), ...(n('unknown') ? { unknown: n('unknown') } : {}) };
+        assert.deepEqual(row(html), Object.fromEntries(Object.entries(wanted).map(([k, v]) => [k, String(v)])), file);
+        checked++;
+    }
+    assert.ok(checked > 1800, String(checked));
 });
 
 test('the map files are the ones in vendor/, with the checksum the browser needs', () => {

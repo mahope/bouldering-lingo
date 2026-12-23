@@ -9,7 +9,7 @@ const vm = require('node:vm');
 
 /**
  * site: { dir, script, showsNear({ calls, layers }) }. `dir` has the built pages, `script` is the file with "near me", and
- * `showsNear` says whether the map shows the nearest gyms now.
+ * `showsNear` says whether the map shows the nearest gyms now. `filters` are the kinds the nearest gyms can be filtered by.
  */
 module.exports = function nearMeTests(site) {
 const read = (file) => fs.readFileSync(path.join(site.dir, file), 'utf8');
@@ -22,7 +22,8 @@ const fromDisk = async (url) => ({ ok: true, status: 200, json: async () => JSON
 function node(tag) {
     let text = '';
     return {
-        tag, children: [], hidden: false, attributes: {}, listeners: {},
+        tag, children: [], hidden: false, attributes: {}, listeners: {}, dataset: {},
+        focus() {},
         get textContent() { return text + this.children.map((c) => c.textContent).join(' '); },
         set textContent(value) { text = String(value); this.children = []; },
         appendChild(child) { this.children.push(child); return child; },
@@ -37,7 +38,15 @@ function node(tag) {
 // locate(success, failure) plays the browser's geolocation; fetchImpl answers the GeoJSON requests.
 function boot({ locate = (success) => success({ coords: OULU }), fetchImpl = fromDisk } = {}) {
     const calls = { fetch: [], map: [], track: [], storage: [] };
-    const ids = Object.fromEntries(['gymMap', 'placeSearch', 'placeEmpty', 'nearMe', 'nearStatus', 'nearResults', 'nearList', 'page-data'].map((id) => [id, node(id)]));
+    const ids = Object.fromEntries(['gymMap', 'placeSearch', 'placeEmpty', 'nearMe', 'nearStatus', 'nearResults', 'nearList', 'nearCount', 'nearNone', 'page-data'].map((id) => [id, node(id)]));
+    const filters = Object.fromEntries((site.filters ?? []).map((category) => {
+        const [button, amount] = [node('button'), node('span')];
+        return [category, Object.assign(button, { dataset: { category }, amount, querySelector: () => amount })];
+    }));
+    ids.nearResults.querySelectorAll = () => Object.values(filters);
+    ids.nearResults.querySelector = (what) => (what === 'button' ? filters.all ?? null : null);
+    const reset = node('button');
+    ids.nearNone.querySelector = () => reset;
     ids['page-data'].textContent = pageJson;
     ids.nearResults.hidden = true;
     const layers = new Set();
@@ -76,7 +85,7 @@ function boot({ locate = (success) => success({ coords: OULU }), fetchImpl = fro
         ids.nearMe.listeners.click();
         await new Promise((r) => setTimeout(r, 50));
     };
-    return { calls, ids, click, showsNear: () => site.showsNear({ calls, layers }) };
+    return { calls, ids, click, filters, reset, showsNear: () => site.showsNear({ calls, layers }) };
 }
 
 const words = pageData.words;
@@ -133,6 +142,34 @@ test('the position never leaves the browser: not in requests, map calls, storage
     for (const n of numbers) {
         assert.ok(Math.abs(n - OULU.latitude) > 1e-6 && Math.abs(n - OULU.longitude) > 1e-6, `kortet fik positionen: ${n}`);
     }
+});
+
+test('no link on the list knows the position, whatever filter is chosen', async () => {
+    const gyms = JSON.parse(read('data/gyms/world.geojson')).features;
+    const own = new Set(gyms.flatMap((g) => g.geometry.coordinates).map(Number));
+    const websites = new Set(gyms.map((g) => g.properties.website));
+    const { calls, ids, click, filters } = boot();
+    await click();
+    const requests = calls.fetch.length;
+    const links = (n) => [...(n.href ? [n.href] : []), ...(n.children ?? []).flatMap(links)];
+    let seen = 0;
+    for (const category of ['none', ...(site.filters ?? [])]) {
+        filters[category]?.listeners.click();
+        for (const href of links(ids.nearList)) {
+            seen++;
+            if (websites.has(href)) continue;
+            // Every number in the other links is the gym's own place.
+            assert.match(href, /^https:\/\/www\.openstreetmap\.org\//);
+            const places = decodeURIComponent(href).match(/-?\d+\.\d+/g);
+            assert.ok(places?.length >= 2, href);
+            for (const n of places) assert.ok(own.has(Number(n)), `${href}: ${n}`);
+        }
+    }
+    assert.ok(seen > 5, String(seen));
+    assert.equal(calls.fetch.length, requests, 'et filter må ikke hente noget');
+    assert.deepEqual(calls.storage, []);
+    const chosen = (site.filters ?? []).map((category) => ['Filter', { category, lang: 'en', page: 'gyms' }]);
+    assert.deepEqual(structuredClone(calls.track), [...tracked('found'), ...chosen]);
 });
 
 test('a failed download, no gyms and a refused position each get their own message, and old results disappear', async () => {

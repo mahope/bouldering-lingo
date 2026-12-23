@@ -4,11 +4,13 @@
 // A rule matches as narrowly as it can: against the texts in indhold/, not against "anything on this page".
 import vm from 'node:vm';
 import { readContent } from './lib/indhold.mjs';
-import { slugify, TERM_DIR } from './lib/site.mjs';
+import { SITE_URL, slugify, TERM_DIR } from './lib/site.mjs';
 
 const front = readContent('forside.json');
 const holds = readContent('greb.json');
 const terms = readContent('ord', 'ord.json').terms;
+const printPages = Object.values(readContent('sider.json').pages.print);
+const quotes = Object.fromEntries(readContent('sprog.json').languages.map((l) => [l.code, l.quote]));
 const grades = readContent('grader.json').boulder.rows.map((r) => r.slice(0, 2)).filter((r) => front.grades.includes(r[0])).flat();
 const cache = new Map();
 /** All texts of one language. */
@@ -54,12 +56,32 @@ const oldFrontTexts = (lang) => {
     ];
 };
 
+/** The word a page is about. */
+const wordOf = ({ lang, after }) => Object.values(of(lang).words.terms).find((t) => after.headings[0] === `h1 ${normal(t.term)}`);
+const count = (list, value) => list.filter((v) => v === value).length;
+/** The row of filters on a page with gyms, as the reader gets it: each kind with its number. `null` when it is not whole. */
+function filterRow(lang, list) {
+    const { gyms: g, world: w } = of(lang).ui;
+    for (let i = 0; i < list.length; i++) {
+        const row = [];
+        for (const label of [g.all, g.boulder, g.rope, g.both, w.typeNotStated]) {
+            const [text, n] = list.slice(i + row.length, i + row.length + 2);
+            if (text !== label || !/^\d+$/.test(n ?? '')) break;
+            row.push(text, n);
+        }
+        if (row.length >= 8) return { at: i, row };
+    }
+    return null;
+}
+
 /** What a coming step builds: `{ step, pages, files }`. */
 const later = [];
 
 const added = [
-    { files: /^((?:stil|oev)\.css|side\.js|oev\.js|quiz\.js|haller\.js|grader\.js|ape-index\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
+    { files: /^((?:stil|oev)\.css|side\.js|del\.js|oev\.js|quiz\.js|haller\.js|grader\.js|ape-index\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
     { files: /^vendor\/leaflet/, reason: 'Kortbiblioteket med licenser. Det ligger også på det gamle site, men bliver ikke skrevet af scripts/build.mjs.' },
+    { files: new RegExp(`^(print\\.css|${printPages.map((url) => url.slice(1).replaceAll('.', '\\.')).join('|')})$`), reason: 'Ordlisten til print, én side på hvert sprog.' },
+    { files: /^images\/ord\/..\/[a-z0-9-]+-[0-9a-f]{10}\.png$/, reason: 'Billedet af sætningen fra hallen, som vises, når et ord bliver delt.' },
     { files: /^images\/[\w-]+\.(png|webp|svg)$/, reason: 'Ikoner og delingsbilleder i det nye design på de gamle adresser. Det gamle byg skriver dem ikke, så de står ikke på dets liste.' },
 ];
 
@@ -76,6 +98,34 @@ const deviations = [
             const drawing = holds.drawings.find((d) => after.headings[0] === `h1 ${normal(word(lang, d.id).term)}`);
             return Boolean(drawing) && [holds.views.front[lang], holds.views[drawing.section][lang], drawing.caption[lang]].includes(v);
         },
+    },
+    {
+        column: 'text', way: 'extra', pages: ['term'],
+        reason: 'Knappen, der deler sætningen fra hallen.',
+        match: (v, { lang }) => v === of(lang).ui.term.share,
+    },
+    {
+        column: 'share', way: 'missing', pages: ['term'],
+        reason: 'Et ord har sit eget billede, når det bliver delt. Før var det sprogets fælles.',
+        match: (v, { lang }) => v === `og:image: ${SITE_URL}/images/og-${lang}.png` || v === 'og:image:alt: Bouldering Lingo',
+    },
+    {
+        column: 'share', way: 'extra', pages: ['term'],
+        reason: 'Billedet viser sætningen fra hallen, og den står også som billedets tekst.',
+        match: (v, c) => {
+            const [before, after] = quotes[c.lang];
+            return normal(v) === normal(`og:image:alt: ${before}${wordOf(c).example}${after}`) || new RegExp(`^og:image: ${SITE_URL}/images/ord/${c.lang}/[a-z0-9-]+-[0-9a-f]{10}\\.png$`).test(v);
+        },
+    },
+    {
+        column: 'links', way: 'extra', pages: ['terms'],
+        reason: 'Link til ordlisten til print.',
+        match: (v) => printPages.includes(v),
+    },
+    {
+        column: 'text', way: 'extra', pages: ['terms'],
+        reason: 'Link til ordlisten til print.',
+        match: (v, { lang }) => v === of(lang).ui.print.link,
     },
     {
         column: 'order', way: 'moved', pages: ['term'],
@@ -160,17 +210,24 @@ const deviations = [
     },
     {
         column: 'text', way: 'extra', pages: ['gymCountry', 'gymCity'],
-        reason: 'Nu står der "Type ikke oplyst". Antallet er det samme som af det, der er væk.',
+        reason: 'Filtrene har "Begge dele" og "Type ikke oplyst" og et antal på hver. En hal uden oplyst type har nu teksten "Type ikke oplyst".',
         match: (v, { lang, before, after }) => {
             const { unknownType, typeNotStated } = of(lang).ui.world;
-            const count = (page, text) => page.text.filter((t) => t === text).length;
-            return v === typeNotStated && count(after, v) === count(before, unknownType) - count(after, unknownType);
+            const row = filterRow(lang, after.text)?.row ?? [];
+            const renamed = v === typeNotStated ? count(before.text, unknownType) - count(after.text, unknownType) : 0;
+            return count(after.text, v) - count(before.text, v) === renamed + count(row, v) - ([row[0], row[2], row[4]].includes(v) ? 1 : 0);
         },
     },
     {
-        column: 'order', way: 'moved', pages: ['gymCountry'],
-        reason: 'Det samme ord på tysk: enkelte haller hedder selv "Kletterhalle". Resten står i samme rækkefølge.',
-        match: (_, c) => sameExcept(c, (v) => v === of(c.lang).ui.world.unknownType),
+        column: 'order', way: 'moved', pages: ['gymCountry', 'gymCity'],
+        reason: 'Filtrene har fået to knapper og tal, og "Klatrehal" er væk. Uden dem står alt i samme rækkefølge.',
+        match: (_, c) => {
+            const { unknownType, typeNotStated } = of(c.lang).ui.world;
+            const found = filterRow(c.lang, c.after.order);
+            if (!found) return false;
+            const order = c.after.order.toSpliced(found.at, found.row.length, found.row[0], found.row[2], found.row[4]);
+            return sameExcept({ before: c.before, after: { order } }, (v) => v === unknownType || v === typeNotStated);
+        },
     },
     {
         column: 'text', way: 'missing', pages: ['gymCity'],
@@ -210,8 +267,9 @@ const files = [
     },
     {
         files: /^(sitemaps\/.*|sitemap\.xml|robots\.txt|\.well-known\/security\.txt)$/,
-        reason: 'Linjen om, at filen er skrevet af scripts/build.mjs, er væk. Resten af sitemaps, robots.txt og security.txt er ens.',
-        same: (before, after) => before.replace(/^(<!-- Generated by .* -->|# Generated by .*)\n/m, '') === after,
+        reason: 'Linjen om, at filen er skrevet af scripts/build.mjs, er væk, og ordlisten til print er kommet med. Resten af sitemaps, robots.txt og security.txt er ens.',
+        same: (before, after) => before.replace(/^(<!-- Generated by .* -->|# Generated by .*)\n/m, '')
+            === after.replace(/ *<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>\n/g, (entry, url) => (printPages.includes(url.slice(SITE_URL.length)) ? '' : entry)),
     },
     {
         files: /^(..\/)?manifest\.webmanifest$/,

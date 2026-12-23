@@ -45,7 +45,7 @@ const CASES = {
     canonical: [CRUX, 'rel="canonical" href="https://boulderlingo.com', 'rel="canonical" href="https://www.boulderlingo.com', ['missing', 'extra']],
     hreflang: [CRUX, '<link rel="alternate" hreflang="sv"', '<link rel="alternate" hreflang="no"', ['missing', 'extra']],
     robots: [CRUX, '<meta name="twitter:card"', '<meta name="robots" content="noindex"><meta name="twitter:card"', ['extra']],
-    deling: [CRUX, 'property="og:image" content="https://boulderlingo.com/images/og-da.png"', 'property="og:image" content="https://boulderlingo.com/images/og-en.png"', ['missing', 'extra']],
+    deling: [CRUX, 'property="og:image" content="https://boulderlingo.com/images/ord/da/', 'property="og:image" content="https://boulderlingo.com/images/ord/en/', ['extra']],
     data: [CRUX, '"@type":"DefinedTerm"', '"@type":"Thing"', ['missing', 'extra']],
     links: [CRUX, '<a href="/da/termer.html?category=', '<a href="/da/termer.html?kategori=', ['missing', 'extra']],
     overskrifter: [CRUX, '<h2>Relaterede termer</h2>', '<h3>Relaterede termer</h3>', ['missing', 'extra']],

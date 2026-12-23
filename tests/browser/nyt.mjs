@@ -11,15 +11,16 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import playwright from 'playwright';
+import { readPdf } from './pdf.mjs';
 import { serve } from './server.mjs';
 
 const root = path.join(import.meta.dirname, '../..');
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const LANGUAGES = {
-    da: ['/da/', '/da/termer.html', '/da/kategorier.html', '/da/klatretermer-for-begyndere.html', '/da/termer/crimp.html', '/da/termer/crux.html', '/da/haller.html', '/da/haller/danmark.html', '/da/haller/danmark/koebenhavn.html', '/da/data/', '/da/hvad-er-bouldering.html', '/da/begynderguide.html', '/da/gradering.html', '/da/ape-index-beregner.html', '/da/om.html', '/da/quiz.html', '/da/404.html'],
-    de: ['/de/', '/de/begriffe.html', '/de/kategorien.html', '/de/kletterbegriffe-fuer-anfaenger.html', '/de/begriffe/seitgriff.html', '/de/begriffe/koerperschwerpunkt.html', '/de/kletterhallen.html', '/de/kletterhallen/oesterreich.html', '/de/kletterhallen/deutschland/berlin.html', '/de/data/', '/de/was-ist-bouldern.html', '/de/anfaenger-guide.html', '/de/schwierigkeitsgrade.html', '/de/ape-index-rechner.html', '/de/ueber.html', '/de/quiz.html', '/de/404.html'],
-    nl: ['/nl/', '/nl/termen.html', '/nl/categorieen.html', '/nl/klimtermen-voor-beginners.html', '/nl/termen/pinch.html', '/nl/termen/krachtuithoudingsvermogen.html', '/nl/klimhallen.html', '/nl/klimhallen/belgie.html', '/nl/klimhallen/belgie/gent.html', '/nl/data/', '/nl/wat-is-boulderen.html', '/nl/beginnersgids.html', '/nl/graderingen.html', '/nl/ape-index-berekenen.html', '/nl/over.html', '/nl/quiz.html', '/nl/404.html'],
+    da: ['/da/', '/da/termer.html', '/da/klatretermer-til-print.html', '/da/kategorier.html', '/da/klatretermer-for-begyndere.html', '/da/termer/crimp.html', '/da/termer/crux.html', '/da/haller.html', '/da/haller/danmark.html', '/da/haller/danmark/koebenhavn.html', '/da/data/', '/da/hvad-er-bouldering.html', '/da/begynderguide.html', '/da/gradering.html', '/da/ape-index-beregner.html', '/da/om.html', '/da/quiz.html', '/da/404.html'],
+    de: ['/de/', '/de/begriffe.html', '/de/kletterbegriffe-zum-ausdrucken.html', '/de/kategorien.html', '/de/kletterbegriffe-fuer-anfaenger.html', '/de/begriffe/seitgriff.html', '/de/begriffe/koerperschwerpunkt.html', '/de/kletterhallen.html', '/de/kletterhallen/oesterreich.html', '/de/kletterhallen/deutschland/berlin.html', '/de/data/', '/de/was-ist-bouldern.html', '/de/anfaenger-guide.html', '/de/schwierigkeitsgrade.html', '/de/ape-index-rechner.html', '/de/ueber.html', '/de/quiz.html', '/de/404.html'],
+    nl: ['/nl/', '/nl/termen.html', '/nl/klimtermen-om-te-printen.html', '/nl/categorieen.html', '/nl/klimtermen-voor-beginners.html', '/nl/termen/pinch.html', '/nl/termen/krachtuithoudingsvermogen.html', '/nl/klimhallen.html', '/nl/klimhallen/belgie.html', '/nl/klimhallen/belgie/gent.html', '/nl/data/', '/nl/wat-is-boulderen.html', '/nl/beginnersgids.html', '/nl/graderingen.html', '/nl/ape-index-berekenen.html', '/nl/over.html', '/nl/quiz.html', '/nl/404.html'],
 };
 /** A map tile. The real ones are never fetched, but their addresses are recorded. */
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#dde"/></svg>';
@@ -301,6 +302,103 @@ async function run(name) {
             assert.match(await page.locator('.map-credit').innerHTML(), /openstreetmap\.org\/copyright/);
             assert.deepEqual(await page.evaluate(() => window.sent.filter(([n]) => n === 'Filter').map(([n, p]) => [n, p.page, p.category])), [['Filter', 'gyms', 'rope'], ['Filter', 'gyms', 'all']]);
         }],
+        ['filtrene: antal følger søgningen, og haller uden type bliver nævnt', '/da/haller/tyskland.html', {}, async (page) => {
+            const row = () => page.locator('.filters button').evaluateAll((all) => Object.fromEntries(all.map((b) => [b.dataset.category, Number(b.querySelector('span').textContent.replace(/\D/g, ''))])));
+            const listed = () => page.locator('.gyms > li:visible').count();
+            const pick = (category) => page.locator(`.filters button[data-category="${category}"]`).click();
+            const note = page.locator('.untyped');
+            const all = await row();
+            assert.equal(all.all, await listed());
+            assert.equal(all.all, all.boulder + all.rope - all.both + all.unknown);
+            assert.equal(await note.isVisible(), false);
+            for (const category of ['boulder', 'rope', 'both']) {
+                await pick(category);
+                assert.equal(await listed(), all[category], category);
+                assert.equal(await note.textContent(), `For ${all.unknown} haller ved vi ikke, om det er bouldering eller reb. Find dem under »Type ikke oplyst«.`);
+            }
+            await pick('unknown');
+            assert.equal(await listed(), all.unknown);
+            assert.equal(await note.isVisible(), false);
+            await pick('both');
+            await page.locator('#search').fill('berlin');
+            const berlin = await row();
+            assert.ok(berlin.all > 10 && berlin.all < all.all && berlin.unknown > 0);
+            assert.equal(await listed(), berlin.both);
+            assert.match(await note.textContent(), new RegExp(`^For ${berlin.unknown} haller`));
+            // Nothing found: the page says so, and the way back is a button that keeps the keyboard's place.
+            await page.locator('#search').fill('findesikke');
+            assert.equal(await page.locator('#none p').first().textContent(), 'Ingen haller passer til din søgning eller dit filter.');
+            assert.equal(await page.locator('#found').textContent(), '0 haller');
+            await page.locator('#none button').focus();
+            await page.keyboard.press('Enter');
+            assert.deepEqual(await row(), all);
+            assert.equal(await listed(), all.all);
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'search');
+            assert.equal(await page.locator('#none').isVisible(), false);
+        }],
+        ['en gruppe på kortet siger, hvad den er, til en skærmlæser', '/da/haller/tyskland.html', { reducedMotion: 'reduce' }, async (page) => {
+            await openMap(page);
+            const groups = page.locator('#gymMap .gym-group');
+            const [first, amount] = await groups.first().evaluate((m) => [m.textContent, m.innerText.replace(/\D/g, '')]);
+            assert.equal(first.trim(), `${amount} haller, zoom ind`);
+            assert.ok(await page.getByRole('button', { name: /^\d+ haller, zoom ind$/ }).count() > 3);
+            await page.goto(`${site.url}/sv/klatterhallar.html`);
+            await openMap(page);
+            assert.ok(await page.getByRole('button', { name: /^[\d\s]+ hallar, zooma in$/ }).count() > 1);
+        }],
+        ['del sætningen: telefonens menu, ellers en kopi, ellers linket i et felt', '/da/termer/crux.html?utm_source=x#y', { width: 390 }, async (page) => {
+            const url = 'https://boulderlingo.com/da/termer/crux.html';
+            const press = async (setup) => {
+                await page.addInitScript(setup);
+                await page.goto(`${site.url}/da/termer/crux.html?utm_source=x`);
+                await page.locator('#share').click();
+            };
+            await press(() => { window.shared = []; Object.defineProperty(navigator, 'share', { value: async (what) => { window.shared.push(what); }, configurable: true }); });
+            assert.equal(await page.locator('#share').textContent(), 'Del sætningen');
+            const [sent] = await page.evaluate(() => window.shared);
+            assert.equal(sent.url, url);
+            assert.equal(sent.text, `»${await page.locator('.heard blockquote').innerText()}«`);
+            // Which word it was stays here.
+            assert.deepEqual(await page.evaluate(() => window.sent), [['Share', { action: 'share', lang: 'da' }]]);
+            await press(() => { window.copied = []; Object.defineProperty(navigator, 'share', { value: undefined }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.copied.push(t); } }, configurable: true }); });
+            assert.equal(await page.locator('#share').textContent(), 'Kopiér link');
+            assert.deepEqual(await page.evaluate(() => window.copied), [url]);
+            assert.notEqual(await page.locator('#shareStatus').textContent(), '');
+            assert.deepEqual(await page.evaluate(() => window.sent), [['Share', { action: 'copy', lang: 'da' }]]);
+            await press(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('nej'); } } }); });
+            assert.equal(await page.locator('#shareLink').inputValue(), url);
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'shareLink');
+        }],
+        ['ordlisten til print: kun ordene på papiret, og knappen printer', '/da/klatretermer-til-print.html', { dark: true }, async (page) => {
+            await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
+            await page.locator('#print').click();
+            assert.equal(await page.evaluate(() => window.printed), 1);
+            await page.emulateMedia({ media: 'print' });
+            for (const hidden of ['.top', '.foot', '#print', '.opening p']) assert.equal(await page.locator(hidden).first().isVisible(), false, hidden);
+            assert.equal(await page.locator('.sheet dt:visible').count(), 163);
+            assert.equal(await page.locator('.sheet-foot p').textContent(), 'Bouldering Lingo: boulderlingo.com/da/klatretermer-til-print.html');
+            // Black on white, also when the screen is dark.
+            assert.deepEqual(await page.locator('.sheet').evaluate((s) => ['h2', 'dt a', 'dd', '.sheet-foot p'].map((q) => getComputedStyle(s.querySelector(q)).color)), Array(4).fill('rgb(0, 0, 0)'));
+            assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)');
+        }],
+        ['ordlisten på A4 og Letter: adressen på hver side, og hver kategori på sin egen', '/da/klatretermer-til-print.html', { only: 'chromium' }, async (page) => {
+            const plain = (text) => text.replace(/\s/g, '');
+            for (const [url, format, size] of [['/da/klatretermer-til-print.html', 'A4', [595.92, 842.88]], ['/climbing-terms-to-print.html', 'Letter', [612, 792]], ['/de/kletterbegriffe-zum-ausdrucken.html', 'Letter', [612, 792]]]) {
+                await page.goto(site.url + url);
+                const [titles, words] = await page.evaluate(() => [[...document.querySelectorAll('.sheet h2')], [...document.querySelectorAll('.sheet dl > div')]].map((all) => all.map((n) => n.textContent)));
+                const paper = readPdf(await page.pdf({ format }));
+                assert.ok(paper.length >= titles.length && paper.length <= 12, `${url}: ${paper.length} sider`);
+                for (const p of paper) {
+                    assert.deepEqual([p.width, p.height].map(Math.round), size.map(Math.round));
+                    assert.ok(p.text.endsWith(`boulderlingo.com${url}`), `${url}: ${p.text.slice(-60)}`);
+                    assert.ok(p.text.length > 400, 'en side er næsten tom');
+                }
+                const first = plain(await page.locator('h1').textContent());
+                titles.forEach((title, i) => assert.equal(paper.filter((p) => p.text.startsWith((i ? '' : first) + plain(title))).length, 1, title));
+                // A word and its meaning are on the same page.
+                for (const w of words) assert.ok(paper.some((p) => p.text.includes(plain(w))), w);
+            }
+        }],
         ['et mærke åbner det samme, som står på listen', '/da/haller/danmark/koebenhavn.html', { reducedMotion: 'reduce' }, async (page) => {
             await openMap(page);
             const mark = page.locator('.gym-mark').first();
@@ -391,8 +489,27 @@ async function run(name) {
             assert.deepEqual(await crowded(page), []);
             assert.ok(asked.some((u) => u.includes('/data/gyms/DK.geojson')) && asked.some((u) => u.includes('tile.openstreetmap.org')), asked.join('\n'));
             for (const u of asked) assert.match(u, new RegExp(`^(${site.url}/data/gyms/[A-Z]{2}\\.geojson\\?v=[0-9a-f]+|https://tile\\.openstreetmap\\.org/\\d+/\\d+/\\d+\\.png) $`));
+            // The filters on the nearest gyms: other gyms, still with a distance, and still nothing that tells where the visitor is.
+            const links = new Set();
+            for (const category of ['rope', 'unknown', 'all']) {
+                await page.locator(`#nearResults button[data-category="${category}"]`).click();
+                await page.waitForTimeout(300);
+                assert.equal(await page.locator('#nearList > li').count(), 10);
+                assert.match(await page.locator('#nearCount').textContent(), /^De 10 nærmeste af \d+ haller inden for 300 km\.$/);
+                if (category !== 'all') assert.equal(await page.locator(`#nearList .kind-boulder, #nearList .kind-${category === 'rope' ? 'unknown' : 'rope'}`).count(), 0);
+                const away = await page.locator('#nearList > li').allTextContents();
+                const km = away.map((text) => Number(text.match(/ (\d+(?:,\d)?) km væk/)[1].replace(',', '.')));
+                assert.deepEqual(km, km.toSorted((a, b) => a - b));
+                for (const href of await page.locator('a[href]').evaluateAll((all) => all.map((a) => a.href))) links.add(href);
+            }
+            const own = new Set(JSON.parse(readFileSync(path.join(root, 'dist/data/gyms/world.geojson'), 'utf8')).features.flatMap((f) => f.geometry.coordinates));
+            const places = [...links].filter((u) => u.startsWith('https://www.openstreetmap.org/')).flatMap((u) => decodeURIComponent(u).match(/-?\d+\.\d+/g) ?? []);
+            assert.ok(places.length > 50);
+            for (const n of places) assert.ok(own.has(Number(n)), `${n} er ikke en hals sted`);
+            for (const u of [...links, ...asked]) assert.doesNotMatch(u, /55[.,]71234|12[.,]49876/);
+            for (const u of asked) assert.match(u, new RegExp(`^(${site.url}/data/gyms/[A-Z]{2}\\.geojson\\?v=[0-9a-f]+|https://tile\\.openstreetmap\\.org/\\d+/\\d+/\\d+\\.png) $`));
             assert.equal(await stored(), before);
-            assert.deepEqual(await page.evaluate(() => window.sent), [['NearMe', { result: 'found', lang: 'da' }]]);
+            assert.deepEqual(await page.evaluate(() => window.sent), [['NearMe', { result: 'found', lang: 'da' }], ...['rope', 'unknown', 'all'].map((category) => ['Filter', { category, lang: 'da', page: 'gyms' }])]);
         }],
         ['en halside, Google ikke må vise, foreslår alligevel ens eget sprog', '/de/kletterhallen/daenemark.html', { saved: {} }, async (page) => {
             assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');

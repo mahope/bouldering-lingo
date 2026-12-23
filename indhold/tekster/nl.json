@@ -297,5 +297,17 @@
       "usArmyMen": "Mannen, Amerikaans leger",
       "usArmyWomen": "Vrouwen, Amerikaans leger"
     }
+  },
+  "front": {
+    "practiceNav": "Oefenen",
+    "h1": "Wat roepen ze daar?",
+    "intro": "Tik op wat je in de hal hebt gehoord en lees het in gewoon Nederlands.",
+    "phrases": "Zinnen uit de hal",
+    "roundHeading": "Tien kaarten per dag",
+    "roundText": "De dagelijkse ronde duurt een paar minuten. De woorden die je mist, komen het eerst terug.",
+    "holdsHeading": "Ken je grepen",
+    "holdsText": "De vier die je het eerst tegenkomt.",
+    "gradesHeading": "Font of V?",
+    "gradesLink": "Reken een graad om"
   }
 }

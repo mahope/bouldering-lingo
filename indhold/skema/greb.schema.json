@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "greb.json",
+  "description": "Teksterne til tegningerne af greb. Selve tegningerne ligger i generator/kerne/greb.blood.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "views",
+    "drawings"
+  ],
+  "properties": {
+    "views": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "front",
+        "side",
+        "above"
+      ],
+      "properties": {
+        "front": {
+          "type": "object",
+          "x-sprog": "alle",
+          "additionalProperties": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          }
+        },
+        "side": {
+          "type": "object",
+          "x-sprog": "alle",
+          "additionalProperties": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          }
+        },
+        "above": {
+          "type": "object",
+          "x-sprog": "alle",
+          "additionalProperties": {
+            "$ref": "faelles.schema.json#/$defs/tekst"
+          }
+        }
+      }
+    },
+    "drawings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "en tegning",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "section",
+          "caption"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "faelles.schema.json#/$defs/id",
+            "description": "Ordet, tegningen hører til."
+          },
+          "section": {
+            "title": "et snit",
+            "type": "string",
+            "enum": [
+              "side",
+              "above"
+            ]
+          },
+          "caption": {
+            "type": "object",
+            "x-sprog": "alle",
+            "additionalProperties": {
+              "$ref": "faelles.schema.json#/$defs/tekst"
+            },
+            "description": "Må kun sige det, tegningen viser. Se docs/nyt-design/greb.md."
+          }
+        }
+      }
+    }
+  }
+}

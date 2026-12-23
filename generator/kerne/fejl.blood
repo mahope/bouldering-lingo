@@ -36,6 +36,8 @@ pub enum Fault {
     OutsideLanguage { address: str, prefix: str }
     NoAddress { value: str }
     DeadLink { link: str }
+    /// Et stykke tekst skal stå præcis én gang i en anden tekst.
+    NotOnce { value: str, text: str, times: u64 }
     BeginnerNotEasy
     NoTermsAt { level: str }
     FarFromCountry { country: str }
@@ -74,6 +76,7 @@ pub fn Fault.message(f: Fault) -> str {
         .OutsideLanguage { address, prefix } => "$address ligger ikke under sprogets mappe $prefix"
         .NoAddress { value } => "\"$value\" kan ikke blive til en adresse"
         .DeadLink { link } => "linker til \"$link\", som hverken er en side på sitet eller et helt link"
+        .NotOnce { value, text, times } => "\"$value\" skal stå én gang i \"$text\", men står der $times gange"
         .BeginnerNotEasy => "er på listen til begyndere, så level skal være 1 (let)"
         .NoTermsAt { level } => "har ingen ord med level $level, så filteret viser en tom liste"
         .FarFromCountry { country } => "ligger langt fra alle kendte haller i $country, er lat og lng byttet om?"

@@ -1,32 +1,51 @@
-/// `bl_program tjek ROD`: læser `indhold/` og `data/haller/` under ROD og melder alle fejl på én gang.
+/// `bl_program tjek ROD` melder alle fejl i data på én gang. `bl_program byg ROD KLIENT UD` kontrollerer data og skriver
+/// hele sitet i mappen UD.
 namespace bl_program
 
-const USAGE: str = "brug: bl_program tjek ROD\n\nLæser indhold/ og data/haller/ under ROD, og melder alle fejl med fil og felt."
+const USAGE: str = """
+    brug: bl_program tjek ROD
+          bl_program byg ROD KLIENT UD
+
+    tjek læser indhold/ og data/haller/ under ROD, og melder alle fejl med fil og felt.
+    byg kontrollerer data som tjek og skriver sitet i UD. KLIENT er mappen med det pakkede fra klient/.
+    """
+
+/// En fil, der bliver til to forskellige ting på sitet.
+struct SameFile { path: str }
 
 /// Slutkode: 0 ingen fejl, 1 fejl i data, eller en fil kunne ikke læses, 2 forkerte argumenter.
 pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } { bl_program.run(std.os.args()) }
 
 /// `main` med argumenterne givet, så testene kan kalde den.
 pub fn run(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } {
-    if args.len() != 2 || args[0] != "tjek" {
+    let check_only = args.len() == 2 && args[0] == "tjek"
+    if !check_only && !(args.len() == 4 && args[0] == "byg") {
         std.sys.Stdio.eprintln(USAGE)
         return 2
     }
     try {
-        let r = bl.check(bl_program.read(args[1])?)
+        let sources = bl_program.read(args[1])?
+        let r = bl.check(sources)
         for p in r.problems { std.sys.Stdio.eprintln(p.line()) }
         if r.problems.len() > 0 {
             std.sys.Stdio.eprintln("${r.problems.len()} fejl i ${r.files} filer")
             return 1
         }
-        std.sys.Stdio.write_out("Ingen fejl: ${r.files} filer, ${r.terms} ord, ${r.gyms} haller\n")?
+        if check_only { std.sys.Stdio.write_out("Ingen fejl: ${r.files} filer, ${r.terms} ord, ${r.gyms} haller\n")? } else {
+            let written = bl_program.build(sources, args[1], args[2], args[3])?
+            std.sys.Stdio.write_out("Skrev $written filer\n")?
+        }
         0
     } catch {
-        std.sys.IoError { kind, path } => {
-            std.sys.Stdio.eprintln("$path: ${kind.message()}")
-            1
-        }
+        std.sys.IoError { kind, path } => bl_program.stop("$path: ${kind.message()}")
+        bl.BadFile { path, why } => bl_program.stop("$path: $why")
+        bl.Missing { what } => bl_program.stop("mangler $what")
+        SameFile { path } => bl_program.stop("$path bliver skrevet to gange")
     }
+}
+priv fn stop(line: str) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(line)
+    1
 }
 
 /// Alle filer under `indhold/` og `data/haller/`, sorteret, så beskederne altid kommer i samme rækkefølge.
@@ -43,4 +62,36 @@ priv fn walk(root: str, dir: str, mut out: Vec<bl.Source>) needs { std.sys.Fs } 
         let path = "$dir/${e.name}"
         if e.kind is .Dir { bl_program.walk(root, path, mut out)? } else { out.push(bl.Source { bytes: std.sys.Fs.read(std.path.join(root, path))?, path }) }
     }
+}
+
+/// Kopierer de statiske filer og skriver siderne. Svaret er antallet af filer.
+priv fn build(sources: Vec<bl.Source>, root: str, client: str, out: str) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, bl.BadFile, bl.Missing, SameFile } {
+    let written: Set<str> = Set.new()
+    let assets = bl.Assets { version: Map.new() }
+    bl_program.copy(std.path.join(root, "statisk"), "", out, mut assets, mut written)?
+    bl_program.copy(std.path.join(root, "images"), "/images", out, mut assets, mut written)?
+    bl_program.copy(client, "", out, mut assets, mut written)?
+    for page in bl.pages(bl.Site.read(sources)?, assets)? {
+        let url = page.url.raw()
+        bl_program.write(out, if url.ends_with("/") { "${url}index.html" } else { url.to_owned() }, page.html.bytes(), mut written)?
+    }
+    written.len()
+}
+/// Filerne i mappen `from` kommer til at ligge under adressen `url`.
+priv fn copy(from: str, url: str, out: str, mut assets: bl.Assets, mut written: Set<str>) needs { std.sys.Fs } fails { std.sys.IoError, SameFile } {
+    for e in std.sys.Fs.list(from)? {
+        if e.name.starts_with(".") { continue }
+        let path = "$url/${e.name}"
+        if e.kind is .Dir { bl_program.copy(std.path.join(from, e.name), path, out, mut assets, mut written)? } else {
+            let bytes = std.sys.Fs.read(std.path.join(from, e.name))?
+            assets.version.insert(path.clone(), std.text.to_hex(std.crypto.sha256(bytes)[0..5].to_vec()))
+            bl_program.write(out, path, bytes, mut written)?
+        }
+    }
+}
+priv fn write(out: str, url: str, bytes: Vec<u8>, mut written: Set<str>) needs { std.sys.Fs } fails { std.sys.IoError, SameFile } {
+    if !written.insert(url.clone()) { fail SameFile { path: url.clone() } }
+    let path = "$out$url"
+    std.sys.Fs.make_dir_all(std.path.parent(path) ?? out)?
+    std.sys.Fs.write(path, bytes)?
 }

@@ -297,5 +297,17 @@
       "usArmyMen": "Hombres, ejército de EE. UU.",
       "usArmyWomen": "Mujeres, ejército de EE. UU."
     }
+  },
+  "front": {
+    "practiceNav": "Practicar",
+    "h1": "¿Qué están gritando?",
+    "intro": "Toca lo que has oído en el rocódromo y léelo en español de toda la vida.",
+    "phrases": "Frases del rocódromo",
+    "roundHeading": "Diez tarjetas al día",
+    "roundText": "La ronda del día son un par de minutos. Las palabras que fallas vuelven primero.",
+    "holdsHeading": "Conoce las presas",
+    "holdsText": "Las cuatro que te encuentras primero.",
+    "gradesHeading": "¿Font o V?",
+    "gradesLink": "Convertir un grado"
   }
 }

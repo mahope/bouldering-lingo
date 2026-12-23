@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "site.json",
+  "description": "Sitets navn, domæne, forfatter og statistik.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "url",
+    "name",
+    "author",
+    "legacyHosts",
+    "statistics"
+  ],
+  "properties": {
+    "url": {
+      "title": "et domæne som https://boulderlingo.com uden skråstreg til sidst",
+      "type": "string",
+      "pattern": "^https://[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+      "description": "Alle hele adresser på sitet laves af den."
+    },
+    "name": {
+      "$ref": "faelles.schema.json#/$defs/tekst"
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "url",
+        "company"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        },
+        "url": {
+          "$ref": "faelles.schema.json#/$defs/sikkertLink"
+        },
+        "company": {
+          "$ref": "faelles.schema.json#/$defs/tekst"
+        }
+      }
+    },
+    "legacyHosts": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Gamle værter, der stadig viser sitet.",
+      "items": {
+        "title": "et værtsnavn",
+        "type": "string",
+        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "websiteId"
+      ],
+      "properties": {
+        "src": {
+          "$ref": "faelles.schema.json#/$defs/sikkertLink"
+        },
+        "websiteId": {
+          "title": "et id med små bogstaver, tal og bindestreg",
+          "type": "string",
+          "pattern": "^[0-9a-f-]+$"
+        }
+      }
+    }
+  }
+}

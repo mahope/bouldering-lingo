@@ -297,5 +297,17 @@
       "usArmyMen": "Mænd, USA's hær",
       "usArmyWomen": "Kvinder, USA's hær"
     }
+  },
+  "front": {
+    "practiceNav": "Øv",
+    "h1": "Hvad er det, de råber?",
+    "intro": "Tryk på det, du har hørt i hallen, og få det oversat til almindeligt dansk.",
+    "phrases": "Sætninger fra hallen",
+    "roundHeading": "Ti kort om dagen",
+    "roundText": "Dagens runde tager et par minutter. Ordene, du ikke kan, kommer igen først.",
+    "holdsHeading": "Kend grebene",
+    "holdsText": "De fire, du møder først.",
+    "gradesHeading": "Font eller V?",
+    "gradesLink": "Omregn en grad"
   }
 }

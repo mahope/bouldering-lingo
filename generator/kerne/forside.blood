@@ -1,0 +1,114 @@
+/// Forsiden: sætninger fra hallen, som man trykker på og får oversat.
+namespace bl
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct WebSiteLd { @std.Json(rename: "@type") kind: str = "WebSite", @std.Json(rename: "@id") id: Text, url: Text, name: Text, in_language: Vec<Text> }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct OfferLd { @std.Json(rename: "@type") kind: str = "Offer", price: str = "0", price_currency: str = "EUR" }
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct AppLd {
+    @std.Json(rename: "@type") kind: str = "WebApplication"
+    name: Text, url: Text, in_language: Text
+    application_category: str = "EducationalApplication"
+    operating_system: str = "Any"
+    is_accessible_for_free: bool = true
+    offers: OfferLd, author: PersonLd
+}
+
+pub fn home_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let ui: view Ui = l.ui
+    let f: view FrontUi = ui.front
+    let code = l.lang.code.raw()
+    let url = s.url(.Home, l)
+
+    let phrases = Html.empty()
+    let chosen = at(s.front.phrases, code)
+    for i in 0..chosen.len() {
+        let p: view Phrase = chosen[i]
+        let t = s.term(p.term)
+        let d = l.text(t)
+        phrases.add(Html.of("""
+        <details class="shout">
+        <summary><span>${marked(d.example, p.mark)}</span></summary>
+        <div class="answer"><p class="name">${d.term}</p><p>${d.definition}</p><p><a href="${s.term_url(t, l)}">${fill(ui.client.read_more, [("term", d.term.clone())])?}</a></p></div>
+        </details>
+        """))
+    }
+    let holds = Html.empty()
+    for id in s.front.holds {
+        let t = s.term(id)
+        if s.drawing(t) is .Some(d) { holds.add(Html.of("\n<li><a href=\"${s.term_url(t, l)}\">${d.cut()}<strong>${l.text(t).term}</strong></a><p>${at(d.caption, code)}</p></li>")) }
+    }
+    let font = Html.empty()
+    let v = Html.empty()
+    for r in s.grades.boulder.rows {
+        if s.front.grades.contains(r[0]) {
+            font.add(Html.of("<td>${r[0]}</td>"))
+            v.add(Html.of("<td>${r[1]}</td>"))
+        }
+    }
+    let more = Html.empty()
+    let more_pages: Vec<Page> = [.What, .Guide, .Beginners, .Grades, .ApeIndex, .Gyms]
+    for p in more_pages { more.add(Html.of("<li><a href=\"${s.url(p, l)}\">${l.long_label(p)}</a></li>")) }
+
+    let main = Html.of("""
+    <section class="scene">
+    <div class="say">
+    <h1>${f.h1}</h1>
+    <p>${f.intro}</p>
+    </div>
+    </section>
+    <section class="shouts">
+    <h2 class="unseen">${f.phrases}</h2>
+    $phrases
+    </section>
+    <section class="round" id="practice">
+    <div class="round-picture"><img src="/billeder/spring.webp" width="720" height="540" alt="" loading="lazy"></div>
+    <div class="round-text">
+    <h2>${f.round_heading}</h2>
+    <p>${f.round_text}</p>
+    <p class="actions"><a class="button go" href="${s.daily_url(l)}">${ui.practice.daily_start}</a> <a class="button" href="${s.url(.Quiz, l)}">${ui.term.quiz}</a></p>
+    </div>
+    </section>
+    <section class="holds">
+    <h2>${f.holds_heading}</h2>
+    <p>${f.holds_text}</p>
+    <ul>$holds
+    </ul>
+    </section>
+    <section class="strip">
+    <div>
+    <h2>${f.grades_heading}</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="${ui.extras.boulder_caption}"><table><caption class="unseen">${ui.extras.boulder_caption}</caption><tbody><tr><th scope="row">${at(ui.extras.scales, "font")}</th>$font</tr><tr><th scope="row">${at(ui.extras.scales, "v")}</th>$v</tr></tbody></table></div>
+    <p><a href="${s.url(.Grades, l)}">${f.grades_link}</a></p>
+    </div>
+    <div>
+    <h2>${ui.home.more_heading}</h2>
+    <p>${ui.home.more_text}</p>
+    <ul>$more</ul>
+    </div>
+    </section>
+    """)
+    let site = WebSiteLd { id: s.website(), url: s.abs(Text.of("/")), name: s.about.name.clone(), in_language: [o.lang.code.clone() for o in s.locals] }
+    let app = AppLd { name: s.about.name.clone(), url: s.abs(url), in_language: l.lang.code.clone(), offers: OfferLd {}, author: s.person() }
+    render(s, a, l, View {
+        id: Text.of("home"), active: .Home, urls: [s.url(.Home, o) for o in s.locals]
+        title: ui.home.title.clone(), description: fill(ui.home.description, [("count", s.count())])?, ld: [Raw.of(site), Raw.of(app)], main
+    })?
+}
+
+/// Alle sider, den nye generator kan lave indtil nu.
+pub fn pages(s: Site, a: Assets) -> Vec<Output> fails { Missing } {
+    let out: Vec<Output> = []
+    for l in s.locals {
+        out.push(home_page(s, a, l)?)
+        out.push(terms_page(s, a, l)?)
+        out.push(categories_page(s, a, l)?)
+        out.push(beginners_page(s, a, l)?)
+        for i in 0..l.order.len() { out.push(term_page(s, a, l, i)?) }
+    }
+    out
+}

@@ -5,6 +5,7 @@ test "forkerte argumenter giver slutkode 2 og en vejledning" {
     provide { std.sys.MemFs, std.sys.Stdio.Capture } {
         assert run([]) == 2
         assert run(["byg", "."]) == 2
+        assert run(["tjek", ".", "ud"]) == 2
         assert std.sys.Stdio.Capture.stderr_text()?.contains("brug: bl_program tjek ROD")
     }
 }

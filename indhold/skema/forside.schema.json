@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "forside.json",
+  "description": "Forsidens valg: sætningerne, man trykker på, grebene med tegning og graderne i den lille tabel.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "phrases",
+    "holds",
+    "grades"
+  ],
+  "properties": {
+    "phrases": {
+      "type": "object",
+      "x-sprog": "alle",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 6,
+        "maxItems": 6,
+        "items": {
+          "title": "en sætning",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "term",
+            "mark"
+          ],
+          "properties": {
+            "term": {
+              "$ref": "faelles.schema.json#/$defs/id",
+              "description": "Ordet, der bliver forklaret. Sætningen er ordets example."
+            },
+            "mark": {
+              "$ref": "faelles.schema.json#/$defs/tekst",
+              "description": "Den del af sætningen, der bliver streget under. Skal stå der præcis én gang."
+            }
+          }
+        }
+      }
+    },
+    "holds": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "faelles.schema.json#/$defs/id"
+      }
+    },
+    "grades": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "faelles.schema.json#/$defs/tekst"
+      }
+    }
+  }
+}

@@ -19,7 +19,7 @@ export function initFinder(): void {
     const page = finder.dataset['page'] as Events['Filter']['page'];
     const lang = document.documentElement.lang;
     const buttons = [...finder.querySelectorAll<HTMLButtonElement>('button[data-category]')];
-    // Bygges først, når nogen søger eller filtrerer: et stort land har over 700 haller, og de fleste vil bare læse.
+    // Bygges først, når nogen søger eller filtrerer: et stort land har over 400 haller, og de fleste vil bare læse.
     const read = () => [...document.querySelectorAll<HTMLElement>('[data-find] > li')].map((li) => ({
         li,
         categories: (li.dataset['category'] ?? '').split(' '),

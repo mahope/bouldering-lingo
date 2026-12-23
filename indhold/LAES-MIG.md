@@ -19,7 +19,8 @@ Hver filtype har et JSON Schema i `skema/`, og alle felter er beskrevet dér. Sk
 | `site.json` | Sitets adresse og navn, gamle værter, forfatter og indstillinger til statistikken |
 | `forside.json` | Forsidens valg: seks sætninger pr. sprog, fire greb og de grader, der vises. `mark` er det, der streges under, og skal stå i ordets eksempel præcis én gang |
 | `greb.json` | Tegningerne af greb: hvilket ord, hvilket snit og teksten under. Selve stregerne er i `generator/kerne/greb.blood` |
-| `sprog.json` | Sitets sprog med adressens præfiks, navn, citationstegn og, hvor sproget tillader det, skabelonen for "i {country}". `default` er standardsproget |
+| `sprog.json` | Sitets sprog med adressens præfiks, navn, citationstegn, måneder, og hvordan datoer og tusinder skrives. Hvor sproget tillader det, også skabelonen for "i {country}". `default` er standardsproget |
+| `alfabet.json` | Bogstavernes rækkefølge på hvert sprog og bogstavet uden accent. Skrives af `scripts/lav-alfabet.mjs`. Ret den ikke i hånden |
 | `sider.json` | Adressen på hver side på hvert sprog, mapperne til ordsider og halsider og omdirigeringer fra gamle adresser |
 | `ord/ord.json` | Kategorier og ord: id, kategori, niveau og beslægtede ord. Fælles for alle sprog |
 | `ord/<sprog>.json` | Navn, forklaring og eksempel for hvert ord og navn og beskrivelse for hver kategori |
@@ -31,9 +32,10 @@ Hver filtype har et JSON Schema i `skema/`, og alle felter er beskrevet dér. Sk
 | `haller/manuelle.json` | Haller, der er tjekket i hånden, med regioner, kilder og licenser |
 | `haller/indeks.json` | Hvilke hal-sider søgemaskinerne må vise |
 | `haller/ikke-dubletter.json` | Par af haller, der ligner hinanden, men er to steder |
+| `haller/bogstaver.json` | Kyrilliske, græske og georgiske bogstaver med latinske, til byernes adresser. Et ændret bogstav flytter sider |
 | `haller/bynavne.json` | Stavemåder af byer og Wikidata-id'er på delstater, der ikke er byer |
 
-De hentede haller ligger i `data/haller/` (OpenStreetMap og Wikidata). Ret dem ikke i hånden: næste hentning skriver dem om.
+De hentede haller ligger i `data/haller/` (OpenStreetMap og Wikidata). Ret dem ikke i hånden: næste hentning skriver dem om. Melder `tjek` et ukendt tegn bagefter, så kør `node scripts/lav-alfabet.mjs`.
 
 ## Regler for id'er
 

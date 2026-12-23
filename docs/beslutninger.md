@@ -116,3 +116,17 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Browserkoden er én fil til alle sider** (5,6 kB før pakning). En fil pr. sidetype ville spare under 1 kB og koste et ekstra opslag.
 - **esbuild, TypeScript, Playwright og axe er kun til udvikling** og installeres uden install-scripts.
 - **Sitets adresse, navn, forfatter og statistikkens id er flyttet til `indhold/site.json`**, så begge generatorer læser det samme.
+
+## Hallerne og kortet (nyt site, trin 3)
+
+- **Sortering og accenter er tabeller, der ligger i git** (`indhold/alfabet.json`), fordi Blood ikke kan nogen af delene. Et script laver dem ud fra de regler, browsere bruger. Et tegn, der mangler, er en fejl i `tjek` og ikke en hal på et tilfældigt sted i listen.
+- **De udgivne GeoJSON-filer sammenlignes byte for byte** med det gamle sites. Det er det skrappeste bevis for, at fletningen er den samme.
+- **Et mærke er mindst 28 px, og mærker inden for 80 px bliver til en gruppe.** Gruppen står på en af sine haller i stedet for midt imellem dem. Midten kunne ende oven på nabogruppen, og hallernes steder ligger altid langt nok fra hinanden.
+- **Én finger ruller siden, og to flytter kortet.** Med en mus trækker man i kortet som ellers, og hjulet ruller siden. Det står under kortet på skærme med touch.
+- **Man kan ikke nå mærkerne med Tab.** Listen har de samme haller og links, og hundredvis af ekstra stop på vej til den hjælper ingen. Grupperne kan nås.
+- **Kortets kreditering står i siden lige under kortet**, ikke oven på det. På en telefon dækkede den ellers et mærke.
+- **Kortet hentes først, når det er ved at komme frem på skærmen.** Det fylder mere end resten af siden tilsammen.
+- **Kortet får aldrig den besøgendes position**, kun hallerne, der blev fundet. Billederne til kortet hentes fra en anden server, og deres adresser viser, hvor man kigger.
+- **Typen har både farve, form og tekst**, så den kan ses uden at kende forskel på farver. Ved vi den ikke, står der "Type ikke oplyst".
+- **Forslaget om et andet sprog læser menuen og ikke hreflang.** Ellers fik man det ikke på de halsider, Google ikke må vise.
+- **Filerne skrives uden at vente på disken.** Bloods almindelige skrivning venter to gange pr. fil, og sitet har over 3.300. Hele mappen byttes først ind, når bygget er færdigt, så et afbrudt byg ødelægger ikke noget.

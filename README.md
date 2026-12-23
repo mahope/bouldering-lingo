@@ -319,6 +319,9 @@ scripts/byg.sh               # writes dist/ (needs Clang, installs Blood)
 npm run nyt:test
 npm run nyt:sammenlign       # every address against the old site; wanted differences are in scripts/afvigelser.mjs
 npm run nyt:browser          # Chromium, Firefox and WebKit
+NYT=1 npm run test:browser   # the ape index calculator with the real statistics script
+npm run nyt:nginx            # every address, redirect and header in a real nginx (needs Docker)
+npm run nyt:html             # every page through the Nu HTML checker (needs Docker)
 ```
 
 The gyms are merged in Blood into the same GeoJSON files as today. Blood cannot sort by language, so the order comes from

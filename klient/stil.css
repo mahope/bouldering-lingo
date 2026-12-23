@@ -32,7 +32,8 @@
 /* Grundlag */
 *, ::before, ::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Under en kort side fortsætter bundens farve. */
+html { background: var(--top); scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font: 400 1.0625rem/1.6 Lexend, system-ui, sans-serif; color: var(--blaek); background: var(--bund); overflow-wrap: break-word; }
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -312,7 +313,7 @@ html:not(.js) .live { display: none; }
 .fine { color: var(--svag); font-size: .95rem; }
 .prose table, .converter table { font-size: 1.05rem; }
 .prose .scroll, .converter .scroll { margin-top: 1.2rem; }
-:is(.prose, .converter) caption { padding-bottom: .5rem; text-align: left; font-weight: 600; }
+:is(.prose, .converter) caption { max-width: calc(100vw - 2 * var(--luft)); padding-bottom: .5rem; text-align: left; font-weight: 600; }
 :is(.prose, .converter) th { white-space: normal; }
 :is(.prose, .converter) thead th { font-weight: 600; vertical-align: bottom; }
 :is(.prose, .converter) :is(th, td) { padding: .5rem .9rem .5rem 0; border-bottom: 2px solid var(--maatte); }

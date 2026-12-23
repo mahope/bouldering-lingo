@@ -216,6 +216,15 @@ test('the icons and the shared pictures have the size the pages and the manifest
     assert.equal(size('/images/apple-touch-icon.png'), '180x180');
 });
 
+test('the app opens in its own language, and the pages a climber needs without a net are kept from the first visit', () => {
+    const { pages: addresses } = json('sider.json');
+    const core = JSON.parse(readFileSync(path.join(dist, 'sw.js'), 'utf8').match(/CORE=(\[.*?\])/)[1]);
+    for (const { code, prefix } of json('sprog.json').languages) {
+        assert.equal(JSON.parse(readFileSync(path.join(dist, prefix, 'manifest.webmanifest'), 'utf8')).start_url, addresses.home[code]);
+        for (const id of ['home', 'quiz', 'terms', 'ape-index']) assert.ok(core.includes(addresses[id][code]), `${code} ${id}`);
+    }
+});
+
 test('building for another domain changes every whole address', () => {
     const dir = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-'));
     try {

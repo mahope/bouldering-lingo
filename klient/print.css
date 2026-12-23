@@ -21,7 +21,7 @@
     /* En bund, der hører til en tabel, bliver gentaget på hver side, og teksten kan ikke løbe ind under den. */
     .sheet { display: table; width: 100%; padding: 0; }
     .sheet-body { display: table-row-group; }
-    .sheet-foot { display: table-footer-group; font-size: 8.5pt; }
+    .sheet-foot { display: table-footer-group; break-inside: avoid; font-size: 8.5pt; }
     .sheet-foot p { max-width: none; margin-top: 4mm; padding-top: 1.5mm; border-top: .5pt solid #000; }
     .sheet section { padding: 0; }
     .sheet section + section { break-before: page; }

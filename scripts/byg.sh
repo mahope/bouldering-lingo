@@ -13,7 +13,7 @@ node_modules/.bin/tsc -p klient/sw
 rm -rf klient/build
 bundle=(node_modules/.bin/esbuild --bundle --minify --target=es2020,chrome111,firefox113,safari16.2 --log-level=warning)
 # The files the site serves as they are.
-"${bundle[@]}" klient/side.ts klient/haller.ts klient/grader.ts klient/ape-index.ts klient/oev.ts klient/quiz.ts klient/stil.css klient/oev.css klient/print.css \
+"${bundle[@]}" klient/side.ts klient/haller.ts klient/grader.ts klient/ape-index.ts klient/del.ts klient/oev.ts klient/quiz.ts klient/stil.css klient/oev.css klient/print.css \
     --external:/billeder/* --external:/skrift/* --outdir=klient/build/filer
 # The generator completes this one: it knows what to keep offline.
 "${bundle[@]}" klient/sw/sw.ts --outdir=klient/build

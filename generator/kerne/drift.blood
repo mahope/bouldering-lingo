@@ -133,7 +133,7 @@ priv fn service_worker(s: Site, a: Assets, pages: Vec<Output>, manifests: Vec<Da
         for p in kept { core.push(s.url(p, l)) }
         homes.insert("${l.lang.prefix.raw()}/", s.url(.Home, l))
     }
-    for file in ["/stil.css", "/oev.css", "/side.js", "/haller.js", "/grader.js", "/ape-index.js", "/oev.js", "/quiz.js"] { core.push(a.url(file)?) }
+    for file in ["/stil.css", "/oev.css", "/print.css", "/side.js", "/del.js", "/haller.js", "/grader.js", "/ape-index.js", "/oev.js", "/quiz.js"] { core.push(a.url(file)?) }
     for f in term_files(s) { core.push(a.url(f.url)?) }
     for file in a.version.keys_view() { if file.starts_with("/vendor/") && a.linked(file) { core.push(a.url(file)?) } }
     // Skriften og ikonerne har ingen version i adressen, så lageret skiftes, når de ændrer sig.

@@ -147,7 +147,7 @@ pub fn term_page(s: Site, a: Assets, l: Local, place: u64) -> Output fails { Mis
     render(s, a, l, View {
         id: Text.of("term"), active: .Terms, urls, title: fill(x.title, [("term", d.term.clone())])?
         description: truncate(fill(x.description, [("term", d.term.clone()), ("definition", d.definition.clone())])?, 158)
-        article: true, picture: l.picture(a, t), ld: [Raw.of(ld), trail], main
+        article: true, picture: l.picture(a, t), scripts: ["/del.js"], ld: [Raw.of(ld), trail], main
     })?
 }
 
@@ -239,7 +239,7 @@ pub fn print_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     let ld = CollectionLd { name: x.h1.clone(), in_language: l.lang.code.clone(), url: s.abs(url), is_part_of: RefLd { id: s.website() } }
     let trail = s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (l.label(.Terms).to_owned(), list), (x.h1.clone(), url)])
     render(s, a, l, View {
-        id: Text.of("print"), active: .Terms, urls: [s.url(.Print, o) for o in s.locals], styles: ["/print.css"]
+        id: Text.of("print"), active: .Terms, urls: [s.url(.Print, o) for o in s.locals], styles: ["/print.css"], scripts: ["/del.js"]
         title: fill(x.title, vars)?, description: fill(x.description, vars)?, ld: [Raw.of(ld), trail], main
     })?
 }

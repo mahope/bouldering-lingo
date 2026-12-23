@@ -1,5 +1,4 @@
 /** Deling: telefonens egen menu, ellers en kopi af linket, og ellers selve linket i et felt. */
-import { track } from './statistik.ts';
 
 export interface ShareParts { button: HTMLElement; status: HTMLElement; link: HTMLInputElement }
 export interface ShareWords { share: string; copyLink: string; copied: string; copyFailed: string }
@@ -32,18 +31,4 @@ export function initShare({ button, status, link }: ShareParts, words: ShareWord
             if (!(error instanceof Error && error.name === 'AbortError')) await copy(shared.url);
         }
     });
-}
-
-/** Knappen under sætningen fra hallen. Linket er sidens faste adresse, uden det, man selv er kommet med. */
-export function initSentence(): void {
-    const button = document.getElementById('share');
-    const status = document.getElementById('shareStatus');
-    const link = document.getElementById('shareLink') as HTMLInputElement | null;
-    const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
-    if (!button || !status || !link || !url) return;
-    const { copy = '', copied = '', failed = '', text = '' } = button.dataset;
-    initShare({ button, status, link }, { share: button.textContent, copyLink: copy, copied, copyFailed: failed },
-        () => ({ title: document.title, text, url }),
-        // Aldrig hvilket ord det var.
-        (way) => track('Share', { action: way, lang: document.documentElement.lang }));
 }

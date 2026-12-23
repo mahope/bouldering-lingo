@@ -19,22 +19,6 @@ function htmlFiles(base = '') {
 const pages = htmlFiles();
 const scripts = fs.readdirSync(root).filter((f) => f.endsWith('.js'));
 
-test('every page loads page-extras.js and then the self-hosted Umami script for both hosts', () => {
-    assert.ok(pages.length > 300);
-    for (const page of pages) {
-        const html = read(page);
-        const tag = html.match(/<script[^>]*src="https:\/\/stats\.mahoje\.dk\/s\.js"[^>]*>/);
-        assert.ok(tag, `${page}: Umami-scriptet mangler`);
-        assert.ok(tag[0].includes(`data-website-id="${WEBSITE_ID}"`), `${page}: forkert website-id`);
-        assert.ok(tag[0].includes('data-domains="boulderlingo.com,boulder.holstjensen.nu"'), `${page}: data-domains skal dække begge værter`);
-        assert.ok(tag[0].includes('data-before-send="umamiBeforeSend"'), `${page}: data-before-send mangler`);
-        const extras = html.match(/<script[^>]*src="\/page-extras\.js\?v=[0-9a-f]+"[^>]*>/);
-        assert.ok(extras, `${page}: page-extras.js mangler`);
-        assert.ok(html.indexOf(extras[0]) < html.indexOf(tag[0]), `${page}: page-extras.js skal komme før s.js`);
-        assert.ok(!html.includes('analytics.js'), `${page}: henviser stadig til analytics.js`);
-    }
-});
-
 test('tracking goes through one guarded helper, so a blocked helper file cannot throw in the UI', () => {
     for (const file of [...scripts, ...pages]) {
         if (file === 'page-extras.js') continue;

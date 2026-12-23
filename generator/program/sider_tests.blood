@@ -3,7 +3,7 @@ namespace bl_program
 
 priv fn assets(site: bl.Site) -> bl.Assets {
     let version: Map<str, str> = Map.new()
-    for f in ["/stil.css", "/side.js", "/haller.js", "/skrift/lexend.woff2"] { version.insert(f.clone(), "0123456789") }
+    for f in ["/stil.css", "/side.js", "/haller.js", "/grader.js", "/ape-index.js", "/skrift/lexend.woff2"] { version.insert(f.clone(), "0123456789") }
     let integrity: Map<str, str> = Map.new()
     for f in ["leaflet-1.9.4/leaflet.css", "leaflet-1.9.4/leaflet.js", "leaflet.markercluster-1.5.3/MarkerCluster.css", "leaflet.markercluster-1.5.3/leaflet.markercluster.js"] {
         version.insert("/vendor/$f", "0123456789")
@@ -37,6 +37,25 @@ test "alt fra data bliver escapet på alle sider" {
             if p.html.contains("&lt;x &quot;&amp;") { escaped += 1 }
         }
         std.r#test.assert_eq("sider med escapet tekst", escaped, pages.len())
+    }
+}
+
+test "gennemsnit af højde og armspænd bliver regnet i hele hundrededele og rundet væk fra nul" {
+    provide { std.sys.Host } {
+        let site = bl.Site.read(bl_program.read(root())?)?
+        let cases: Vec<(f64, f64, str)> = [
+            (175.62, 181.42, "175,62 181,42 +5,8 1,03"), (166.4, 166.4, "166,4 166,4 0,0 1,00"), (177.9, 175.1, "177,9 175,1 −2,8 0,98")
+            // Forskellen er præcis 0,25: som kommatal er den lidt under.
+            (180.0, 180.25, "180,0 180,25 +0,3 1,00"), (180.25, 180.0, "180,25 180,0 −0,3 1,00"), (180.0, 180.04, "180,0 180,04 0,0 1,00")
+        ]
+        for l in site.locals {
+            if l.lang.code.raw() != "da" { continue }
+            for c in cases {
+                let row = ""
+                for cell in l.average(c.0, c.1) { row.push(" ${cell.raw()}") }
+                std.r#test.assert_eq("${c.0} ${c.1}", row.trim(), c.2)
+            }
+        }
     }
 }
 

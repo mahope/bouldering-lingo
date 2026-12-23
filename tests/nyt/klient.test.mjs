@@ -5,10 +5,24 @@ import { test } from 'node:test';
 import { boxDistance, distanceKm } from '../../klient/afstand.ts';
 import { normalize } from '../../klient/liste.ts';
 import { progress } from '../../klient/ord.ts';
+import { convertGrade } from '../../klient/omregner.ts';
 import { pickLanguage } from '../../klient/sprog.ts';
 import { cleaner, outbound } from '../../klient/statistik.ts';
 
 const SITE = 'https://boulderlingo.com';
+
+test('the grade converter answers with one grade or the span of grades on every other scale', () => {
+    const grades = createRequire(import.meta.url)('../../indhold/grader.json');
+    const answer = (kind, column, value) => Object.fromEntries(convertGrade(grades[kind], column, value).equivalents.map((e) => [e.scale, e.grade]));
+    assert.deepEqual(answer('boulder', 0, '7A'), { v: 'V6' });
+    assert.deepEqual(answer('boulder', 1, 'V3'), { font: '6A–6A+' });
+    assert.deepEqual(answer('route', 0, '6a'), { uiaa: 'VI+', yds: '5.10b', british: '5b' });
+    assert.deepEqual(answer('route', 2, '5.12a'), { french: '7a+', uiaa: 'IX-', british: '6b' });
+    assert.deepEqual(answer('route', 0, '9c'), { uiaa: 'XII+', yds: '5.15d' }, 'the British scale stops before 9c');
+    assert.deepEqual(answer('route', 3, '4a'), { french: '4a–4b', uiaa: 'IV+–V-', yds: '5.5–5.6' });
+    assert.deepEqual(convertGrade(grades.boulder, 1, 'V3').rows, [5, 6]);
+    assert.deepEqual(convertGrade(grades.route, 0, 'x'), { rows: [], equivalents: [] });
+});
 
 test('statistics keep only utm_* and ref from an address, and only the path of a referrer', () => {
     const clean = cleaner(SITE);

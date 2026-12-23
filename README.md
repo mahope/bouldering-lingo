@@ -75,7 +75,7 @@ Sources:
 |------|------|
 | `indhold/` | All words, texts, addresses, countries, articles and hand-checked gyms as JSON and HTML, with a JSON Schema per file type. Every file is described in [indhold/LAES-MIG.md](indhold/LAES-MIG.md) (Danish) |
 | `data/haller/` | Fetched gym data (see "Gym data") |
-| `scripts/config.mjs` | `SITE_URL`, legacy hosts, Umami settings |
+| `scripts/config.mjs` | Settings for the build. `SITE_URL`, legacy hosts and Umami settings come from `indhold/site.json` |
 | `scripts/lib/layout.mjs` | Page shell: head, meta, hreflang, header, footer |
 | `src/sw.js` | Service worker template |
 | `*.js`, `styles.css` | Browser code (`app.js` flashcards, `daily-round.js` daily round and streak, `quiz.js`, `learn.js` spaced repetition, …) |
@@ -91,17 +91,17 @@ fails on unknown placeholders, so links between pages and terms never break.
 ### Changing the domain (SITE_URL)
 
 All absolute URLs (canonical, `og:url`, `og:image`, `hreflang`, JSON-LD, sitemap, robots.txt, CNAME and the nginx
-`server_name`) come from `SITE_URL` in `scripts/config.mjs`.
+`server_name`) come from `url` in `indhold/site.json`.
 
 ```bash
-# edit SITE_URL in scripts/config.mjs, then
+# edit "url" in indhold/site.json, then
 node scripts/build.mjs && npm test
 ```
 
 For a one-off build you can also run `SITE_URL=https://example.org node scripts/build.mjs --out /tmp/site`.
 `tests/site.test.js` fails if an HTML file contains another host in canonical/meta/JSON-LD, if the old host appears
 anywhere except the Umami domain list, or if a build with a different `SITE_URL` still contains the current host.
-If you add a host that should keep serving the site, put it in `LEGACY_HOSTS`.
+If you add a host that should keep serving the site, put it under `legacyHosts` in `indhold/site.json`.
 
 ### Adding or editing a term
 
@@ -308,6 +308,21 @@ npm run test:browser
 
 It serves the repo as boulderlingo.com inside the browser and records the statistics calls without sending them.
 
+## The new site
+
+The site is being rewritten in steps, and the live site is not affected until the last one. The new generator is in
+`generator/` (Blood), the browser code in `klient/` (TypeScript), and fonts and images in `statisk/`.
+
+```bash
+npm ci --ignore-scripts
+scripts/byg.sh               # writes dist/ (needs Clang, installs Blood)
+npm run nyt:test
+npm run nyt:sammenlign       # every address against the old site; wanted differences are in scripts/afvigelser.mjs
+npm run nyt:browser          # Chromium, Firefox and WebKit
+```
+
+See [docs/nyt-site.md](docs/nyt-site.md) (Danish) for the plan, the status and the wanted differences.
+
 ## Docker and deploy
 
 `Dockerfile` serves the repo with `nginx:alpine` and the generated `nginx.conf`, which answers on `boulderlingo.com`,
@@ -315,7 +330,7 @@ redirects `www.boulderlingo.com` to it, keeps answering on `boulder.holstjensen.
 sets security headers (including CSP) on every response and serves the 404 page in the right language. TLS is
 terminated in front of the container. `docker build` runs `nginx -t`.
 
-CI (`.forgejo/workflows/ci.yml`) runs `build --check` and the tests on `docker`, then builds the image and
+CI (`.forgejo/workflows/ci.yml`) runs `build --check`, the tests and the new site's build, tests and comparison on `docker`, then builds the image and
 smoke-tests it on `docker-build`. Deploys are done by hand.
 
 ## License

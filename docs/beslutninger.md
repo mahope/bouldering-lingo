@@ -100,3 +100,19 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **En manuel hal må højst ligge 2 grader uden for landets kendte haller.** Det fanger ombyttede koordinater uden et kort over grænserne.
 - **En hal kan stå under to lande** i OpenStreetMap-filerne (86 ligger ved en grænse), så id'er skal kun være unikke inden for hver fil.
 - **CI henter Blood fra en cache, men regner checksummen af arkivet hver gang.** En ødelagt cache bliver kasseret og hentet igen.
+
+## Det nye design og ordsiderne (nyt site, trin 2)
+
+- **Forsiden begynder med sætninger, man har hørt i hallen**, ikke med øvelsen. Hver sætning er en `<details>`, så forklaringen kan læses uden JavaScript. Sætningerne er ordenes egne eksempler, og valget af seks pr. sprog ligger i `indhold/forside.json`. `tjek` kræver, at det ord, der streges under, står i sætningen præcis én gang.
+- **Hvert sprog har sit eget valg af sætninger.** De skal lyde som noget, man råber på det sprog, så de er ikke oversættelser af hinanden.
+- **Det mørke tema er hallen om aftenen**, ikke omvendte farver: grønne vægge og mørke ruder, bobler i mørkegrønt og en lys lilla streg. En åbnet boble er gul i begge temaer, fordi gult altid er svaret på et tryk. Kun det billede, temaet bruger, bliver hentet.
+- **Farverne til det mørke tema står to gange i CSS** (systemets valg og knappens valg). `light-dark()` ville klare det med én, men findes ikke i ældre Safari. En prøve holder de to ens.
+- **Kontrasten regnes ud i en prøve** for tekst (4,5) og for streger, kanter, fokus og tegninger (3), fordi axe kun ser på tekst.
+- **Tekst fra data og færdig HTML er to typer i Blood** (`Text` og `Html`). Tekst escapes, når den sættes ind. En prøve lægger `<`, `"` og `&` i alle tekster og kræver, at de aldrig kommer uændret ud.
+- **Al tekst bruger Lexend i én fil på 16 kB** med vægtene 400 til 700 og de tegn, de otte sprog bruger. Det smalle franske mellemrum findes ikke i skriften og kommer fra en anden. Det kan ikke ses.
+- **Lange ord får mindre skrift i stedet for at blive delt.** Størrelsen vælges ved bygget efter det længste ord. "Krachtuithoudingsvermogen" står på én linje på en telefon på 390 px. På smallere skærme må browseren dele ordet.
+- **Syv greb er tegnet i kode.** De genererede billeder af greb blev kasseret, fordi de viste noget forkert. En tegning i kode kan rettes og følger temaet.
+- **Søgningen på ordlisten finder også ordet på de andre sprog**, som før. Statistikken får stadig kun, om søgningen gav noget, og hvilken kategori der blev valgt.
+- **Browserkoden er én fil til alle sider** (5,6 kB før pakning). En fil pr. sidetype ville spare under 1 kB og koste et ekstra opslag.
+- **esbuild, TypeScript, Playwright og axe er kun til udvikling** og installeres uden install-scripts.
+- **Sitets adresse, navn, forfatter og statistikkens id er flyttet til `indhold/site.json`**, så begge generatorer læser det samme.

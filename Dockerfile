@@ -15,7 +15,7 @@ COPY generator generator
 RUN cd generator && PATH="$(../scripts/install-blood.sh):$PATH" && blood pkg fetch
 COPY . .
 # nginx.conf must not lie among the files nginx serves, and CNAME is for hosts that read the domain from a file.
-RUN --network=none scripts/byg.sh /site && mv /site/nginx.conf /nginx.conf && rm /site/CNAME
+RUN --network=none scripts/byg.sh && cp -al dist /site && mv /site/nginx.conf /nginx.conf && rm /site/CNAME
 
 FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 RUN rm -r /usr/share/nginx/html

@@ -12,11 +12,9 @@ jobs:
       image: node:24-bookworm
     steps:
       - uses: actions/checkout@v4
-      # The tests only use Node's built-in modules, so no npm install is needed.
-      - name: Check generated files and run tests
-        run: |
-          node scripts/build.mjs --check
-          npm test
+      # These tests only use Node's built-in modules, so no npm install is needed.
+      - name: Test the data and the scripts that fetch gyms
+        run: npm test
 
   # The data in indhold/ and data/haller/, checked by the Blood program in generator/. See docs/nyt-site.md.
   blood:
@@ -49,32 +47,35 @@ jobs:
           command time -v blood test
       - name: Check all data
         run: command time -v scripts/tjek.sh
-      # The new site: types, bundle, all pages, their tests, and every address against the site that is live today.
+      # The site: types, bundle, all pages, their tests, and every address against the last site of the old generator.
       - name: Install the build tools
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Build the new site
+      - name: Build the site
         run: command time -v scripts/byg.sh
-      - name: Test the new site
+      - name: Test the site
         run: npm run nyt:test
-      - name: Compare the new site with the old one
+      - name: Compare the site with the old one
         run: npm run nyt:sammenlign
 
   docker:
     runs-on: docker-build
     needs: [test, blood]
+    timeout-minutes: 30
+    env:
+      IMAGE: bouldering-lingo:ci-${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build image (runs nginx -t)
-        run: docker build -t bouldering-lingo:ci-${{ github.sha }} .
-      - name: Smoke test the image
-        # No `grep -q`: it closes the pipe at the first match, and with pipefail wget then fails with 141 now and then.
+      # The same build as the deploy: the image, then every address, header and browser test against what it serves.
+      - name: Build and test the image
+        run: scripts/proev-image.sh "$IMAGE"
+      - name: Check the HTML of every page in the image
         run: |
           set -eu
           name="bouldering-lingo-ci-${{ github.run_id }}"
-          docker run -d --rm --name "$name" bouldering-lingo:ci-${{ github.sha }}
-          trap 'docker stop "$name" >/dev/null 2>&1 || true; docker rmi bouldering-lingo:ci-${{ github.sha }} >/dev/null 2>&1 || true' EXIT
-          for i in $(seq 1 20); do docker exec "$name" wget -q -O /dev/null http://127.0.0.1/ && break; sleep 0.5; done
-          docker exec "$name" wget -q -O - http://127.0.0.1/ | grep -c '<html lang="en">' >/dev/null
-          docker exec "$name" wget -q -O - http://127.0.0.1/da/ | grep -c '<html lang="da">' >/dev/null
-          docker exec "$name" wget -q -O - http://127.0.0.1/terms/crimp.html | grep -c 'Crimp' >/dev/null
-          docker exec "$name" sh -c 'wget -S -O /dev/null http://127.0.0.1/termer.html 2>&1 | grep -c "Location: /da/termer.html" >/dev/null'
+          docker create --name "$name" "$IMAGE"
+          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          docker cp "$name:/usr/share/nginx/html" site
+          node tests/drift/html.mjs site
+      - name: Remove the image
+        if: always()
+        run: docker rmi "$IMAGE" >/dev/null 2>&1 || true

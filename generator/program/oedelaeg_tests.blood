@@ -157,10 +157,14 @@ test "ord: begynderlisten og niveaufiltrene" {
             Case { file: "indhold/ord/ord.json", old: "\"id\": \"jug\", \"category\": \"grip\", \"level\": 1", new: "\"id\": \"jug\", \"category\": \"grip\", \"level\": 2", want: [
                 "indhold/ord/ord.json: terms[jug].level: er på listen til begyndere, så level skal være 1 (let)"
             ] }
-            Case { file: "indhold/ord/ord.json", old: "\"id\": \"campus-board\", \"category\": \"gear\", \"level\": 3", new: "\"id\": \"campus-board\", \"category\": \"gear\", \"level\": 2", want: [
-                "indhold/ord/ord.json: categories[gear]: har ingen ord med level 3, så filteret viser en tom liste"
-            ] }
         ])?
+        let sources = bl_program.read(root())?
+        for src in mut sources {
+            if src.path != "indhold/ord/ord.json" { continue }
+            let text = std.text.from_utf8_slice(src.bytes) ?? ""
+            src.bytes = std.bytes.of_str(text.replace("\"category\": \"gear\", \"level\": 3", "\"category\": \"gear\", \"level\": 2"))
+        }
+        std.r#test.assert_eq("ingen svære ord om udstyr", lines(sources), ["indhold/ord/ord.json: categories[gear]: har ingen ord med level 3, så filteret viser en tom liste"])
     }
 }
 

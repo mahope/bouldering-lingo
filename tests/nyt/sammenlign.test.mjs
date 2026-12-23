@@ -98,6 +98,7 @@ test('a mistake in a file around the pages is found, also when a rule lets the f
         'da/manifest.webmanifest': ['"display": "standalone"', '"display": "browser"'],
         'sw.js': ['"/da/quiz.html",', ''],
         'nginx.conf': ['location = /om.html { return 301 /da/om.html; }', 'location = /om.html { return 301 /da/; }'],
+        'terms-data/da.js': ['"level":3', '"level":2'],
         CNAME: ['boulderlingo.com', 'www.boulderlingo.com'],
     };
     const put = (to, file) => { const at = path.join(to, file); mkdirSync(path.dirname(at), { recursive: true }); cpSync(path.join(to === oldDir() ? root : path.join(root, 'dist'), file), at); };
@@ -111,7 +112,7 @@ test('a mistake in a file around the pages is found, also when a rule lets the f
         cpSync(path.join(oldDir(), 'nginx.conf'), path.join(newDir(), 'nginx.conf'));
         const stale = compareSites(oldDir(), newDir(), rules).faults.filter((f) => f.way === 'stale').map((f) => f.value);
         assert.ok(stale.some((v) => v.startsWith('Hoveder, adresser og alle 301')) && !stale.some((v) => v.startsWith('Appens farver')));
-    } finally { for (const to of [oldDir(), newDir()]) for (const file of [...Object.keys(cases), 'sitemaps', '.well-known']) rmSync(path.join(to, file), { recursive: true, force: true }); }
+    } finally { for (const to of [oldDir(), newDir()]) for (const file of [...Object.keys(cases), 'sitemaps', '.well-known', 'terms-data']) rmSync(path.join(to, file), { recursive: true, force: true }); }
 });
 
 test('a page only one of the sites has is found, and so is a page that is built but still listed as later', () => {

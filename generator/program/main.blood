@@ -72,10 +72,12 @@ priv fn build(sources: Vec<bl.Source>, root: str, client: str, out: str) -> u64 
     bl_program.copy(std.path.join(root, "vendor"), "/vendor", out, mut assets, mut written)?
     bl_program.copy(std.path.join(client, "filer"), "", out, mut assets, mut written)?
     let site = bl.Site.read(sources)?
-    for f in bl.geo_files(site.world) {
-        let bytes = std.bytes.of_str(f.text)
-        assets.version.insert(f.url.clone(), bl_program.short_hash(bytes))
-        bl_program.write(out, f.url, bytes, mut written)?
+    for files in [bl.geo_files(site.world), bl.term_files(site)] {
+        for f in files {
+            let bytes = std.bytes.of_str(f.text)
+            assets.version.insert(f.url.clone(), bl_program.short_hash(bytes))
+            bl_program.write(out, f.url, bytes, mut written)?
+        }
     }
     let pages = bl.pages(site, assets)?
     let worker_path = std.path.join(client, "sw.js")

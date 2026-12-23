@@ -3,20 +3,16 @@
  * `#`, som browseren aldrig sender til en server.
  */
 import { calculate, cmToFeetInches, fromFragment, readCm, readFeetInches, toFragment, type Fault, type Length, type Unit } from './armspaend.ts';
+import { get, pageWords } from './dom.ts';
 import { track } from './statistik.ts';
 import { fill } from './tekst.ts';
 
-type Words = Record<'result' | 'unitCm' | 'inchesShort' | 'longer' | 'equal' | 'shorter' | 'errorEmpty' | 'errorNumber' | 'errorRangeCm'
-    | 'errorRangeIn' | 'errorApart' | 'share' | 'copyLink' | 'shareText' | 'copied' | 'copyFailed', string>;
+type Words = 'result' | 'unitCm' | 'inchesShort' | 'longer' | 'equal' | 'shorter' | 'errorEmpty' | 'errorNumber' | 'errorRangeCm'
+    | 'errorRangeIn' | 'errorApart' | 'share' | 'copyLink' | 'shareText' | 'copied' | 'copyFailed';
 
 const lang = document.documentElement.lang;
-const get = <T extends HTMLElement = HTMLElement>(id: string): T => {
-    const node = document.getElementById(id);
-    if (!node) throw new Error(`#${id} mangler`);
-    return node as T;
-};
 const form = get<HTMLFormElement>('apeForm');
-const words = JSON.parse(get('page-data').textContent) as Words;
+const words = pageWords<Words>();
 const value = get('apeValue');
 const meaning = get('apeMeaning');
 const share = get('apeShare');

@@ -20,7 +20,8 @@ const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }
 const names = files(dist);
 const pages = new Map(names.filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(path.join(dist, f), 'utf8')]));
 const css = readFileSync(path.join(dist, 'stil.css'), 'utf8');
-const source = readFileSync(path.join(root, 'klient/stil.css'), 'utf8');
+const exerciseCss = readFileSync(path.join(dist, 'oev.css'), 'utf8');
+const source = ['stil.css', 'oev.css'].map((f) => readFileSync(path.join(root, 'klient', f), 'utf8')).join('\n');
 const json = (...f) => JSON.parse(readFileSync(path.join(root, 'indhold', ...f), 'utf8'));
 const languages = json('sprog.json').languages;
 const addresses = json('sider.json').pages;
@@ -62,12 +63,12 @@ test('the pages keep to the Content-Security-Policy: nothing inline but the them
         assert.deepEqual(loaded.filter((u) => !u.startsWith('/')), ['https://stats.mahoje.dk/s.js'], file);
     }
     assert.ok(policy.includes(`'sha256-${crypto.createHash('sha256').update(THEME_BOOT).digest('base64')}'`));
-    assert.doesNotMatch(css, /https?:|@import|data:/);
+    assert.doesNotMatch(css + exerciseCss, /https?:|@import|data:/);
 });
 
 test('every file a page loads is there, and ?v= is the hash of what it says', () => {
     const wanted = new Set([...pages.values()].flatMap((html) => [...html.matchAll(/<(?:script|img|link rel="(?:stylesheet|preload|icon|apple-touch-icon)")[^>]*?(?:src|href)="(\/[^"]+)"/g)].map((m) => m[1])));
-    for (const m of css.matchAll(/url\(["']?([^"')]+)/g)) wanted.add(m[1]);
+    for (const m of (css + exerciseCss).matchAll(/url\(["']?([^"')]+)/g)) wanted.add(m[1]);
     assert.ok(wanted.size >= 9, [...wanted].join(' '));
     for (const url of wanted) {
         const [file, version] = url.slice(1).split('?v=');
@@ -82,7 +83,7 @@ test('links between the pages lead to a page and to a place on it', () => {
     for (const [file, html] of pages) {
         const page = parsePage(html);
         assert.equal(new Set(page.ids).size, page.ids.length, `${file}: an id is used twice`);
-        for (const m of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g)) assert.ok(ids.get(file).has(m[1]), `${file}: ${m[1]}`);
+        for (const m of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g)) for (const id of m[1].split(' ')) assert.ok(ids.get(file).has(id), `${file}: ${id}`);
         for (const href of page.links) {
             if (!href.startsWith('/')) { if (href.startsWith('#')) assert.ok(ids.get(file).has(href.slice(1)), `${file}: ${href}`); else if (!SOURCES.has(page.type)) assert.equal(href, 'https://mahoje.dk', file); continue; }
             if (/\.geojson$/.test(href)) { assert.ok(names.includes(href.slice(1)), `${file}: ${href}`); continue; }
@@ -101,6 +102,8 @@ test('the font has every character on every page', () => {
     assert.ok(have.has('å'.codePointAt(0)) && !have.has('ж'.codePointAt(0)));
     // Authors are written as they write themselves, so a letter like ę comes from the reader's own font.
     const authors = new Set(readFileSync(path.join(root, 'indhold/ape-index.json'), 'utf8').match(/"authors": "[^"]*"/g).join(''));
+    // The two arrow keys in the help under the flashcards.
+    const keys = new Set('←→');
     const missing = new Map();
     for (const [file, html] of pages) {
         // Names of gyms and cities can be in any script, and the reader's own font draws them.
@@ -109,7 +112,7 @@ test('the font has every character on every page', () => {
             // What the calculator writes is in the page's own data.
             + (html.match(/id="page-data">(.*?)<\/script>/)?.[1] ?? '');
         // A space has no shape, so it may come from another font (French has a narrow one before ! and ?).
-        for (const c of new Set(body)) if (/\S/.test(c) && !have.has(c.codePointAt(0)) && !authors.has(c) && !missing.has(c)) missing.set(c, file);
+        for (const c of new Set(body)) if (/\S/.test(c) && !have.has(c.codePointAt(0)) && !authors.has(c) && !(keys.has(c) && parsePage(html).type === 'home') && !missing.has(c)) missing.set(c, file);
     }
     assert.deepEqual([...missing], []);
 });
@@ -348,7 +351,7 @@ test('text has a contrast of 4.5, and lines, edges, focus rings and drawings tha
 });
 
 test('nothing moves for a reader who has asked for less motion', () => {
-    const outside = source.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/, '').replace(/@keyframes[^\n]*/, '');
+    const outside = source.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '').replace(/@keyframes[^\n]*/, '');
     assert.notEqual(outside, source);
     assert.doesNotMatch(outside, /\b(?:animation|transition|transform|scroll-behavior)\s*:/);
 });

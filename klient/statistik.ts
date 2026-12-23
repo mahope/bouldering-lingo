@@ -11,6 +11,7 @@ declare global {
     }
 }
 
+type Practice = { category: string; level: 'all' | '1' | '2' | '3'; direction: 'term' | 'meaning'; lang: string; mode: 'review' | 'practice' | 'daily' };
 export interface Events {
     Filter: { category: string; lang: string; page: 'terms' | 'gyms' };
     Search: { page: 'terms' | 'gyms'; lang: string; results: 'some' | 'none' };
@@ -20,6 +21,13 @@ export interface Events {
     Grade: { category: 'boulder' | 'route'; lang: string };
     /** Aldrig tallene eller resultatet. */
     ApeIndex: { action: 'calculate' | 'share'; unit: 'cm' | 'in'; lang: string };
+    /** Et svar på et kort: ordets nye kasse, men aldrig hvilket ord. */
+    Flashcard: { action: 'knew' | 'again'; box: '1' | '2' | '3' | '4' | '5' } & Practice;
+    'Flashcards Done': Practice;
+    /** Resultatet i fire trin, aldrig det præcise tal. */
+    Quiz: { action: 'start' | 'complete'; category: string; lang: string; score_band?: '0-49' | '50-79' | '80-99' | '100' };
+    Category: { category: string; lang: string; page: 'flashcards' };
+    'Progress Reset': { lang: string };
     'Outbound Link: Click': { url: string };
 }
 

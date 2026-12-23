@@ -1,0 +1,194 @@
+/// Øvelserne: kortene og dagens runde på forsiden, quizzen, og filen med ordene, som de læser. Selve spillet er i
+/// `klient/oev.ts` og `klient/quiz.ts`; her står alt det, der ikke ændrer sig undervejs.
+namespace bl
+
+/// Et ord, som `klient/oevelse.ts` læser det. `mark` er ordet, som det står i sætningen.
+@derive(std.Json)
+priv struct TermData { id: Text, category: Text, level: u64, url: Text, term: Text, definition: Text, example: Text, mark: Text }
+
+priv fn terms_url(l: Local) -> str { "/terms-data/${l.lang.code.raw()}.js" }
+/// Ordene på hvert sprog. Forsiden og quizzen henter kun deres eget.
+pub fn term_files(s: Site) -> Vec<DataFile> {
+    let out: Vec<DataFile> = []
+    for l in s.locals {
+        let list: Vec<TermData> = []
+        for t in s.terms.terms {
+            let d = l.text(t)
+            list.push(TermData {
+                id: t.id.clone(), category: t.category.clone(), level: t.level, url: s.term_url(t, l)
+                term: d.term.clone(), definition: d.definition.clone(), example: d.example.clone(), mark: used_in(d.term, d.example)
+            })
+        }
+        out.push(DataFile { url: terms_url(l), text: "var terms=${std.json.encode(list)};\n" })
+    }
+    out
+}
+/// De filer, en side med en øvelse henter.
+pub fn exercise_scripts(l: Local, own: str) -> Vec<str> { [terms_url(l), own.clone()] }
+
+priv fn words(list: Vec<(str, Text)>) -> Html {
+    let map: Map<str, Text> = Map.new()
+    for x in list { map.insert(x.0.clone(), x.1.clone()) }
+    script_json(map)
+}
+
+/// En knap pr. kategori med antallet af ord. Den første er alle.
+pub fn category_buttons(s: Site, l: Local) -> Html {
+    let out = Html.of("<button type=\"button\" data-category=\"all\" aria-pressed=\"true\">${l.ui.client.all} <span>${s.count()}</span></button>")
+    for g in s.terms.categories { out.add(Html.of("\n<button type=\"button\" data-category=\"${g.id}\" aria-pressed=\"false\">${l.category(g.id).name} <span>${s.count_in(g.id)}</span></button>")) }
+    out
+}
+
+// ---------- kortene på forsiden ----------
+
+/// Teksterne, `oev.js` skriver undervejs.
+pub fn practice_words(l: Local) -> Html {
+    let p: view PracticeUi = l.ui.practice
+    let c: view ClientUi = l.ui.client
+    words([
+        ("title", p.daily_title.clone()), ("intro", p.daily_intro.clone()), ("underway", p.daily_continue_text.clone()), ("start", p.daily_start.clone()), ("continue", p.daily_continue.clone())
+        ("progress", p.daily_progress.clone()), ("done", p.daily_done.clone()), ("score", p.daily_score.clone()), ("tomorrow", p.daily_tomorrow.clone()), ("keepGoing", p.daily_keep_going.clone())
+        ("streakOne", p.streak_one.clone()), ("streakMany", p.streak_many.clone()), ("streakBest", p.streak_best.clone()), ("resetDone", p.reset_done.clone())
+        ("showTerm", p.show_term.clone()), ("whichTerm", p.which_term.clone()), ("showMeaning", c.flip_card.clone()), ("whatMeans", c.quiz_what_means.clone())
+        ("termLabel", c.term_label.clone()), ("meaningLabel", c.meaning_label.clone()), ("readMore", c.read_more.clone()), ("due", c.due_new.clone()), ("learned", c.learned.clone()), ("confirmReset", c.confirm_reset.clone())
+    ])
+}
+
+/// Panelet med dagens runde og selve øvelsen. Kun én af de to er på skærmen, og uden JavaScript er det panelet.
+pub fn practice(s: Site, l: Local) -> Html {
+    let f: view FrontUi = l.ui.front
+    let p: view PracticeUi = l.ui.practice
+    let c: view ClientUi = l.ui.client
+    let categories = Html.of("<option value=\"all\">${c.all}</option>")
+    for g in s.terms.categories { categories.add(Html.of("<option value=\"${g.id}\">${l.category(g.id).name}</option>")) }
+    Html.of("""
+    <div id="practice">
+    <section class="round" id="roundPanel" aria-labelledby="roundTitle">
+    <div class="round-picture"><img src="/billeder/spring.webp" width="720" height="540" alt="" loading="lazy"></div>
+    <div class="round-text">
+    <h2 id="roundTitle" tabindex="-1">${f.round_heading}</h2>
+    <p id="roundText">${f.round_text}</p>
+    <p class="streak" id="roundStreak" hidden></p>
+    <p id="roundBest" hidden></p>
+    <noscript><p>${l.ui.home.noscript} <a href="${s.url(.Terms, l)}">${l.label(.Terms)}</a></p></noscript>
+    <p class="actions"><button type="button" class="button go live" id="roundBtn">${p.daily_start}</button> <button type="button" class="button live" id="practiceBtn">${p.mode_practice}</button> <a class="button" href="${s.url(.Quiz, l)}">${l.ui.term.quiz}</a></p>
+    </div>
+    </section>
+    <section class="wall" id="trainer" aria-label="${f.practice_nav}" hidden>
+    <div class="desk">
+    <div class="modes" role="group" aria-label="${p.mode_label}"><button type="button" data-mode="daily" aria-pressed="false">${p.mode_daily}</button><button type="button" data-mode="practice" aria-pressed="false">${p.mode_practice}</button></div>
+    <p id="trainerStatus"></p>
+    <ol class="steps" id="roundTrack" aria-hidden="true" hidden></ol>
+    <div class="choices" id="practiceFilters">
+    <label>${c.category}<select id="category">$categories</select></label>
+    <label>${p.level_label}<select id="level"><option value="all">${p.level_all}</option><option value="1">${p.level1}</option><option value="2">${p.level2}</option><option value="3">${p.level3}</option></select></label>
+    <button type="button" id="meaningFirst" aria-pressed="false">${p.meaning_first}</button>
+    </div>
+    </div>
+    <div class="bubble card" id="flashcard">
+    <div class="card-front">
+    <p class="kind" id="cardCategory"></p>
+    <p class="said" id="cardSaid"></p>
+    <p id="cardAsk"></p>
+    </div>
+    <div class="card-back" id="cardBack">
+    <p class="said" id="cardTerm"></p>
+    <p id="cardDefinition"></p>
+    <p id="cardExample"></p>
+    <p><a id="cardMore" href="${s.url(.Terms, l)}">${l.label(.Terms)}</a></p>
+    </div>
+    </div>
+    <div class="replies" id="trainerActions">
+    <button type="button" class="button go" id="flipBtn" aria-describedby="cardSaid cardAsk">${c.flip_card}</button>
+    <div id="answerButtons" hidden><button type="button" class="button" id="againBtn">${c.again}</button><button type="button" class="button go" id="knewBtn">${c.knew}</button></div>
+    <p class="help keys">${p.keyboard_hint}</p>
+    <p class="help swipes">${p.swipe_hint}</p>
+    </div>
+    <div class="bubble" id="trainerDone" hidden>
+    <h2 id="doneTitle" tabindex="-1">${c.done_title}</h2>
+    <p>${c.done_text}</p>
+    <p class="actions"><button type="button" class="button go" id="anywayBtn">${c.practice_anyway}</button></p>
+    </div>
+    <p class="unseen" id="announce" aria-live="polite"></p>
+    </section>
+    </div>
+    """)
+}
+
+/// Dagens ord og den besøgendes egen fremgang. Begge dele kendes først i browseren.
+pub fn own_words(s: Site, l: Local) -> Html {
+    let c: view ClientUi = l.ui.client
+    let list = Html.empty()
+    for g in s.terms.categories {
+        list.add(Html.of("<li data-category=\"${g.id}\"><span>${l.category(g.id).name}</span><progress max=\"100\" value=\"0\" aria-hidden=\"true\"></progress><span aria-hidden=\"true\"></span><span class=\"unseen\"></span></li>"))
+    }
+    Html.of("""
+    <section class="own live">
+    <div id="dailyTerm" hidden>
+    <h2>${l.ui.extras.daily_heading}</h2>
+    <p class="said" id="dailyName"></p>
+    <p id="dailyDefinition"></p>
+    <p><a id="dailyLink" href="${s.url(.Terms, l)}">${l.ui.extras.daily_more}</a></p>
+    </div>
+    <div id="progressPanel" hidden>
+    <h2>${c.progress_heading}</h2>
+    <p id="progressSummary"></p>
+    <ul id="progressList">$list</ul>
+    <p class="fine">${c.box_help} ${c.storage_note}</p>
+    <p class="actions"><button type="button" class="button" id="resetBtn">${c.reset_progress}</button></p>
+    <p id="resetStatus" role="status"></p>
+    </div>
+    </section>
+    """)
+}
+
+// ---------- quizzen ----------
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+priv struct QuizLd { @std.Json(rename: "@type") kind: str = "Quiz", name: Text, description: Text, in_language: Text, url: Text, educational_level: str = "beginner", is_part_of: RefLd }
+
+pub fn quiz_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
+    let x: view QuizUi = l.ui.quiz
+    let c: view ClientUi = l.ui.client
+    let url = s.url(.Quiz, l)
+    let description = fill(x.description, [("count", s.count())])?
+    let main = Html.of("""
+    <header class="opening">
+    <h1>${x.h1}</h1>
+    <p>${x.intro}</p>
+    <noscript><p>${x.noscript} <a href="${s.url(.Terms, l)}">${l.label(.Terms)}</a></p></noscript>
+    </header>
+    <section class="wall live" id="quiz" aria-label="${l.label(.Quiz)}">
+    <div class="bubble" id="quizSetup">
+    <div class="filters" role="group" aria-label="${c.category}">${category_buttons(s, l)}</div>
+    <p class="actions"><button type="button" class="button go" id="quizStart">${c.quiz_start}</button></p>
+    </div>
+    <div id="quizPlay" hidden>
+    <div class="desk"><p id="quizProgress"></p><ol class="steps" id="quizTrack" aria-hidden="true"></ol></div>
+    <div class="bubble">
+    <p class="said" id="quizSaid"></p>
+    <h2 id="quizQuestion" tabindex="-1"></h2>
+    </div>
+    <ul class="options" id="quizOptions"></ul>
+    <div class="replies"><p class="verdict" id="quizFeedback" role="status"></p><button type="button" class="button go" id="quizNext" hidden>${c.quiz_next}</button></div>
+    </div>
+    <div class="bubble" id="quizResult" hidden>
+    <h2 id="quizScore" tabindex="-1"></h2>
+    <p id="quizMessage"></p>
+    <p id="quizMissed"></p>
+    <ul class="samples" id="quizMissedList"></ul>
+    <p class="actions"><button type="button" class="button go" id="quizAgain">${c.quiz_again}</button></p>
+    </div>
+    </section>
+    """)
+    let data = words([
+        ("question", c.quiz_question.clone()), ("whatMeans", c.quiz_what_means.clone()), ("correct", c.quiz_correct.clone()), ("wrong", c.quiz_wrong.clone()), ("next", c.quiz_next.clone()), ("seeResult", c.quiz_see_result.clone())
+        ("score", c.quiz_result.clone()), ("100", c.quiz_result100.clone()), ("80-99", c.quiz_result80.clone()), ("50-79", c.quiz_result50.clone()), ("0-49", c.quiz_result0.clone()), ("missed", c.quiz_missed_note.clone())
+    ])
+    let ld = QuizLd { name: x.h1.clone(), description: description.clone(), in_language: l.lang.code.clone(), url: s.abs(url), is_part_of: RefLd { id: s.website() } }
+    render(s, a, l, View {
+        id: Text.of("quiz"), active: .Quiz, urls: [s.url(.Quiz, o) for o in s.locals], title: x.title.clone(), description, ld: [Raw.of(ld)], main
+        styles: ["/oev.css"], scripts: exercise_scripts(l, "/quiz.js"), data: .Some(data)
+    })?
+}

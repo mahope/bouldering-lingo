@@ -6,7 +6,7 @@
 // Assets (with ?v=<hash>): cache first, because a new file always gets a new URL.
 'use strict';
 
-const CACHE = 'bouldering-lingo-5612945b4a50';
+const CACHE = 'bouldering-lingo-f39a50930d58';
 const CORE = [
     "/",
     "/quiz.html",
@@ -40,19 +40,20 @@ const CORE = [
     "/sv/quiz.html",
     "/sv/termer.html",
     "/sv/404.html",
-    "/styles.css?v=28be69b555",
+    "/styles.css?v=7683b59d1e",
     "/page-scripts.js?v=8521251dc8",
     "/page-extras.js?v=b2df18d5a9",
-    "/terms-data/en.js?v=92cc2e0924",
-    "/terms-data/da.js?v=657e8bcf6e",
-    "/terms-data/de.js?v=9ef4150c1b",
-    "/terms-data/fr.js?v=cac21baeba",
-    "/terms-data/es.js?v=9239be2680",
-    "/terms-data/it.js?v=726c4ba2be",
-    "/terms-data/nl.js?v=04397b0483",
-    "/terms-data/sv.js?v=c9f904530e",
-    "/learn.js?v=3e23947fcd",
-    "/app.js?v=8de84922e1",
+    "/terms-data/en.js?v=1fe1d2de75",
+    "/terms-data/da.js?v=85c8d6c04c",
+    "/terms-data/de.js?v=ec7557f23c",
+    "/terms-data/fr.js?v=6fe06fc745",
+    "/terms-data/es.js?v=003f94a1d3",
+    "/terms-data/it.js?v=545d7084b0",
+    "/terms-data/nl.js?v=f0bf1ef614",
+    "/terms-data/sv.js?v=cf1ae3faf7",
+    "/learn.js?v=b887146bba",
+    "/daily-round.js?v=4f5b551af9",
+    "/app.js?v=7f1d269d24",
     "/quiz.js?v=fca64919ab",
     "/terms-page.js?v=7151a1017e",
     "/categories-page.js?v=427bf3b060",

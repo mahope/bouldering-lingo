@@ -7,7 +7,8 @@ Live: <https://boulderlingo.com> (the old host <https://boulder.holstjensen.nu> 
 URLs point to boulderlingo.com).
 
 - 163 terms in 7 categories, each with a definition and an example "as heard in the gym" in every language
-- Flashcards with Leitner spaced repetition, a four-option quiz and progress per category (all in `localStorage`)
+- Flashcards with Leitner spaced repetition, by category and difficulty, term first or meaning first
+- A daily round of 10 cards with a streak, a four-option quiz and progress per category (all in `localStorage`)
 - Works offline and installs as an app (service worker + web app manifest)
 - Plain HTML, CSS and JavaScript. No framework, and no build step is needed to *serve* the site
 
@@ -76,7 +77,7 @@ Sources:
 | `scripts/lib/i18n/<lang>.mjs` | Every UI string, one file per language (`i18n.mjs` collects them) |
 | `scripts/lib/layout.mjs` | Page shell: head, meta, hreflang, header, footer |
 | `src/sw.js` | Service worker template |
-| `*.js`, `styles.css` | Browser code (`app.js` flashcards, `quiz.js`, `learn.js` spaced repetition, …) |
+| `*.js`, `styles.css` | Browser code (`app.js` flashcards, `daily-round.js` daily round and streak, `quiz.js`, `learn.js` spaced repetition, …) |
 
 Generated: every `.html` file, `terms/`, the language folders (`da/`, `de/`, …), `terms-data/<lang>.js` (the term data
 for the browser, one language per file, so a page never downloads all eight), `sitemap.xml` (an index of `sitemaps/<lang>-pages|terms|gyms.xml`), `robots.txt`, `CNAME`,
@@ -105,10 +106,13 @@ If you add a host that should keep serving the site, put it in `LEGACY_HOSTS`.
 Add an object to `cards` in `data.js`:
 
 ```js
-{ id: "new-term", category: "move", related: ["dyno"],
+{ id: "new-term", category: "move", level: 2, related: ["dyno"],
   en: { term: "New term", definition: "…", example: "…" },
   da: { term: "Ny term", definition: "…", example: "…" } },
 ```
+
+`level` is the difficulty: 1 easy (you meet the word on your first visits), 2 medium, 3 hard (specialist words and insider
+slang). Terms with `beginner: true` must be level 1, and every category needs terms at every level.
 
 `id` is stable and used for progress in `localStorage` – never change an existing id. The page URL is made from the
 term name in each language. Add the same id to `terms` in every `content/terms/<lang>.json`.
@@ -142,6 +146,23 @@ one box; "Not yet" sends it back to box 1. Intervals: box 1 the same day, box 2 
 week, box 5 two weeks. Answering a card early never moves it up, so "learned" (box 4 or higher) always means known
 on several different days. The quiz feeds the same boxes. Everything is stored under
 `bouldering-lingo-progress-v1` in `localStorage`; nothing leaves the browser.
+
+## Practice modes and the daily round
+
+The logic is in `daily-round.js` (no DOM, tested in `tests/daily-round.test.js`); `app.js` draws it.
+
+- **Practice** filters by category and difficulty. Links can preset it: `/?category=grip&level=3`.
+- **Meaning first** shows the definition and asks for the term. If the definition contains the term, it is shown as `[…]`.
+  Both directions share the same Leitner boxes.
+- **Daily round** (`/?mode=daily`): 10 cards, due cards first, then new ones from easy to hard. Every card is asked once. A
+  round can be resumed the same day.
+- **Streak**: finished rounds on consecutive local calendar days. One missed day ends it; the longest streak is kept. A
+  round finished after midnight counts for the day it was started, and travelling west never counts a day twice.
+- **Input**: buttons, Space/Enter to flip, ← "Not yet", → "Knew it" (also 1 and 2), and swipes on touch screens. With
+  reduced motion the card does not follow the finger and does not turn.
+
+The round and the streak are stored under `bouldering-lingo-daily-v1`; "Reset progress" clears them together with the boxes.
+The texts are in `scripts/lib/i18n/practice.mjs`.
 
 ## Term of the day and grade converter
 
@@ -231,8 +252,8 @@ carry values from fixed lists:
 
 | Event | Properties |
 |-------|------------|
-| `Flashcard` | `action` (knew/again), `box` (1–5), `category`, `lang`, `mode` (review/practice) |
-| `Flashcards Done` | `category`, `lang`, `mode` |
+| `Flashcard` | `action` (knew/again), `box` (1–5), `category`, `level` (all/1/2/3), `direction` (term/meaning), `lang`, `mode` (review/practice/daily) |
+| `Flashcards Done` | `category`, `level`, `direction`, `lang`, `mode` (never the streak or the score) |
 | `Quiz` | `action` (start/complete), `category`, `lang`, `score_band` (0-49/50-79/80-99/100, on complete) |
 | `NearMe` | `result` (found/none/failed/denied), `lang` (never the position) |
 | `Grade` | `category` (boulder/route), `lang` (never the grade) |

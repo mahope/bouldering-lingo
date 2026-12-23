@@ -13,10 +13,12 @@ import nl from './i18n/nl.mjs';
 import sv from './i18n/sv.mjs';
 import world from './i18n/world.mjs';
 import extras from './i18n/extras.mjs';
+import practice from './i18n/practice.mjs';
 
 export const UI = { en, da, de, fr, es, it, nl, sv };
 for (const [lang, strings] of Object.entries(world)) UI[lang].world = strings;
 for (const [lang, strings] of Object.entries(extras)) UI[lang].extras = strings;
+for (const [lang, strings] of Object.entries(practice)) UI[lang].practice = strings;
 
 export function t(lang, key, vars = {}) {
     const value = key.split('.').reduce((obj, k) => (obj == null ? obj : obj[k]), UI[lang]);

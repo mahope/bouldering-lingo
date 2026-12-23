@@ -50,3 +50,17 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Dagens term vælges i browseren** ud fra den lokale dato (`daily-term.js`), så den statiske forside ikke skal bygges om hver dag. Indekset er dag × skridt modulo antal termer, med et skridt der er indbyrdes primisk med antallet, så alle termer vises én gang, før nogen gentages. Termerne sorteres efter id, så nye oversættelser ikke flytter rækkefølgen.
 - **Graderingsomregneren har to adskilte tabeller** (boulder: Font/V; ruter: fransk/UIAA/YDS/britisk teknisk). Boulder- og rutegrader omregnes ikke til hinanden. Tabellerne står i HTML'en og virker uden JavaScript; vælgeren fremhæver rækkerne og skriver resultatet i en `role="status"`. Kilde: sammenligningstabellerne i Wikipedia-artiklen "Grade (climbing)". Britisk teknisk grad udelades over 9a, hvor den ikke bruges om hele ruter.
 - **Tysk skalanavn "Fb"** for Fontainebleau-skalaen, som tyske klatrere skriver den.
+
+## Øvelsestilstande (delmål 3a)
+
+- **Sværhedsgrad er et felt i `data.js` (`level` 1-3), fælles for alle sprog.** Niveauet følger, hvor tidligt en ny klatrer møder ordet, ikke hvor svært trækket er: 1 er de første besøg i hallen, 2 er almindeligt hal-sprog, 3 er specialord og intern jargon. Begyndertermerne er altid niveau 1. Fordelingen er sat i hånden, og alle 21 kombinationer af kategori og niveau har mindst én term (testet), så filtrene aldrig giver en tom liste.
+- **Omvendt tilstand er en knap, ikke en tredje tilstand**, så den virker både i fri øvelse og i dagens runde. Begge retninger bruger de samme Leitner-kasser; to sæt kasser ville fordoble gentagelserne og gøre "lært" tvetydigt.
+- **Termen skjules i sin egen forklaring** (`[…]`, også med korte endelser), fordi 24-37 forklaringer pr. sprog nævner ordet selv. Sammensatte ord og ordets navn på et andet sprog står stadig og kan være et hint.
+- **Dagens runde spørger hvert kort én gang**, uden at "Ikke endnu" kommer igen i runden, så den altid er 10 kort. Svarene tæller i de samme kasser, så kortet kommer igen i fri øvelse.
+- **Én sprunget dag stopper streaken.** Det er den regel, folk kender fra andre apps, og den kan forklares i én sætning. Længste streak huskes. Ingen "frys" eller hviledage.
+- **Dagen er brugerens lokale kalenderdag.** En runde, der bliver færdig efter midnat, tæller for den dag, den blev startet. Rejser man mod vest, så datoen går én dag tilbage, er runden stadig taget. En dato længere fremme skyldes et forkert ur og ignoreres, så runden ikke kan låse sig.
+- **Kan dagens runde ikke gemmes, fortsætter den i hukommelsen under besøget**, også når der ligger en ældre gyldig tilstand i `localStorage` (fuldt lager). Lageret bliver kilden igen, så snart en skrivning lykkes, også hvis det er en anden fane, der gemmer.
+- **Dagens runde rører ikke filtrene for fri øvelse.** Statistikken får `all` for kategori og sværhedsgrad, fordi runden aldrig er filtreret.
+- **1 og 2 virker kun, når fokus er i øveområdet** (WCAG 2.1.4). Mellemrum og Enter vender kun kortet, når intet andet er i fokus; før tog mellemrum også tasten fra sprogmenuen. En tast, der holdes nede, løber ikke gennem kortene.
+- **Kortet skifter uden vendeanimation.** Før drejede det tilbage med det nye korts svar på bagsiden, så svaret kunne ses et øjeblik.
+- **Swipe gælder kun touch og pen**, og knapperne gør det samme (WCAG 2.5.7). Lodret bevægelse scroller siden.

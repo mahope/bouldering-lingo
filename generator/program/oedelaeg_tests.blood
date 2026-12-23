@@ -151,6 +151,122 @@ test "tekster og artikler: pladsholdere" {
     }
 }
 
+test "ord: begynderlisten og niveaufiltrene" {
+    provide { std.sys.Host } {
+        expect([
+            Case { file: "indhold/ord/ord.json", old: "\"id\": \"jug\", \"category\": \"grip\", \"level\": 1", new: "\"id\": \"jug\", \"category\": \"grip\", \"level\": 2", want: [
+                "indhold/ord/ord.json: terms[jug].level: er på listen til begyndere, så level skal være 1 (let)"
+            ] }
+            Case { file: "indhold/ord/ord.json", old: "\"id\": \"campus-board\", \"category\": \"gear\", \"level\": 3", new: "\"id\": \"campus-board\", \"category\": \"gear\", \"level\": 2", want: [
+                "indhold/ord/ord.json: categories[gear]: har ingen ord med level 3, så filteret viser en tom liste"
+            ] }
+        ])?
+    }
+}
+
+test "sprog: samme kode og samme mappe" {
+    provide { std.sys.Host } {
+        let got = lines(broken(bl_program.read(root())?, "indhold/sprog.json", "\"code\": \"sv\", \"prefix\": \"/sv\"", "\"code\": \"nl\", \"prefix\": \"/nl\""))
+        assert got.contains("indhold/sprog.json: languages[nl].code: id'et \"nl\" er allerede brugt i languages[nl]")
+        assert got.contains("indhold/sprog.json: languages[nl].prefix: id'et \"/nl/\" er allerede brugt i languages[nl]")
+        assert got.contains("indhold/ord/sv.json: \"sv\" er ikke et af sitets sprog her")
+    }
+}
+
+test "adresser: omdirigeringer og ord uden adresse" {
+    provide { std.sys.Host } {
+        expect([
+            Case { file: "indhold/sider.json", old: "\"/termer.html\": \"/da/termer.html\"", new: "\"/termer.html\": \"/da/findes-ikke.html\"", want: [
+                "indhold/sider.json: redirects./termer.html: linker til \"/da/findes-ikke.html\", som hverken er en side på sitet eller et helt link"
+            ] }
+            Case { file: "indhold/sider.json", old: "\"/termer.html\": \"/da/termer.html\"", new: "\"/quiz.html\": \"/da/termer.html\"", want: [
+                "indhold/sider.json: redirects./quiz.html: får adressen /quiz.html, som allerede er brugt af indhold/sider.json pages.quiz.en"
+            ] }
+            Case { file: "indhold/ord/da.json", old: "\"term\": \"Greb\"", new: "\"term\": \"?\"", want: ["indhold/ord/da.json: terms.hold.term: \"?\" kan ikke blive til en adresse"] }
+        ])?
+    }
+}
+
+test "hentede haller: antal, id, land og mærker" {
+    provide { std.sys.Host } {
+        let file = "data/haller/osm/DK.json"
+        let gym = "$file: gyms[osm-n10059083734]"
+        expect([
+            Case { file: file.clone(), old: "\"count\": ", new: "\"count\": 9", want: ["$file: count: antallet er \"972\", men skal være \"72\""] }
+            Case { file: file.clone(), old: "\"id\": \"osm-n10255128418\"", new: "\"id\": \"osm-n10059083734\"", want: ["$file: gyms[1]: id'et \"osm-n10059083734\" er allerede brugt i gyms[0]"] }
+            Case { file: file.clone(), old: "\"country\": \"DK\",\n   \"city\"", new: "\"country\": \"SE\",\n   \"city\"", want: ["$gym.country: landet er \"SE\", men skal være \"DK\""] }
+            Case { file: file.clone(), old: "\"name\": \"Boulders\"", new: "\"name\": null", want: ["$gym.flags: mærket no-name er \"væk\", men skal være \"sat\""] }
+            Case { file: file.clone(), old: "\"website\": \"https://www.boulders.dk/valby\"", new: "\"website\": null", want: ["$gym.flags: mærket no-website er \"væk\", men skal være \"sat\""] }
+            Case { file: file.clone(), old: "\"flags\": []", new: "\"flags\": [\"no-name\", \"no-website\"]", want: [
+                "$gym.flags: mærket no-name er \"sat\", men skal være \"væk\""
+                "$gym.flags: mærket no-website er \"sat\", men skal være \"væk\""
+            ] }
+        ])?
+    }
+}
+
+test "haller: bynavne, ikke-dubletter, kilder og regioner" {
+    provide { std.sys.Host } {
+        let file = "indhold/haller/manuelle.json"
+        let gym = "$file: gyms[dk-boulders-sydhavn]"
+        let pairs = "indhold/haller/ikke-dubletter.json"
+        expect([
+            Case { file: "indhold/haller/bynavne.json", old: "\"Copenhagen\": \"København\"", new: "\"Copenhagen\": \"Kobenhavn\"", want: [
+                "indhold/haller/bynavne.json: variants.DK.Copenhagen: henviser til byen \"Kobenhavn\", som ikke findes"
+            ] }
+            Case { file: pairs.clone(), old: "\"dk-boulders-sydhavn\"", new: "\"dk-findes-ikke\"", want: ["$pairs: pairs[0].manual: henviser til hallen \"dk-findes-ikke\", som ikke findes"] }
+            Case { file: pairs.clone(), old: "\"osm-n9180771144\"", new: "\"osm-n1\"", want: ["$pairs: pairs[0].other: henviser til hallen \"osm-n1\", som ikke findes"] }
+            Case { file: file.clone(), old: "\"source\": \"manual-2026-12\", \"license\": \"odbl\"", new: "\"source\": \"rygte\", \"license\": \"ingen\"", want: [
+                "$gym.source: henviser til kilden \"rygte\", som ikke findes"
+                "$gym.license: henviser til licensen \"ingen\", som ikke findes"
+            ] }
+            Case { file: file.clone(), old: "\"DK-84-BH\": {\"country\": \"DK\"", new: "\"DK-84-BH\": {\"country\": \"SE\"", want: [
+                "$file: gyms[dk-bornholms-klatreklub].region: regionens land er \"SE\", men skal være \"DK\""
+                "$file: gyms[dk-allinge-sandvig-klatreklub].region: regionens land er \"SE\", men skal være \"DK\""
+            ] }
+            Case { file: "indhold/lande.json", old: "\"continent\": \"europe\"", new: "\"continent\": \"atlantis\"", want: ["indhold/lande.json: countries.AD.continent: henviser til kontinentet \"atlantis\", som ikke findes"] }
+        ])?
+    }
+}
+
+test "tekster: navne på skalaer, grupper og verdensdele" {
+    provide { std.sys.Host } {
+        let file = "indhold/tekster/da.json"
+        let shape = "mangler, skal være ren tekst uden HTML og {felter}"
+        expect([
+            Case { file: file.clone(), old: "\"font\": \"Font\",", new: "", want: ["$file: extras.scales.font: $shape", "$file: extras.scales.font: mangler"] }
+            Case { file: file.clone(), old: "\"danishMen\": \"Mænd, Danmark\",", new: "", want: ["$file: apeIndex.groups.danishMen: $shape", "$file: apeIndex.groups.danishMen: mangler"] }
+            Case { file: file.clone(), old: "\"europe\": \"Europa\",", new: "", want: ["$file: world.continents.europe: $shape", "$file: world.continents.europe: mangler"] }
+            Case { file: "indhold/ape-index.json", old: "\"source\": \"mortensen-2026\"", new: "\"source\": \"rygte\"", want: ["indhold/ape-index.json: averages[0].source: henviser til kilden \"rygte\", som ikke findes"] }
+            Case { file: "indhold/grader.json", old: "[\"3\", \"VB\"]", new: "[\"\", \"VB\"]", want: ["indhold/grader.json: boulder.rows[0][0]: er tom"] }
+        ])?
+    }
+}
+
+test "artikler: henvisninger til sider, ord og kilder" {
+    provide { std.sys.Host } {
+        let about = "indhold/artikler/about.da.html"
+        let guide = "indhold/artikler/guide.da.html"
+        let ape = "indhold/artikler/ape-index.da.html"
+        expect([
+            Case { file: about.clone(), old: "{{url:beginners}}", new: "{{url:nybegyndere}}", want: [
+                "$about: {{url:nybegyndere}}: henviser til siden \"nybegyndere\", som ikke findes"
+                "$about: mangler pladsholderen {{url:beginners}}, som standardsproget har"
+            ] }
+            Case { file: guide.clone(), old: "{{term:chalk-bag}}", new: "{{term:kalkpose}}", want: [
+                "$guide: {{term:kalkpose}}: henviser til ordet \"kalkpose\", som ikke findes"
+                "$guide: mangler pladsholderen {{term:chalk-bag}}, som standardsproget har"
+            ] }
+            Case { file: ape.clone(), old: "{{source:ansur-2012}}", new: "{{source:rygte}}", want: [
+                "$ape: {{source:rygte}}: henviser til kilden \"rygte\", som ikke findes"
+            ] }
+            Case { file: "indhold/tekster/da.json", old: "\"creditHtml\": \"", new: "\"creditHtml\": \"<a href=\\\"/findes-ikke.html\\\">x</a>", want: [
+                "indhold/tekster/da.json: world.creditHtml: linker til \"/findes-ikke.html\", som hverken er en side på sitet eller et helt link"
+            ] }
+        ])?
+    }
+}
+
 test "filer, der ikke kan læses, mangler eller er ukendte, stopper ikke resten" {
     provide { std.sys.Host } {
         let sources = bl_program.read(root())?
@@ -162,6 +278,21 @@ test "filer, der ikke kan læses, mangler eller er ukendte, stopper ikke resten"
         assert got[0].starts_with("indhold/tekster/da.json: kan ikke læses: ")
         assert got[1] == "indhold/noget.json: ukendt fil: den passer ikke til noget skema"
         assert got[2] == "indhold/artikler/about.da.html: filen mangler"
+    }
+}
+
+test "filer til sprog, lande og sider, der ikke findes" {
+    provide { std.sys.Host } {
+        let sources = bl_program.read(root())?
+        for path in ["indhold/ord/no.json", "indhold/tekster/no.json", "data/haller/osm/XX.json"] { sources.push(bl.Source { path: path.clone(), bytes: std.bytes.of_str("{}") }) }
+        sources.push(bl.Source { path: "indhold/artikler/nyhed.no.html", bytes: std.bytes.of_str("---\ntitle: x\n---\nx") })
+        let got = lines(sources)
+        assert got.contains("indhold/ord/no.json: \"no\" er ikke et af sitets sprog her")
+        assert got.contains("indhold/tekster/no.json: \"no\" er ikke et af sitets sprog her")
+        assert got.contains("data/haller/osm/XX.json: henviser til landet \"XX\", som ikke findes")
+        assert got.contains("indhold/artikler/nyhed.no.html: \"no\" er ikke et af sitets sprog her")
+        assert got.contains("indhold/artikler/nyhed.en.html: henviser til siden \"nyhed\", som ikke findes")
+        assert got.contains("indhold/artikler/nyhed.da.html: filen mangler")
     }
 }
 

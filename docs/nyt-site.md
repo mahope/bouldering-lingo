@@ -59,7 +59,7 @@ Målt i en ren container med 4 kerner og 8 GB:
 | Installer Clang | 11 s | |
 | Hent og udpak Blood (uden cache) | 9 s | |
 | Hent den låste pakke | 3 s | |
-| `blood test`, 23 tests | 13 s | 506 MB |
+| `blood test`, 31 tests | 17 s | 500 MB |
 | Byg og kør `tjek` | 12 s | 371 MB |
 | Heraf `tjek` alene på 326 filer | 0,2 s processortid | 45 MB |
 

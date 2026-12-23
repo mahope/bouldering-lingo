@@ -345,7 +345,8 @@ async function run(name) {
         await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }));
         context.on('page', (page) => {
             page.setDefaultTimeout(20000);
-            page.on('pageerror', (e) => problems.push(e.message));
+            // Without a net WebKit reports each picture that is not kept as two errors on the page: "Load failed" and its address.
+            page.on('pageerror', (e) => { if (!(name === 'webkit' && expected?.test(e.message) && /^TypeError: Load failed$|\/billeder\/[\w-]+\.webp/.test(e.message))) problems.push(e.message); });
             page.on('console', (m) => { if (m.type() === 'error' && !expected?.test(m.text())) problems.push(m.text()); });
         });
         // The empty page a tab begins with has no storage.

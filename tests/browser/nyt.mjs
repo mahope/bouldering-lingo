@@ -47,8 +47,8 @@ async function run(name) {
         await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (r) => r.fulfill({ contentType: 'image/svg+xml', body: TILE }));
         if (broken) await context.route(broken, (r) => r.abort());
         const page = await context.newPage();
-        // WebKit reports a picture that a service worker cannot get as an error on the page.
-        page.on('pageerror', (e) => { if (!expected?.test(e.message)) problems.push(e.message); });
+        // Without a net WebKit reports each picture that is not kept as two errors on the page: "Load failed" and its address.
+        page.on('pageerror', (e) => { if (!(name === 'webkit' && expected?.test(e.message) && /^TypeError: Load failed$|\/billeder\/[\w-]+\.webp/.test(e.message))) problems.push(e.message); });
         page.on('console', (m) => { if (m.type() === 'error' && !expected?.test(m.text())) problems.push(m.text()); });
         page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
         if (options.javaScriptEnabled !== false) await page.addInitScript((s) => { if (!sessionStorage.getItem('begun')) { sessionStorage.setItem('begun', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, saved);

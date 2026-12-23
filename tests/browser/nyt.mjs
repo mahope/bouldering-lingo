@@ -47,7 +47,8 @@ async function run(name) {
         await context.route(/^https:\/\/tile\.openstreetmap\.org\//, (r) => r.fulfill({ contentType: 'image/svg+xml', body: TILE }));
         if (broken) await context.route(broken, (r) => r.abort());
         const page = await context.newPage();
-        page.on('pageerror', (e) => problems.push(e.message));
+        // WebKit reports a picture that a service worker cannot get as an error on the page.
+        page.on('pageerror', (e) => { if (!expected?.test(e.message)) problems.push(e.message); });
         page.on('console', (m) => { if (m.type() === 'error' && !expected?.test(m.text())) problems.push(m.text()); });
         page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
         if (options.javaScriptEnabled !== false) await page.addInitScript((s) => { if (!sessionStorage.getItem('begun')) { sessionStorage.setItem('begun', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, saved);
@@ -102,6 +103,8 @@ async function run(name) {
             await page.locator('#apeForm button[type=submit]').click();
             assert.equal(await page.locator('#spanError').isVisible(), true);
         }
+        // Gyms off the screen are not laid out until they are near it, so axe would measure a box that no reader sees.
+        await page.evaluate(() => { for (const li of document.querySelectorAll('.gyms > li')) li.style.contentVisibility = 'visible'; });
         await page.evaluate(axe);
         const found = await page.evaluate((tags) => axe.run(document, { runOnly: tags }), TAGS);
         assert.deepEqual(found.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' ')}`), []);

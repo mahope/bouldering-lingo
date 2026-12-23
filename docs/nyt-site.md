@@ -23,7 +23,7 @@ Blood bruges kun, når sitet bygges. Serveren får færdige filer.
 | 3 | `nyt/haller` | Halsiderne, kortet, "nær mig" og de åbne data | Færdig, klar til PR |
 | 4 | `nyt/sider` | Artiklerne, omregneren, ape index, 404 og filerne rundt om siderne | Færdig, klar til PR |
 | 5 | `nyt/oevelser` | Kort, dagens runde, quiz, gentagelse og dagens term | Færdig, klar til PR |
-| 6 | `nyt/deling` | Deling | |
+| 6 | `nyt/deling` | Del en sætning, ordlisten til print og filtre på hallerne | Færdig, klar til PR |
 | 7 | `nyt/skift` | Det nye site tager over, og den gamle generator slettes | |
 
 ## Regler, der gælder alle trin
@@ -70,6 +70,7 @@ Målt i en ren container med 4 kerner og 8 GB:
 npm ci --ignore-scripts      # TypeScript, esbuild, Playwright og axe. Ingen af dem kommer med på sitet
 scripts/byg.sh               # skriver hele sitet i dist/
 npm run nyt:test             # det byggede site, browserkodens funktioner og sammenligneren
+npm run nyt:ordbilleder      # billederne af sætningerne, når et ord er rettet. Kræver dist/ og Chromium. Byg igen bagefter
 npm run nyt:sammenlign       # hver adresse mod det gamle site
 npx playwright install chromium firefox webkit
 npm run nyt:browser          # layout, axe, tastatur, temaer og siden uden net i tre browsere. Kør én ad gangen med -- firefox
@@ -84,6 +85,8 @@ Browserprøverne kan deles, så delene kører samtidig: `-- chromium part=1/2` o
 `bl_program byg ROD KLIENT UD` kontrollerer først data som `tjek` og stopper ved fejl. To byg giver de samme bytes.
 
 Skriften og billederne laves sjældent om: `scripts/byg-skrift.py` skærer Lexend til de tegn og vægte, sitet bruger, og `scripts/byg-billeder.mjs` laver billederne i `statisk/billeder/` ud fra dem i `docs/nyt-design/img/`. `scripts/byg-deling.mjs` laver ikonerne og de otte delingsbilleder i `statisk/images/`. Ordene på delingsbillederne kommer fra de byggede forsider, så kør det igen, når forsidens overskrift ændrer sig. En prøve fejler, hvis en side bruger et tegn, skriften ikke har. Navne på haller, byer og forfattere er undtaget.
+
+`scripts/byg-ordbilleder.mjs` laver billedet til hvert ord i `statisk/images/ord/<sprog>/`. Når et ord eller dets sætning er rettet: byg sitet, kør `npm run nyt:ordbilleder`, byg igen, og commit de nye filer. `-- --alle` laver dem alle om, når designet er ændret.
 
 ## Sammenligningen med det gamle site
 
@@ -103,6 +106,9 @@ Alt, der er anderledes, får den til at fejle, medmindre det står i `scripts/af
 | Ordsider | Forklaringen kommer lige efter ordet, og sætningen fra hallen kommer senere eller ved siden af | Det valgte design |
 | Syv ordsider pr. sprog | Tegning med tekst | Se [nyt-design/greb.md](nyt-design/greb.md) |
 | Begyndernes ordliste | Kategorien gentages ikke på hvert ord, og sætningen står før forklaringen | Kategorien er overskriften lige over |
+| Ordsider | Knap, der deler sætningen fra hallen. `og:image` er et billede af sætningen, og teksten til billedet er sætningen selv | Ordets sætning er det, der er værd at dele |
+| Ordlisten | Link til ordlisten til print | Ny side, én på hvert sprog |
+| Halsider | Filtrene har også "Begge dele" og "Type ikke oplyst", og der er et antal på hver | En hal uden oplyst type må ikke forsvinde i stilhed |
 | Halsider | "Type ikke oplyst", når kilden ikke siger, om det er bouldering eller reb. Før stod der bare "Klatrehal" | Det lignede et svar |
 | Landesider | By og adresse er skilt med et komma i stedet for en midterprik | Sådan skriver man en adresse |
 | Bysider | Pilen mellem links i stien er væk fra teksten | Den sættes af stilen, så en skærmlæser ikke læser den op |
@@ -116,7 +122,8 @@ Filer, der ikke er sider, skal være ens byte for byte. Reglerne for dem, der ik
 
 | Fil | Afvigelse | Hvorfor |
 |---|---|---|
-| Sitemaps, `robots.txt` og `security.txt` | Linjen om, at filen er skrevet af `scripts/build.mjs`, er væk | Den passer ikke længere. Adresserne og resten er ens |
+| Sitemaps, `robots.txt` og `security.txt` | Linjen om, at filen er skrevet af `scripts/build.mjs`, er væk. Ordlisten til print er kommet med | Den passer ikke længere. De andre adresser og resten er ens |
+| `print.css`, `del.js` og `images/ord/` | Nye filer | Ordlisten til print, delknappen og billederne af sætningerne |
 | `terms-data/<sprog>.js` | Hvert ord har også sin adresse og den del af sætningen, der skal fremhæves. Resten er ens | Så skal browseren ikke regne det ud |
 | Manifesterne | Farverne er det nye designs mørkegrønne, `#0a3b30` | Det valgte design |
 | `sw.js` | Skrevet om i TypeScript. Listen over filer har det nye designs filer | Den gemmer de samme sider og falder tilbage til de samme forsider |
@@ -152,7 +159,7 @@ En side om et land eller en by må kun vises på de sprog, der står i `indhold/
 
 `klient/haller.ts` og `kort.ts` bruges kun på halsiderne. Kortet læser hallerne i listen på siden, så de to altid er enige. Det hentes først, når det er ved at komme frem på skærmen. Uden JavaScript, uden kort og uden position kan listen det samme.
 
-Positionen fra "Nær mig" bruges kun til at regne afstande i browseren. Prøverne i `tests/faelles/` kører mod begge sites og kontrollerer hentninger, kort, statistik og lager.
+Positionen fra "Nær mig" bruges kun til at regne afstande i browseren. Prøverne i `tests/faelles/` kører mod begge sites og kontrollerer hentninger, links, kort, statistik og lager, også efter at der er valgt et filter.
 
 ### Målt på Tyskland (438 haller)
 
@@ -164,10 +171,10 @@ Positionen fra "Nær mig" bruges kun til at regne afstande i browseren. Prøvern
 | Lighthouse, telefon: hastighed / tilgængelighed / god praksis / SEO | 100 / 100 / 100 / 100 | 98 / 100 / 100 / 100 |
 | Lighthouse, computer | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Største indhold vist, telefon | 1,1 s | 1,1 s |
-| Blokeret tid (TBT), telefon | 55 ms | 166 ms |
+| Blokeret tid (TBT), telefon, målt igen i trin 6 | 52 ms | 53 ms |
 | Flytning af indhold (CLS) | 0,002 | 0 |
 
-Tallene er medianen af fem kørsler på telefon og to på computer med Lighthouse 13.9.1 mod en lokal server. Kortbilleder og statistik var slået fra. Den nye side er lettere, men blokerer længere, fordi browseren bruger mere tid på at stille den lange liste op i spalter. Det svinger mellem kørsler, men forskellen var der hver gang.
+Tallene er medianen af fem kørsler på telefon og to på computer med Lighthouse 13.9.1 mod en lokal server. Kortbilleder og statistik var slået fra. Den blokerede tid er målt igen i trin 6, skiftevis på de to sites, fem gange hver: 34 til 66 ms på det gamle og 34 til 77 ms på det nye. Før stod listen i spalter, og så var tallet 166 ms. Nu springer browseren hallerne uden for skærmen over.
 
 ## Øvelserne
 
@@ -190,8 +197,7 @@ Ved et skift kan to ting ses kortvarigt. Billeder gemmes først, når de har væ
 - **Trin 7 og øvelserne:** `terms-data/` kommer fra `dist/`. `tests/browser/oevelser.mjs` og `tests/faelles/` bruger det gamle site og de gamle scripts. Behold en kopi af gemt fremgang fra det gamle site som prøvedata, før de slettes.
 - **Trin 7:** Dockerfilen skal hente siderne fra `dist/`, lægge `dist/nginx.conf` i `/etc/nginx/conf.d/default.conf` og fjerne den blandt siderne. `images/`, `scripts/build-images.mjs` og de gamle udgaver af testene slettes sammen med den gamle generator. `tests/drift/nginx.mjs` læser hoveder og omdirigeringer i den gamle `nginx.conf` og skal have dem fra `indhold/` i stedet.
 - **CI** kører endnu ikke `nyt:nginx` og `nyt:html`. De kræver Docker, og jobbet, der bygger `dist/`, har det ikke. Når trin 7 bygger imaget fra `dist/`, kan de køre dér.
-- **Tekster, der bør rettes, men er ens med det gamle site:** den engelske artikel om bouldering siger, at kortet kun dækker Danmark indtil videre, og om-siden har børnenes alder skrevet ind.
 - **Browserprøverne** (`nyt:browser` og `nyt:oevelser`) kører ikke i CI, fordi runneren ikke har browserne. `app.js`, `quiz.js`, `page-scripts.js`, `gyms-page.js` og skærmdelen af `oev.ts` og `quiz.ts` er kun dækket af `nyt:oevelser`, så en fejl dér bliver først opdaget, når nogen kører den. Giv CI et image med browserne. Indtil da: kør dem lokalt ved ændringer i `klient/` eller i sidernes opbygning. `only=kort` kører kun de prøver, hvis navn indeholder ordet.
-- Bliver store landesider for tunge på en telefon, er listens layout stedet at begynde (`.gyms` i `stil.css`). `content-visibility` er ikke prøvet.
+- **Ordlisten på papir** er kun prøvet som PDF i Chromium. Print den én gang fra Safari og Firefox, og se, om adressen også dér står på hver side.
 - Testen "slugify giver de samme adresser som den gamle generator" læser de gamle ordsider i git. Den skal skiftes ud, når de sider forsvinder i trin 7. Det samme gælder prøverne af vægt og af gemt fremgang i `tests/nyt/`, som læser de gamle filer.
 - `tjek` kender ikke `format`, `oneOf` og andre dele af JSON Schema, som vores skemaer ikke bruger. Et ukendt nøgleord er en fejl, så intet krav bliver sprunget over.

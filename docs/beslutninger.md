@@ -141,7 +141,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **404-siden har ingen strukturerede data og ingen canonical.** Den viser vej til de fem sider, folk oftest leder efter, på det sprog, adressen har.
 - **Service workeren er skrevet om i TypeScript**, og generatoren sætter tre konstanter foran den: version, liste og forsider. Så er selve koden den samme fil, der bliver typetjekket.
 - **En ny version af service workeren henter sine filer uden om browserens eget lager.** Skrift og ikoner har faste adresser, så ellers kunne de gamle ikoner blive gemt igen efter skiftet. Den gemmer også den side, man kom ind på. Forsidens store billede er ikke med: uden net kan det mangle, men teksten er der.
-- **Service workeren gemmer sider uden det, der står efter `#` i adressen.** Et delt link til ape index har højde og armspænd dér, og siden lover, at tallene ikke bliver gemt. Det gamle sites `src/sw.js` gemmer dem stadig ved et besøg. Den forsvinder ved skiftet, og den nye rydder det gamle lager.
+- **Service workeren gemmer sider uden det, der står efter `#` i adressen.** Et delt link til ape index har højde og armspænd dér, og siden lover, at tallene ikke bliver gemt. Adressen uden `#` som nøgle var ikke nok: Chromium skriver også den adresse, svaret kom fra, i lagerets filer. Derfor bliver der gemt et nyt svar med det samme indhold, som ingen adresse har. En prøve åbner et delt link med en vedvarende profil, lukker browseren og leder efter tallene i lagerets filer på disken. Det gælder kun lageret: browserens egen historik har adressen, som den har alle andre adresser, og det kan et site ikke ændre. Det gamle sites `src/sw.js` gemmer dem stadig ved et besøg. Den forsvinder ved skiftet, og den nye rydder det gamle lager.
 - **Sikkerhedspolitikken i `nginx.conf` er uændret.** Sammenligneren fejler, hvis en enkelt blok får et andet hoved.
 - **Ikonet er en gul taleboble med en lilla bølget streg.** Det er de to ting, man genkender sitet på, og de kan ses på 16 px. Ikonet til Android har luft nok til at blive skåret rundt.
 - **Delingsbilledet viser en sætning fra hallen på sidens eget sprog**, med det samme ord streget under som på forsiden. Billederne er gemt med 192 farver, så de fylder cirka 110 kB i stedet for flere gange så meget.
@@ -166,3 +166,29 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **`oev.css` ligger for sig**, fordi kun to sider bruger den. Ellers skulle hver halside hente den.
 - **Øvelsernes billeder er ikke med i service workerens faste liste.** De gemmes, når de har været vist. Uden dem mangler kun pynten.
 - **Statistikken får kun faste værdier**: kategori, niveau, sprog, retning, kasse og et groft interval for quizzens resultat. Aldrig hvilket ord det var.
+
+## Deling, print og filtre (nyt site, trin 6)
+
+- **Alle 163 ord har deres eget billede på alle otte sprog, og ikke kun de mest søgte.** Det blev let nok, da væggen blev tegnet i flade farver i stedet for malet:
+
+| Baggrund | Farver | Pr. billede | Alle 1.304 | Tid |
+|---|---|---|---|---|
+| Billedet fra hallen | 192 | 117 kB | cirka 153 MB | cirka 4 min |
+| Malet væg | 32 | 82 kB | 107 MB | 2 min 14 s |
+| Tegnet væg | 32 | 23 kB | cirka 30 MB | cirka 1 min |
+| **Tegnet væg (valgt)** | **16** | **14 kB** | **17,9 MB** | **57 s** |
+
+  Tallene med "cirka" er regnet ud fra ét sprog. 16 og 32 farver kan ikke ses fra hinanden på dette motiv.
+- **Billederne ligger i git og laves ikke, når sitet bygges.** De kræver en browser, og bygget skal give de samme bytes hver gang. Bygget kopierer dem på 0,1 sekund. `npm run nyt:ordbilleder` laver kun dem, der mangler, og sletter dem, der ikke bruges mere.
+- **Navnet på et billede har en hash af ordet og sætningen.** Bliver en tekst rettet, kan det gamle billede ikke komme til at vise den forkerte sætning: siden får sprogets fælles billede, og en prøve fejler, til det nye er lavet.
+- **I nogle sætninger er ordet bøjet, så det ikke kan streges under** (15 på dansk, 46 på italiensk). Ordet står altid stort nederst på billedet.
+- **Der bliver delt sidens faste adresse**, uden det, man selv er kommet med i adressen. Statistikken får, om der blev delt eller kopieret, og sproget. Aldrig hvilket ord.
+- **Ordlisten til print er en almindelig side med link fra ordlisten.** Så kan den findes og læses på en telefon, og browserens egen udskrift giver det samme som knappen.
+- **Hver kategori begynder på en ny side**, så man kan nøjes med at printe dem, man skal bruge. Et ord bliver aldrig delt mellem to sider. På dansk fylder listen 10 sider A4.
+- **Adressen står nederst på hver side som bunden af en tabel.** Så bliver den gentaget uden at ligge oven i ordene. Det er prøvet i Chromium på A4 og Letter. Firefox og WebKit kan ikke lave en PDF i prøverne, så dér er kun udskriftens stil kontrolleret.
+- **"Begge dele" er haller med både bouldering og reb.** De tæller også med under hver af de to, for man kan bouldre i dem. Tallet på en knap følger søgningen.
+- **En hal uden oplyst type forsvinder ikke i stilhed.** Vælger man en type, står der, hvor mange haller vi ikke kender typen på, og de har deres egen knap.
+- **"Nær mig" har de samme filtre.** De vælger blandt alle haller inden for 300 km, ikke kun de ti nærmeste. Afstanden regnes i browseren, og prøverne fejler, hvis positionen ender i et link, et kald, kortet eller statistikken.
+- **Haller uden for skærmen bliver først stillet op, når de er på vej ind** (`content-visibility`), og listen er et gitter i stedet for spalter. Den blokerede tid på Tysklands side faldt fra 166 til 53 ms på en telefon, og det gamle site ligger på 52. At droppe spalterne alene hjalp ikke. At springe en hel by over ad gangen hjalp lige så meget, men så kender browseren ikke højden, og rullebjælken hopper. Hallerne læses nu på tværs i stedet for ned ad hver spalte.
+- **En gruppe på kortet hedder "97 haller, zoom ind" for en skærmlæser.** Før hørte man kun tallet.
+- **Om-siden nævner børnene uden alder.** Tallene blev forkerte hvert år.

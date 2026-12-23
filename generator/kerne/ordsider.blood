@@ -32,15 +32,20 @@ priv fn anchor(s: Site, url: Text, name: str) -> Text { Text.of("${s.abs(url).ra
 /// Listen filtreret på en kategori.
 priv fn filtered(url: Text, category: Text) -> Text { Text.of("${url.raw()}?category=${category.raw()}") }
 
-/// Lange ord får en mindre skrift, så de kan stå på en telefon uden at blive delt: tysk og hollandsk skriver sammen.
-priv fn size_class(term: Text) -> Text {
+/// Antallet af tegn i det længste ord. Bindestreg og mellemrum er steder, hvor linjen kan brydes.
+priv fn longest_word(text: Text) -> u64 {
     let longest: u64 = 0
     let run: u64 = 0
-    for c in term.raw().chars() {
+    for c in text.raw().chars() {
         run = if c == ' ' || c == '-' { 0 } else { run + 1 }
         if run > longest { longest = run }
     }
-    Text.of(if longest > 17 { "word word-xl" } else if longest > 11 { "word word-l" } else { "word" })
+    longest
+}
+/// Lange ord får en mindre skrift, så de kan stå på en telefon uden at blive delt: tysk og hollandsk skriver sammen.
+priv fn size_class(term: Text) -> Text {
+    let n = longest_word(term)
+    Text.of(if n > 17 { "word word-xl" } else if n > 11 { "word word-l" } else { "word" })
 }
 
 priv fn hold_figure(s: Site, l: Local, d: Drawing) -> Html {
@@ -67,10 +72,11 @@ pub fn term_page(s: Site, a: Assets, l: Local, place: u64) -> Output fails { Mis
     let url = s.term_url(t, l)
     let list = s.url(.Terms, l)
 
+    let long = Html.of(if longest_word(d.example) > 17 { " class=\"long\"" } else { "" })
     let sentence = Html.of("""
     <figure class="heard">
     <figcaption>${x.in_the_gym}</figcaption>
-    <blockquote><p>${marked(d.example, used_in(d.term, d.example))}</p></blockquote>
+    <blockquote$long><p>${marked(d.example, used_in(d.term, d.example))}</p></blockquote>
     </figure>
     """)
     let drawing = s.drawing(t)

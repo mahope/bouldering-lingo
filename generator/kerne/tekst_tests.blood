@@ -1,0 +1,68 @@
+namespace bl
+
+test "tekst bliver escapet, og markup gør ikke" {
+    let t = Text.of("<b>\"Tag & slip\"</b> æøå '")
+    assert "$t" == "&lt;b&gt;&quot;Tag &amp; slip&quot;&lt;/b&gt; æøå '"
+    assert "${Text.of("")}" == ""
+    let h = Html.of("<p>$t</p>")
+    assert "$h" == "<p>&lt;b&gt;&quot;Tag &amp; slip&quot;&lt;/b&gt; æøå '</p>"
+}
+
+test "JSON i et script kan ikke lukke elementet" {
+    let list: Vec<Text> = [Text.of("</script><!-- \u{2028} & \"")]
+    let h = script_json(list)
+    assert "$h" == "[\"\\u003c/script>\\u003c!-- \\u2028 & \\\"\"]"
+}
+
+test "fill sætter ind og kræver, at alle navne har en værdi" {
+    let vars: Vec<(str, Text)> = [("n", Text.num(3)), ("by", Text.of("Århus"))]
+    assert fill(Text.of("{n} haller i {by}, {n}"), vars)?.raw() == "3 haller i Århus, 3"
+    assert fill(Text.of("ingen"), vars)?.raw() == "ingen"
+    // Det, der sættes ind, læses ikke igen.
+    assert fill(Text.of("{by}"), [("by", Text.of("{n}"))])?.raw() == "{n}"
+    for bad in ["{land}", "{n", "{n} og {"] {
+        let failed = false
+        try { fill(Text.of(bad.clone()), vars)? } catch { Missing { what } => {
+            failed = !what.is_empty()
+            Text.of("")
+        } }
+        assert failed
+    }
+}
+
+test "truncate klipper ved et ord og fjerner tegnet før prikkerne" {
+    let t = Text.of("En kort, god sætning om greb")
+    assert truncate(t, 28).raw() == "En kort, god sætning om greb"
+    assert truncate(t, 27).raw() == "En kort, god sætning om…"
+    assert truncate(t, 10).raw() == "En kort…"
+}
+
+test "used_in finder ordet i sin bøjede form og ikke inde i et andet ord" {
+    let cases = [
+        ("Crux", "Cruxet er svært.", "Cruxet"), ("Jug", "Hold i jugen, og hvil.", "jugen"), ("Beta", "Alfabeta er ikke ordet.", "")
+        ("Heel hook", "Sæt et heel hook her", "heel hook"), ("Arête", "Brug arêten.", "arêten"), ("Send", "Jeg fik den sendt", "sendt"), ("Dyno", "Spring!", "")
+    ]
+    for c in cases { std.r#test.assert_eq(c.1, used_in(Text.of(c.0.clone()), Text.of(c.1.clone())).raw().to_owned(), c.2) }
+}
+
+test "marked streger under og escaper alle tre dele" {
+    assert "${marked(Text.of("a<b c&d e>f"), Text.of("c&d"))}" == "a&lt;b <mark>c&amp;d</mark> e&gt;f"
+    assert "${marked(Text.of("a<b"), Text.of(""))}" == "a&lt;b"
+    assert "${marked(Text.of("a<b"), Text.of("x"))}" == "a&lt;b"
+}
+
+test "alfabetet følger sproget" {
+    let sorted: Vec<(str, Vec<str>)> = [
+        ("da", ["Allez!", "Arête", "Bat hang", "Beta", "Vægtyper", "Zone", "Æg", "Øse", "Ål"])
+        ("sv", ["Arête", "Zon", "Ås", "Ägg", "Ös"])
+        ("de", ["Überhang", "Umgreifen", "Zange"])
+        ("es", ["¡Allez!", "Árbol", "Canto", "Ñu", "Oposición"])
+        ("en", ["Foot swap", "Foothold"])
+    ]
+    for s in sorted {
+        for i in 1..s.1.len() {
+            if sort_key(s.1[i - 1], s.0) >= sort_key(s.1[i], s.0) { std.r#test.fail_msg("${s.0}: ${s.1[i - 1]} skal stå før ${s.1[i]}") }
+        }
+    }
+    assert sort_key("Aabne", "da") == sort_key("åbne", "da")
+}

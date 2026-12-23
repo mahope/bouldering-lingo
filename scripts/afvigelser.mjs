@@ -1,0 +1,145 @@
+// The differences between the old and the new site that are wanted, each with a reason. scripts/sammenlign.mjs fails on every
+// other difference, and also on a rule that no longer matches anything, so the list cannot get longer than it has to be.
+//
+// A rule matches as narrowly as it can: against the texts in indhold/, not against "anything on this page".
+import { readContent } from './lib/indhold.mjs';
+import { slugify, TERM_DIR } from './lib/site.mjs';
+
+const front = readContent('forside.json');
+const holds = readContent('greb.json');
+const terms = readContent('ord', 'ord.json').terms;
+const grades = readContent('grader.json').boulder.rows.map((r) => r.slice(0, 2)).filter((r) => front.grades.includes(r[0])).flat();
+const cache = new Map();
+/** All texts of one language. */
+function of(lang) {
+    if (!cache.has(lang)) cache.set(lang, { ui: readContent('tekster', `${lang}.json`), words: readContent('ord', `${lang}.json`) });
+    return cache.get(lang);
+}
+const word = (lang, id) => of(lang).words.terms[id];
+const termUrl = (lang, id) => `${TERM_DIR[lang]}${slugify(word(lang, id).term, lang)}.html`;
+const categories = (lang) => Object.values(of(lang).words.categories).map((c) => c.name);
+const strings = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
+const normal = (text) => text.replace(/\s+/g, ' ').trim();
+
+/** Is `value` one of these texts? A `{field}` in a text can be anything. */
+function isOneOf(value, texts) {
+    return texts.some((text) => {
+        const parts = normal(text).split(/\{\w+\}/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        return new RegExp(`^${parts.join('.+')}$`).test(value);
+    });
+}
+/** Do the pages have the same order, apart from the pieces that `moved` picks out? */
+const sameExcept = ({ before, after }, moved) => {
+    const rest = (page) => page.order.filter((v) => !moved(v));
+    const [a, b] = [rest(before), rest(after)];
+    const [inA, inB] = [new Set(a), new Set(b)];
+    return a.filter((v) => inB.has(v)).join('\n') === b.filter((v) => inA.has(v)).join('\n');
+};
+
+const frontWords = (lang) => [...front.phrases[lang].map((p) => p.term), ...front.holds];
+const frontTexts = (lang) => {
+    const { ui } = of(lang);
+    return [
+        ...Object.values(ui.front), ...grades, ui.extras.boulderCaption, ui.extras.scales.font, ui.extras.scales.v, ui.practice.dailyStart, ui.term.quiz,
+        ...front.phrases[lang].flatMap((p) => [word(lang, p.term).term, word(lang, p.term).example, word(lang, p.term).definition, ui.client.readMore]),
+        ...front.holds.flatMap((id) => [word(lang, id).term, holds.drawings.find((d) => d.id === id).caption[lang]]),
+    ];
+};
+const oldFrontTexts = (lang) => {
+    const { ui } = of(lang);
+    return [
+        ui.home.h1, ui.home.intro, ui.home.noscript, ...strings(ui.client), ...strings(ui.practice), ...strings(ui.extras), ...categories(lang),
+        ...Object.values(ui.nav), '→', '0/{n}', '{n}',
+    ];
+};
+
+const later = [
+    { step: 'nyt/haller', pages: ['gyms', 'gymCountry', 'gymCity', 'data'], files: /^data\/gyms\// },
+    { step: 'nyt/sider', pages: ['about', 'ape-index', 'grades', 'guide', 'what', 'notFound'] },
+    { step: 'nyt/oevelser', pages: ['quiz'], files: /^terms-data\// },
+    { step: 'nyt/skift', files: /^(sitemaps\/.*|sitemap\.xml|robots\.txt|sw\.js|CNAME|nginx\.conf|\.well-known\/.*|(..\/)?manifest\.webmanifest)$/ },
+];
+
+const added = [
+    { files: /^(stil\.css|side\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
+    { files: /^images\/[\w-]+\.(png|webp|svg)$/, reason: 'Billeder, der også ligger på det gamle site, men ikke bliver skrevet af scripts/build.mjs.' },
+];
+
+const deviations = [
+    {
+        column: 'links', way: 'extra', pages: ['term', 'terms', 'categories', 'beginners', 'home'],
+        reason: 'Menuens første punkt er "Øv" og går til dagens runde. Logoet går til forsiden, som ikke længere er selve øvelsen.',
+        match: (v, { lang }) => v === `${lang === 'en' ? '/' : `/${lang}/`}?mode=daily#practice`,
+    },
+    {
+        column: 'text', way: 'extra', pages: ['term'],
+        reason: 'Syv greb er tegnet forfra og i tværsnit. Tegningen har en tekst, der siger, hvad den viser.',
+        match: (v, { lang, after }) => {
+            const drawing = holds.drawings.find((d) => after.headings[0] === `h1 ${normal(word(lang, d.id).term)}`);
+            return Boolean(drawing) && [holds.views.front[lang], holds.views[drawing.section][lang], drawing.caption[lang]].includes(v);
+        },
+    },
+    {
+        column: 'order', way: 'moved', pages: ['term'],
+        reason: 'Forklaringen kommer lige efter ordet, og sætningen fra hallen kommer efter knapperne. Resten står i samme rækkefølge.',
+        match: (_, c) => {
+            const { ui } = of(c.lang);
+            const examples = Object.values(of(c.lang).words.terms).map((t) => normal(t.example));
+            return sameExcept(c, (v) => v === ui.term.inTheGym || examples.includes(v) || categories(c.lang).includes(v));
+        },
+    },
+    {
+        column: 'text', way: 'missing', pages: ['beginners'],
+        reason: 'Kategorien står som overskrift over ordene og bliver ikke gentaget på hvert ord.',
+        match: (v, { lang }) => categories(lang).includes(v),
+    },
+    {
+        column: 'order', way: 'moved', pages: ['beginners'],
+        reason: 'Sætningen fra hallen står før forklaringen, som på forsiden.',
+        match: (_, c) => {
+            const examples = terms.filter((t) => t.beginner).map((t) => normal(word(c.lang, t.id).example));
+            // Kategoriernes egen rækkefølge ses på overskrifterne, som er ens på de to sider.
+            return c.before.headings.join('\n') === c.after.headings.join('\n') && sameExcept(c, (v) => examples.some((e) => v.includes(e)) || categories(c.lang).includes(v));
+        },
+    },
+    {
+        column: 'headings', way: 'missing', pages: ['home'],
+        reason: 'Forsiden åbner med sætninger fra hallen. Øvelsen, dagens term og fremgangen bygges i trin 5.',
+        match: (v, { lang }) => { const { ui } = of(lang); return ['h2', `h1 ${ui.home.h1}`, `h2 ${ui.extras.dailyHeading}`, `h2 ${ui.client.progressHeading}`].includes(v.trim()); },
+    },
+    {
+        column: 'headings', way: 'extra', pages: ['home'],
+        reason: 'Forsidens nye afsnit fra designet.',
+        match: (v, { lang }) => { const f = of(lang).ui.front; return [`h1 ${f.h1}`, ...[f.phrases, f.roundHeading, f.holdsHeading, f.gradesHeading].map((t) => `h2 ${t}`)].map(normal).includes(v); },
+    },
+    {
+        column: 'text', way: 'missing', pages: ['home'],
+        reason: 'Teksten til øvelsen på den gamle forside. Den kommer med øvelserne i trin 5.',
+        match: (v, { lang }) => isOneOf(v, oldFrontTexts(lang)),
+    },
+    {
+        column: 'text', way: 'extra', pages: ['home'],
+        reason: 'Forsidens nye afsnit: sætninger med forklaring, dagens runde, fire greb og omregning af grader.',
+        match: (v, { lang }) => isOneOf(v, frontTexts(lang)),
+    },
+    {
+        column: 'links', way: 'missing', pages: ['home'],
+        reason: 'Linket "Læs mere" på det gamle kort, som først fik en adresse af JavaScript.',
+        match: (v) => v === '#',
+    },
+    {
+        column: 'links', way: 'extra', pages: ['home'],
+        reason: 'Links til ordene i sætningerne og til de fire greb.',
+        match: (v, { lang }) => frontWords(lang).some((id) => v === termUrl(lang, id)),
+    },
+    {
+        column: 'order', way: 'moved', pages: ['home'],
+        reason: 'Forsiden er ny. Kun "Start her" findes på begge, og den har samme rækkefølge.',
+        match: (_, { lang, before, after }) => {
+            const from = (page) => { const i = page.order.indexOf(normal(of(lang).ui.home.moreHeading)); return i < 0 ? NaN : page.order.slice(i).join('\n'); };
+            return from(before) === from(after);
+        },
+    },
+];
+
+export default { deviations, added, later };

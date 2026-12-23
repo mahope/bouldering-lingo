@@ -24,7 +24,8 @@ export default {
         grades: "Gradi",
         what: "Cos’è il bouldering?",
         guide: "Guida",
-        about: "Chi siamo"
+        about: "Chi siamo",
+        "ape-index": "Calcolatore dell’ape index"
     },
     navLong: {
         guide: "Guida per principianti"

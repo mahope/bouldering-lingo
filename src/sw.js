@@ -1,5 +1,5 @@
 // Bouldering Lingo service worker (template). scripts/build.mjs fills in the cache version and file lists.
-// Precached (CORE): every asset plus each language's home, quiz, term list and 404 page.
+// Precached (CORE): every asset plus each language's home, quiz, term list, ape index calculator and 404 page.
 // Pages: network first, so new content shows up straight away; every page you visit is cached and is the
 // offline fallback next time. Offline and not cached: the home page of the language you are in.
 // Assets (with ?v=<hash>): cache first, because a new file always gets a new URL.

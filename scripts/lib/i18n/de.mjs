@@ -24,7 +24,8 @@ export default {
         grades: "Schwierigkeitsgrade",
         what: "Was ist Bouldern?",
         guide: "Guide",
-        about: "Über"
+        about: "Über",
+        "ape-index": "Ape-Index-Rechner"
     },
     navLong: {
         guide: "Einsteiger-Guide"

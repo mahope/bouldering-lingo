@@ -25,7 +25,8 @@ export default {
         grades: "Cotations",
         what: "Qu’est-ce que le bloc ?",
         guide: "Guide",
-        about: "À propos"
+        about: "À propos",
+        "ape-index": "Calculateur d’ape index"
     },
     navLong: {
         guide: "Guide du débutant"

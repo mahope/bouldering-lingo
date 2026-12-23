@@ -24,7 +24,8 @@ export default {
         grades: "Gradering",
         what: "Vad är bouldering?",
         guide: "Guide",
-        about: "Om"
+        about: "Om",
+        "ape-index": "Ape index-kalkylator"
     },
     navLong: {
         guide: "Nybörjarguide"

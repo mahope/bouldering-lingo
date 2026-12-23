@@ -192,6 +192,24 @@ test('a full storage keeps an older saved state readable, but the round goes on 
     assert.equal(daily.status().state, 'started');
 });
 
+test('after a failed write, a newer round saved by another tab wins over memory', () => {
+    const storage = fakeStorage();
+    const { daily, play, at } = setup('2026-12-21T10:00:00', storage);
+    play();
+    const write = storage.setItem;
+    storage.setItem = () => { throw new Error('QuotaExceededError'); };
+    at('2026-12-22T10:00:00');
+    daily.start(() => IDS.slice());
+    daily.answer('t0', true);
+    assert.equal(daily.status().answered, 1, 'uden ændringer i lageret gælder hukommelsen');
+
+    storage.setItem = write;
+    setup('2026-12-22T10:05:00', storage).play(4);
+    assert.deepEqual([daily.status().state, daily.status().knew, daily.status().streak], ['done', 4, 2]);
+    assert.equal(daily.answer('t1', true).state, 'stale', 'den gamle runde må ikke overskrive den færdige');
+    assert.equal(practice.createDaily(storage, () => new Date('2026-12-22T10:10:00')).status().state, 'done');
+});
+
 test('a clock that was once far ahead cannot lock the daily round', () => {
     const { daily, play, at } = setup('2030-01-01T10:00:00');
     play();

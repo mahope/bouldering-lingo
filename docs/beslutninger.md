@@ -59,7 +59,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Dagens runde spørger hvert kort én gang**, uden at "Ikke endnu" kommer igen i runden, så den altid er 10 kort. Svarene tæller i de samme kasser, så kortet kommer igen i fri øvelse.
 - **Én sprunget dag stopper streaken.** Det er den regel, folk kender fra andre apps, og den kan forklares i én sætning. Længste streak huskes. Ingen "frys" eller hviledage.
 - **Dagen er brugerens lokale kalenderdag.** En runde, der bliver færdig efter midnat, tæller for den dag, den blev startet. Rejser man mod vest, så datoen går én dag tilbage, er runden stadig taget. En dato længere fremme skyldes et forkert ur og ignoreres, så runden ikke kan låse sig.
-- **Kan dagens runde ikke gemmes, fortsætter den i hukommelsen under besøget**, også når der ligger en ældre gyldig tilstand i `localStorage` (fuldt lager). Lageret bliver kilden igen, så snart en skrivning lykkes.
+- **Kan dagens runde ikke gemmes, fortsætter den i hukommelsen under besøget**, også når der ligger en ældre gyldig tilstand i `localStorage` (fuldt lager). Lageret bliver kilden igen, så snart en skrivning lykkes, også hvis det er en anden fane, der gemmer.
 - **Dagens runde rører ikke filtrene for fri øvelse.** Statistikken får `all` for kategori og sværhedsgrad, fordi runden aldrig er filtreret.
 - **1 og 2 virker kun, når fokus er i øveområdet** (WCAG 2.1.4). Mellemrum og Enter vender kun kortet, når intet andet er i fokus; før tog mellemrum også tasten fra sprogmenuen. En tast, der holdes nede, løber ikke gennem kortene.
 - **Kortet skifter uden vendeanimation.** Før drejede det tilbage med det nye korts svar på bagsiden, så svaret kunne ses et øjeblik.

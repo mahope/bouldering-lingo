@@ -27,14 +27,24 @@
     function createDaily(storage, now) {
         var memory = null;
         var unsaved = false; // the last write failed, so storage holds an older state than memory
+        var outdated = null; // what storage held at that moment; anything else there is newer, from another tab
         var clock = now || function () { return new Date(); };
+
+        function read() {
+            try {
+                return (storage && storage.getItem(KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
 
         // Read every time, so two open tabs do not overwrite each other's round. Memory is the fallback when storage is full or blocked.
         function load() {
-            if (unsaved) return memory;
+            var stored = read();
+            if (unsaved && stored === outdated) return memory;
             var state = null;
             try {
-                state = JSON.parse((storage && storage.getItem(KEY)) || 'null');
+                state = JSON.parse(stored);
             } catch (e) {
                 state = null;
             }
@@ -49,6 +59,7 @@
             } catch (e) {
                 // Storage full or blocked: keep the round in memory for this visit.
                 unsaved = true;
+                outdated = read();
             }
         }
 

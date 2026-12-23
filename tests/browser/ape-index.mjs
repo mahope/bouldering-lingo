@@ -1,6 +1,7 @@
 // The ape index calculator in a real browser: every network call, the keyboard, the live region, sharing and axe.
 //   npm install --no-save --ignore-scripts playwright axe-core && npm run test:browser
-// PW_DIR=<dir with node_modules> uses packages installed somewhere else; SHOTS=<dir> also writes the screenshots.
+// PW_DIR=<dir with node_modules> uses packages installed somewhere else; SHOTS=<dir> also writes the screenshots,
+// and ONLY=<text> runs only the checks whose name contains it.
 // Not part of `npm test`, which needs no packages. The site is served from the repo as https://boulderlingo.com with
 // the CSP from nginx.conf, so the real page and the real Umami script run; statistics are recorded and never sent.
 import fs from 'node:fs';
@@ -218,9 +219,11 @@ for (const lang of Object.keys(PAGES)) {
 }
 
 let failed = 0;
-// Three at a time keeps it quick without starving the machine.
-const queue = [...checks];
-await Promise.all(Array.from({ length: 3 }, async () => {
+// Five at a time keeps it quick without starving the machine.
+const queue = checks.filter((c) => c.name.includes(process.env.ONLY || ''));
+const total = queue.length;
+assert.ok(total, 'ONLY matcher ingen tjek');
+await Promise.all(Array.from({ length: 5 }, async () => {
     while (queue.length) {
         const { name, run } = queue.shift();
         try {
@@ -233,5 +236,5 @@ await Promise.all(Array.from({ length: 3 }, async () => {
     }
 }));
 await browser.close();
-console.log(failed ? `${failed} af ${checks.length} fejlede` : `Alle ${checks.length} browsertjek bestod`);
+console.log(failed ? `${failed} af ${total} fejlede` : `Alle ${total} browsertjek bestod`);
 process.exit(failed ? 1 : 0);

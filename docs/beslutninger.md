@@ -64,3 +64,18 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **1 og 2 virker kun, når fokus er i øveområdet** (WCAG 2.1.4). Mellemrum og Enter vender kun kortet, når intet andet er i fokus; før tog mellemrum også tasten fra sprogmenuen. En tast, der holdes nede, løber ikke gennem kortene.
 - **Kortet skifter uden vendeanimation.** Før drejede det tilbage med det nye korts svar på bagsiden, så svaret kunne ses et øjeblik.
 - **Swipe gælder kun touch og pen**, og knapperne gør det samme (WCAG 2.5.7). Lodret bevægelse scroller siden.
+
+## Ape index-beregner
+
+- **Tallene i et delt link ligger i fragmentet** (`#h=180&s=185&u=cm`), ikke i query-strengen. Browseren sender aldrig fragmentet til en server, så højde og armspænd når hverken serverens log, referrer eller statistikken. `umamiBeforeSend` fjerner desuden både query og fragment. Felterne har intet `name`, så heller ikke en almindelig formularafsendelse kan lægge tallene i adressen.
+- **Statistikken får kun `action`, `unit` og `lang`.** Fortegnet sendes ikke, for det er en oplysning om kroppen.
+- **Længder holdes præcise i cm, og kun visningen afrundes.** Skift mellem enheder kan derfor ikke samle afrundingsfejl. Forskellen vises med én decimal og forholdet med to.
+- **80 til 250 cm accepteres**, og forholdet skal være mellem 0,8 og 1,25. Uden for det er en tastefejl (fx meter i stedet for cm) mere sandsynlig end et rigtigt mål. Grænserne er vores valg, ikke medicinske.
+- **Teksten under resultatet siger kun større, lige stort eller mindre.** Der er ingen "normal"-grænse, for kilderne giver gennemsnit for grupper, ikke en grænse, og siden giver ingen sundhedsråd.
+- **Browsere på amerikansk engelsk starter i fod og tommer**, alle andre i cm.
+- **Beregning sker på knap eller Enter**, ikke mens man skriver, så skærmlæsere får resultatet læst op én gang. Rettes et tal, forsvinder det gamle resultat.
+- **Kilder:** gennemsnit fra den danske DALFUMAT-undersøgelse (2026) og den amerikanske hærs ANSUR II, klatrestudier med DOI. Forskel og forhold i tabellen regnes ved bygget ud fra studiernes gennemsnit. Seks af kilderne er klatrestudier; Laffaye, Mermier og Ginszt er læst som resumé, resten i fuld tekst. Afsnittet om væggen er mærket som klatrelogik, fordi vi ikke fandt forskning om det.
+- **Fravalgt:** påstande om kendte klatreres tal (ingen god kilde), et studie af amerikanske studerende (handler om hjertescreening) og FAQ-opmærkning (siden har ingen spørgsmål og svar i det format).
+- **Siden ligger i sidefoden, på forsiden, i begynderguiden og på termsiden**, ikke i topmenuen, som har seks punkter i forvejen. Den er med i service workerens faste cache, så den virker i en hal uden dækning.
+- **Tekster og kilder ligger i JSON og sidefiler** (`content/ape-index.json`, `content/ape-index-sources.json`, `src/pages/ape-index.<sprog>.html`), så en ny generator kan bruge dem uændret. Testene læser den færdige HTML.
+- **Browsertesten er ikke en del af `npm test`**, som fortsat ikke kræver pakker. Den køres med `npm run test:browser`.

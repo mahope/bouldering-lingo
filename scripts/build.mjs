@@ -206,7 +206,7 @@ function apeAverages(lang) {
     const rows = apeData.averages.map((a) => {
         const r = ape.calculate(a.height, a.span, 'cm');
         apeSource(a.source);
-        return `<tr><th scope="row">${esc(x.groups[a.group])}</th><td>${number(a.height, 1)}</td><td>${number(a.span, 1)}</td><td>${r.sign > 0 ? '+' : r.sign < 0 ? '−' : ''}${number(Math.abs(r.difference), 1)}</td><td>${number(r.ratio, 2)}</td></tr>`;
+        return `<tr><th scope="row">${esc(x.groups[a.group])}</th><td>${number(a.height, 1, 2)}</td><td>${number(a.span, 1, 2)}</td><td>${r.sign > 0 ? '+' : r.sign < 0 ? '−' : ''}${number(Math.abs(r.difference), 1)}</td><td>${number(r.ratio, 2)}</td></tr>`;
     }).join('');
     return `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(x.tableCaption)}"><table>
             <caption>${esc(x.tableCaption)}</caption>

@@ -265,7 +265,7 @@ Forskellen i størrelse er de 1.304 delingsbilleder.
 
 ## Næste skridt
 
-- **CI** prøver imaget i Chromium. Firefox, WebKit, `nyt:skift` og de to prøver med det rigtige statistikscript køres i hånden. De tre første tager for lang tid til hver PR, og de sidste henter scriptet fra nettet, så en fejl dér ville stoppe en PR, der ikke har noget med den at gøre.
+- **CI** prøver imaget i Chromium. De gamle adresser bliver prøvet mod det nye site bygget af de gamle data, så nye ord og haller ikke giver røde prøver. Firefox, WebKit, `nyt:skift` og de to prøver med det rigtige statistikscript køres i hånden. De tre første tager for lang tid til hver PR, og de sidste henter scriptet fra nettet, så en fejl dér ville stoppe en PR, der ikke har noget med den at gøre.
 - **De 12 omdirigeringer af gammel kode** kan slettes fra `drift.blood`, når skiftet har ligget fast i en måneds tid.
 - **Sammenligningen med det gamle site** kan slettes, når ingen længere vil tilbage. Indtil da fanger den en adresse, der forsvinder.
 - **Ordlisten på papir** er kun prøvet som PDF i Chromium. Print den én gang fra Safari og Firefox, og se, om adressen også dér står på hver side.

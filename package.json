@@ -15,6 +15,7 @@
     "nyt:adresser": "node tests/drift/adresser.mjs",
     "nyt:image": "scripts/proev-image.sh",
     "nyt:skift": "node tests/drift/skift.mjs",
+    "nyt:statistik": "node tests/drift/statistik.mjs",
     "nyt:ordbilleder": "node scripts/byg-ordbilleder.mjs",
     "nyt:billeder": "node scripts/byg-billeder.mjs && node scripts/byg-deling.mjs"
   },

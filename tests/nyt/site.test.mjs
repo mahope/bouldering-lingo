@@ -454,7 +454,8 @@ test('the front page is ready to be shown after one style sheet, and a phone ask
     for (const { code } of languages) {
         for (const id of ['home', 'quiz']) assert.deepEqual([...pageOf(id, code).matchAll(/<link rel="stylesheet" href="([^?"]+)/g)].map((m) => m[1]), ['/oev.css'], `${id} ${code}`);
         const early = [...pageOf('home', code).matchAll(/<link rel="preload" href="([^"]+)" as="image" type="image\/avif" media="([^"]+)" fetchpriority="high">/g)].map((m) => [m[1], m[2]]);
-        assert.deepEqual(early.map(([, media]) => media), ['light', 'dark'].map((t) => `(max-width: 820px) and (prefers-color-scheme: ${t})`), code);
+        // The picture and its theme together: swapped names would fetch the evening picture in the light theme for nothing.
+        assert.deepEqual(early, [['hal-800', 'light'], ['hal-aften-800', 'dark']].map(([f, t]) => [`/billeder/${f}.avif`, `(max-width: 820px) and (prefers-color-scheme: ${t})`]), code);
         // A picture the style does not use would be fetched for nothing. In one round trip a server sends about 14 kB.
         for (const [url] of early) {
             assert.ok(source.includes(`url("${url}")`), url);

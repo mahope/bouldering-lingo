@@ -16,7 +16,7 @@ const SITE = json('site.json').url;
 const read = (url) => readFileSync(path.join(dist, url.endsWith('/') ? `${url}index.html` : url), 'utf8');
 const text = (html) => html.replace(/<[^>]*>/g, '').replace(/&#39;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 /** The words as the exercises get them: with the address and the form of the word in the sentence. */
-const wordsOf = (code) => JSON.parse(vm.runInNewContext(`${read(`/terms-data/${code}.js`)}\nJSON.stringify(terms)`));
+const wordsOf = (code) => JSON.parse(vm.runInNewContext(`${read(`/oeveord/${code}.js`)}\nJSON.stringify(terms)`));
 
 test('every word has a picture of its own sentence, and no picture is left over', () => {
     const used = new Set();

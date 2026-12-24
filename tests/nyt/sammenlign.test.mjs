@@ -101,7 +101,6 @@ test('a mistake in a file around the pages is found, also when a rule lets the f
         'da/manifest.webmanifest': ['"display": "standalone"', '"display": "browser"'],
         'sw.js': ['"/da/quiz.html",', ''],
         'nginx.conf': ['location = /om.html { return 301 /da/om.html; }', 'location = /om.html { return 301 /da/; }'],
-        'terms-data/da.js': ['"level":3', '"level":2'],
         CNAME: ['boulderlingo.com', 'www.boulderlingo.com'],
     };
     const put = (to, file) => { const at = path.join(to, file); mkdirSync(path.dirname(at), { recursive: true }); cpSync(path.join(to === oldDir() ? OLD_SITE : newSite(), file), at); };
@@ -115,7 +114,7 @@ test('a mistake in a file around the pages is found, also when a rule lets the f
         cpSync(path.join(oldDir(), 'nginx.conf'), path.join(newDir(), 'nginx.conf'));
         const stale = compareSites(oldDir(), newDir(), rules).faults.filter((f) => f.way === 'stale').map((f) => f.value);
         assert.ok(stale.some((v) => v.startsWith('Hoveder, adresser og alle 301')) && !stale.some((v) => v.startsWith('Appens farver')));
-    } finally { for (const to of [oldDir(), newDir()]) for (const file of [...Object.keys(cases), 'sitemaps', '.well-known', 'terms-data']) rmSync(path.join(to, file), { recursive: true, force: true }); }
+    } finally { for (const to of [oldDir(), newDir()]) for (const file of [...Object.keys(cases), 'sitemaps', '.well-known']) rmSync(path.join(to, file), { recursive: true, force: true }); }
 });
 
 test('a page only one of the sites has is found', () => {
@@ -130,8 +129,8 @@ test('a page only one of the sites has is found', () => {
 
 test('an old script may only be gone when nginx sends its address on, without the browser remembering it', () => {
     writeFileSync(path.join(oldDir(), 'app.js'), 'x');
-    for (const f of ['nginx.conf', 'oev.js']) cpSync(path.join(newSite(), f), path.join(newDir(), f));
-    cpSync(path.join(OLD_SITE, 'nginx.conf'), path.join(oldDir(), 'nginx.conf'));
+    for (const f of ['nginx.conf', 'oev.js', 'oeveord/da.js']) cpSync(path.join(newSite(), f), path.join(newDir(), f));
+    for (const f of ['nginx.conf', 'terms-data/da.js']) cpSync(path.join(OLD_SITE, f), path.join(oldDir(), f));
     const conf = readFileSync(path.join(newDir(), 'nginx.conf'), 'utf8');
     const at = conf.indexOf('location = /app.js {');
     const block = conf.slice(at, conf.indexOf('}', at));
@@ -140,7 +139,10 @@ test('an old script may only be gone when nginx sends its address on, without th
         for (const [old, text] of [['location = /app.js', 'location = /ap.js'], [block, block.replace('no-cache', 'max-age=60')], [block, block.replace('/oev.js', '/findes-ikke.js')]]) {
             broken('nginx.conf', old, text, () => assert.ok(faults().includes('adresse missing app.js'), text));
         }
-    } finally { for (const f of [path.join(oldDir(), 'app.js'), path.join(oldDir(), 'nginx.conf'), path.join(newDir(), 'nginx.conf'), path.join(newDir(), 'oev.js')]) rmSync(f); }
+        // The words of the exercises have moved too, and must still be the same words.
+        broken('oeveord/da.js', '"level":3', '"level":2', () => assert.deepEqual(faults(), ['adresse missing terms-data/da.js']));
+        broken('nginx.conf', 'location = /terms-data/da.js', 'location = /terms-data/dk.js', () => assert.deepEqual(faults(), ['adresse missing terms-data/da.js']));
+    } finally { for (const f of [path.join(oldDir(), 'app.js'), path.join(oldDir(), 'nginx.conf'), path.join(newDir(), 'nginx.conf'), path.join(newDir(), 'oev.js'), path.join(oldDir(), 'terms-data'), path.join(newDir(), 'oeveord')]) rmSync(f, { recursive: true }); }
 });
 
 test('a rule that matches nothing is a mistake', () => {

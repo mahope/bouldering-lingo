@@ -133,7 +133,7 @@ priv fn service_worker(s: Site, a: Assets, pages: Vec<Output>, manifests: Vec<Da
         for p in kept { core.push(s.url(p, l)) }
         homes.insert("${l.lang.prefix.raw()}/", s.url(.Home, l))
     }
-    for file in ["/stil.css", "/oev.css", "/print.css", "/side.js", "/del.js", "/haller.js", "/grader.js", "/ape-index.js", "/oev.js", "/quiz.js"] { core.push(a.url(file)?) }
+    for file in ["/stil.css", "/oev.css", "/print.css", "/side.js", "/del.js", "/haller.js", "/grader.js", "/ape.js", "/oev.js", "/quizzen.js"] { core.push(a.url(file)?) }
     for f in term_files(s) { core.push(a.url(f.url)?) }
     for file in a.version.keys_view() { if file.starts_with("/vendor/") && a.linked(file) { core.push(a.url(file)?) } }
     // Skriften og ikonerne har ingen version i adressen, så lageret skiftes, når de ændrer sig.
@@ -181,8 +181,12 @@ priv struct Place { path: str, before: str = "", cache: str, after: str = "     
 const OLD_FILES: Vec<(str, str)> = [
     ("/styles.css", "/stil.css"), ("/app.js", "/oev.js"), ("/daily-round.js", "/oev.js"), ("/daily-term.js", "/oev.js"), ("/learn.js", "/oev.js")
     ("/page-extras.js", "/side.js"), ("/page-scripts.js", "/side.js"), ("/terms-page.js", "/side.js"), ("/categories-page.js", "/side.js")
-    ("/gyms-page.js", "/haller.js"), ("/grades-page.js", "/grader.js"), ("/ape-index-page.js", "/ape-index.js")
+    ("/gyms-page.js", "/haller.js"), ("/grades-page.js", "/grader.js"), ("/ape-index-page.js", "/ape.js")
+    ("/ape-index.js", "/ape.js"), ("/quiz.js", "/quizzen.js")
 ]
+priv fn sent_on(s: Site, a: Assets, from: str, to: str) -> str fails { Missing } {
+    "    location = $from {\n${headers(s, "        ", "no-cache")}        return 301 ${a.url(to)?.raw()};\n    }\n"
+}
 
 pub fn nginx(s: Site, a: Assets) -> str fails { Missing } {
     let host = s.host()
@@ -222,7 +226,8 @@ pub fn nginx(s: Site, a: Assets) -> str fails { Missing } {
     // En browser husker en 301 for altid, og de her adresser findes igen, hvis man går tilbage til det gamle site. Derfor
     // skal den spørge hver gang.
     out.push("\n    # Scripts and styles of the old site. Not cached, because they are files again if the old site comes back.\n")
-    for f in OLD_FILES { out.push("    location = ${f.0} {\n${headers(s, "        ", "no-cache")}        return 301 ${a.url(f.1)?.raw()};\n    }\n") }
+    for f in OLD_FILES { out.push(sent_on(s, a, f.0, f.1)?) }
+    for l in s.locals { out.push(sent_on(s, a, "/terms-data/${l.lang.code.raw()}.js", terms_url(l))?) }
     let rules: Vec<Place> = []
     for l in s.locals {
         if l.lang.prefix.is_empty() { continue }

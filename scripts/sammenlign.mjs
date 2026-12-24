@@ -91,7 +91,7 @@ export function compareSites(oldDir, newDir, rules) {
         const type = isPage ? before.type : 'fil';
         row(type).pages++;
         if (!newFiles.has(file)) {
-            const rule = (rules.gone ?? []).find((r) => r.moved(file, newDir));
+            const rule = (rules.gone ?? []).find((r) => r.moved(file, newDir, oldDir));
             if (rule) { row(type).address.wanted++; accepted.get(rule).add(type); } else fault(type, file, 'address', 'missing', `/${file}`);
             continue;
         }

@@ -76,7 +76,7 @@ npm run nyt:test             # the built site
 | `generator/` | The generator: `kerne/` computes and cannot touch files or the net, `program/` reads and writes them |
 | `klient/` | Styles and browser code (TypeScript, checked with `tsc`, bundled with esbuild) |
 | `statisk/` | The font, pictures and icons as they lie on the site |
-| `dist/` | The finished site: every page, `terms-data/<lang>.js` (one language per file), sitemaps, `robots.txt`, manifests, `sw.js` and `nginx.conf` |
+| `dist/` | The finished site: every page, `oeveord/<lang>.js` (one language per file), sitemaps, `robots.txt`, manifests, `sw.js` and `nginx.conf` |
 
 Structure, rules and how to work with Blood: [docs/nyt-site.md](docs/nyt-site.md) (Danish). The design and pictures of every page:
 [docs/nyt-design](docs/nyt-design/LAES-MIG.md) and `docs/nyt-design/faerdig/index.html` (`node scripts/skaermbilleder.mjs`).
@@ -359,9 +359,9 @@ docker stop <container> && docker rename <container> <container>-nyt
 docker run -d --name <container> --restart unless-stopped -p <address>:<port>:80 bouldering-lingo:foer-skiftet
 ```
 
-One case is not covered: `/quiz.js` and `/ape-index.js` have the same address on both sites. If a browser fetches the page just
-before an exchange and the script just after, it keeps the wrong script under that `?v=`. It only shows if the other site comes
-back, and a reload that skips the cache repairs it.
+No style or script has the address of another file on the other site (a test checks it). So a browser that gets the page from
+one site and asks the other for its script gets a 404 or a redirect, neither of which it remembers, and never a wrong file that
+it would keep for a year. Reloading the page is enough.
 
 If the old image is gone, it can be built again in the same way from `c5f7ed87`, the last commit
 with the old generator. Behind a platform that starts the containers itself, choose

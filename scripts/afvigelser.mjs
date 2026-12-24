@@ -82,7 +82,7 @@ function filterRow(lang, list) {
 }
 
 const added = [
-    { files: /^((?:stil|oev)\.css|side\.js|del\.js|oev\.js|haller\.js|grader\.js|billeder\/[\w-]+\.(?:webp|avif)|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
+    { files: /^((?:stil|oev)\.css|side\.js|del\.js|oev\.js|haller\.js|grader\.js|ape\.js|quizzen\.js|oeveord\/\w+\.js|billeder\/[\w-]+\.(?:webp|avif)|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
     { files: new RegExp(`^(print\\.css|${printPages.map((url) => url.slice(1).replaceAll('.', '\\.')).join('|')})$`), reason: 'Ordlisten til print, én side på hvert sprog.' },
     { files: /^images\/ord\/..\/[a-z0-9-]+-[0-9a-f]{10}\.png$/, reason: 'Billedet af sætningen fra hallen, som vises, når et ord bliver delt.' },
 ];
@@ -248,29 +248,27 @@ const deviations = [
     },
 ];
 
-const GONE = ['styles.css', 'app.js', 'daily-round.js', 'daily-term.js', 'learn.js', 'page-extras.js', 'page-scripts.js', 'terms-page.js', 'categories-page.js', 'gyms-page.js', 'grades-page.js', 'ape-index-page.js'];
+const GONE = ['styles.css', 'app.js', 'daily-round.js', 'daily-term.js', 'learn.js', 'page-extras.js', 'page-scripts.js', 'terms-page.js', 'categories-page.js', 'gyms-page.js', 'grades-page.js', 'ape-index-page.js', 'ape-index.js', 'quiz.js', ...Object.keys(TERM_DIR).map((lang) => `terms-data/${lang}.js`)];
 /** The place in nginx.conf that sends a file on. A browser may not remember it: the file is there again if the old site comes back. */
-const movedBlock = (file) => new RegExp(`    location = /${file.replace('.', '\\.')} \\{\\n(?:        add_header [^\\n]+\\n)+?        add_header Cache-Control "no-cache" always;\\n        return 301 /([\\w-]+\\.(?:js|css))\\?v=[0-9a-f]{10};\\n    \\}\\n`);
+const movedBlock = (file) => new RegExp(`    location = /${file.replace('.', '\\.')} \\{\\n(?:        add_header [^\\n]+\\n)+?        add_header Cache-Control "no-cache" always;\\n        return 301 /([\\w/-]+\\.(?:js|css))\\?v=[0-9a-f]{10};\\n    \\}\\n`);
 
 /** The list of what a service worker keeps, without the files that have their own version: those belong to the design. */
 const kept = (worker) => JSON.parse(worker.match(/CORE\s*=\s*(\[[\s\S]*?\])/)[1]).filter((url) => !url.includes('?v=') && !url.startsWith('/skrift/')).sort().join('\n');
 const homes = (worker) => JSON.stringify(JSON.parse(worker.match(/(?:OFFLINE|HOMES)\s*=\s*(\{[^}]*\})/)[1]));
 
+/** The words of the exercises: the same words with the same texts, categories and levels, now with the address and the form in the sentence. */
+function sameWords(before, after) {
+    const read = (text, name) => JSON.parse(vm.runInNewContext(`${text}\nJSON.stringify(${name})`));
+    const { categories, cards } = read(before, 'flashcardsData');
+    const lang = Object.keys(Object.values(categories)[0]).find((k) => k !== 'icon');
+    const words = read(after, 'terms');
+    const old = cards.map((c) => [c.id, c.category, c.level, c[lang].term, c[lang].definition, c[lang].example]);
+    return JSON.stringify(old) === JSON.stringify(words.map((w) => [w.id, w.category, w.level, w.term, w.definition, w.example]))
+        && words.every((w) => w.url === termUrl(lang, w.id) && w.example.includes(w.mark));
+}
+
 // Files that are not pages. `same` gets the old and the new text and says whether the rest is as it was.
 const files = [
-    {
-        files: /^terms-data\/\w+\.js$/,
-        reason: 'Ordene til øvelserne. De samme ord med de samme tekster, kategorier og niveauer, nu med adressen og ordets form i sætningen.',
-        same: (before, after) => {
-            const read = (text, name) => vm.runInNewContext(`${text}\nJSON.stringify(${name})`);
-            const { categories, cards } = JSON.parse(read(before, 'flashcardsData'));
-            const lang = Object.keys(Object.values(categories)[0]).find((k) => k !== 'icon');
-            const words = JSON.parse(read(after, 'terms'));
-            const old = cards.map((c) => [c.id, c.category, c.level, c[lang].term, c[lang].definition, c[lang].example]);
-            return JSON.stringify(old) === JSON.stringify(words.map((w) => [w.id, w.category, w.level, w.term, w.definition, w.example]))
-                && words.every((w) => w.url === termUrl(lang, w.id) && w.example.includes(w.mark));
-        },
-    },
     {
         files: /^(sitemaps\/.*|sitemap\.xml|robots\.txt|\.well-known\/security\.txt)$/,
         reason: 'Linjen om, at filen er skrevet af det gamle byg, er væk, og ordlisten til print er kommet med. Resten af sitemaps, robots.txt og security.txt er ens.',
@@ -299,11 +297,6 @@ const files = [
         },
     },
     {
-        files: /^(quiz|ape-index)\.js$/,
-        reason: 'Skrevet om i TypeScript på den gamle adresse. Adressen på siden har et nyt ?v=, så ingen får den gamle fra browserens lager.',
-        same: () => true,
-    },
-    {
         files: /^images\/[\w-]+\.(png|webp|svg)$/,
         reason: 'Ikoner og delingsbilleder i det nye design på de gamle adresser.',
         same: () => true,
@@ -314,10 +307,11 @@ const files = [
 const gone = [
     {
         reason: 'Det gamle sites kode og stil. Adressen giver 301 til filen, der har overtaget, og bliver ikke husket af browseren.',
-        moved: (file, dir) => {
+        moved: (file, dir, oldDir) => {
             if (!GONE.includes(file)) return false;
             const [, to] = readFileSync(path.join(dir, 'nginx.conf'), 'utf8').match(movedBlock(file)) ?? [];
-            return Boolean(to) && existsSync(path.join(dir, to));
+            if (!to || !existsSync(path.join(dir, to))) return false;
+            return !file.startsWith('terms-data/') || sameWords(...[[oldDir, file], [dir, to]].map((at) => readFileSync(path.join(...at), 'utf8')));
         },
     },
 ];

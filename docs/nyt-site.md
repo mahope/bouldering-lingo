@@ -216,7 +216,7 @@ Lighthouse 13.9.1, telefon, lyst tema, de to images skiftevis på den samme mask
 
 | Side | Hastighed, gammel / ny | Tilgængelighed | Største indhold vist | Flytning af indhold |
 |---|---|---|---|---|
-| Forside | 100 / 99 | 100 / 100 | 0,8 / 1,4 s | 0,002 / 0 |
+| Forside | 100 / 100 | 100 / 100 | 0,75 / 1,05 s | 0,002 / 0 |
 | Ordside | 95 / 100 | 100 / 100 | 0,8 / 0,8 s | 0 / 0 |
 | Tyskland, 438 haller | 83 / 82 | 100 / 100 | 1,1 / 1,1 s | 0,002 / 0 |
 | Ape index | 100 / 100 | 100 / 100 | 0,8 / 0,8 s | 0,002 / 0 |
@@ -232,19 +232,21 @@ Maskinen havde andre jobs, så den blokerede tid svingede fra 0 til 1.400 ms på
 | Ape index | 32 / 41 ms | 415 / 418 ms |
 | Grader | 112 / 81 ms | 589 / 438 ms |
 
-Forsidens største indhold er nu et billede, og det er forklaringen på 1,4 mod 0,8 sekunder. Alt under 2,5 sekunder regnes for godt.
+Forsidens hastighed og største indhold er målt igen, fem gange skiftevis, efter at billedet og stilen blev gjort lettere. Før var tallene 99 og 1,4 s. Første visning er nu 0,75 s på begge sites, så teksten står der lige så hurtigt som før.
+
+Forsidens største indhold er billedet af hallen, og derfor kommer det 0,3 s efter teksten. Uden billedet er tallet 0,75 s som på det gamle site. Alt under 2,5 sekunder regnes for godt.
 
 Det, en telefon henter ved første besøg, i kB med pakning og hoveder, uden kortbilleder og statistik:
 
 | Side | Gammel | Ny |
 |---|---|---|
-| Forside | 54 | 108 |
+| Forside | 54 | 98 |
 | Ordbog | 43 | 51 |
 | Ordside | 21 | 37 |
 | Kategorier | 42 | 36 |
 | Grader | 28 | 40 |
 | Ape index | 31 | 41 |
-| Quiz | 44 | 75 |
+| Quiz | 44 | 73 |
 | Haller i verden | 113 | 128 |
 | Tyskland | 294 | 149 |
 | Danmark | 125 | 110 |

@@ -9,6 +9,6 @@ apeIndexTests({
     dir: path.join(root, 'dist'),
     // The same answers in the shape the old site gave them.
     ape: { ...armspaend, calculate: (...a) => armspaend.calculate(...a) ?? { error: 'apart' } },
-    code: { 'klient/armspaend.ts': readFileSync(path.join(root, 'klient/armspaend.ts'), 'utf8'), 'dist/ape-index.js': readFileSync(path.join(root, 'dist/ape-index.js'), 'utf8') },
+    code: { 'klient/armspaend.ts': readFileSync(path.join(root, 'klient/armspaend.ts'), 'utf8'), 'dist/ape.js': readFileSync(path.join(root, 'dist/ape.js'), 'utf8') },
     calculator: /<section class="calculator"[\s\S]*?<\/section>/, trail: /<nav class="trail"[\s\S]*?<\/nav>/,
 });

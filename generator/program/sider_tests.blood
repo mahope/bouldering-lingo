@@ -3,7 +3,7 @@ namespace bl_program
 
 priv fn assets(site: bl.Site) -> bl.Assets {
     let version: Map<str, str> = Map.new()
-    for f in ["/stil.css", "/oev.css", "/print.css", "/side.js", "/del.js", "/haller.js", "/grader.js", "/ape-index.js", "/oev.js", "/quiz.js", "/skrift/lexend.woff2"] { version.insert(f.clone(), "0123456789") }
+    for f in ["/stil.css", "/oev.css", "/print.css", "/side.js", "/del.js", "/haller.js", "/grader.js", "/ape.js", "/oev.js", "/quizzen.js", "/skrift/lexend.woff2"] { version.insert(f.clone(), "0123456789") }
     for f in bl.term_files(site) { version.insert(f.url.clone(), "0123456789") }
     let integrity: Map<str, str> = Map.new()
     for f in ["leaflet-1.9.4/leaflet.css", "leaflet-1.9.4/leaflet.js", "leaflet.markercluster-1.5.3/MarkerCluster.css", "leaflet.markercluster-1.5.3/leaflet.markercluster.js"] {

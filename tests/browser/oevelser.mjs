@@ -605,8 +605,8 @@ async function run(name) {
     // The page itself comes from the net, and then the net is gone before the words are here.
     for (const [lang, message] of [['da', 'Ordene kunne ikke hentes. Tjek din forbindelse, og prøv igen.'], ['de', 'Die Wörter konnten nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.']]) {
         const before = { 'bouldering-lingo-lang': lang, [PROGRESS]: STATES['en halv runde og alle kasser'][PROGRESS], [DAILY]: JSON.stringify(HALF) };
-        add(`ny: uden ordfilen kan siden læses, og det gemte er uændret (${lang})`, { width: 390, saved: before, expected: /Failed to load resource|terms-data/ }, async (page, context) => {
-            await context.route('**/terms-data/**', (r) => r.abort());
+        add(`ny: uden ordfilen kan siden læses, og det gemte er uændret (${lang})`, { width: 390, saved: before, expected: /Failed to load resource|oeveord/ }, async (page, context) => {
+            await context.route('**/oeveord/**', (r) => r.abort());
             const quiz = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/sider.json'), 'utf8')).pages.quiz[lang];
             const buttons = page.locator('#practice button:visible, #quiz button:visible');
             for (const [address, place] of [[`/${lang}/`, '#roundText'], [`/${lang}/?category=gear`, '#roundText'], [quiz, '#quizSetup']]) {
@@ -622,7 +622,7 @@ async function run(name) {
                 assert.deepEqual(await page.evaluate(() => window.sent), [], 'nothing for the statistics');
             }
             // With the net back, the round goes on where it was.
-            await context.unroute('**/terms-data/**');
+            await context.unroute('**/oeveord/**');
             await go(page, `/${lang}/?mode=daily#practice`);
             await page.locator('#roundBtn').click();
             assert.equal((await numbers(page, '#trainerStatus'))[0], HALF.round.answers.length + 1);

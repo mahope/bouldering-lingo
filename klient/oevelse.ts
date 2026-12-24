@@ -1,6 +1,6 @@
 /** Kortenes regler uden DOM: filtre, "forklaring først", swipe, kort, der kommer igen, og dagens ord. */
 
-/** Et ord i `/terms-data/<sprog>.js`, som `generator/kerne/oevelser.blood` skriver. */
+/** Et ord i `/oeveord/<sprog>.js`, som `generator/kerne/oevelser.blood` skriver. */
 export interface Term {
     id: string; category: string; level: number;
     url: string; term: string; definition: string; example: string;

@@ -128,11 +128,11 @@ Filer, der ikke er sider, skal være ens byte for byte. Reglerne for dem, der ik
 |---|---|---|
 | Sitemaps, `robots.txt` og `security.txt` | Linjen om, at filen er skrevet af `scripts/build.mjs`, er væk. Ordlisten til print er kommet med | Den passer ikke længere. De andre adresser og resten er ens |
 | `print.css`, `del.js` og `images/ord/` | Nye filer | Ordlisten til print, delknappen og billederne af sætningerne |
-| `terms-data/<sprog>.js` | Hvert ord har også sin adresse og den del af sætningen, der skal fremhæves. Resten er ens | Så skal browseren ikke regne det ud |
+| `terms-data/<sprog>.js` | Hedder nu `oeveord/<sprog>.js`. Hvert ord har også sin adresse og den del af sætningen, der skal fremhæves. Resten er ens | Så skal browseren ikke regne det ud |
 | Manifesterne | Farverne er det nye designs mørkegrønne, `#0a3b30` | Det valgte design |
 | `sw.js` | Skrevet om i TypeScript. Listen over filer har det nye designs filer | Den gemmer de samme sider og falder tilbage til de samme forsider |
 | `nginx.conf` | GeoJSON bliver pakket, og `.woff2` caches i 30 dage som billederne. Kommentarerne er andre | Hallerne på kortet fylder mindre, og skriften bliver ikke spurgt efter ved hvert besøg. Hoveder, CSP og alle 301 er ens |
-| Det gamle sites kode og stil, 12 filer (`/app.js`, `/styles.css` ...) | 301 til den nye fil med `no-cache` | En side, der var åben under skiftet, kan stadig hente sin kode. Uden `no-cache` ville browseren huske omdirigeringen, også efter en vej tilbage |
+| Det gamle sites kode, stil og ord til øvelserne, 22 filer (`/app.js`, `/styles.css` ...) | 301 til den nye fil med `no-cache`. Ingen ny fil har en gammel fils adresse | Under skiftet svarer begge sites et øjeblik, og en browser må ikke få den gamle fil til den nye side og gemme den i et år. En side, der var åben under skiftet, kan stadig hente sin kode. Uden `no-cache` ville browseren huske omdirigeringen, også efter en vej tilbage |
 | `/data.js` og `/gyms.js` | Findes ikke mere | De bliver ikke brugt af noget, og hallerne har deres egne filer |
 | `/50x.html` | Findes ikke mere | Det var nginx' egen standardside og ikke en del af sitet |
 | Ikoner og delingsbilleder | Nye billeder på de gamle adresser | Det valgte design. Adresserne er ens, så ingen, der har delt en side, får et dødt billede |

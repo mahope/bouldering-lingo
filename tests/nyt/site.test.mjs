@@ -426,7 +426,7 @@ test('every text the exercises write is on the page in every language, and none 
 test('the words for the exercises are the ones in indhold/, and each address leads to its page', () => {
     const { terms } = json('ord', 'ord.json');
     for (const { code } of languages) {
-        const list = JSON.parse(readFileSync(path.join(dist, `terms-data/${code}.js`), 'utf8').match(/^var terms=(.*);\n$/)[1]);
+        const list = JSON.parse(readFileSync(path.join(dist, `oeveord/${code}.js`), 'utf8').match(/^var terms=(.*);\n$/)[1]);
         const texts = json('ord', `${code}.json`).terms;
         assert.deepEqual(list.map((t) => [t.id, t.category, t.level, t.term, t.definition, t.example]), terms.map((t) => [t.id, t.category, t.level, texts[t.id].term, texts[t.id].definition, texts[t.id].example]), code);
         for (const t of list) assert.ok(pages.get(t.url.slice(1))?.includes(`>${t.term.replace(/&/g, '&amp;')}</h1>`), `${code} ${t.url}`);
@@ -435,15 +435,23 @@ test('the words for the exercises are the ones in indhold/, and each address lea
     }
 });
 
+test('no style or script of the new site has the address of another file on the old one', () => {
+    // Both sites answer for a moment during an exchange. A browser that gets the new page and the old file keeps that file for a year.
+    const code = (dir) => readdirSync(dir, { recursive: true }).filter((f) => /\.(css|js)$/.test(f) && f !== 'sw.js');
+    const old = new Set(code(OLD_SITE));
+    const shared = code(newSite()).filter((f) => old.has(f) && !readFileSync(path.join(OLD_SITE, f)).equals(readFileSync(path.join(newSite(), f))));
+    assert.deepEqual(shared, []);
+});
+
 test('the front page and the quiz with everything they load weigh less than on the old site', () => {
     const old = ['styles.css', 'page-scripts.js', 'page-extras.js', 'learn.js'];
     const now = ['oev.css', 'side.js'];
     const fresh = newSite();
     const addresses = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/sider.json'), 'utf8')).pages;
     const sum = (dir, list) => list.reduce((n, f) => n + packed(readFileSync(path.join(dir, f))), 0);
-    for (const { code } of languages) for (const [id, before, after] of [['home', ['app.js', 'daily-round.js', 'daily-term.js'], ['oev.js']], ['quiz', ['quiz.js'], ['quiz.js']]]) {
+    for (const { code } of languages) for (const [id, before, after] of [['home', ['app.js', 'daily-round.js', 'daily-term.js'], ['oev.js']], ['quiz', ['quiz.js'], ['quizzen.js']]]) {
         const page = addresses[id][code].slice(1).replace(/(^|\/)$/, '$1index.html');
-        const [a, b] = [sum(OLD_SITE, [page, `terms-data/${code}.js`, ...old, ...before]), sum(fresh, [page, `terms-data/${code}.js`, ...now, ...after])];
+        const [a, b] = [sum(OLD_SITE, [page, `terms-data/${code}.js`, ...old, ...before]), sum(fresh, [page, `oeveord/${code}.js`, ...now, ...after])];
         assert.ok(b < a, `${id} ${code}: ${b} >= ${a}`);
     }
 });

@@ -30,7 +30,8 @@ try {
     const conf = readFileSync(path.join(OLD_SITE, 'nginx.conf'), 'utf8');
     const files = readdirSync(OLD_SITE, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `/${path.relative(OLD_SITE, path.join(e.parentPath, e.name))}`).filter((f) => !['/nginx.conf', '/CNAME'].includes(f));
     const pages = files.filter((f) => f.endsWith('.html')).flatMap((f) => (f.endsWith('/index.html') ? [f, f.slice(0, -10)] : [f]));
-    const folders = [...new Set(files.map((f) => path.dirname(f)).filter((d) => d !== '/'))];
+    // The words of the exercises have moved, and with them their folder, which was a 403 that no page links to.
+    const folders = [...new Set(files.map((f) => path.dirname(f)).filter((d) => d !== '/' && d !== '/terms-data'))];
     const list = {
         side: pages,
         'gammel omdirigering': [...conf.matchAll(/location = (\S+) \{ return 301/g)].map((m) => m[1]),

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Makes the picture each word shows when its page is shared: the line from the gym with the word marked.
 //   npm ci --ignore-scripts && scripts/byg.sh && node scripts/byg-ordbilleder.mjs && scripts/byg.sh
-// Run it when a word or its example has changed, and commit the files. The words come from the built terms-data/<lang>.js.
+// Run it when a word or its example has changed, and commit the files. The words come from the built oeveord/<lang>.js.
 //
 //   --alle        make every picture again, after a change to the design below
 //   --ud <dir>    write somewhere else than statisk/images/ord/
@@ -21,7 +21,7 @@ const out = process.argv.includes('--ud') ? path.resolve(process.argv[process.ar
 const LANGUAGES = ['en', 'da', 'de', 'fr', 'es', 'it', 'nl', 'sv'];
 
 const jobs = LANGUAGES.flatMap((lang) => {
-    const words = JSON.parse(vm.runInNewContext(`${readFileSync(path.join(ROOT, 'dist', 'terms-data', `${lang}.js`), 'utf8')}\nJSON.stringify(terms)`));
+    const words = JSON.parse(vm.runInNewContext(`${readFileSync(path.join(ROOT, 'dist', 'oeveord', `${lang}.js`), 'utf8')}\nJSON.stringify(terms)`));
     return words.map(({ id, term, example, mark }) => {
         const hash = createHash('sha256').update(`${term}\n${example}\n${mark}`).digest('hex').slice(0, 10);
         return { lang, term, example, mark, file: path.join(out, lang, `${id}-${hash}.png`) };

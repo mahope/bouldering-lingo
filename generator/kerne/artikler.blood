@@ -296,7 +296,7 @@ priv fn calculator(l: Local) -> Html {
     """)
 }
 
-/// De tekster, `ape-index.js` skriver. Resten står færdig på siden.
+/// De tekster, `ape.js` skriver. Resten står færdig på siden.
 @derive(std.Json)
 @std.Json(rename_all: "camelCase")
 priv struct ApeWords {
@@ -324,7 +324,7 @@ pub fn ape_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     render(s, a, l, View {
         id: Text.of("ape-index"), active: .ApeIndex, urls: [s.url(.ApeIndex, o) for o in s.locals], title, description
         ld: [Raw.of(ld), s.crumbs([(s.about.name.clone(), s.url(.Home, l)), (name, url.clone())])]
-        scripts: ["/ape-index.js"], data: .Some(script_json(words)), private_hash: true, main: dressed(filled(s, l, source.body)?, trail)
+        scripts: ["/ape.js"], data: .Some(script_json(words)), private_hash: true, main: dressed(filled(s, l, source.body)?, trail)
     })?
 }
 

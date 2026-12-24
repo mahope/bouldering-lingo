@@ -1,5 +1,8 @@
+@import "./stil.css";
+
 /*
- * Øvelserne på forsiden og quizzen. Kun de to slags sider henter filen; farver, knapper og resten er i stil.css.
+ * Øvelserne på forsiden og quizzen. Farver, knapper og resten er i stil.css, og bygget lægger den ind her, så de to slags
+ * sider nøjes med én fil. Med to blev siden først vist 0,15 sekund senere på en telefon.
  * Al tekst står på en ensfarvet bund og aldrig på selve væggen.
  */
 .wall { padding: 2.5rem var(--luft) 3.5rem; background: var(--skov) url("/billeder/vaeg.webp") 100% 100% / cover; }

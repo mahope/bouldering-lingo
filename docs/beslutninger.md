@@ -163,7 +163,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Et forkert svar i quizzen har et kryds og en rød kant**, og det rigtige har et flueben. Teksten bliver ikke streget over, for man skal kunne læse, hvad man tog fejl af.
 - **Kommer ordfilen ikke, siger siden det**, og knapperne til øvelserne er væk. Resten af siden virker, og gemt fremgang bliver ikke rørt. Det kan ske, når nettet ryger, mens siden hentes.
 - **Med reduceret bevægelse følger kortet ikke fingeren.** Swipe virker stadig, og knappen viser, hvor man er på vej hen.
-- **`oev.css` ligger for sig**, fordi kun to sider bruger den. Ellers skulle hver halside hente den.
+- **`oev.css` ligger for sig**, fordi kun to sider bruger den. Ellers skulle hver halside hente den. Fra trin 7 har den `stil.css` lagt ind, så forsiden og quizzen nøjes med én fil.
 - **Øvelsernes billeder er ikke med i service workerens faste liste.** De gemmes, når de har været vist. Uden dem mangler kun pynten.
 - **Statistikken får kun faste værdier**: kategori, niveau, sprog, retning, kasse og et groft interval for quizzens resultat. Aldrig hvilket ord det var.
 
@@ -206,4 +206,6 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Mens Lexend hentes, vises en skrift med de samme mål.** Uden den sprang siden på en telefon med langsomt net. Målt med sen skrift og sen kode er flytningen nu under 0,05 på alle sider, der er prøvet, og før op til 0,37.
 - **Haller uden for skærmen regnes for 8,8rem høje i stedet for 7,4.** Den højeste hal stak ellers ind over den næste, og så regnes linkene for dækkede.
 - **Kortet bygges i flere bidder.** Hallerne læses, mens Leaflet hentes, og mærkerne sættes på bagefter. Det længste stop på Tysklands side faldt fra cirka 220 til 105 ms på en telefon.
+- **Forsiden henter ét stilark og beder om hallen med det samme.** Billedet på en telefon er AVIF på 11 kB i stedet for WebP på 20, og `<link rel="preload">` henter det uden at vente på stilen. Alle browsere, sitet er bygget til, kan AVIF. Har man valgt et andet tema end telefonens, bliver ét billede hentet forgæves den første gang.
+- **CI prøver de gamle adresser mod det nye site bygget af de gamle data.** Imaget har de nyeste ord og haller, så dér ville en ny hal ligne en fejl. Imaget bliver selv prøvet side for side af `nginx.mjs`.
 - **`/50x.html` er væk.** Det var nginx' egen standardside, som ingen linkede til.

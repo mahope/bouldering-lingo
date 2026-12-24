@@ -87,7 +87,8 @@ const step = async (title, job) => {
 };
 
 const TERM = { gammel: '#cardTermBack', ny: '#cardTerm' };
-const STYLE = { gammel: '/styles.css', ny: '/stil.css' };
+// The front page and the quiz of the new site have the style in oev.css, the other pages in stil.css.
+const STYLE = { gammel: ['/styles.css'], ny: ['/stil.css', '/oev.css'] };
 const text = (page, selector) => page.locator(selector).textContent();
 const storage = (page) => page.evaluate(() => Object.fromEntries(Object.entries(localStorage).sort()));
 const styles = (page) => page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => new URL(l.href).pathname));
@@ -156,10 +157,10 @@ try {
         await visit(async (page) => {
             await step(`${from} -> ${to}: det første besøg er det nye svar fra serveren, og alt gemt er uændret`, async () => {
                 await page.goto(`${URL_}/da/termer/crimp.html`);
-                assert.ok((await styles(page)).includes(STYLE[to]), String(await styles(page)));
+                assert.ok((await styles(page)).some((f) => STYLE[to].includes(f)), String(await styles(page)));
                 assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgba(0, 0, 0, 0)', 'stilen er hentet');
                 assert.deepEqual(await look(page), before);
-                assert.ok((await styles(page)).includes(STYLE[to]));
+                assert.ok((await styles(page)).some((f) => STYLE[to].includes(f)));
             });
             await step(`${from} -> ${to}: øvelsen fortsætter på det samme kort`, async () => {
                 if (goOn) {
@@ -195,7 +196,7 @@ try {
                     const res = await page.goto(URL_ + url);
                     last = `kom til ${url}`;
                     assert.deepEqual([res.status(), new URL(page.url()).pathname], [200, end]);
-                    assert.ok((await styles(page)).includes(STYLE[to]), url);
+                    assert.ok((await styles(page)).some((f) => STYLE[to].includes(f)), url);
                 }
                 assert.equal((await page.goto(`${URL_}/da/findes-ikke.html`)).status(), 404);
                 // The scripts of the old site, which a page that was open during the change can still ask for: sent on by the
@@ -212,7 +213,7 @@ try {
             await step(`${to} uden server: forside, quiz, ordliste og en besøgt ordside, og der kan øves`, async () => {
                 for (const url of ['/da/', '/da/quiz.html', '/da/termer.html', '/da/termer/crimp.html']) {
                     await page.goto(URL_ + url);
-                    assert.ok((await styles(page)).includes(STYLE[to]), url);
+                    assert.ok((await styles(page)).some((f) => STYLE[to].includes(f)), url);
                 }
                 assert.deepEqual(await look(page), before);
                 await page.goto(`${URL_}/da/?category=gear`);

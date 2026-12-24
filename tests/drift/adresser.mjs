@@ -5,7 +5,8 @@
 //   node tests/drift/adresser.mjs --gammel <image> --ny <image>        two images (needs Docker)
 //   node tests/drift/adresser.mjs --gammel http://… --ny http://…      two servers that already run
 //
-// Both sites must be built from the data in tests/gammelt-site.tar.zst.
+// Both sites must be built from the data in tests/gammelt-site.tar.zst. An image of a later commit has other words and gyms,
+// so CI gives this the new site built from the old data, and tests the image itself with nginx.mjs.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { newSite, OLD_SITE } from '../../scripts/lib/facit.mjs';

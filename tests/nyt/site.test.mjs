@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -437,7 +437,7 @@ test('the words for the exercises are the ones in indhold/, and each address lea
 
 test('the front page and the quiz with everything they load weigh less than on the old site', () => {
     const old = ['styles.css', 'page-scripts.js', 'page-extras.js', 'learn.js'];
-    const now = ['stil.css', 'oev.css', 'side.js'];
+    const now = ['oev.css', 'side.js'];
     const fresh = newSite();
     const addresses = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/sider.json'), 'utf8')).pages;
     const sum = (dir, list) => list.reduce((n, f) => n + packed(readFileSync(path.join(dir, f))), 0);
@@ -445,6 +445,21 @@ test('the front page and the quiz with everything they load weigh less than on t
         const page = addresses[id][code].slice(1).replace(/(^|\/)$/, '$1index.html');
         const [a, b] = [sum(OLD_SITE, [page, `terms-data/${code}.js`, ...old, ...before]), sum(fresh, [page, `terms-data/${code}.js`, ...now, ...after])];
         assert.ok(b < a, `${id} ${code}: ${b} >= ${a}`);
+    }
+});
+
+test('the front page is ready to be shown after one style sheet, and a phone asks for its picture before that is read', () => {
+    const { length } = [...source.matchAll(/billeder\/hal-(?:aften-)?800\.\w+/g)];
+    assert.equal(length, 3);
+    for (const { code } of languages) {
+        for (const id of ['home', 'quiz']) assert.deepEqual([...pageOf(id, code).matchAll(/<link rel="stylesheet" href="([^?"]+)/g)].map((m) => m[1]), ['/oev.css'], `${id} ${code}`);
+        const early = [...pageOf('home', code).matchAll(/<link rel="preload" href="([^"]+)" as="image" type="image\/avif" media="([^"]+)" fetchpriority="high">/g)].map((m) => [m[1], m[2]]);
+        assert.deepEqual(early.map(([, media]) => media), ['light', 'dark'].map((t) => `(max-width: 820px) and (prefers-color-scheme: ${t})`), code);
+        // A picture the style does not use would be fetched for nothing. In one round trip a server sends about 14 kB.
+        for (const [url] of early) {
+            assert.ok(source.includes(`url("${url}")`), url);
+            assert.ok(statSync(path.join(dist, url)).size < 14000, url);
+        }
     }
 });
 

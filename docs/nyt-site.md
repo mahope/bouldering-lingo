@@ -8,7 +8,7 @@ Sitet er skrevet om i syv trin. Designet ligger i [nyt-design/](nyt-design/LAES-
 |---|---|
 | `indhold/` | Alle ord, tekster, adresser og haller som JSON med skemaer. Kender ingen generator. Se [indhold/LAES-MIG.md](../indhold/LAES-MIG.md) |
 | `generator/` | Den nye generator i Blood. `kerne/` regner og har ingen adgang til filer eller net. `program/` læser og skriver filer |
-| `klient/` | Stil og kode i browseren: `stil.css` til alle sider, `oev.css` til forsiden og quizzen, og TypeScript uden ramme. Pakkes med esbuild til `klient/build/`, som ikke er i git |
+| `klient/` | Stil og kode i browseren: `stil.css` til alle sider, `oev.css` til forsiden og quizzen med `stil.css` lagt ind, og TypeScript uden ramme. Pakkes med esbuild til `klient/build/`, som ikke er i git |
 | `statisk/` | Skriften, billederne, ikonerne og delingsbillederne, som de skal ligge på sitet |
 | `dist/` | Det byggede site. Kommer aldrig i git |
 

@@ -230,7 +230,7 @@ pub fn nginx(s: Site, a: Assets) -> str fails { Missing } {
         rules.push(Place { path: "$prefix/", before: "        error_page 404 $prefix/404.html;\n        try_files $$uri $$uri/ =404;\n", cache: "no-cache", after: "" })
     }
     rules.push(Place { path: "~* \\.(?:css|js)$$", before: "        access_log off;\n", cache: "public, max-age=31536000, immutable" })
-    rules.push(Place { path: "~* \\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2)$$", before: "        access_log off;\n", cache: "public, max-age=2592000" })
+    rules.push(Place { path: "~* \\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|woff2)$$", before: "        access_log off;\n", cache: "public, max-age=2592000" })
     rules.push(Place { path: "= /sw.js", cache: "no-cache" })
     rules.push(Place { path: "~* \\.webmanifest$$", before: "        types { }\n        default_type application/manifest+json;\n", cache: "public, max-age=86400" })
     rules.push(Place { path: "~* \\.geojson$$", before: "        types { }\n        default_type application/geo+json;\n", cache: "public, max-age=86400" })

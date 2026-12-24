@@ -414,7 +414,7 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
     .holds ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 820px) {
-    .scene { padding: 270px 0 0; background: var(--top) url("/billeder/hal-800.webp") 72% 0 / auto 290px no-repeat; }
+    .scene { padding: 270px 0 0; background: var(--top) url("/billeder/hal-800.avif") 72% 0 / auto 290px no-repeat; }
     .say { max-width: none; margin: 0; padding: 1.4rem var(--luft) 1.6rem; border-radius: 0; }
     .shouts { padding: 1.6rem var(--luft) 2.6rem; }
     .round, .strip, .entry, .shelves > li, .firsts ul, .prose > section, .pair, .calculator form { grid-template-columns: minmax(0, 1fr); }
@@ -438,8 +438,8 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
     .author { grid-template-columns: minmax(0, 1fr); }
     table { font-size: 1.05rem; }
 }
-@media (max-width: 820px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { background-image: url("/billeder/hal-aften-800.webp"); } }
-@media (max-width: 820px) { :root[data-theme="dark"] .scene { background-image: url("/billeder/hal-aften-800.webp"); } }
+@media (max-width: 820px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { background-image: url("/billeder/hal-aften-800.avif"); } }
+@media (max-width: 820px) { :root[data-theme="dark"] .scene { background-image: url("/billeder/hal-aften-800.avif"); } }
 
 /* Bevægelse er kun svaret på et tryk. */
 @media (prefers-reduced-motion: no-preference) {

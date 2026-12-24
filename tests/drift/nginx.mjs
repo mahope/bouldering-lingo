@@ -102,7 +102,7 @@ try {
         for (const [url, type, cache] of [
             ['/stil.css', 'text/css', 'public, max-age=31536000, immutable'], ['/side.js', 'application/javascript', 'public, max-age=31536000, immutable'],
             ['/sw.js', 'application/javascript', 'no-cache'], ['/skrift/lexend.woff2', 'font/woff2', 'public, max-age=2592000'],
-            [first(/^billeder\/.*webp$/), 'image/webp', 'public, max-age=2592000'], ['/images/og-da.png', 'image/png', 'public, max-age=2592000'], ['/images/favicon.svg', 'image/svg+xml', 'public, max-age=2592000'],
+            [first(/^billeder\/.*webp$/), 'image/webp', 'public, max-age=2592000'], [first(/^billeder\/.*avif$/), 'image/avif', 'public, max-age=2592000'], ['/images/og-da.png', 'image/png', 'public, max-age=2592000'], ['/images/favicon.svg', 'image/svg+xml', 'public, max-age=2592000'],
             ['/manifest.webmanifest', 'application/manifest+json', 'public, max-age=86400'], ['/da/data/', 'text/html', 'no-cache'], ['/sv/manifest.webmanifest', 'application/manifest+json', 'public, max-age=86400'],
             ['/data/gyms/DK.geojson', 'application/geo+json', 'public, max-age=86400'], ['/sitemap.xml', 'text/xml', 'public, max-age=3600'], ['/robots.txt', 'text/plain', 'public, max-age=3600'], ['/.well-known/security.txt', 'text/plain', 'public, max-age=3600'],
         ]) {

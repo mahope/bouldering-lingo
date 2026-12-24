@@ -99,7 +99,8 @@ npm run nyt:adresser -- --gammel <image> --ny <image>                    # every
 npm run nyt:statistik -- --gammel <image> --ny <image>                   # every statistics call on both
 ```
 
-The comparison builds the site from the words and gyms the old one was made of, so it stays green when they change. Wanted
+The comparison builds the site from the words and gyms the old one was made of, so it stays green when they change. So does
+`nyt:adresser` without arguments and in CI. With two images, both must be built from those words and gyms. Wanted
 differences are in `scripts/afvigelser.mjs`, each with a reason.
 
 ### Changing the domain (SITE_URL)
@@ -325,17 +326,25 @@ nginx answers on `boulderlingo.com`, redirects `www.boulderlingo.com` to it, kee
 the old addresses and serves the 404 page in the right language. TLS is terminated in front of the container.
 
 CI (`.forgejo/workflows/ci.yml`) tests the data, the generator, the site and the comparison, then builds the image and runs
-`scripts/proev-image.sh` on it: every address, header, redirect and Chromium test, and then the HTML checker. Firefox, WebKit,
+`scripts/proev-image.sh` on it: every page, header, redirect and Chromium test, every address of the old site, and then the HTML checker. Firefox, WebKit,
 `nyt:skift` and the tests with the real statistics script are run by hand: run them when `klient/` or the image changes.
 
 Deploys are done by hand, from a commit and not from a working copy:
 
 ```bash
+# only the first time, when the old site is running: keep it for the way back
+docker tag "$(docker inspect --format '{{.Image}}' <container>)" bouldering-lingo:foer-skiftet
+
 commit=$(git rev-parse --short origin/master)
 files=$(mktemp -d)
 git archive "$commit" | tar -x -C "$files"      # not straight into docker build: then .dockerignore is not used
 docker build -t "bouldering-lingo:$commit" "$files"
 docker run -d --name bouldering-lingo-test -p 127.0.0.1::80 "bouldering-lingo:$commit"     # look at it on a port of its own
+
+# the change: the same port and settings, only another image
+docker rm -f bouldering-lingo-test
+docker stop <container> && docker rename <container> "<container>-before-$commit"
+docker run -d --name <container> --restart unless-stopped -p <address>:<port>:80 "bouldering-lingo:$commit"
 ```
 
 ### The way back
@@ -345,18 +354,19 @@ each service worker clears the other's cache, and the old script addresses are r
 the redirect. `npm run nyt:skift` proves it in three browsers. So the way back is the image from before:
 
 ```bash
-# before the change: keep what is running now
-docker tag "$(docker inspect --format '{{.Image}}' <container>)" bouldering-lingo:foer-skiftet
-
-# back again: the same port and settings, only another image
+# the image that was tagged before the change
 docker stop <container> && docker rename <container> <container>-nyt
 docker run -d --name <container> --restart unless-stopped -p <address>:<port>:80 bouldering-lingo:foer-skiftet
 ```
 
+One case is not covered: `/quiz.js` and `/ape-index.js` have the same address on both sites. If a browser fetches the page just
+before an exchange and the script just after, it keeps the wrong script under that `?v=`. It only shows if the other site comes
+back, and a reload that skips the cache repairs it.
+
 If the old image is gone, it can be built again in the same way from `c5f7ed87`, the last commit
 with the old generator. Behind a platform that starts the containers itself, choose
 that image or commit there instead. Check afterwards with
-`curl -s https://boulderlingo.com/ | grep -o '/st[a-z]*\.css'`: the new site answers `/stil.css` and the old one `/styles.css`.
+`curl -s https://boulderlingo.com/ | grep -o '/[a-z]*\.css'`: the new site answers `/oev.css` and the old one `/styles.css`.
 
 ## License
 

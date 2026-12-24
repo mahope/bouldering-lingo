@@ -449,7 +449,7 @@ async function run(name) {
             // The very next visit gets the other site from the net, though the worker is still the first one's.
             await page.goto(`${own.url}/da/?category=gear`);
             const files = await looks();
-            assert.equal(files.includes('/stil.css'), to === 'ny', files.join(' '));
+            assert.equal(files.includes('/oev.css'), to === 'ny', files.join(' '));
             assert.equal(files.includes('/styles.css'), to === 'gammel', files.join(' '));
             assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('header')).display) !== 'inline', true);
             await answer(page, true);
@@ -467,7 +467,7 @@ async function run(name) {
             for (const address of ['/da/quiz.html', '/da/termer.html', '/da/?mode=daily']) {
                 await page.goto(own.url + address);
                 const now = await looks();
-                assert.ok(now.includes(to === 'ny' ? '/stil.css' : '/styles.css'), `${address} uden net: ${now.join(' ')} ${await page.title()}`);
+                assert.ok(now.some((f) => (to === 'ny' ? ['/stil.css', '/oev.css'] : ['/styles.css']).includes(f)), `${address} uden net: ${now.join(' ')} ${await page.title()}`);
             }
             await page.locator('#roundBtn').click();
             assert.equal(await page.locator('#flashcard').isVisible(), true);

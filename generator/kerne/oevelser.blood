@@ -189,6 +189,6 @@ pub fn quiz_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     let ld = QuizLd { name: x.h1.clone(), description: description.clone(), in_language: l.lang.code.clone(), url: s.abs(url), is_part_of: RefLd { id: s.website() } }
     render(s, a, l, View {
         id: Text.of("quiz"), active: .Quiz, urls: [s.url(.Quiz, o) for o in s.locals], title: x.title.clone(), description, ld: [Raw.of(ld)], main
-        styles: ["/oev.css"], scripts: exercise_scripts(l, "/quiz.js"), data: .Some(data)
+        base: "/oev.css", scripts: exercise_scripts(l, "/quiz.js"), data: .Some(data)
     })?
 }

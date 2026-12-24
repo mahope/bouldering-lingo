@@ -82,7 +82,7 @@ function filterRow(lang, list) {
 }
 
 const added = [
-    { files: /^((?:stil|oev)\.css|side\.js|del\.js|oev\.js|haller\.js|grader\.js|billeder\/[\w-]+\.webp|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
+    { files: /^((?:stil|oev)\.css|side\.js|del\.js|oev\.js|haller\.js|grader\.js|billeder\/[\w-]+\.(?:webp|avif)|skrift\/lexend\.woff2)$/, reason: 'Det nye designs egne filer.' },
     { files: new RegExp(`^(print\\.css|${printPages.map((url) => url.slice(1).replaceAll('.', '\\.')).join('|')})$`), reason: 'Ordlisten til print, én side på hvert sprog.' },
     { files: /^images\/ord\/..\/[a-z0-9-]+-[0-9a-f]{10}\.png$/, reason: 'Billedet af sætningen fra hallen, som vises, når et ord bliver delt.' },
 ];
@@ -289,13 +289,13 @@ const files = [
     },
     {
         files: /^nginx\.conf$/,
-        reason: 'Hoveder, adresser og alle 301 er ens. GeoJSON bliver pakket, skriften caches som billederne, og det gamle sites kode og stil bliver sendt videre.',
+        reason: 'Hoveder, adresser og alle 301 er ens. GeoJSON bliver pakket, skriften og AVIF caches som de andre billeder, og det gamle sites kode og stil bliver sendt videre.',
         same: (before, after) => {
             const lines = (text) => text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
             // The order of the lines inside a block means nothing to nginx, but the order of the blocks does.
             const own = (text) => GONE.reduce((t, f) => t.replace(movedBlock(f), ''), text);
             const blocks = (text) => lines(text).join('\n').split(/(?=^(?:server|location) )/m).map((b) => b.split('\n').sort().join('\n')).join('\n---\n');
-            return blocks(before.replace('application/manifest+json image/svg+xml;', 'application/manifest+json application/geo+json image/svg+xml;').replace('svg|ico)$', 'svg|ico|woff2)$')) === blocks(own(after));
+            return blocks(before.replace('application/manifest+json image/svg+xml;', 'application/manifest+json application/geo+json image/svg+xml;').replace('webp|svg|ico)$', 'webp|avif|svg|ico|woff2)$')) === blocks(own(after));
         },
     },
     {

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Builds the image and tests the very files it serves: every address against the old site, headers, compression and
-# caching, and the browser tests in Chromium. CI runs this, and so can you.
+# Builds the image and tests the very files it serves: every page and redirect, headers, compression and caching, and the
+# browser tests in Chromium. Every address of the old site is asked of the new one built from the same old data, behind the
+# same nginx, so a gym or a word that has changed since is not an error. CI runs this, and so can you.
 #
 #   scripts/proev-image.sh [image]     default: bouldering-lingo
 #
@@ -25,16 +26,20 @@ docker build -f tests/Dockerfile --build-arg "BYG=$id-byg" -t "$id" .
 
 docker network create "$id" >/dev/null
 docker run -d --label "proeve=$id" --network "$id" --network-alias ny "$image" >/dev/null
-# The old site, served as it was: the same nginx with its files and its configuration.
+# serve <name> <directory in the test image>: that site behind the nginx of the image, with its own configuration.
 nginx=$(sed -n 's/^FROM \(nginx:[^ ]*\).*/\1/p' Dockerfile)
-old=$(docker create --label "proeve=$id" --network "$id" --network-alias gammel "$nginx")
-site=$logs/gammel
-mkdir "$site"
-docker run --rm --label "proeve=$id" "$id" sh -c 'tar -c -C dist.facit-*/site .' | tar -x -C "$site"
-docker cp "$site/nginx.conf" "$old:/etc/nginx/conf.d/default.conf"
-rm "$site/nginx.conf" "$site/CNAME"
-docker cp "$site/." "$old:/usr/share/nginx/html/"
-docker start "$old" >/dev/null
+serve() {
+  local site=$logs/$1 container
+  container=$(docker create --label "proeve=$id" --network "$id" --network-alias "$1" "$nginx")
+  mkdir "$site"
+  docker run --rm --label "proeve=$id" "$id" sh -c "tar -c -C $2 ." | tar -x -C "$site"
+  docker cp "$site/nginx.conf" "$container:/etc/nginx/conf.d/default.conf"
+  rm "$site/nginx.conf" "$site/CNAME"
+  docker cp "$site/." "$container:/usr/share/nginx/html/"
+  docker start "$container" >/dev/null
+}
+serve gammel 'dist.facit-*/site'
+serve ny-gamle-data 'dist.facit-*/ny-*'
 
 failed=0
 names=()
@@ -56,7 +61,7 @@ wait_all() {
 }
 # The servers first: with a server that does not answer, the rest means nothing.
 check nginx node tests/drift/nginx.mjs --address http://ny
-check adresser node tests/drift/adresser.mjs --gammel http://gammel --ny http://ny
+check adresser node tests/drift/adresser.mjs --gammel http://gammel --ny http://ny-gamle-data
 check sammenlign node scripts/sammenlign.mjs
 wait_all
 # Two at a time, so a small runner has memory for the browsers.

@@ -360,8 +360,11 @@ docker run -d --name <container> --restart unless-stopped -p <address>:<port>:80
 ```
 
 No style or script has the address of another file on the other site (a test checks it). So a browser that gets the page from
-one site and asks the other for its script gets a 404 or a redirect, neither of which it remembers, and never a wrong file that
-it would keep for a year. Reloading the page is enough.
+the new site and asks the old one for its script gets a 404, which it does not remember, and never a wrong file that it would
+keep for a year. Reloading the page is enough.
+
+On the way back, stop the new site before the old one starts, as above. If both answer for a moment, the old service worker can
+follow a redirect while it fills its cache, and keep the new script under the old address until the site data is cleared.
 
 If the old image is gone, it can be built again in the same way from `c5f7ed87`, the last commit
 with the old generator. Behind a platform that starts the containers itself, choose

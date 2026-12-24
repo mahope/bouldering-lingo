@@ -1,5 +1,5 @@
 // Leitner spaced repetition, with a fake clock and fake localStorage.
-// The same tests run against both sites: tests/learn.test.js (learn.js) and tests/nyt/oevelser.test.mjs (klient/gentagelse.ts).
+// Written for the old site and passed by both. Run by tests/nyt/oevelser.test.mjs.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 

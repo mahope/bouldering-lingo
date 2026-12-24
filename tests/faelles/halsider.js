@@ -1,6 +1,6 @@
 // The gym pages: every gym with its link for errors, credit, the search on the world page, and which pages search engines may
 // show (indhold/haller/indeks.json): the country's own languages and English.
-// The same tests run against both sites: tests/gyms-world.test.js (the old one) and tests/nyt/resultat.test.mjs (the new one).
+// Written for the old site and passed by both. Run by tests/nyt/resultat.test.mjs.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

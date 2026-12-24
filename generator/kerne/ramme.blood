@@ -1,8 +1,7 @@
 /// Rammen om alle sider: hoved, menu, sprogvælger, sidefod og strukturerede data.
 namespace bl
 
-/// Sætter det gemte tema og klassen `js`, før siden tegnes. nginx tillader netop denne tekst med dens sha256, så den skal
-/// være den samme som `THEME_BOOT` i `scripts/lib/layout.mjs`.
+/// Sætter det gemte tema og klassen `js`, før siden tegnes. nginx tillader netop denne tekst med dens sha256.
 pub const THEME_BOOT: str = "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('bouldering-lingo-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();"
 const THEME_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="moon" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>"#
 const MENU_ICON: str = r#"<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>"#
@@ -31,7 +30,11 @@ pub struct View {
     pub article: bool = false
     /// Sprogene, Google må vise siden på. Uden en liste er det alle.
     pub indexed: Option<Vec<str>> = .None
-    /// Sidens egne filer ud over `stil.css` og `side.js`, og de data, de læser.
+    /// Stilen, som alle sider har. Forsiden og quizzen bruger `oev.css`, hvor den er lagt ind.
+    pub base: str = "/stil.css"
+    /// Billeder, som stilen bruger øverst på siden. Uden en `preload` finder browseren dem først, når stilen er læst.
+    pub early: Option<Html> = .None
+    /// Sidens egne filer ud over `base` og `side.js`, og de data, de læser.
     pub styles: Vec<str> = []
     pub scripts: Vec<str> = []
     pub data: Option<Html> = .None
@@ -127,6 +130,8 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     for file in v.scripts { scripts.add(Html.of("\n<script defer src=\"${a.url(file)?}\"></script>")) }
     let styles = Html.empty()
     for file in v.styles { styles.add(Html.of("\n<link rel=\"stylesheet\" href=\"${a.url(file)?}\">")) }
+    let early = Html.empty()
+    if v.early is .Some(links) { early = links.clone() }
     let page_data = Html.empty()
     if v.data is .Some(data) { page_data = Html.of("\n<script type=\"application/json\" id=\"page-data\">$data</script>") }
     let no_hash = Html.of(if v.private_hash { " data-exclude-hash=\"true\"" } else { "" })
@@ -167,8 +172,8 @@ pub fn render(s: Site, a: Assets, l: Local, v: View) -> Output fails { Missing }
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <link rel="manifest" href="${l.lang.prefix}/manifest.webmanifest">
     <script>${Html.of(THEME_BOOT.clone())}</script>
-    <link rel="preload" href="/skrift/lexend.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="${a.url("/stil.css")?}">$styles
+    $early<link rel="preload" href="/skrift/lexend.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="${a.url(v.base)?}">$styles
     ${structured(v.ld)}
     <script defer src="${a.url("/side.js")?}"></script>$scripts
     <script defer src="${s.about.statistics.src}" data-website-id="${s.about.statistics.website_id}" data-domains="${Text.of(hosts)}" data-before-send="umamiBeforeSend"$no_hash></script>

@@ -1,5 +1,5 @@
 // The finished site: addresses, hreflang, links, sitemaps, service worker, nginx, manifests, security and statistics.
-// The same tests run against both sites: tests/site.test.js (the old one) and tests/nyt/resultat.test.mjs (the new one).
+// Written for the old site and passed by both. Run by tests/nyt/resultat.test.mjs.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

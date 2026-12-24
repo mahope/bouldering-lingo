@@ -10,7 +10,6 @@ import sharp from 'sharp';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FROM = path.join(ROOT, 'docs', 'nyt-design', 'img');
 const TO = path.join(ROOT, 'statisk', 'billeder');
-const HALL_WIDTHS = [800, 1600];
 
 // sRGB <-> OKLab (Björn Ottosson's matrices), so lightness can change without changing the hue.
 const toLinear = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
@@ -60,7 +59,9 @@ async function hall() {
     const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const dark = darkened(data);
     for (const [name, image] of [['hal', () => sharp(file)], ['hal-aften', () => sharp(dark, { raw: { width: info.width, height: info.height, channels: 3 } })]]) {
-        for (const width of HALL_WIDTHS) await image().resize({ width }).webp({ quality: 76, effort: 6 }).toFile(path.join(TO, `${name}-${width}.webp`));
+        await image().resize({ width: 1600 }).webp({ quality: 76, effort: 6 }).toFile(path.join(TO, `${name}-1600.webp`));
+        // The phone's is the largest thing on the front page there, so it has to be small: about half of the same in WebP.
+        await image().resize({ width: 800 }).avif({ quality: 42, effort: 6 }).toFile(path.join(TO, `${name}-800.avif`));
     }
 }
 // The wall behind the exercises, by day and in the evening.

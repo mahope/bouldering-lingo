@@ -1,7 +1,6 @@
 // Countries, from indhold/lande.json: every country and territory in ISO 3166-1 (alpha-2) plus Kosovo (XK), except
 // NOT_FETCHED, with continent, name, page slug and "in <country>" per language. Used by scripts/hent-haller.mjs (which
-// countries to fetch from OpenStreetMap) and by the build (continent grouping, country pages).
-import { LANG_META } from '../config.mjs';
+// countries to fetch from OpenStreetMap) and scripts/haller-status.mjs.
 import { readContent } from './indhold.mjs';
 
 const { continents, countries } = readContent('lande.json');
@@ -35,19 +34,4 @@ export const COUNTRY_TILES = {
 
 export function countryName(cc, lang) {
     return countries[cc].name[lang];
-}
-
-// The slug of a country page. Fixed in the file and never made from Node's country names: those follow the ICU version,
-// so a new Node could move a page without a redirect. scripts/landeslugs.mjs fills in new countries.
-export function countrySlug(cc, lang) {
-    const slug = countries[cc]?.slug?.[lang];
-    if (!slug) throw new Error(`No ${lang} slug for ${cc}: run node scripts/landeslugs.mjs`);
-    return slug;
-}
-
-// "in <country>" as a whole phrase, for the country-page templates ({inCountry}). Countries that take an article have
-// their own phrase ("in the United States", "negli Stati Uniti"). German and French templates avoid the phrase (article
-// and gender per country), so those languages have none.
-export function inCountry(cc, lang) {
-    return countries[cc].inCountry?.[lang] ?? LANG_META[lang].inCountry?.replace('{country}', countryName(cc, lang));
 }

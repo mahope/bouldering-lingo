@@ -2,9 +2,7 @@
   "name": "bouldering-lingo",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check",
-    "images": "node scripts/build-images.mjs",
+    "build": "scripts/byg.sh",
     "test": "node --test \"tests/*.test.js\"",
     "test:browser": "node tests/browser/ape-index.mjs",
     "nyt:byg": "scripts/byg.sh",
@@ -14,6 +12,10 @@
     "nyt:sammenlign": "node scripts/sammenlign.mjs",
     "nyt:html": "node tests/drift/html.mjs",
     "nyt:nginx": "node tests/drift/nginx.mjs",
+    "nyt:adresser": "node tests/drift/adresser.mjs",
+    "nyt:image": "scripts/proev-image.sh",
+    "nyt:skift": "node tests/drift/skift.mjs",
+    "nyt:statistik": "node tests/drift/statistik.mjs",
     "nyt:ordbilleder": "node scripts/byg-ordbilleder.mjs",
     "nyt:billeder": "node scripts/byg-billeder.mjs && node scripts/byg-deling.mjs"
   },

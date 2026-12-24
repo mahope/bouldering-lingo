@@ -2,18 +2,20 @@
 // the old site had no tests for. The pages themselves are run in real browsers by tests/browser/oevelser.mjs.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import path from 'node:path';
 import { test } from 'node:test';
 import * as learn from '../../klient/gentagelse.ts';
 import { afterAnswer, dailyTermIndex, filterTerms, known, maskTerm, swipeDirection } from '../../klient/oevelse.ts';
 import { askAbout, pickQuiz, QUESTIONS, scoreBand } from '../../klient/quizregler.ts';
 import * as round from '../../klient/runde.ts';
+import { OLD_SITE } from '../../scripts/lib/facit.mjs';
 
 const require = createRequire(import.meta.url);
 const NEW = {
     learn: { ...learn, KEY: learn.PROGRESS_KEY },
     practice: { ...round, KEY: round.DAILY_KEY, filterCards: filterTerms, maskTerm, swipeDirection },
 };
-const OLD = { learn: require('../../learn.js'), practice: require('../../daily-round.js') };
+const OLD = { learn: require(path.join(OLD_SITE, 'learn.js')), practice: require(path.join(OLD_SITE, 'daily-round.js')) };
 
 require('../faelles/gentagelse.js')(NEW.learn);
 require('../faelles/runde.js')(NEW);

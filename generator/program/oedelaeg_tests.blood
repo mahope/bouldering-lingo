@@ -299,24 +299,3 @@ test "filer til sprog, lande og sider, der ikke findes" {
         assert got.contains("indhold/artikler/nyhed.da.html: filen mangler")
     }
 }
-
-/// Ordenes adresser skal være dem, sitet har i dag. Filerne på sitet er skrevet af den gamle generator.
-test "slugify giver de samme adresser som den gamle generator" {
-    provide { std.sys.Host } {
-        let sides = bl.Json.parse(std.sys.Fs.read("${root()}/${bl.PAGES}")?)?
-        let seen: u64 = 0
-        if sides.get("termDir") is .Some(dirs) {
-            for lang in dirs.members {
-                let words = bl.Json.parse(std.sys.Fs.read("${root()}/${bl.term_file(lang.key)}")?)?
-                if words.get("terms") is .Some(terms) {
-                    for t in terms.members {
-                        let page = "${root()}${lang.value.text}${bl.slugify(t.value.text_at("term"), lang.key)}.html"
-                        if !std.sys.Fs.exists(page)? { std.r#test.fail_msg("$page findes ikke") }
-                        seen += 1
-                    }
-                }
-            }
-        }
-        assert seen > 1000
-    }
-}

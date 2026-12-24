@@ -52,7 +52,9 @@ self.addEventListener('activate', (event) => event.waitUntil(activate()));
 async function load(cache: Cache, event: FetchEvent): Promise<Response> {
     const response = await fetch(event.request);
     if (response.ok) event.waitUntil(cache.put(bare(event.request.url), new Response(response.clone().body, response)).catch(() => undefined));
-    return response;
+    // Firefox bliver aldrig færdig med en fil, der er omdirigeret undervejs, når den kommer herfra. Det gamle sites kode er
+    // sendt videre til den nye, og en side, der var åben under skiftet, kan stadig bede om den.
+    return response.redirected ? new Response(response.body, response) : response;
 }
 async function networkFirst(event: FetchEvent): Promise<Response> {
     const { request } = event;

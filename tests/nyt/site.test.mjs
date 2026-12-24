@@ -2,13 +2,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import zlib from 'node:zlib';
 import { calculate } from '../../klient/armspaend.ts';
-import { THEME_BOOT } from '../../scripts/lib/layout.mjs';
+import { newSite, OLD_ROOT, OLD_SITE } from '../../scripts/lib/facit.mjs';
 import { parsePage } from '../../scripts/lib/laes-side.mjs';
 import { loadGyms } from '../../scripts/lib/site.mjs';
 import { buildWorld, readNotDuplicates, readOsmCache, readWikidata } from '../../scripts/lib/world-gyms.mjs';
@@ -57,12 +57,12 @@ test('the pages keep to the Content-Security-Policy: nothing inline but the them
     const policy = readFileSync(path.join(dist, 'nginx.conf'), 'utf8');
     for (const [file, html] of pages) {
         const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-        assert.deepEqual(inline, [THEME_BOOT], file);
+        assert.equal(inline.length, 1, file);
+        assert.ok(policy.includes(`'sha256-${crypto.createHash('sha256').update(inline[0]).digest('base64')}'`), file);
         assert.doesNotMatch(html, /<style|\sstyle=|\son[a-z]+=|javascript:/i, file);
         const loaded = [...html.matchAll(/<(?:script|img|link rel="(?:stylesheet|preload|icon)"|source|iframe)[^>]*?(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
         assert.deepEqual(loaded.filter((u) => !u.startsWith('/')), ['https://stats.mahoje.dk/s.js'], file);
     }
-    assert.ok(policy.includes(`'sha256-${crypto.createHash('sha256').update(THEME_BOOT).digest('base64')}'`));
     assert.doesNotMatch(css + exerciseCss, /https?:|@import|data:/);
 });
 
@@ -126,7 +126,9 @@ test('the fixed texts on the gym pages are in the font too', () => {
 });
 
 test('the pages, the styles and the script weigh less than on the old site', () => {
-    const old = (f) => readFileSync(path.join(root, f));
+    // Both sites from the same data, so a new gym or word does not count.
+    const fresh = newSite();
+    const old = (f) => readFileSync(path.join(OLD_SITE, f));
     assert.ok(packed(css) < packed(old('styles.css')), `stil.css ${packed(css)}`);
     const script = packed(readFileSync(path.join(dist, 'side.js')));
     const before = packed(old('page-scripts.js')) + packed(old('page-extras.js'));
@@ -140,8 +142,8 @@ test('the pages, the styles and the script weigh less than on the old site', () 
     }, packed(html));
     // The list for print is new. It has the same words as the list to search in, so it may weigh no more than that one did.
     const print = Object.fromEntries(languages.map(({ code }) => [addresses.print[code].slice(1), addresses.terms[code].slice(1)]));
-    for (const [file, html] of pages) {
-        const [now, then] = [weight(dist, html), weight(root, old(print[file] ?? file).toString())];
+    for (const file of files(fresh).filter((f) => f.endsWith('.html'))) {
+        const [now, then] = [weight(fresh, readFileSync(path.join(fresh, file), 'utf8')), weight(OLD_SITE, old(print[file] ?? file).toString())];
         assert.ok(now < then, `${file}: ${now} >= ${then}`);
     }
 });
@@ -379,6 +381,10 @@ test('nothing moves for a reader who has asked for less motion', () => {
     assert.doesNotMatch(outside, /\b(?:animation|transition|transform|scroll-behavior)\s*:/);
 });
 
+test('no page has spaces at the end of a line', () => {
+    for (const [file, html] of pages) assert.doesNotMatch(html, /[ \t]$/m, file);
+});
+
 test('two builds give the same bytes, whatever the clock and the language of the machine', () => {
     const [a, b] = ['', 'x'].map(() => mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-')));
     try {
@@ -431,12 +437,30 @@ test('the words for the exercises are the ones in indhold/, and each address lea
 
 test('the front page and the quiz with everything they load weigh less than on the old site', () => {
     const old = ['styles.css', 'page-scripts.js', 'page-extras.js', 'learn.js'];
-    const now = ['stil.css', 'oev.css', 'side.js'];
+    const now = ['oev.css', 'side.js'];
+    const fresh = newSite();
+    const addresses = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/sider.json'), 'utf8')).pages;
     const sum = (dir, list) => list.reduce((n, f) => n + packed(readFileSync(path.join(dir, f))), 0);
     for (const { code } of languages) for (const [id, before, after] of [['home', ['app.js', 'daily-round.js', 'daily-term.js'], ['oev.js']], ['quiz', ['quiz.js'], ['quiz.js']]]) {
         const page = addresses[id][code].slice(1).replace(/(^|\/)$/, '$1index.html');
-        const [a, b] = [sum(root, [page, `terms-data/${code}.js`, ...old, ...before]), sum(dist, [page, `terms-data/${code}.js`, ...now, ...after])];
+        const [a, b] = [sum(OLD_SITE, [page, `terms-data/${code}.js`, ...old, ...before]), sum(fresh, [page, `terms-data/${code}.js`, ...now, ...after])];
         assert.ok(b < a, `${id} ${code}: ${b} >= ${a}`);
+    }
+});
+
+test('the front page is ready to be shown after one style sheet, and a phone asks for its picture before that is read', () => {
+    const { length } = [...source.matchAll(/billeder\/hal-(?:aften-)?800\.\w+/g)];
+    assert.equal(length, 3);
+    for (const { code } of languages) {
+        for (const id of ['home', 'quiz']) assert.deepEqual([...pageOf(id, code).matchAll(/<link rel="stylesheet" href="([^?"]+)/g)].map((m) => m[1]), ['/oev.css'], `${id} ${code}`);
+        const early = [...pageOf('home', code).matchAll(/<link rel="preload" href="([^"]+)" as="image" type="image\/avif" media="([^"]+)" fetchpriority="high">/g)].map((m) => [m[1], m[2]]);
+        // The picture and its theme together: swapped names would fetch the evening picture in the light theme for nothing.
+        assert.deepEqual(early, [['hal-800', 'light'], ['hal-aften-800', 'dark']].map(([f, t]) => [`/billeder/${f}.avif`, `(max-width: 820px) and (prefers-color-scheme: ${t})`]), code);
+        // A picture the style does not use would be fetched for nothing. In one round trip a server sends about 14 kB.
+        for (const [url] of early) {
+            assert.ok(source.includes(`url("${url}")`), url);
+            assert.ok(statSync(path.join(dist, url)).size < 14000, url);
+        }
     }
 });
 

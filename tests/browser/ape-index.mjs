@@ -1,9 +1,8 @@
 // The ape index calculator in a real browser: every network call, the keyboard, the live region, sharing and axe.
-//   npm install --no-save --ignore-scripts playwright axe-core && npm run test:browser
-// NYT=1 runs it on the new site in dist/ instead (see docs/nyt-site.md).
+//   scripts/byg.sh && npm run test:browser
 // PW_DIR=<dir with node_modules> uses packages installed somewhere else; SHOTS=<dir> also writes the screenshots,
 // and ONLY=<text> runs only the checks whose name contains it.
-// Not part of `npm test`, which needs no packages. The site is served from the repo as https://boulderlingo.com with
+// Not part of `npm test`, which needs no packages. The site in dist/ is served as https://boulderlingo.com with
 // the CSP from nginx.conf, so the real page and the real Umami script run; statistics are recorded and never sent.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,10 +11,8 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const nyt = Boolean(process.env.NYT);
-const root = nyt ? path.join(repo, 'dist') : repo;
-// What the two sites call the same things.
-const [SHARE, BACK, SCRIPT] = nyt ? ['#apeShareButton', '.trail a', '/side.js'] : ['#apeShareBtn', '.breadcrumb a', '/page-extras.js'];
+const root = path.join(repo, 'dist');
+const [SHARE, BACK, SCRIPT] = ['#apeShareButton', '.trail a', '/side.js'];
 const require = createRequire(process.env.PW_DIR ? path.join(process.env.PW_DIR, 'x.js') : import.meta.url);
 const { chromium } = require('playwright');
 const axePath = require.resolve('axe-core/axe.min.js');

@@ -14,7 +14,7 @@ mangler. Tal pr. land står i [haller-status.md](haller-status.md), valgene i [b
 | Nye haller vises først efter et menneskeligt tjek | Nej. En fast regel (`isShown`) afgør det, og usikre objekter vises ikke |
 | Hele haldatabasen udgives under ODbL | Ja, med kreditering på alle hal-sider og download på `/data/` |
 | Ret de danske data først | Rettet bagefter, 23/12-2026 (se [Fejl i de nuværende data](#fejl-i-de-nuværende-data)) |
-| Natligt cron-job på agent-worker | Ikke bygget. Forslaget står under [Drift](#drift-månedlig-opdatering-forslag-ikke-bygget) |
+| Natligt cron-job | Ikke bygget. Forslaget står under [Drift](#drift-månedlig-opdatering-forslag-ikke-bygget) |
 | Byg halsiderne i Docker | Nej. HTML'en genereres og committes som resten af sitet |
 
 # Bygget og live
@@ -74,14 +74,14 @@ Kun haller, der er kendt indendørs, har navn og website og ikke er markeret `di
 
 ## Drift: månedlig opdatering (forslag, ikke bygget)
 
-Anbefaling: en cron på agent-worker første søndag i måneden kl. 03:
+Anbefaling: en cron på en fast maskine første søndag i måneden kl. 03:
 
 1. `git pull` på en fast arbejdskopi, `node scripts/hent-wikidata.mjs` og `node scripts/hent-haller.mjs --refresh-days 25 --max-minutes 240` (genoptages næste nat, hvis den ikke når igennem).
 2. `node scripts/lav-alfabet.mjs`, så nye bogstaver i hallernes navne kan sorteres. Uden det stopper `tjek` ved et ukendt tegn.
-3. `node scripts/build.mjs && node scripts/haller-status.mjs && scripts/tjek.sh && npm test`.
+3. `scripts/tjek.sh && scripts/byg.sh && node scripts/haller-status.mjs && npm test && npm run nyt:test`.
 4. Commit på en gren `data/haller-<dato>` og push. Forgejo-CI kører testene, og PR-robotten opretter PR'en, så et menneske ser diffen (antal haller pr. land) før merge og deploy.
 
-Alternativet, Forgejo-CI i et natvindue, er muligt, men et job på 2-4 timer med 20 s pauser binder en runner, og CI-runnere bør ikke lave udgående massekald. Cron på agent-worker er derfor valgt som forslag.
+Alternativet, Forgejo-CI i et natvindue, er muligt, men et job på 2-4 timer med 20 s pauser binder en runner, og CI-runnere bør ikke lave udgående massekald. Cron på en fast maskine er derfor valgt som forslag.
 
 # Research før bygningen
 
@@ -218,7 +218,7 @@ ikke er til automatiske kørsler. Prøven er derfor hentet fra
   Ca. 200 lande giver en fuld runde på cirka tre uger, så hvert land opdateres højst månedligt.
 - Højst 4 forsøg pr. land (30, 60, 120 sekunders pause). Derefter springes landet over.
 - **Stop hele kørslen ved 401, 403 eller 429**, og efter 3 fejlede lande i træk.
-- Råsvar caches på agent-worker uden for git. Et svar med `remark` (delvise data) afvises.
+- Råsvar caches uden for git. Et svar med `remark` (delvise data) afvises.
 - Falder antallet af haller i et land med mere end 20 % i forhold til sidst, gemmes intet, og der sendes besked.
 
 Prøvescriptet har loftet på 4 forsøg, stop ved 401/403/429, cache og `User-Agent`. Resten (natvindue,

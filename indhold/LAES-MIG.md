@@ -1,13 +1,13 @@
 # Indholdet på sitet
 
-Alle ord, tekster, adresser og haller ligger her som JSON, artiklerne som HTML. Filerne ved intet om, hvilken generator der læser dem. Den nuværende (`scripts/build.mjs`) og den nye (`generator/`) bruger de samme filer.
+Alle ord, tekster, adresser og haller ligger her som JSON, artiklerne som HTML. Filerne ved intet om generatoren, der læser dem (`generator/`).
 
 Efter en rettelse:
 
 ```bash
 scripts/tjek.sh          # alle fejl i data på én gang, med fil og felt (kræver Clang)
-node scripts/build.mjs   # skriver sitet
-npm test
+scripts/byg.sh           # skriver sitet i dist/
+npm test && npm run nyt:test
 ```
 
 Hver filtype har et JSON Schema i `skema/`, og alle felter er beskrevet dér. Skemaerne siger, hvordan en fil skal se ud. Alt, der går på tværs af filer (henvisninger, dubletter, adresser), står i `generator/kerne/`.

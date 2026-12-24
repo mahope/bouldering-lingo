@@ -163,7 +163,7 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Et forkert svar i quizzen har et kryds og en rød kant**, og det rigtige har et flueben. Teksten bliver ikke streget over, for man skal kunne læse, hvad man tog fejl af.
 - **Kommer ordfilen ikke, siger siden det**, og knapperne til øvelserne er væk. Resten af siden virker, og gemt fremgang bliver ikke rørt. Det kan ske, når nettet ryger, mens siden hentes.
 - **Med reduceret bevægelse følger kortet ikke fingeren.** Swipe virker stadig, og knappen viser, hvor man er på vej hen.
-- **`oev.css` ligger for sig**, fordi kun to sider bruger den. Ellers skulle hver halside hente den.
+- **`oev.css` ligger for sig**, fordi kun to sider bruger den. Ellers skulle hver halside hente den. Fra trin 7 har den `stil.css` lagt ind, så forsiden og quizzen nøjes med én fil.
 - **Øvelsernes billeder er ikke med i service workerens faste liste.** De gemmes, når de har været vist. Uden dem mangler kun pynten.
 - **Statistikken får kun faste værdier**: kategori, niveau, sprog, retning, kasse og et groft interval for quizzens resultat. Aldrig hvilket ord det var.
 
@@ -194,3 +194,18 @@ Graderingsomregneren og dagens term hører til delmål 3, men lå på grenen (7d
 - **Haller uden for skærmen bliver først stillet op, når de er på vej ind** (`content-visibility`), og listen er et gitter i stedet for spalter. Den blokerede tid på Tysklands side faldt fra 166 til 53 ms på en telefon, og det gamle site ligger på 52. At droppe spalterne alene hjalp ikke. At springe en hel by over ad gangen hjalp lige så meget, men så kender browseren ikke højden, og rullebjælken hopper. Hallerne læses nu på tværs i stedet for ned ad hver spalte.
 - **En gruppe på kortet hedder "97 haller, zoom ind" for en skærmlæser.** Før hørte man kun tallet.
 - **Om-siden nævner børnene uden alder.** Tallene blev forkerte hvert år.
+
+## Skiftet (nyt site, trin 7)
+
+- **Sitet bygges i Docker og ligger ikke længere i git.** Det færdige image er nginx og filer. Alt, bygget henter, er låst med en checksum, og selve sitet bygges uden net. Så giver et commit det samme site, også om et år.
+- **Clang hentes fra Debians arkiv på en fast dato** med en checksum på hver pakke. Den almindelige kilde skifter version undervejs, og så kan et gammelt commit ikke bygges igen.
+- **Det gamle sites sidste output er gemt som én pakket fil på 2,6 MB**, sammen med de ord og haller, det blev bygget af. Sammenligneren bygger det nye site af de samme, så en rettelse i et ord ikke får den til at fejle.
+- **De gamle adresser på kode og stil sendes videre med `no-cache`.** Ellers husker en browser en 301 for altid, og efter en vej tilbage ville det gamle site hente det nyes kode.
+- **Service workeren giver et omdirigeret svar videre som et nyt svar.** Firefox blev aldrig færdig med det ellers, så en gammel side, der var åben under skiftet, ville mangle sin kode. Prøven af skiftet fandt det.
+- **Forslaget om et andet sprog ligger nederst på skærmen, som på det gamle site.** Øverst skubbede det hele siden ned, når koden var hentet. Siden får plads nederst, så forslaget aldrig dækker det, der har fokus.
+- **Mens Lexend hentes, vises en skrift med de samme mål.** Uden den sprang siden på en telefon med langsomt net. Målt med sen skrift og sen kode er flytningen nu under 0,05 på alle sider, der er prøvet, og før op til 0,37.
+- **Haller uden for skærmen regnes for 8,8rem høje i stedet for 7,4.** Den højeste hal stak ellers ind over den næste, og så regnes linkene for dækkede.
+- **Kortet bygges i flere bidder.** Hallerne læses, mens Leaflet hentes, og mærkerne sættes på bagefter. Det længste stop på Tysklands side faldt fra cirka 220 til 105 ms på en telefon.
+- **Forsiden henter ét stilark og beder om hallen med det samme.** Billedet på en telefon er AVIF på 11 kB i stedet for WebP på 20, og `<link rel="preload">` henter det uden at vente på stilen. Alle browsere, sitet er bygget til, kan AVIF. Har man valgt et andet tema end telefonens, bliver ét billede hentet forgæves den første gang.
+- **CI prøver de gamle adresser mod det nye site bygget af de gamle data.** Imaget har de nyeste ord og haller, så dér ville en ny hal ligne en fejl. Imaget bliver selv prøvet side for side af `nginx.mjs`.
+- **`/50x.html` er væk.** Det var nginx' egen standardside, som ingen linkede til.

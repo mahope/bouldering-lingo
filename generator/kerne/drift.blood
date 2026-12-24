@@ -9,7 +9,7 @@ pub fn support_files(s: Site, a: Assets, pages: Vec<Output>, worker: str) -> Vec
     out.push(DataFile { url: "/robots.txt", text: "User-agent: *\nAllow: /\n\nSitemap: ${s.abs(Text.of("/sitemap.xml")).raw()}\n" })
     out.push(DataFile { url: "/CNAME", text: "$host\n" })
     out.push(DataFile { url: "/.well-known/security.txt", text: security(s)? })
-    out.push(DataFile { url: "/nginx.conf", text: nginx(s) })
+    out.push(DataFile { url: "/nginx.conf", text: nginx(s, a)? })
     let manifests: Vec<DataFile> = []
     for l in s.locals { manifests.push(DataFile { url: manifest_url(l), text: manifest(s, l)? }) }
     out.push(DataFile { url: "/sw.js", text: service_worker(s, a, pages, manifests, worker)? })
@@ -176,7 +176,15 @@ priv fn headers(s: Site, indent: str, cache: str) -> str {
 }
 priv struct Place { path: str, before: str = "", cache: str, after: str = "        try_files $$uri =404;\n" }
 
-pub fn nginx(s: Site) -> str {
+/// Kode og stil fra det gamle site og filen, der har overtaget. En side, nogen har haft åben siden før skiftet, kan stadig
+/// spørge efter dem.
+const OLD_FILES: Vec<(str, str)> = [
+    ("/styles.css", "/stil.css"), ("/app.js", "/oev.js"), ("/daily-round.js", "/oev.js"), ("/daily-term.js", "/oev.js"), ("/learn.js", "/oev.js")
+    ("/page-extras.js", "/side.js"), ("/page-scripts.js", "/side.js"), ("/terms-page.js", "/side.js"), ("/categories-page.js", "/side.js")
+    ("/gyms-page.js", "/haller.js"), ("/grades-page.js", "/grader.js"), ("/ape-index-page.js", "/ape-index.js")
+]
+
+pub fn nginx(s: Site, a: Assets) -> str fails { Missing } {
     let host = s.host()
     let names = host.clone()
     for h in s.about.legacy_hosts { names.push(" ${h.raw()}") }
@@ -211,6 +219,10 @@ pub fn nginx(s: Site) -> str {
     out.push(headers(s, "    ", ""))
     out.push("\n    # Old Danish URLs from before the site had more than one language.\n")
     for from in s.addresses.redirects.keys_view() { out.push("    location = $from { return 301 ${at(s.addresses.redirects, from).raw()}; }\n") }
+    // En browser husker en 301 for altid, og de her adresser findes igen, hvis man går tilbage til det gamle site. Derfor
+    // skal den spørge hver gang.
+    out.push("\n    # Scripts and styles of the old site. Not cached, because they are files again if the old site comes back.\n")
+    for f in OLD_FILES { out.push("    location = ${f.0} {\n${headers(s, "        ", "no-cache")}        return 301 ${a.url(f.1)?.raw()};\n    }\n") }
     let rules: Vec<Place> = []
     for l in s.locals {
         if l.lang.prefix.is_empty() { continue }
@@ -218,7 +230,7 @@ pub fn nginx(s: Site) -> str {
         rules.push(Place { path: "$prefix/", before: "        error_page 404 $prefix/404.html;\n        try_files $$uri $$uri/ =404;\n", cache: "no-cache", after: "" })
     }
     rules.push(Place { path: "~* \\.(?:css|js)$$", before: "        access_log off;\n", cache: "public, max-age=31536000, immutable" })
-    rules.push(Place { path: "~* \\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2)$$", before: "        access_log off;\n", cache: "public, max-age=2592000" })
+    rules.push(Place { path: "~* \\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|woff2)$$", before: "        access_log off;\n", cache: "public, max-age=2592000" })
     rules.push(Place { path: "= /sw.js", cache: "no-cache" })
     rules.push(Place { path: "~* \\.webmanifest$$", before: "        types { }\n        default_type application/manifest+json;\n", cache: "public, max-age=86400" })
     rules.push(Place { path: "~* \\.geojson$$", before: "        types { }\n        default_type application/geo+json;\n", cache: "public, max-age=86400" })

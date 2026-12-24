@@ -1,6 +1,6 @@
 // The ape index calculator: the arithmetic and the finished pages in every language.
 // The calculator itself is run in a real browser by tests/browser/ape-index.mjs.
-// The same tests run against both sites: tests/ape-index.test.js (the old one) and tests/nyt/ape-index.test.mjs (the new one).
+// Written for the old site and passed by both. Run by tests/nyt/ape-index.test.mjs.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

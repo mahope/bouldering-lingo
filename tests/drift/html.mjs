@@ -20,7 +20,13 @@ const kinds = new Set(pages.map((f) => {
 const control = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-html-'));
 chmodSync(control, 0o755);
 writeFileSync(path.join(control, 'kontrol.html'), '<!DOCTYPE html><html lang="en"><title>x</title><p>a</div>');
-const run = spawnSync('docker', ['run', '--rm', '--network', 'none', '--memory', '3g', '-v', `${dist}:/dist:ro`, '-v', `${control}:/kontrol:ro`, IMAGE, 'vnu', '--skip-non-html', '--format', 'json', '/dist', '/kontrol'], { encoding: 'utf8', maxBuffer: 1 << 28 });
+// Copied in and not mounted, so it also works where Docker runs on another machine than this script.
+const name = `bouldering-lingo-html-${process.pid}-${Date.now()}`;
+const docker = (...args) => spawnSync('docker', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
+docker('create', '--name', name, '--network', 'none', '--memory', '3g', IMAGE, 'vnu', '--skip-non-html', '--format', 'json', '/dist', '/kontrol');
+for (const [from, to] of [[dist, '/dist'], [control, '/kontrol']]) docker('cp', from, `${name}:${to}`);
+const run = docker('start', '-a', name);
+docker('rm', '-f', '-v', name);
 rmSync(control, { recursive: true });
 const start = run.stderr.indexOf('{"');
 if (start < 0) {

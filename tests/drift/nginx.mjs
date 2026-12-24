@@ -1,39 +1,21 @@
-// The new site in dist/ behind a real nginx with the nginx.conf the generator wrote: every address, every redirect, the
-// 404 pages, the headers, compression and caching.
+// The new site behind a real nginx: every address, every redirect, the 404 pages, the headers, compression and caching.
 //
-//   node tests/drift/nginx.mjs [directory]     default: dist/
-//
-// Needs Docker. The container has its own name and a free port on localhost, and is removed again.
+//   node tests/drift/nginx.mjs                                       the site in dist/ (needs Docker)
+//   node tests/drift/nginx.mjs --image <image> [--site <directory>]  an image, with the files that went into it (needs Docker)
+//   node tests/drift/nginx.mjs --address http://… [--site <directory>]   a server that already runs
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import http from 'node:http';
-import os from 'node:os';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { OLD_SITE } from '../../scripts/lib/facit.mjs';
+import { client, each, options, start } from './server.mjs';
 
 const root = path.join(import.meta.dirname, '../..');
-const dist = path.resolve(process.argv[2] ?? path.join(root, 'dist'));
-const IMAGE = 'nginx:1.31-alpine';
-const name = `bouldering-lingo-nginx-${process.pid}-${Date.now()}`;
-const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const { image, address, site: other } = options();
+const site = path.resolve(other ?? path.join(root, 'dist'));
 const json = (f) => JSON.parse(readFileSync(path.join(root, 'indhold', f), 'utf8'));
 const { redirects, pages } = json('sider.json');
 const { languages } = json('sprog.json');
-
-const agent = new http.Agent({ keepAlive: true, maxSockets: 16 });
-let port;
-/** One request, without following redirects. */
-const get = (url, headers = {}) => new Promise((done, fail) => {
-    http.get({ host: '127.0.0.1', port, path: url, agent, headers: { Host: 'boulderlingo.com', ...headers } }, (res) => {
-        const parts = [];
-        res.on('data', (d) => parts.push(d)).on('end', () => done({ status: res.statusCode, headers: res.headers, body: Buffer.concat(parts) })).on('error', fail);
-    }).on('error', fail);
-});
-async function each(items, job) {
-    const queue = [...items];
-    await Promise.all(Array.from({ length: 16 }, async () => { while (queue.length) await job(queue.shift()); }));
-}
 
 let failed = 0;
 async function check(title, job) {
@@ -43,31 +25,16 @@ async function check(title, job) {
     }
 }
 
-// The headers of the site that is live today. The new site may not send fewer.
-const live = readFileSync(path.join(root, 'nginx.conf'), 'utf8');
+// The headers of the old site. The new one may not send fewer.
+const live = readFileSync(path.join(OLD_SITE, 'nginx.conf'), 'utf8');
 const wanted = Object.fromEntries([...live.slice(0, live.indexOf('\n    location ')).matchAll(/add_header (\S+) "([^"]*)" always;/g)].map((m) => [m[1].toLowerCase(), m[2]]));
 assert.equal(Object.keys(wanted).length, 7);
 const secure = (res, url) => { for (const [k, v] of Object.entries(wanted)) assert.equal(res.headers[k], v, `${url}: ${k}`); };
 
-const site = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-nginx-'));
+const server = address ? { address, stop() {} } : await start(image ? { image } : { site });
+const { get, close } = client(server.address);
 try {
-    // As in the image: the configuration does not lie among the files.
-    cpSync(dist, site, { recursive: true });
-    rmSync(path.join(site, 'nginx.conf'));
-    docker('create', '--name', name, '-p', '127.0.0.1::80', IMAGE);
-    docker('cp', `${site}/.`, `${name}:/usr/share/nginx/html/`);
-    docker('cp', path.join(dist, 'nginx.conf'), `${name}:/etc/nginx/conf.d/default.conf`);
-    docker('start', name);
-    port = Number(docker('port', name, '80/tcp').split(':').pop());
-    for (let i = 0; ; i++) {
-        try { await get('/'); break; } catch (e) {
-            if (i > 40) throw new Error(`nginx never answered: ${e.message}\n${execFileSync('docker', ['logs', name], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })}`);
-            await new Promise((r) => { setTimeout(r, 250); });
-        }
-    }
-    console.log(docker('exec', name, 'nginx', '-v') || IMAGE);
-
-    const files = readdirSync(site, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(site, path.join(e.parentPath, e.name)));
+    const files = readdirSync(site, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(site, path.join(e.parentPath, e.name))).filter((f) => !['nginx.conf', 'CNAME'].includes(f));
     await check('every page answers 200 with its own bytes, no-cache and all security headers', async () => {
         const html = files.filter((f) => f.endsWith('.html'));
         await each(html, async (f) => {
@@ -88,7 +55,7 @@ try {
         await each(urls, async (u) => assert.equal((await get(u)).status, 200, u));
         return `: ${urls.length}`;
     });
-    await check('every redirect of the live site is there, answers 301 and leads to a page', async () => {
+    await check('every redirect of the old site is there, answers 301 and leads to a page', async () => {
         const old = [...live.matchAll(/location = (\S+) \{ return 301 (\S+); \}/g)].map((m) => [m[1], m[2]]);
         assert.ok(old.length >= 8);
         assert.deepEqual(Object.entries(redirects).sort(), old.sort());
@@ -98,6 +65,22 @@ try {
             assert.equal((await get(to)).status, 200, to);
         }
         return `: ${old.length}`;
+    });
+    await check('the scripts and styles of the old site lead to the new ones, and the browser asks again each time', async () => {
+        const old = readdirSync(OLD_SITE).filter((f) => /\.(js|css)$/.test(f) && !files.includes(f));
+        assert.ok(old.length >= 12, String(old.length));
+        for (const f of old) {
+            const res = await get(`/${f}?v=0123456789`);
+            assert.deepEqual([res.status, res.headers['cache-control']], [301, 'no-cache'], f);
+            secure(res, f);
+            const to = await get(res.headers.location);
+            assert.equal(to.status, 200, f);
+            assert.equal(path.extname(res.headers.location.split('?')[0]), path.extname(f), f);
+        }
+        return `: ${old.length}`;
+    });
+    await check('nothing but the site can be read: no configuration, no source and none of nginx\'s own files', async () => {
+        for (const url of ['/nginx.conf', '/CNAME', '/50x.html', '/indhold/site.json', '/klient/side.ts', '/generator/workspace.blood', '/package.json', '/data/haller/wikidata.json', '/Dockerfile', '/.git/config']) if (image || address || url !== '/50x.html') assert.ok([403, 404].includes((await get(url)).status), url);
     });
     await check('www leads to the same address without www', async () => {
         for (const url of ['/', '/da/termer/crimp.html?a=1&b=2']) {
@@ -119,7 +102,7 @@ try {
         for (const [url, type, cache] of [
             ['/stil.css', 'text/css', 'public, max-age=31536000, immutable'], ['/side.js', 'application/javascript', 'public, max-age=31536000, immutable'],
             ['/sw.js', 'application/javascript', 'no-cache'], ['/skrift/lexend.woff2', 'font/woff2', 'public, max-age=2592000'],
-            [first(/^billeder\/.*webp$/), 'image/webp', 'public, max-age=2592000'], ['/images/og-da.png', 'image/png', 'public, max-age=2592000'], ['/images/favicon.svg', 'image/svg+xml', 'public, max-age=2592000'],
+            [first(/^billeder\/.*webp$/), 'image/webp', 'public, max-age=2592000'], [first(/^billeder\/.*avif$/), 'image/avif', 'public, max-age=2592000'], ['/images/og-da.png', 'image/png', 'public, max-age=2592000'], ['/images/favicon.svg', 'image/svg+xml', 'public, max-age=2592000'],
             ['/manifest.webmanifest', 'application/manifest+json', 'public, max-age=86400'], ['/da/data/', 'text/html', 'no-cache'], ['/sv/manifest.webmanifest', 'application/manifest+json', 'public, max-age=86400'],
             ['/data/gyms/DK.geojson', 'application/geo+json', 'public, max-age=86400'], ['/sitemap.xml', 'text/xml', 'public, max-age=3600'], ['/robots.txt', 'text/plain', 'public, max-age=3600'], ['/.well-known/security.txt', 'text/plain', 'public, max-age=3600'],
         ]) {
@@ -148,9 +131,8 @@ try {
         }
     });
 } finally {
-    agent.destroy();
-    try { docker('rm', '-f', '-v', name); } catch { /* it was never made */ }
-    rmSync(site, { recursive: true, force: true });
+    close();
+    server.stop();
 }
 console.log(failed ? `${failed} fejl` : 'Alt bestod');
 process.exit(failed ? 1 : 0);

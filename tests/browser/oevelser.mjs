@@ -1,22 +1,22 @@
-// The exercises in a real browser: the same checks on the old site and on the new one in dist/, saved progress carried
+// The exercises in a real browser: the same checks on the old site and on the new one, both made of the same old data
+// (scripts/lib/facit.mjs), saved progress carried
 // from one to the other and back, the change of service worker on the same address, and practising without a net.
 //
 //   node tests/browser/oevelser.mjs [chromium|firefox|webkit]… [only=text] [part=1/3]     default: all three, everything
 //
-// Needs the same as tests/browser/nyt.mjs. Checks that begin with "gammel" or "ny" are for one of the sites; the shared ones
-// are the only tests of app.js, quiz.js, page-scripts.js and gyms-page.js in a browser.
+// Needs the same as tests/browser/nyt.mjs. Checks that begin with "gammel" or "ny" are for one of the sites.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import playwright from 'playwright';
+import { newSite, OLD_ROOT, OLD_SITE } from '../../scripts/lib/facit.mjs';
 import { isMissingPicture, serve } from './server.mjs';
 
-const root = path.join(import.meta.dirname, '../..');
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
-const terms = JSON.parse(readFileSync(path.join(root, 'indhold/ord/ord.json'), 'utf8')).terms;
-const words = JSON.parse(readFileSync(path.join(root, 'indhold/ord/da.json'), 'utf8')).terms;
+const terms = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/ord/ord.json'), 'utf8')).terms;
+const words = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/ord/da.json'), 'utf8')).terms;
 const byName = new Map(terms.map((t) => [words[t.id].term, t]));
 const inCategory = (c) => terms.filter((t) => t.category === c);
 const PROGRESS = 'bouldering-lingo-progress-v1';
@@ -26,13 +26,13 @@ const DANISH = { 'bouldering-lingo-lang': 'da' };
 /** What the two sites call the same things. Everything else has the same id on both. */
 const SITES = {
     gammel: {
-        dir: root, term: '#cardTermBack', question: '#cardTerm', theme: '.theme-toggle', menu: '.nav-toggle', banner: '.lang-banner',
+        dir: OLD_SITE, term: '#cardTermBack', question: '#cardTerm', theme: '.theme-toggle', menu: '.nav-toggle', banner: '.lang-banner',
         choose: (page, kind, value) => page.locator(`#practiceFilters [data-${kind}="${value}"]`).click(),
         chosen: (page, kind) => page.locator(`#practiceFilters [data-${kind}][aria-pressed="true"]`).getAttribute(`data-${kind}`),
         freely: async () => {}, gyms: { search: '#gymSearch', chip: 'data-discipline', items: '.gym-card', none: '#gymEmpty' },
     },
     ny: {
-        dir: path.join(root, 'dist'), term: '#cardTerm', question: '#cardSaid', theme: '.theme', menu: '.menu-button', banner: '.suggest',
+        dir: newSite(), term: '#cardTerm', question: '#cardSaid', theme: '.theme', menu: '.menu-button', banner: '.suggest',
         choose: (page, kind, value) => page.locator(`#${kind}`).selectOption(value),
         chosen: (page, kind) => page.locator(`#${kind}`).inputValue(),
         // The old site opens with free practice, the new one with the panel of the daily round.
@@ -270,7 +270,7 @@ const shared = [
         const id = byName.get(await text(page, '#dailyName')).id;
         assert.equal(await text(page, '#dailyDefinition'), words[id].definition);
         assert.equal((await page.request.get(url + await slug())).status(), 200);
-        const german = JSON.parse(readFileSync(path.join(root, 'indhold/ord/de.json'), 'utf8')).terms;
+        const german = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/ord/de.json'), 'utf8')).terms;
         await page.goto(`${url}/de/`);
         assert.equal(await text(page, '#dailyName'), german[id].term);
     }],
@@ -449,7 +449,7 @@ async function run(name) {
             // The very next visit gets the other site from the net, though the worker is still the first one's.
             await page.goto(`${own.url}/da/?category=gear`);
             const files = await looks();
-            assert.equal(files.includes('/stil.css'), to === 'ny', files.join(' '));
+            assert.equal(files.includes('/oev.css'), to === 'ny', files.join(' '));
             assert.equal(files.includes('/styles.css'), to === 'gammel', files.join(' '));
             assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('header')).display) !== 'inline', true);
             await answer(page, true);
@@ -467,7 +467,7 @@ async function run(name) {
             for (const address of ['/da/quiz.html', '/da/termer.html', '/da/?mode=daily']) {
                 await page.goto(own.url + address);
                 const now = await looks();
-                assert.ok(now.includes(to === 'ny' ? '/stil.css' : '/styles.css'), `${address} uden net: ${now.join(' ')} ${await page.title()}`);
+                assert.ok(now.some((f) => (to === 'ny' ? ['/stil.css', '/oev.css'] : ['/styles.css']).includes(f)), `${address} uden net: ${now.join(' ')} ${await page.title()}`);
             }
             await page.locator('#roundBtn').click();
             assert.equal(await page.locator('#flashcard').isVisible(), true);
@@ -607,7 +607,7 @@ async function run(name) {
         const before = { 'bouldering-lingo-lang': lang, [PROGRESS]: STATES['en halv runde og alle kasser'][PROGRESS], [DAILY]: JSON.stringify(HALF) };
         add(`ny: uden ordfilen kan siden læses, og det gemte er uændret (${lang})`, { width: 390, saved: before, expected: /Failed to load resource|terms-data/ }, async (page, context) => {
             await context.route('**/terms-data/**', (r) => r.abort());
-            const quiz = JSON.parse(readFileSync(path.join(root, 'indhold/sider.json'), 'utf8')).pages.quiz[lang];
+            const quiz = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/sider.json'), 'utf8')).pages.quiz[lang];
             const buttons = page.locator('#practice button:visible, #quiz button:visible');
             for (const [address, place] of [[`/${lang}/`, '#roundText'], [`/${lang}/?category=gear`, '#roundText'], [quiz, '#quizSetup']]) {
                 await go(page, address);
@@ -650,7 +650,7 @@ async function run(name) {
         await page.locator('#roundBtn').click();
         await page.locator('#meaningFirst').click();
         await look('fri øvelse med forklaring først');
-        const quiz = JSON.parse(readFileSync(path.join(root, 'indhold/sider.json'), 'utf8')).pages.quiz[lang];
+        const quiz = JSON.parse(readFileSync(path.join(OLD_ROOT, 'indhold/sider.json'), 'utf8')).pages.quiz[lang];
         await go(page, quiz);
         await page.evaluate(axe);
         await look('valg af quiz');

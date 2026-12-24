@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import rules from '../../scripts/afvigelser.mjs';
+import { newSite, OLD_SITE } from '../../scripts/lib/facit.mjs';
 import { parsePage } from '../../scripts/lib/laes-side.mjs';
 import { COLUMNS, compareSites } from '../../scripts/sammenlign.mjs';
 
@@ -18,9 +19,9 @@ const newDir = () => path.join(dir, 'ny');
 
 before(() => {
     dir = mkdtempSync(path.join(os.tmpdir(), 'bouldering-lingo-'));
-    for (const [from, to] of [['', 'gammel'], ['dist', 'ny']]) for (const f of PAGES) {
+    for (const [from, to] of [[OLD_SITE, 'gammel'], [newSite(), 'ny']]) for (const f of PAGES) {
         mkdirSync(path.dirname(path.join(dir, to, f)), { recursive: true });
-        cpSync(path.join(root, from, f), path.join(dir, to, f));
+        cpSync(path.join(from, f), path.join(dir, to, f));
     }
 });
 after(() => rmSync(dir, { recursive: true, force: true }));
@@ -85,7 +86,7 @@ test('the front page may only miss the texts of the old practice, and only have 
 });
 
 test('a GeoJSON file with one other byte is found', () => {
-    for (const dir of [oldDir(), newDir()]) { mkdirSync(path.join(dir, 'data/gyms'), { recursive: true }); cpSync(path.join(root, 'data/gyms/DK.geojson'), path.join(dir, 'data/gyms/DK.geojson')); }
+    for (const dir of [oldDir(), newDir()]) { mkdirSync(path.join(dir, 'data/gyms'), { recursive: true }); cpSync(path.join(OLD_SITE, 'data/gyms/DK.geojson'), path.join(dir, 'data/gyms/DK.geojson')); }
     try {
         assert.deepEqual(faults(), []);
         broken('data/gyms/DK.geojson', '55.661064', '55.661065', () => assert.deepEqual(faults(), ['brødtekst missing data/gyms/DK.geojson']));
@@ -103,7 +104,7 @@ test('a mistake in a file around the pages is found, also when a rule lets the f
         'terms-data/da.js': ['"level":3', '"level":2'],
         CNAME: ['boulderlingo.com', 'www.boulderlingo.com'],
     };
-    const put = (to, file) => { const at = path.join(to, file); mkdirSync(path.dirname(at), { recursive: true }); cpSync(path.join(to === oldDir() ? root : path.join(root, 'dist'), file), at); };
+    const put = (to, file) => { const at = path.join(to, file); mkdirSync(path.dirname(at), { recursive: true }); cpSync(path.join(to === oldDir() ? OLD_SITE : newSite(), file), at); };
     for (const file of Object.keys(cases)) for (const to of [oldDir(), newDir()]) put(to, file);
     try {
         assert.deepEqual(faults(), []);
@@ -117,7 +118,7 @@ test('a mistake in a file around the pages is found, also when a rule lets the f
     } finally { for (const to of [oldDir(), newDir()]) for (const file of [...Object.keys(cases), 'sitemaps', '.well-known', 'terms-data']) rmSync(path.join(to, file), { recursive: true, force: true }); }
 });
 
-test('a page only one of the sites has is found, and so is a page that is built but still listed as later', () => {
+test('a page only one of the sites has is found', () => {
     writeFileSync(path.join(newDir(), 'da/ny.html'), readFileSync(path.join(newDir(), CRUX)));
     assert.deepEqual(faults(), ['adresse extra da/ny.html']);
     rmSync(path.join(newDir(), 'da/ny.html'));
@@ -125,7 +126,21 @@ test('a page only one of the sites has is found, and so is a page that is built 
     rmSync(path.join(newDir(), CRUX));
     assert.deepEqual(faults(), [`adresse missing ${CRUX}`]);
     writeFileSync(path.join(newDir(), CRUX), html);
-    assert.deepEqual(faults({ ...rules, later: [{ step: 'nyt/x', pages: ['categories'] }] }), ['adresse extra da/kategorier.html']);
+});
+
+test('an old script may only be gone when nginx sends its address on, without the browser remembering it', () => {
+    writeFileSync(path.join(oldDir(), 'app.js'), 'x');
+    for (const f of ['nginx.conf', 'oev.js']) cpSync(path.join(newSite(), f), path.join(newDir(), f));
+    cpSync(path.join(OLD_SITE, 'nginx.conf'), path.join(oldDir(), 'nginx.conf'));
+    const conf = readFileSync(path.join(newDir(), 'nginx.conf'), 'utf8');
+    const at = conf.indexOf('location = /app.js {');
+    const block = conf.slice(at, conf.indexOf('}', at));
+    try {
+        assert.deepEqual(faults(), []);
+        for (const [old, text] of [['location = /app.js', 'location = /ap.js'], [block, block.replace('no-cache', 'max-age=60')], [block, block.replace('/oev.js', '/findes-ikke.js')]]) {
+            broken('nginx.conf', old, text, () => assert.ok(faults().includes('adresse missing app.js'), text));
+        }
+    } finally { for (const f of [path.join(oldDir(), 'app.js'), path.join(oldDir(), 'nginx.conf'), path.join(newDir(), 'nginx.conf'), path.join(newDir(), 'oev.js')]) rmSync(f); }
 });
 
 test('a rule that matches nothing is a mistake', () => {

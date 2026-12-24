@@ -1,5 +1,5 @@
 // The daily round, its streak, the filters, "meaning first" and swipes, with a fake clock and storage.
-// The same tests run against both sites: tests/daily-round.test.js (daily-round.js) and tests/nyt/oevelser.test.mjs (klient/).
+// Written for the old site and passed by both. Run by tests/nyt/oevelser.test.mjs.
 const { test, afterEach } = require('node:test');
 const assert = require('node:assert/strict');
 

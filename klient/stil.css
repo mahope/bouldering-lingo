@@ -6,6 +6,15 @@
 @font-face {
     font-family: Lexend; src: url("/skrift/lexend.woff2") format("woff2"); font-weight: 400 700; font-display: swap;
 }
+/* Skriften, man ser, til Lexend er hentet. Den er trukket ud til Lexends mål, så teksten fylder det samme og siden ikke springer. */
+@font-face {
+    font-family: Reserve; src: local("Arial"), local("Liberation Sans"), local("Roboto"); font-weight: 400;
+    size-adjust: 107.5%; ascent-override: 93%; descent-override: 23.3%; line-gap-override: 0%;
+}
+@font-face {
+    font-family: Reserve; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"); font-weight: 500 700;
+    size-adjust: 110%; ascent-override: 90.9%; descent-override: 22.7%; line-gap-override: 0%;
+}
 :root {
     color-scheme: light;
     --bund: #fff; --blaek: #0a2d25; --svag: #3f5f56; --maatte: #d9efe5; --streg: #b9d8cb; --kant: #5b7f73;
@@ -34,7 +43,7 @@
 [hidden] { display: none !important; }
 /* Under en kort side fortsætter bundens farve. */
 html { background: var(--top); scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; font: 400 1.0625rem/1.6 Lexend, system-ui, sans-serif; color: var(--blaek); background: var(--bund); overflow-wrap: break-word; }
+body { margin: 0; font: 400 1.0625rem/1.6 Lexend, Reserve, system-ui, sans-serif; color: var(--blaek); background: var(--bund); overflow-wrap: break-word; }
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12; }
@@ -82,7 +91,16 @@ mark { background: none; color: var(--lilla); font-weight: 700; text-decoration:
 .languages ul { position: absolute; right: 0; top: calc(100% + .6rem); min-width: 11rem; padding: .5rem; background: var(--top); border-radius: 18px 4px 18px 18px; box-shadow: 0 0 0 2px var(--gul); }
 .languages li a { display: block; padding: .55rem .9rem; text-decoration: none; }
 .languages li a:hover { text-decoration: underline; }
-.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem var(--luft); background: var(--maatte); }
+/* Nederst på skærmen og ikke i siden: den kommer først, når koden er hentet, og må ikke skubbe til det, man er i gang med. Det,
+   der får fokus, ruller fri af den. */
+.suggest {
+    position: fixed; z-index: 6; inset: auto 1rem max(1rem, env(safe-area-inset-bottom)); max-width: 440px; margin-inline: auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1rem 1.2rem; background: var(--boble); border-radius: 26px 26px 26px 4px; box-shadow: 0 0 0 2px var(--kant);
+}
+.suggest p { flex: 1 0 100%; font-size: 1rem; }
+.suggest .button { flex: 1 1 auto; padding-inline: 1rem; }
+html:has(.suggest) { scroll-padding-bottom: 12rem; }
+body:has(.suggest) { padding-bottom: 12rem; }
 
 /* Forsiden */
 .scene { position: relative; padding: clamp(14rem, 42vh, 24rem) var(--luft) 0; background: var(--skov) url("/billeder/hal-1600.webp") 50% 62% / cover; }
@@ -252,10 +270,10 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
 .places { padding: 1rem var(--luft) 3rem; }
 .places section + section { margin-top: 1.2rem; padding-top: 2.4rem; border-top: 2px solid var(--maatte); }
 .places h2 a { display: inline-block; }
-/* Et stort land har over 400 haller. Browseren springer dem uden for skærmen over, til de er på vej, og 7.4rem er højden på en af
-   dem. Luften til siderne og for oven gør plads til fokusrammen, som ellers ville blive klippet. */
+/* Et stort land har over 400 haller. Browseren springer dem uden for skærmen over, til de er på vej, og regner dem så
+   længe for 8.8rem høje. De fleste er lavere, men med mindre ville den højeste stikke ind over den næste. Luften til siderne og for oven gør plads til fokusrammen, som ellers ville blive klippet. */
 .gyms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); column-gap: calc(3rem - 16px); margin: calc(1.4rem - 8px) -8px 0; }
-.gyms > li { padding: 8px 8px calc(1.7rem - 8px); content-visibility: auto; contain-intrinsic-size: auto 7.4rem; }
+.gyms > li { padding: 8px 8px calc(1.7rem - 8px); content-visibility: auto; contain-intrinsic-size: auto 8.8rem; }
 .gyms h3 { font-size: 1.2rem; letter-spacing: 0; }
 .gyms h3 a { display: inline-block; padding: .1rem 0; }
 .links a { display: inline-block; margin-right: 1.1rem; padding: .25rem 0; }
@@ -271,11 +289,11 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
 [class*="kind-"]:not(.gym-mark)::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: .5rem; vertical-align: -1px; border: 2px solid var(--blaek); border-radius: var(--form, 50%); background: var(--slags, #fff); }
 /* Kortets billeder er lyse i begge temaer, så mærkerne er de samme. */
 .gym-mark { border: 3px solid #0a2d25; border-radius: var(--form, 50%); background: var(--slags, #fff); box-shadow: 0 0 0 2px #fff; }
-#gymMap .gym-group { display: grid; place-items: center; border-radius: 50%; background: #0a3b30; color: #fff; font: 700 .95rem Lexend, system-ui, sans-serif; box-shadow: 0 0 0 2px #fff; }
+#gymMap .gym-group { display: grid; place-items: center; border-radius: 50%; background: #0a3b30; color: #fff; font: 700 .95rem Lexend, Reserve, system-ui, sans-serif; box-shadow: 0 0 0 2px #fff; }
 #gymMap .gym-group:hover, .gym-mark:hover { box-shadow: 0 0 0 4px #ffc83d; }
 #gymMap .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 1.5rem; }
 #gymMap .leaflet-popup-content-wrapper { border-radius: 20px 20px 20px 4px; color: #0a2d25; background: #fff; }
-#gymMap .leaflet-popup-content { margin: 1rem 2.4rem 1rem 1.2rem; font: 1rem/1.5 Lexend, system-ui, sans-serif; }
+#gymMap .leaflet-popup-content { margin: 1rem 2.4rem 1rem 1.2rem; font: 1rem/1.5 Lexend, Reserve, system-ui, sans-serif; }
 #gymMap .leaflet-popup-content p { margin: .2rem 0 0; }
 #gymMap .leaflet-popup-content a { color: inherit; }
 #gymMap .leaflet-popup-content .kind { color: inherit; }
@@ -396,7 +414,7 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
     .holds ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 820px) {
-    .scene { padding: 270px 0 0; background: var(--top) url("/billeder/hal-800.webp") 72% 0 / auto 290px no-repeat; }
+    .scene { padding: 270px 0 0; background: var(--top) url("/billeder/hal-800.avif") 72% 0 / auto 290px no-repeat; }
     .say { max-width: none; margin: 0; padding: 1.4rem var(--luft) 1.6rem; border-radius: 0; }
     .shouts { padding: 1.6rem var(--luft) 2.6rem; }
     .round, .strip, .entry, .shelves > li, .firsts ul, .prose > section, .pair, .calculator form { grid-template-columns: minmax(0, 1fr); }
@@ -420,8 +438,8 @@ html:not(.js) :is(.near-me, .map, .map-credit, .map-touch, .legend) { display: n
     .author { grid-template-columns: minmax(0, 1fr); }
     table { font-size: 1.05rem; }
 }
-@media (max-width: 820px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { background-image: url("/billeder/hal-aften-800.webp"); } }
-@media (max-width: 820px) { :root[data-theme="dark"] .scene { background-image: url("/billeder/hal-aften-800.webp"); } }
+@media (max-width: 820px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { background-image: url("/billeder/hal-aften-800.avif"); } }
+@media (max-width: 820px) { :root[data-theme="dark"] .scene { background-image: url("/billeder/hal-aften-800.avif"); } }
 
 /* Bevægelse er kun svaret på et tryk. */
 @media (prefers-reduced-motion: no-preference) {

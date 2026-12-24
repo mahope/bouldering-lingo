@@ -147,6 +147,9 @@ function initNear(page: Page, show: (places: Place[] | null) => void): void {
     });
 }
 
+/** Lader browseren nå det, der venter, før resten. */
+const rest = (): Promise<void> => new Promise((done) => { setTimeout(done); });
+
 function init(): void {
     const data = document.getElementById('page-data')?.textContent;
     const holder = document.getElementById('gymMap');
@@ -166,8 +169,12 @@ function init(): void {
     else document.addEventListener(FILTERED, draw);
 
     const start = (): void => {
-        loadMap(page.map).then((L) => {
-            map = createMap(L, holder, countries ? null : (places ??= listed()), (n) => fill(n === 1 ? page.words?.["countLabelOne"] : page.words?.["countLabel"], { n: new Intl.NumberFormat(lang).format(n) }), page.mapGroup);
+        // Hallerne læses, mens kortet hentes, og mærkerne sættes på for sig. I ét stræk stod en telefon stille på et stort lands side.
+        const all = countries ? null : (places ??= listed());
+        loadMap(page.map).then(async (L) => {
+            await rest();
+            map = createMap(L, holder, all, (n) => fill(n === 1 ? page.words?.["countLabelOne"] : page.words?.["countLabel"], { n: new Intl.NumberFormat(lang).format(n) }), page.mapGroup);
+            await rest();
             draw();
         }).catch(() => {
             const p = make('p', 'map-text', page.mapUnavailable);

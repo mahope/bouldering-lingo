@@ -27,7 +27,7 @@ priv struct CalculatorLd {
 
 // ---------- artiklens tekst ----------
 
-/// Navnene på klasser i artiklerne og dem, det nye design bruger. Artiklerne er fælles med det gamle site indtil skiftet.
+/// Navnene på klasser i artiklerne og dem, det nye design bruger. Artiklerne har stadig det gamle sites.
 const MARKUP: [(str, str); 12] = [
     // Hjørnet af en tabel er ikke en overskrift, når det er tomt.
     ("<th scope=\"col\"></th>", "<td></td>")

@@ -1,4 +1,5 @@
-// The worldwide gym list the build publishes: the hand-checked gyms in indhold/haller/manuelle.json plus the OpenStreetMap cache in
+// The worldwide gym list the site publishes, worked out a second time for scripts/haller-status.mjs and for the tests, which
+// hold it against what generator/kerne/flet.blood makes. The list is the hand-checked gyms in indhold/haller/manuelle.json plus the OpenStreetMap cache in
 // data/haller/osm/<CC>.json (scripts/hent-haller.mjs), merged and de-duplicated, supplemented with Wikidata
 // (data/haller/wikidata.json, scripts/hent-wikidata.mjs) and filtered with isShown().
 // Grouped by country and city for the country and city pages, and turned into GeoJSON for the maps and /data/.
@@ -116,13 +117,4 @@ export function geoJson(gyms) {
             }
         }))
     };
-}
-
-// Links that work without an account or a backend: an anonymous OpenStreetMap note at the gym's position,
-// and directions from OpenStreetMap (which hands over to the phone's map app from there).
-export function reportUrl(g) {
-    return `https://www.openstreetmap.org/note/new?lat=${g.lat}&lon=${g.lng}#map=19/${g.lat}/${g.lng}`;
-}
-export function directionsUrl(g) {
-    return `https://www.openstreetmap.org/directions?to=${g.lat}%2C${g.lng}`;
 }

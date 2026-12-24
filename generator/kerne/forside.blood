@@ -18,6 +18,16 @@ priv struct AppLd {
     offers: OfferLd, author: PersonLd
 }
 
+/// Hallen øverst på en telefon, i den udgave telefonens tema bruger. Adresserne og grænsen er dem i `stil.css`. Har man selv
+/// valgt det andet tema, bliver det ene billede hentet forgæves den første gang.
+priv fn hall_picture() -> Html {
+    let out = Html.empty()
+    for x in [("light", "hal-800"), ("dark", "hal-aften-800")] {
+        out.add(Html.of("<link rel=\"preload\" href=\"/billeder/${x.1}.avif\" as=\"image\" type=\"image/avif\" media=\"(max-width: 820px) and (prefers-color-scheme: ${x.0})\" fetchpriority=\"high\">\n"))
+    }
+    out
+}
+
 pub fn home_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     let ui: view Ui = l.ui
     let f: view FrontUi = ui.front
@@ -91,7 +101,7 @@ pub fn home_page(s: Site, a: Assets, l: Local) -> Output fails { Missing } {
     render(s, a, l, View {
         id: Text.of("home"), active: .Home, urls: [s.url(.Home, o) for o in s.locals]
         title: ui.home.title.clone(), description: fill(ui.home.description, [("count", s.count())])?, ld: [Raw.of(site), Raw.of(app)], main
-        styles: ["/oev.css"], scripts: exercise_scripts(l, "/oev.js"), data: .Some(practice_words(l))
+        base: "/oev.css", early: .Some(hall_picture()), scripts: exercise_scripts(l, "/oev.js"), data: .Some(practice_words(l))
     })?
 }
 

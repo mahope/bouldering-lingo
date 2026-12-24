@@ -141,7 +141,7 @@ test('an old script may only be gone when nginx sends its address on, without th
         }
         // The words of the exercises have moved too, and must still be the same words.
         broken('oeveord/da.js', '"level":3', '"level":2', () => assert.deepEqual(faults(), ['adresse missing terms-data/da.js']));
-        broken('nginx.conf', 'location = /terms-data/da.js', 'location = /terms-data/dk.js', () => assert.deepEqual(faults(), ['adresse missing terms-data/da.js']));
+        broken('nginx.conf', 'location = /terms-data/da.js', 'location = /terms-data/dk.js', () => assert.deepEqual(faults(), ['brødtekst missing nginx.conf', 'adresse missing terms-data/da.js']));
     } finally { for (const f of [path.join(oldDir(), 'app.js'), path.join(oldDir(), 'nginx.conf'), path.join(newDir(), 'nginx.conf'), path.join(newDir(), 'oev.js'), path.join(oldDir(), 'terms-data'), path.join(newDir(), 'oeveord')]) rmSync(f, { recursive: true }); }
 });
 

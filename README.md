@@ -332,7 +332,9 @@ Deploys are done by hand, from a commit and not from a working copy:
 
 ```bash
 commit=$(git rev-parse --short origin/master)
-git archive "$commit" | docker build -t "bouldering-lingo:$commit" -
+files=$(mktemp -d)
+git archive "$commit" | tar -x -C "$files"      # not straight into docker build: then .dockerignore is not used
+docker build -t "bouldering-lingo:$commit" "$files"
 docker run -d --name bouldering-lingo-test -p 127.0.0.1::80 "bouldering-lingo:$commit"     # look at it on a port of its own
 ```
 
@@ -351,8 +353,8 @@ docker stop <container> && docker rename <container> <container>-nyt
 docker run -d --name <container> --restart unless-stopped -p <address>:<port>:80 bouldering-lingo:foer-skiftet
 ```
 
-If the old image is gone, it can be built again from the last commit with the old generator:
-`git archive c5f7ed87 | docker build -t bouldering-lingo:foer-skiftet -`. Behind a platform that starts the containers itself, choose
+If the old image is gone, it can be built again in the same way from `c5f7ed87`, the last commit
+with the old generator. Behind a platform that starts the containers itself, choose
 that image or commit there instead. Check afterwards with
 `curl -s https://boulderlingo.com/ | grep -o '/st[a-z]*\.css'`: the new site answers `/stil.css` and the old one `/styles.css`.
 

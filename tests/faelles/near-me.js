@@ -127,7 +127,10 @@ test('the position never leaves the browser: not in requests, map calls, storage
     const { calls, ids, click } = boot();
     await click();
     assert.equal(ids.nearResults.hidden, false);
-    assert.ok(calls.fetch.length && calls.map.some(([name]) => name.endsWith('fitBounds')), 'testen skal nå både netværk og kort');
+    const drawn = () => calls.map.some(([name]) => name.endsWith('fitBounds'));
+    // The map is made in steps of its own, after the list.
+    for (let i = 0; i < 100 && !drawn(); i++) await new Promise((r) => setTimeout(r, 20));
+    assert.ok(calls.fetch.length && drawn(), 'testen skal nå både netværk og kort');
     for (const [url, ...rest] of calls.fetch) {
         assert.match(url, /^\/data\/gyms\/[A-Z]{2}\.geojson\?v=[0-9a-f]+$/, 'kun faste filer pr. land');
         assert.deepEqual(rest, []);
@@ -135,7 +138,7 @@ test('the position never leaves the browser: not in requests, map calls, storage
     assert.deepEqual(calls.storage, []);
     assert.deepEqual(structuredClone(calls.track), tracked('found'));
     // Every number handed to the map is a gym's, never the position's. The tile requests themselves are checked with the
-    // real Leaflet in tests/map-privacy.test.js.
+    // real Leaflet in map-privacy.js.
     const numbers = [];
     JSON.stringify(calls.map, (key, value) => { if (typeof value === 'number') numbers.push(value); return value; });
     assert.ok(numbers.length > 10);

@@ -50,7 +50,13 @@ export function initFinder(): void {
         }
         // Tallet på en knap er det, den giver sammen med søgningen.
         choice.count(matches.map((it) => it.categories));
-        for (const s of sections) s.hidden = !s.querySelector('[data-find] > li:not([hidden])');
+        for (const s of sections) {
+            const n = s.querySelectorAll('[data-find] > li:not([hidden])').length;
+            s.hidden = n === 0;
+            // Byens antal står i overskriften. Verdensdelene har h3, og deres tal er haller og ikke punkter på listen.
+            const count = s.querySelector('h2 > span');
+            if (count) count.textContent = `(${n.toLocaleString(lang)})`;
+        }
         none.hidden = shown > 0;
         const count = shown === 1 ? finder.dataset['one'] : finder.dataset['many'];
         // Uden et antal på siden får en skærmlæser kun at vide, når der ikke er noget.

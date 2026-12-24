@@ -339,6 +339,17 @@ async function run(name) {
             assert.equal(await page.evaluate(() => document.activeElement.id), 'search');
             assert.equal(await page.locator('#none').isVisible(), false);
         }],
+        ['filtrene: byens antal i overskriften er de haller, der er vist', '/da/haller/tyskland.html', {}, async (page) => {
+            const towns = () => page.locator('.places section:not([hidden])').evaluateAll((all) => all.map((s) => [s.querySelector('h2 > span')?.textContent, `(${s.querySelectorAll('li:not([hidden]) > h3').length})`]));
+            const pick = (category) => page.locator(`.filters button[data-category="${category}"]`).click();
+            const before = await towns();
+            await pick('rope');
+            const roped = await towns();
+            assert.notDeepEqual(roped, before);
+            for (const [heading, shown] of roped) assert.equal(heading, shown);
+            await pick('all');
+            assert.deepEqual(await towns(), before);
+        }],
         ['en gruppe på kortet siger, hvad den er, til en skærmlæser', '/da/haller/tyskland.html', { reducedMotion: 'reduce' }, async (page) => {
             await openMap(page);
             const groups = page.locator('#gymMap .gym-group');

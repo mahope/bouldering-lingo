@@ -9,7 +9,7 @@
 /* Skriften, man ser, til Lexend er hentet. Den er trukket ud til Lexends mål, så teksten fylder det samme og siden ikke springer. */
 @font-face {
     font-family: Reserve; src: local("Arial"), local("Liberation Sans"), local("Roboto"); font-weight: 400;
-    size-adjust: 109%; ascent-override: 91.7%; descent-override: 22.9%; line-gap-override: 0%;
+    size-adjust: 107.5%; ascent-override: 93%; descent-override: 23.3%; line-gap-override: 0%;
 }
 @font-face {
     font-family: Reserve; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"); font-weight: 500 700;
